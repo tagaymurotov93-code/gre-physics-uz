@@ -1,0 +1,705 @@
+[
+ {
+  "t": "h1",
+  "uz": "Lazerlar (Lasers)",
+  "ru": "Лазеры",
+  "en": "Lasers"
+ },
+ {
+  "t": "p",
+  "uz": "**Maqsad.** Dars oxirida siz yutilish, spontan va majburiy nurlanish jarayonlarini Eynshteyn koeffitsiyentlari bilan yozasiz va ularning nisbatini haroratga bog'laysiz; nima uchun issiqlik muvozanatida va ikki sathli tizimda populyatsiyalar inversiyasi bo'lmasligini tushuntirasiz; kuchaytirish koeffitsiyentini kesim va inversiya orqali hisoblaysiz; tabiiy, Doppler va bosim kengayishlarini baholaysiz; uch va to'rt sathli sxemalarni solishtirasiz; optik rezonatorning bo'ylama modlari, foton yashash vaqti va asllik omilini topasiz; generatsiya bo'sag'asi shartini yozasiz; Gauss dastasining kengayishi va fokuslanishini hisoblaysiz; kogerentlik uzunligini baholaysiz; Q-modulyatsiya va modlar sinxronizatsiyasida impuls davomiyligi va quvvatini topasiz; asosiy lazer turlarini taniysiz.",
+  "ru": "**Цель.** После урока вы запишете процессы поглощения, спонтанного и вынужденного излучения через коэффициенты Эйнштейна и свяжете их отношение с температурой; объясните, почему в тепловом равновесии и в двухуровневой системе нет инверсии населённостей; вычислите коэффициент усиления через сечение и инверсию; оцените естественное, доплеровское и столкновительное уширения; сравните трёх- и четырёхуровневые схемы; найдёте продольные моды оптического резонатора, время жизни фотона и добротность; запишете условие порога генерации; рассчитаете расходимость и фокусировку гауссова пучка; оцените длину когерентности; найдёте длительность и мощность импульсов при модуляции добротности и синхронизации мод; узнаете основные типы лазеров.",
+  "en": "**Goal.** After this lesson you will write absorption, spontaneous and stimulated emission in terms of the Einstein coefficients and relate their ratio to temperature; explain why there is no population inversion in thermal equilibrium or in a two-level system; compute the gain coefficient from the cross section and the inversion; estimate natural, Doppler and pressure broadening; compare three- and four-level schemes; find the longitudinal modes of an optical cavity, the photon lifetime and the quality factor; write the lasing threshold condition; compute the spreading and focusing of a Gaussian beam; estimate the coherence length; find the duration and power of pulses in Q-switching and mode locking; and recognize the main types of lasers."
+ },
+ {
+  "t": "p",
+  "uz": "1917 yilda Eynshteyn Plank formulasini qayta keltirib chiqarish uchun uchinchi jarayon — **majburiy nurlanish**ni kiritdi: uyg'ongan atom kelayotgan foton ta'sirida xuddi shunday — bir xil chastota, yo'nalish, qutblanish va fazali — ikkinchi foton chiqaradi. 1954 yilda Tauns ammiak mazerini, 1960 yilda Meyman birinchi rubin lazerini yaratdi. «Lazer» — Light Amplification by Stimulated Emission of Radiation qisqartmasi. Bugun lazerlar optik aloqa, tibbiyot, metrologiya (LIGO), atomlarni sovutish (B3-L13) va GRE savollarining doimiy mavzusi: bo'ylama modlar, bo'sag'a, inversiya, kogerentlik. **Avval takrorlang:** B3-L11 (Eynshteyn $A$ va $B$), B3-L12 (metastabil holatlar), B2 (interferensiya, Fabri–Pero, difraksiya).",
+  "ru": "В 1917 году Эйнштейн, чтобы заново вывести формулу Планка, ввёл третий процесс — **вынужденное излучение**: возбуждённый атом под действием падающего фотона испускает второй такой же фотон — той же частоты, направления, поляризации и фазы. В 1954 году Таунс создал аммиачный мазер, в 1960 году Мейман — первый рубиновый лазер. «Лазер» — аббревиатура Light Amplification by Stimulated Emission of Radiation. Сегодня лазеры — это оптическая связь, медицина, метрология (LIGO), охлаждение атомов (B3-L13) и постоянная тема вопросов GRE: продольные моды, порог, инверсия, когерентность. **Сначала повторите:** B3-L11 (Эйнштейн $A$ и $B$), B3-L12 (метастабильные состояния), B2 (интерференция, Фабри–Перо, дифракция).",
+  "en": "In 1917 Einstein, to rederive Planck's formula, introduced a third process — **stimulated emission**: an excited atom, under the action of an incoming photon, emits a second identical photon — with the same frequency, direction, polarization and phase. In 1954 Townes built the ammonia maser, and in 1960 Maiman built the first ruby laser. «Laser» stands for Light Amplification by Stimulated Emission of Radiation. Today lasers mean optical communication, medicine, metrology (LIGO), the cooling of atoms (B3-L13), and a constant topic of GRE questions: longitudinal modes, threshold, inversion, coherence. **Review first:** B3-L11 (Einstein $A$ and $B$), B3-L12 (metastable states), B2 (interference, Fabry–Pérot, diffraction)."
+ },
+ {
+  "t": "h2",
+  "uz": "1. Uch jarayon va Eynshteyn koeffitsiyentlari",
+  "ru": "1. Три процесса и коэффициенты Эйнштейна",
+  "en": "1. Three processes and the Einstein coefficients"
+ },
+ {
+  "t": "li",
+  "uz": "**Jarayonlar ([[F01]]).** Energiyasi $E_2-E_1=h\\nu$ bo'lgan ikki sath va spektral energiya zichligi $\\rho\\left(\\nu\\right)$ li nurlanish. 1) **Yutilish:** tezlik $B_{12}\\rho N_1$. 2) **Spontan nurlanish:** tashqi maydonsiz, tasodifiy yo'nalish va faza bilan, tezlik $A_{21}N_2$; sathning yashash vaqti $\\tau=\\frac{1}{A_{21}}$. 3) **Majburiy nurlanish:** tezlik $B_{21}\\rho N_2$, chiqqan foton kelgan foton bilan bir xil holatda (bir xil mod) — kuchaytirish va kogerentlikning manbai.",
+  "ru": "**Процессы ([[F01]]).** Два уровня с $E_2-E_1=h\\nu$ и излучение со спектральной плотностью энергии $\\rho\\left(\\nu\\right)$. 1) **Поглощение:** скорость $B_{12}\\rho N_1$. 2) **Спонтанное излучение:** без внешнего поля, со случайным направлением и фазой, скорость $A_{21}N_2$; время жизни уровня $\\tau=\\frac{1}{A_{21}}$. 3) **Вынужденное излучение:** скорость $B_{21}\\rho N_2$, рождённый фотон находится в том же состоянии (той же моде), что и падающий, — источник усиления и когерентности.",
+  "en": "**The processes ([[F01]]).** Two levels with $E_2-E_1=h\\nu$ and radiation of spectral energy density $\\rho\\left(\\nu\\right)$. 1) **Absorption:** rate $B_{12}\\rho N_1$. 2) **Spontaneous emission:** with no external field, random direction and phase, rate $A_{21}N_2$; the level lifetime is $\\tau=\\frac{1}{A_{21}}$. 3) **Stimulated emission:** rate $B_{21}\\rho N_2$; the emitted photon is in the same state (the same mode) as the incoming one — the source of amplification and coherence."
+ },
+ {
+  "t": "li",
+  "uz": "**Eynshteyn munosabatlari.** Issiqlik muvozanatida $B_{12}\\rho N_1=A_{21}N_2+B_{21}\\rho N_2$ va $\\frac{N_2}{N_1}=\\frac{g_2}{g_1}e^{-\\frac{h\\nu}{kT}}$. Natija Plank formulasiga mos kelishi uchun koeffitsiyentlar pastdagi munosabatlarni qanoatlantirishi shart. Ular atomning xossasi — muvozanatdan tashqarida ham to'g'ri (B3-L11 da $A$ dipol matritsa elementidan hisoblangan).",
+  "ru": "**Соотношения Эйнштейна.** В тепловом равновесии $B_{12}\\rho N_1=A_{21}N_2+B_{21}\\rho N_2$ и $\\frac{N_2}{N_1}=\\frac{g_2}{g_1}e^{-\\frac{h\\nu}{kT}}$. Чтобы результат совпал с формулой Планка, коэффициенты обязаны удовлетворять соотношениям ниже. Это свойства атома — они верны и вне равновесия (в B3-L11 $A$ вычислен из дипольного матричного элемента).",
+  "en": "**Einstein's relations.** In thermal equilibrium $B_{12}\\rho N_1=A_{21}N_2+B_{21}\\rho N_2$ and $\\frac{N_2}{N_1}=\\frac{g_2}{g_1}e^{-\\frac{h\\nu}{kT}}$. For the result to agree with Planck's formula, the coefficients must satisfy the relations below. These are properties of the atom — they hold out of equilibrium too (in B3-L11, $A$ was computed from the dipole matrix element)."
+ },
+ {
+  "t": "m",
+  "m": "g_1B_{12}=g_2B_{21},\\qquad \\frac{A_{21}}{B_{21}}=\\frac{8\\pi h\\nu^3}{c^3}"
+ },
+ {
+  "t": "li",
+  "uz": "**Majburiy va spontan nisbati.** Muvozanatda bir modga to'g'ri keladigan o'rtacha fotonlar soni $\\bar n=\\frac{1}{e^{\\frac{h\\nu}{kT}}-1}$ va u aynan majburiy va spontan tezliklar nisbatiga teng (pastdagi formula). Ko'rinadigan yorug'lik va xona harorati uchun $h\\nu\\approx2\\ \\mathrm{eV}\\gg kT=0.026\\ \\mathrm{eV}$, $\\bar n\\sim10^{-33}$ — majburiy nurlanish sezilmaydi. Quyosh sirtida ($5800\\ \\mathrm{K}$) $500\\ \\mathrm{nm}$ uchun $\\bar n\\approx7\\cdot10^{-3}$. Radio va mikroto'lqinlarda esa $\\bar n\\gg1$. Shuning uchun lazer uchun tashqi nasos va rezonator kerak: ular bitta modda fotonlar sonini keskin oshiradi.",
+  "ru": "**Отношение вынужденного и спонтанного.** В равновесии среднее число фотонов на моду $\\bar n=\\frac{1}{e^{\\frac{h\\nu}{kT}}-1}$, и оно в точности равно отношению скоростей вынужденного и спонтанного излучения (формула ниже). Для видимого света и комнатной температуры $h\\nu\\approx2\\ \\mathrm{eV}\\gg kT=0.026\\ \\mathrm{eV}$, $\\bar n\\sim10^{-33}$ — вынужденное излучение незаметно. На поверхности Солнца ($5800\\ \\mathrm{K}$) для $500\\ \\mathrm{nm}$ $\\bar n\\approx7\\cdot10^{-3}$. В радио- и микроволновом диапазонах $\\bar n\\gg1$. Поэтому лазеру нужны внешняя накачка и резонатор: они резко увеличивают число фотонов в одной моде.",
+  "en": "**The stimulated-to-spontaneous ratio.** In equilibrium the mean number of photons per mode is $\\bar n=\\frac{1}{e^{\\frac{h\\nu}{kT}}-1}$, and it equals exactly the ratio of the stimulated and spontaneous rates (the formula below). For visible light at room temperature $h\\nu\\approx2\\ \\mathrm{eV}\\gg kT=0.026\\ \\mathrm{eV}$, $\\bar n\\sim10^{-33}$ — stimulated emission is negligible. At the Sun's surface ($5800\\ \\mathrm{K}$), for $500\\ \\mathrm{nm}$, $\\bar n\\approx7\\cdot10^{-3}$. In the radio and microwave ranges $\\bar n\\gg1$. So a laser needs an external pump and a cavity: together they sharply raise the number of photons in one mode."
+ },
+ {
+  "t": "m",
+  "m": "\\frac{B_{21}\\rho}{A_{21}}=\\bar n=\\frac{1}{e^{\\frac{h\\nu}{kT}}-1}"
+ },
+ {
+  "t": "fig",
+  "fig": "F01",
+  "src": {
+   "uz": "figures/B3-L14-F01.png",
+   "ru": "figures/B3-L14-F01-ru.png",
+   "en": "figures/B3-L14-F01-en.png"
+  },
+  "cap": {
+   "uz": "1-rasm",
+   "ru": "Рис. 1",
+   "en": "Fig. 1"
+  }
+ },
+ {
+  "t": "li",
+  "uz": "**$\\nu^3$ qonuni.** $\\frac{A}{B}\\propto\\nu^3$: qisqa to'lqinlarda spontan nurlanish majburiydan tez ustun keladi va inversiyani ushlab turish uchun nasos quvvati $\\nu^3$ dan ham tez o'sadi. Shu sababli rentgen lazerlari juda qiyin, mazerlar (mikroto'lqin) esa birinchi bo'lib yaratilgan. GRE: $\\lambda$ ikki marta kamaysa, $\\frac{A}{B}$ 8 marta oshadi.",
+  "ru": "**Закон $\\nu^3$.** $\\frac{A}{B}\\propto\\nu^3$: на коротких волнах спонтанное излучение быстро доминирует над вынужденным, и мощность накачки для поддержания инверсии растёт даже быстрее $\\nu^3$. Поэтому рентгеновские лазеры очень трудны, а мазеры (микроволны) были созданы первыми. GRE: если $\\lambda$ уменьшить вдвое, $\\frac{A}{B}$ вырастет в 8 раз.",
+  "en": "**The $\\nu^3$ law.** $\\frac{A}{B}\\propto\\nu^3$: at short wavelengths spontaneous emission quickly dominates stimulated emission, and the pump power needed to maintain inversion grows even faster than $\\nu^3$. That is why X-ray lasers are very hard and masers (microwaves) came first. GRE: if $\\lambda$ is halved, $\\frac{A}{B}$ grows 8 times."
+ },
+ {
+  "t": "h2",
+  "uz": "2. Populyatsiyalar inversiyasi",
+  "ru": "2. Инверсия населённостей",
+  "en": "2. Population inversion"
+ },
+ {
+  "t": "li",
+  "uz": "**Kuchaytirish sharti.** Nurlanish moddadan o'tganda majburiy nurlanish yutilishdan ko'p bo'lishi uchun $B_{21}N_2>B_{12}N_1$, ya'ni $\\frac{N_2}{g_2}>\\frac{N_1}{g_1}$ (pastdagi formula) — **populyatsiyalar inversiyasi**. Boltsman taqsimotida bu faqat «manfiy haroratda» mumkin: $\\frac{N_2g_1}{N_1g_2}=e^{-\\frac{h\\nu}{kT}}>1$ bo'lsa $T<0$. Demak, inversiya — muvozanatsiz holat; uni tashqi energiya manbai (nasos) yaratadi.",
+  "ru": "**Условие усиления.** Чтобы при прохождении излучения через вещество вынужденное излучение преобладало над поглощением, нужно $B_{21}N_2>B_{12}N_1$, т. е. $\\frac{N_2}{g_2}>\\frac{N_1}{g_1}$ (формула ниже) — **инверсия населённостей**. В распределении Больцмана это возможно лишь при «отрицательной температуре»: $\\frac{N_2g_1}{N_1g_2}=e^{-\\frac{h\\nu}{kT}}>1$ при $T<0$. Значит, инверсия — неравновесное состояние; её создаёт внешний источник энергии (накачка).",
+  "en": "**The amplification condition.** For stimulated emission to exceed absorption as radiation passes through matter we need $B_{21}N_2>B_{12}N_1$, i.e. $\\frac{N_2}{g_2}>\\frac{N_1}{g_1}$ (the formula below) — **population inversion**. In a Boltzmann distribution this is possible only at a «negative temperature»: $\\frac{N_2g_1}{N_1g_2}=e^{-\\frac{h\\nu}{kT}}>1$ for $T<0$. So inversion is a non-equilibrium state; an external energy source (the pump) creates it."
+ },
+ {
+  "t": "m",
+  "m": "\\Delta N=N_2-\\frac{g_2}{g_1}N_1>0"
+ },
+ {
+  "t": "li",
+  "uz": "**Ikki sathli tizimda inversiya yo'q.** Nasos ham shu ikki sath orasida ishlasa (optik nasos $h\\nu$ bilan), statsionar holat tezlik tenglamasidan topiladi: $\\frac{dN_2}{dt}=B\\rho\\left(N_1-N_2\\right)-AN_2=0$ ($g_1=g_2$). Yechim $\\frac{N_2}{N_1}=\\frac{B\\rho}{B\\rho+A}<1$; juda kuchli nasosda ham $N_2\\to N_1$ — **to'yinish**, modda shaffoflashadi, lekin kuchaytirmaydi. Nasos kuchaytirish ham qilgan majburiy nurlanishni teng ravishda kuchaytiradi. Chiqish — kamida uchta sath.",
+  "ru": "**В двухуровневой системе инверсии нет.** Если накачка работает между теми же двумя уровнями (оптическая накачка с $h\\nu$), стационарное состояние находится из уравнения скоростей: $\\frac{dN_2}{dt}=B\\rho\\left(N_1-N_2\\right)-AN_2=0$ ($g_1=g_2$). Решение $\\frac{N_2}{N_1}=\\frac{B\\rho}{B\\rho+A}<1$; даже при очень сильной накачке $N_2\\to N_1$ — **насыщение**: вещество просветляется, но не усиливает. Накачка одинаково усиливает и поглощение, и вынужденное излучение. Выход — не менее трёх уровней.",
+  "en": "**No inversion in a two-level system.** If the pump acts between the same two levels (optical pumping at $h\\nu$), the steady state follows from the rate equation $\\frac{dN_2}{dt}=B\\rho\\left(N_1-N_2\\right)-AN_2=0$ ($g_1=g_2$). The solution is $\\frac{N_2}{N_1}=\\frac{B\\rho}{B\\rho+A}<1$; even with a very strong pump $N_2\\to N_1$ — **saturation**: the medium becomes transparent but does not amplify. The pump drives absorption and stimulated emission equally. The way out is at least three levels."
+ },
+ {
+  "t": "m",
+  "m": "\\frac{N_2}{N_1}=\\frac{B\\rho}{B\\rho+A}<1"
+ },
+ {
+  "t": "h2",
+  "uz": "3. Kuchaytirish koeffitsiyenti va kesim",
+  "ru": "3. Коэффициент усиления и сечение",
+  "en": "3. The gain coefficient and the cross section"
+ },
+ {
+  "t": "li",
+  "uz": "**Buger–Lambert–Ber qonunining teskarisi.** Intensivlik $I$ moddada $\\frac{dI}{dz}=\\gamma I$ bo'yicha o'zgaradi, bu yerda $\\gamma=\\sigma\\Delta N$ — kuchaytirish koeffitsiyenti ($\\Delta N<0$ da u yutilish koeffitsiyenti). Uzunligi $\\ell$ bo'lgan muhitda bir o'tishda kuchaytirish $G=e^{\\gamma\\ell}$ (pastdagi formula). Masalan, $\\gamma=0.1\\ \\mathrm{cm^{-1}}$ va $\\ell=10\\ \\mathrm{cm}$ da $G=e=2.7$; He–Ne lazerida esa $\\gamma\\sim10^{-3}\\ \\mathrm{cm^{-1}}$ — bir o'tishda bor-yo'g'i bir necha foiz.",
+  "ru": "**Обращённый закон Бугера–Ламберта–Бера.** Интенсивность $I$ в среде меняется по $\\frac{dI}{dz}=\\gamma I$, где $\\gamma=\\sigma\\Delta N$ — коэффициент усиления (при $\\Delta N<0$ это коэффициент поглощения). В среде длиной $\\ell$ усиление за один проход $G=e^{\\gamma\\ell}$ (формула ниже). Например, при $\\gamma=0.1\\ \\mathrm{cm^{-1}}$ и $\\ell=10\\ \\mathrm{cm}$ $G=e=2.7$; а в He–Ne лазере $\\gamma\\sim10^{-3}\\ \\mathrm{cm^{-1}}$ — за проход всего несколько процентов.",
+  "en": "**Beer–Lambert law in reverse.** The intensity $I$ in the medium changes as $\\frac{dI}{dz}=\\gamma I$, where $\\gamma=\\sigma\\Delta N$ is the gain coefficient (for $\\Delta N<0$ it is the absorption coefficient). In a medium of length $\\ell$ the single-pass gain is $G=e^{\\gamma\\ell}$ (the formula below). For example, with $\\gamma=0.1\\ \\mathrm{cm^{-1}}$ and $\\ell=10\\ \\mathrm{cm}$, $G=e=2.7$; in a He–Ne laser $\\gamma\\sim10^{-3}\\ \\mathrm{cm^{-1}}$ — only a few per cent per pass."
+ },
+ {
+  "t": "m",
+  "m": "\\gamma\\left(\\nu\\right)=\\sigma\\left(\\nu\\right)\\Delta N,\\qquad I\\left(\\ell\\right)=I_0e^{\\gamma\\ell}"
+ },
+ {
+  "t": "li",
+  "uz": "**Kesim.** Majburiy nurlanish kesimi $\\sigma\\left(\\nu\\right)$ — bitta uyg'ongan atomning fotonni «ushlash» yuzasi. U $A_{21}$, to'lqin uzunligi va chiziq shakli $g\\left(\\nu\\right)$ ($\\int g\\,d\\nu=1$) bilan bog'langan (pastdagi formula, $n$ — sindirish ko'rsatkichi). Chiziq qanchalik tor bo'lsa, markazdagi kesim shuncha katta. Tipik qiymatlar: Nd:YAG $2.8\\cdot10^{-19}\\ \\mathrm{cm^2}$, rubin $2.5\\cdot10^{-20}\\ \\mathrm{cm^2}$, He–Ne $3\\cdot10^{-13}\\ \\mathrm{cm^2}$ (tor Doppler chizig'i, kichik zichlik).",
+  "ru": "**Сечение.** Сечение вынужденного излучения $\\sigma\\left(\\nu\\right)$ — площадь, которой один возбуждённый атом «ловит» фотон. Оно связано с $A_{21}$, длиной волны и формой линии $g\\left(\\nu\\right)$ ($\\int g\\,d\\nu=1$) (формула ниже, $n$ — показатель преломления). Чем уже линия, тем больше сечение в центре. Типичные значения: Nd:YAG $2.8\\cdot10^{-19}\\ \\mathrm{cm^2}$, рубин $2.5\\cdot10^{-20}\\ \\mathrm{cm^2}$, He–Ne $3\\cdot10^{-13}\\ \\mathrm{cm^2}$ (узкая доплеровская линия, малая плотность).",
+  "en": "**The cross section.** The stimulated-emission cross section $\\sigma\\left(\\nu\\right)$ is the area with which one excited atom «catches» a photon. It is related to $A_{21}$, the wavelength and the line shape $g\\left(\\nu\\right)$ ($\\int g\\,d\\nu=1$) (the formula below, $n$ is the refractive index). The narrower the line, the larger the cross section at the centre. Typical values: Nd:YAG $2.8\\cdot10^{-19}\\ \\mathrm{cm^2}$, ruby $2.5\\cdot10^{-20}\\ \\mathrm{cm^2}$, He–Ne $3\\cdot10^{-13}\\ \\mathrm{cm^2}$ (a narrow Doppler line, low density)."
+ },
+ {
+  "t": "m",
+  "m": "\\sigma\\left(\\nu\\right)=\\frac{\\lambda^2A_{21}}{8\\pi n^2}g\\left(\\nu\\right)"
+ },
+ {
+  "t": "li",
+  "uz": "**To'yinish.** Intensivlik oshganda majburiy nurlanish inversiyani «yeydi»: bir jinsli kengaygan chiziq uchun $\\gamma=\\frac{\\gamma_0}{1+\\frac{I}{I_s}}$, bu yerda $I_s=\\frac{h\\nu}{\\sigma\\tau}$ — to'yinish intensivligi. Kuchaytirgichning chiqish quvvati shu sababli cheksiz o'smaydi; lazerda esa to'yinish kuchaytirishni bo'sag'a darajasida «ushlab qoladi» (8-bo'lim).",
+  "ru": "**Насыщение.** С ростом интенсивности вынужденное излучение «съедает» инверсию: для однородно уширенной линии $\\gamma=\\frac{\\gamma_0}{1+\\frac{I}{I_s}}$, где $I_s=\\frac{h\\nu}{\\sigma\\tau}$ — интенсивность насыщения. Поэтому выходная мощность усилителя не растёт бесконечно; а в лазере насыщение «удерживает» усиление на пороговом уровне (раздел 8).",
+  "en": "**Saturation.** As the intensity grows, stimulated emission «eats» the inversion: for a homogeneously broadened line $\\gamma=\\frac{\\gamma_0}{1+\\frac{I}{I_s}}$, where $I_s=\\frac{h\\nu}{\\sigma\\tau}$ is the saturation intensity. That is why an amplifier's output power does not grow without bound; in a laser, saturation «clamps» the gain at the threshold level (section 8)."
+ },
+ {
+  "t": "h2",
+  "uz": "4. Spektral chiziq kengligi",
+  "ru": "4. Ширина спектральной линии",
+  "en": "4. The width of a spectral line"
+ },
+ {
+  "t": "li",
+  "uz": "**Tabiiy kenglik.** Sath chekli $\\tau$ yashaydi — noaniqlik munosabati bo'yicha energiyasi $\\frac{\\hbar}{\\tau}$ ga noaniq. Eksponensial so'nuvchi tebranishning spektri — **Lorens** chizig'i, yarim balandlikdagi to'liq kengligi pastdagi formula (ikkala sath yashasa — tezliklar yig'indisi). $\\tau=10\\ \\mathrm{ns}$ da $\\Delta\\nu=16\\ \\mathrm{MHz}$ — optik chastotadan $10^7$ marta kichik. Barcha atomlarga bir xil ta'sir qiladi — **bir jinsli** kengayish.",
+  "ru": "**Естественная ширина.** Уровень живёт конечное время $\\tau$ — по соотношению неопределённостей его энергия неопределённа на $\\frac{\\hbar}{\\tau}$. Спектр экспоненциально затухающего колебания — линия **Лоренца**, полная ширина на половине высоты — формула ниже (если живут оба уровня — сумма скоростей). При $\\tau=10\\ \\mathrm{ns}$ $\\Delta\\nu=16\\ \\mathrm{MHz}$ — в $10^7$ раз меньше оптической частоты. Действует на все атомы одинаково — **однородное** уширение.",
+  "en": "**Natural width.** A level lives a finite time $\\tau$ — by the uncertainty relation its energy is uncertain by $\\frac{\\hbar}{\\tau}$. The spectrum of an exponentially decaying oscillation is a **Lorentzian** line whose full width at half maximum is the formula below (if both levels decay — the sum of the rates). For $\\tau=10\\ \\mathrm{ns}$, $\\Delta\\nu=16\\ \\mathrm{MHz}$ — $10^7$ times smaller than the optical frequency. It acts on all atoms alike — **homogeneous** broadening."
+ },
+ {
+  "t": "m",
+  "m": "\\Delta\\nu_N=\\frac{1}{2\\pi\\tau},\\qquad g_L\\left(\\nu\\right)=\\frac{1}{\\pi}\\frac{\\frac{\\Delta\\nu_N}{2}}{\\left(\\nu-\\nu_0\\right)^2+\\left(\\frac{\\Delta\\nu_N}{2}\\right)^2}"
+ },
+ {
+  "t": "li",
+  "uz": "**Doppler kengligi.** Gazdagi atomlar Maksvell taqsimoti bo'yicha harakatlanadi, nurlanish chastotasi $\\nu=\\nu_0\\left(1+\\frac{v_z}{c}\\right)$ ga suriladi. Natija — **Gauss** chizig'i, kengligi pastdagi formula: $\\nu_0$ ga va $\\sqrt{\\frac{T}{m}}$ ga proporsional. Masalan, $\\mathrm{CO_2}$ ($10.6\\ \\mu\\mathrm{m}$, $400\\ \\mathrm{K}$) uchun $61\\ \\mathrm{MHz}$, ko'rinadigan sohadagi gaz lazerlarida $\\sim1$–$5\\ \\mathrm{GHz}$. Har bir atom o'z chastotasida nurlanadi — **bir jinsli bo'lmagan** kengayish ([[F02]]).",
+  "ru": "**Доплеровская ширина.** Атомы газа движутся по распределению Максвелла, частота излучения сдвигается до $\\nu=\\nu_0\\left(1+\\frac{v_z}{c}\\right)$. Результат — линия **Гаусса** с шириной по формуле ниже: пропорционально $\\nu_0$ и $\\sqrt{\\frac{T}{m}}$. Например, для $\\mathrm{CO_2}$ ($10.6\\ \\mu\\mathrm{m}$, $400\\ \\mathrm{K}$) — $61\\ \\mathrm{MHz}$, в газовых лазерах видимого диапазона $\\sim1$–$5\\ \\mathrm{GHz}$. Каждый атом излучает на своей частоте — **неоднородное** уширение ([[F02]]).",
+  "en": "**Doppler width.** Gas atoms move according to the Maxwell distribution, and the emitted frequency shifts to $\\nu=\\nu_0\\left(1+\\frac{v_z}{c}\\right)$. The result is a **Gaussian** line with the width given below: proportional to $\\nu_0$ and to $\\sqrt{\\frac{T}{m}}$. For example, for $\\mathrm{CO_2}$ ($10.6\\ \\mu\\mathrm{m}$, $400\\ \\mathrm{K}$) it is $61\\ \\mathrm{MHz}$; in visible gas lasers $\\sim1$–$5\\ \\mathrm{GHz}$. Each atom emits at its own frequency — **inhomogeneous** broadening ([[F02]])."
+ },
+ {
+  "t": "m",
+  "m": "\\Delta\\nu_D=\\nu_0\\sqrt{\\frac{8kT\\ln2}{mc^2}}"
+ },
+ {
+  "t": "fig",
+  "fig": "F02",
+  "src": {
+   "uz": "figures/B3-L14-F02.png",
+   "ru": "figures/B3-L14-F02-ru.png",
+   "en": "figures/B3-L14-F02-en.png"
+  },
+  "cap": {
+   "uz": "2-rasm",
+   "ru": "Рис. 2",
+   "en": "Fig. 2"
+  }
+ },
+ {
+  "t": "li",
+  "uz": "**Boshqa mexanizmlar.** Bosim (to'qnashuv) kengayishi: to'qnashuvlar tebranish fazasini uzadi, $\\Delta\\nu_c=\\frac{1}{\\pi\\tau_c}$ ($\\tau_c$ — to'qnashuvlar orasidagi vaqt) — bir jinsli, Lorens. Qattiq jismlarda panjara tebranishlari (fononlar) chiziqni kengaytiradi: rubin $R_1$ chizig'i xona haroratida $\\approx330\\ \\mathrm{GHz}$, Nd:YAG $\\approx120\\ \\mathrm{GHz}$, Ti:sapfir $\\sim100\\ \\mathrm{THz}$ (eng keng — eng qisqa impulslar). Chiziq kengligi lazerning sozlanish oralig'ini va mumkin bo'lgan eng qisqa impulsini belgilaydi: $\\Delta t\\gtrsim\\frac{1}{\\Delta\\nu}$.",
+  "ru": "**Другие механизмы.** Столкновительное (ударное) уширение: столкновения обрывают фазу колебаний, $\\Delta\\nu_c=\\frac{1}{\\pi\\tau_c}$ ($\\tau_c$ — время между столкновениями) — однородное, лоренцево. В твёрдых телах линию уширяют колебания решётки (фононы): линия рубина $R_1$ при комнатной температуре $\\approx330\\ \\mathrm{GHz}$, Nd:YAG $\\approx120\\ \\mathrm{GHz}$, Ti:сапфир $\\sim100\\ \\mathrm{THz}$ (самая широкая — самые короткие импульсы). Ширина линии задаёт диапазон перестройки лазера и минимально возможную длительность импульса: $\\Delta t\\gtrsim\\frac{1}{\\Delta\\nu}$.",
+  "en": "**Other mechanisms.** Pressure (collision) broadening: collisions interrupt the phase of the oscillation, $\\Delta\\nu_c=\\frac{1}{\\pi\\tau_c}$ ($\\tau_c$ is the time between collisions) — homogeneous, Lorentzian. In solids, lattice vibrations (phonons) broaden the line: the ruby $R_1$ line at room temperature is $\\approx330\\ \\mathrm{GHz}$, Nd:YAG $\\approx120\\ \\mathrm{GHz}$, Ti:sapphire $\\sim100\\ \\mathrm{THz}$ (the broadest — the shortest pulses). The linewidth sets the laser's tuning range and the shortest possible pulse: $\\Delta t\\gtrsim\\frac{1}{\\Delta\\nu}$."
+ },
+ {
+  "t": "h2",
+  "uz": "5. Uch va to'rt sathli sxemalar",
+  "ru": "5. Трёх- и четырёхуровневые схемы",
+  "en": "5. Three- and four-level schemes"
+ },
+ {
+  "t": "li",
+  "uz": "**Uch sathli sxema (rubin).** Nasos atomlarni asosiy sath $1$ dan keng $3$ sathga ko'taradi, ular tez (radiatsiyasiz) metastabil $2$ sathga tushadi ($\\tau_2=3\\ \\mathrm{ms}$), lazer o'tishi $2\\to1$ ($694.3\\ \\mathrm{nm}$). Pastki lazer sathi — asosiy sath, u boshida to'la. Inversiya uchun atomlarning yarmidan ko'pini ko'tarish kerak: $N_2>\\frac{N}{2}$. Shuning uchun nasos bo'sag'asi juda yuqori, rubin lazeri odatda impulsli ([[F03]]).",
+  "ru": "**Трёхуровневая схема (рубин).** Накачка поднимает атомы с основного уровня $1$ на широкий уровень $3$, откуда они быстро (безызлучательно) переходят на метастабильный уровень $2$ ($\\tau_2=3\\ \\mathrm{ms}$), лазерный переход $2\\to1$ ($694.3\\ \\mathrm{nm}$). Нижний лазерный уровень — основной, вначале он заполнен. Для инверсии нужно поднять больше половины атомов: $N_2>\\frac{N}{2}$. Поэтому порог накачки очень высок, рубиновый лазер обычно импульсный ([[F03]]).",
+  "en": "**The three-level scheme (ruby).** The pump raises atoms from the ground level $1$ to the broad level $3$, from which they quickly (non-radiatively) drop to the metastable level $2$ ($\\tau_2=3\\ \\mathrm{ms}$); the laser transition is $2\\to1$ ($694.3\\ \\mathrm{nm}$). The lower laser level is the ground level, which is full at the start. Inversion requires raising more than half the atoms: $N_2>\\frac{N}{2}$. So the pump threshold is very high and the ruby laser is usually pulsed ([[F03]])."
+ },
+ {
+  "t": "fig",
+  "fig": "F03",
+  "src": {
+   "uz": "figures/B3-L14-F03.png",
+   "ru": "figures/B3-L14-F03-ru.png",
+   "en": "figures/B3-L14-F03-en.png"
+  },
+  "cap": {
+   "uz": "3-rasm",
+   "ru": "Рис. 3",
+   "en": "Fig. 3"
+  }
+ },
+ {
+  "t": "li",
+  "uz": "**To'rt sathli sxema (Nd:YAG).** Lazer o'tishi $3\\to2$, pastki sath $2$ asosiy sathdan $\\Delta E\\gg kT$ yuqorida va tez bo'shaydi ($\\tau_2\\ll\\tau_3$). U deyarli bo'sh, shuning uchun eng kichik nasosda ham inversiya paydo bo'ladi: $\\Delta N\\approx N_3$. Nd:YAG da pastki sath asosiy sathdan $\\approx0.26\\ \\mathrm{eV}$ yuqori ($kT=0.026\\ \\mathrm{eV}$, $e^{-10}$), $\\tau_3=230\\ \\mu\\mathrm{s}$, $\\lambda=1064\\ \\mathrm{nm}$. Bo'sag'a uch sathlidan bir necha tartib kichik — uzluksiz (CW) ish oson.",
+  "ru": "**Четырёхуровневая схема (Nd:YAG).** Лазерный переход $3\\to2$, нижний уровень $2$ лежит выше основного на $\\Delta E\\gg kT$ и быстро опустошается ($\\tau_2\\ll\\tau_3$). Он почти пуст, поэтому инверсия возникает при сколь угодно малой накачке: $\\Delta N\\approx N_3$. В Nd:YAG нижний уровень выше основного на $\\approx0.26\\ \\mathrm{eV}$ ($kT=0.026\\ \\mathrm{eV}$, $e^{-10}$), $\\tau_3=230\\ \\mu\\mathrm{s}$, $\\lambda=1064\\ \\mathrm{nm}$. Порог на несколько порядков ниже, чем в трёхуровневой, — непрерывный (CW) режим прост.",
+  "en": "**The four-level scheme (Nd:YAG).** The laser transition is $3\\to2$; the lower level $2$ lies $\\Delta E\\gg kT$ above the ground level and empties quickly ($\\tau_2\\ll\\tau_3$). It is almost empty, so inversion appears with an arbitrarily small pump: $\\Delta N\\approx N_3$. In Nd:YAG the lower level is $\\approx0.26\\ \\mathrm{eV}$ above the ground level ($kT=0.026\\ \\mathrm{eV}$, $e^{-10}$), $\\tau_3=230\\ \\mu\\mathrm{s}$, $\\lambda=1064\\ \\mathrm{nm}$. The threshold is several orders of magnitude lower than in a three-level scheme — continuous-wave (CW) operation is easy."
+ },
+ {
+  "t": "m",
+  "m": "3:\\ N_2>\\frac{N}{2};\\qquad 4:\\ \\Delta N\\approx N_3,\\quad \\tau_2\\ll\\tau_3"
+ },
+ {
+  "t": "li",
+  "uz": "**Kvant nuqsoni.** Nasos fotoni lazer fotonidan katta energiyaga ega, farq issiqlikka aylanadi. Maksimal kvant samaradorligi $\\eta_q=\\frac{\\lambda_p}{\\lambda_l}$: diod bilan $808\\ \\mathrm{nm}$ da damlangan Nd:YAG uchun $0.76$. Kichik kvant nuqsonli muhitlar (Yb:YAG) yuqori quvvatli lazerlarda ishlatiladi — kamroq qiziydi. Nasos usullari: lampa yoki diod (qattiq jismlar), elektr razryadi (gazlar), tok (yarimo'tkazgichlar), kimyoviy reaksiya.",
+  "ru": "**Квантовый дефект.** Фотон накачки несёт больше энергии, чем лазерный, разность уходит в тепло. Максимальная квантовая эффективность $\\eta_q=\\frac{\\lambda_p}{\\lambda_l}$: для Nd:YAG с диодной накачкой на $808\\ \\mathrm{nm}$ — $0.76$. Среды с малым квантовым дефектом (Yb:YAG) применяют в мощных лазерах — они меньше греются. Способы накачки: лампа или диод (твердотельные), электрический разряд (газы), ток (полупроводники), химическая реакция.",
+  "en": "**The quantum defect.** A pump photon carries more energy than a laser photon; the difference turns into heat. The maximum quantum efficiency is $\\eta_q=\\frac{\\lambda_p}{\\lambda_l}$: $0.76$ for Nd:YAG diode-pumped at $808\\ \\mathrm{nm}$. Media with a small quantum defect (Yb:YAG) are used in high-power lasers — they heat up less. Pumping methods: lamp or diode (solid state), electric discharge (gases), current (semiconductors), chemical reaction."
+ },
+ {
+  "t": "h2",
+  "uz": "6. Optik rezonator va bo'ylama modlar",
+  "ru": "6. Оптический резонатор и продольные моды",
+  "en": "6. The optical cavity and longitudinal modes"
+ },
+ {
+  "t": "li",
+  "uz": "**Teskari aloqa.** Bitta o'tishdagi kuchaytirish kichik, shuning uchun muhit ikki ko'zgu orasiga joylanadi (Fabri–Pero rezonatori, B2): foton ko'p marta qaytib o'tadi va har o'tishda kuchayadi. Bir ko'zgu deyarli to'liq qaytaradi ($R_1\\approx1$), ikkinchisi qisman o'tkazadi ($R_2<1$) — chiqish nuri shundan olinadi. Rezonator chastota tanlagich vazifasini ham bajaradi: faqat turg'un to'lqin hosil qiladigan chastotalar yashaydi.",
+  "ru": "**Обратная связь.** Усиление за один проход мало, поэтому среду помещают между двумя зеркалами (резонатор Фабри–Перо, B2): фотон многократно проходит туда и обратно и усиливается при каждом проходе. Одно зеркало отражает почти полностью ($R_1\\approx1$), второе частично пропускает ($R_2<1$) — через него выводится луч. Резонатор служит и частотным селектором: живут только частоты, образующие стоячую волну.",
+  "en": "**Feedback.** The single-pass gain is small, so the medium is placed between two mirrors (a Fabry–Pérot cavity, B2): a photon passes back and forth many times and is amplified on every pass. One mirror reflects almost completely ($R_1\\approx1$), the other transmits partially ($R_2<1$) — the output beam leaves through it. The cavity also acts as a frequency selector: only frequencies that form a standing wave survive."
+ },
+ {
+  "t": "li",
+  "uz": "**Bo'ylama modlar.** Turg'un to'lqin sharti: rezonator uzunligiga butun son yarim to'lqin joylashadi, $L=q\\frac{\\lambda}{2n}$. Mod chastotalari teng oraliqli «taroq» hosil qiladi, oraliq — **erkin spektral oraliq** (pastdagi formula). $L=50\\ \\mathrm{cm}$ da $300\\ \\mathrm{MHz}$; mod tartibi $q=\\frac{2L}{\\lambda}\\sim10^6$. Kuchaytirish egri chizig'ining bo'sag'adan yuqori qismiga tushgan har bir mod generatsiyalanishi mumkin: He–Ne da Doppler kengligi $\\approx1.5\\ \\mathrm{GHz}$, demak bir necha mod ([[F04]]).",
+  "ru": "**Продольные моды.** Условие стоячей волны: на длине резонатора укладывается целое число полуволн, $L=q\\frac{\\lambda}{2n}$. Частоты мод образуют эквидистантную «гребёнку» с интервалом — **область свободной дисперсии** (формула ниже). При $L=50\\ \\mathrm{cm}$ это $300\\ \\mathrm{MHz}$; номер моды $q=\\frac{2L}{\\lambda}\\sim10^6$. Генерировать может каждая мода, попавшая в часть кривой усиления выше порога: в He–Ne доплеровская ширина $\\approx1.5\\ \\mathrm{GHz}$, значит, несколько мод ([[F04]]).",
+  "en": "**Longitudinal modes.** The standing-wave condition: an integer number of half-wavelengths fits in the cavity, $L=q\\frac{\\lambda}{2n}$. The mode frequencies form an equally spaced «comb» with spacing equal to the **free spectral range** (the formula below). For $L=50\\ \\mathrm{cm}$ it is $300\\ \\mathrm{MHz}$; the mode order is $q=\\frac{2L}{\\lambda}\\sim10^6$. Every mode falling in the part of the gain curve above threshold can lase: in He–Ne the Doppler width is $\\approx1.5\\ \\mathrm{GHz}$, so several modes ([[F04]])."
+ },
+ {
+  "t": "m",
+  "m": "\\nu_q=q\\frac{c}{2nL},\\qquad \\Delta\\nu_{FSR}=\\frac{c}{2nL},\\qquad N_{modes}\\approx\\frac{\\Delta\\nu_{g}}{\\Delta\\nu_{FSR}}"
+ },
+ {
+  "t": "fig",
+  "fig": "F04",
+  "src": {
+   "uz": "figures/B3-L14-F04.png",
+   "ru": "figures/B3-L14-F04-ru.png",
+   "en": "figures/B3-L14-F04-en.png"
+  },
+  "cap": {
+   "uz": "4-rasm",
+   "ru": "Рис. 4",
+   "en": "Fig. 4"
+  }
+ },
+ {
+  "t": "li",
+  "uz": "**Bir modli lazer.** Bitta bo'ylama mod uchun $\\Delta\\nu_{FSR}$ bo'sag'adan yuqori kuchaytirish kengligidan katta bo'lishi kerak: rezonatorni qisqartirish (yarimo'tkazgich lazerida $L\\sim0.3\\ \\mathrm{mm}$, $\\Delta\\nu_{FSR}\\sim100\\ \\mathrm{GHz}$), ichiga etalon qo'yish yoki halqasimon rezonator ishlatish. Bir jinsli kengaygan chiziqda modlar raqobatlashadi va ko'pincha bittasi qoladi; bir jinsli bo'lmaganda (Doppler) har bir mod o'z tezlik guruhidagi atomlardan foydalanadi — ko'p modli generatsiya, kuchaytirish egri chizig'ida «Lemb chuqurchasi» va «teshiklar».",
+  "ru": "**Одномодовый лазер.** Для одной продольной моды $\\Delta\\nu_{FSR}$ должна превышать ширину усиления над порогом: укоротить резонатор (в полупроводниковом лазере $L\\sim0.3\\ \\mathrm{mm}$, $\\Delta\\nu_{FSR}\\sim100\\ \\mathrm{GHz}$), поставить внутрь эталон или использовать кольцевой резонатор. В однородно уширенной линии моды конкурируют и часто остаётся одна; в неоднородной (доплеровской) каждая мода использует атомы своей скоростной группы — многомодовая генерация, «провал Лэмба» и «дыры» в кривой усиления.",
+  "en": "**A single-mode laser.** For a single longitudinal mode, $\\Delta\\nu_{FSR}$ must exceed the gain width above threshold: shorten the cavity (in a semiconductor laser $L\\sim0.3\\ \\mathrm{mm}$, $\\Delta\\nu_{FSR}\\sim100\\ \\mathrm{GHz}$), insert an etalon, or use a ring cavity. On a homogeneously broadened line the modes compete and often one survives; on an inhomogeneous (Doppler) line each mode uses atoms of its own velocity group — multimode operation, the «Lamb dip» and «holes» in the gain curve."
+ },
+ {
+  "t": "h2",
+  "uz": "7. Foton yashash vaqti va asllik",
+  "ru": "7. Время жизни фотона и добротность",
+  "en": "7. The photon lifetime and the quality factor"
+ },
+ {
+  "t": "li",
+  "uz": "**Yo'qotishlar.** To'liq aylanishda ($2L$ yo'l, vaqt $\\frac{2L}{c}$) intensivlik $R_1R_2e^{-2\\alpha L}$ marta kamayadi, $\\alpha$ — ichki yo'qotishlar (sochilish, yutilish). Aylanishdagi logarifmik yo'qotish $\\delta=\\ln\\frac{1}{R_1R_2}+2\\alpha L$. Fotonlar soni eksponensial so'nadi, **foton yashash vaqti** pastdagi formula. Masalan, $L=30\\ \\mathrm{cm}$, $R_1=1$, $R_2=0.99$, $\\alpha=0$: $\\delta=0.010$, $\\tau_c=0.20\\ \\mu\\mathrm{s}$ — foton $\\sim100$ marta aylanadi.",
+  "ru": "**Потери.** За полный обход (путь $2L$, время $\\frac{2L}{c}$) интенсивность уменьшается в $R_1R_2e^{-2\\alpha L}$ раз, $\\alpha$ — внутренние потери (рассеяние, поглощение). Логарифмические потери за обход $\\delta=\\ln\\frac{1}{R_1R_2}+2\\alpha L$. Число фотонов затухает экспоненциально, **время жизни фотона** — формула ниже. Например, $L=30\\ \\mathrm{cm}$, $R_1=1$, $R_2=0.99$, $\\alpha=0$: $\\delta=0.010$, $\\tau_c=0.20\\ \\mu\\mathrm{s}$ — фотон делает $\\sim100$ обходов.",
+  "en": "**Losses.** In a full round trip (path $2L$, time $\\frac{2L}{c}$) the intensity falls by a factor $R_1R_2e^{-2\\alpha L}$, where $\\alpha$ is the internal loss (scattering, absorption). The logarithmic round-trip loss is $\\delta=\\ln\\frac{1}{R_1R_2}+2\\alpha L$. The photon number decays exponentially; the **photon lifetime** is the formula below. For example, $L=30\\ \\mathrm{cm}$, $R_1=1$, $R_2=0.99$, $\\alpha=0$: $\\delta=0.010$, $\\tau_c=0.20\\ \\mu\\mathrm{s}$ — the photon makes $\\sim100$ round trips."
+ },
+ {
+  "t": "m",
+  "m": "\\tau_c=\\frac{2L}{c\\,\\delta},\\qquad \\delta=\\ln\\frac{1}{R_1R_2}+2\\alpha L\\approx\\left(1-R_1R_2\\right)+2\\alpha L"
+ },
+ {
+  "t": "li",
+  "uz": "**Mod kengligi va asllik.** Rezonator modining kengligi $\\Delta\\nu_c=\\frac{1}{2\\pi\\tau_c}$, asllik omili $Q=\\frac{\\nu}{\\Delta\\nu_c}=2\\pi\\nu\\tau_c$ — optik rezonatorlarda $10^7$–$10^{10}$. **Finesse** $\\mathcal F=\\frac{\\Delta\\nu_{FSR}}{\\Delta\\nu_c}\\approx\\frac{\\pi\\sqrt R}{1-R}$ — modlar qanchalik keskin ajralganini ko'rsatadi (B2 dagi Fabri–Pero). Passiv rezonator kengligi lazer chiziq kengligidan ancha katta: lazer chizig'ini kuchaytirish yana toraytiradi (Shavlov–Tauns chegarasi $\\Delta\\nu_L\\sim\\frac{\\pi h\\nu\\left(\\Delta\\nu_c\\right)^2}{P}$, Hz va undan kichik).",
+  "ru": "**Ширина моды и добротность.** Ширина моды резонатора $\\Delta\\nu_c=\\frac{1}{2\\pi\\tau_c}$, добротность $Q=\\frac{\\nu}{\\Delta\\nu_c}=2\\pi\\nu\\tau_c$ — у оптических резонаторов $10^7$–$10^{10}$. **Резкость** $\\mathcal F=\\frac{\\Delta\\nu_{FSR}}{\\Delta\\nu_c}\\approx\\frac{\\pi\\sqrt R}{1-R}$ показывает, насколько резко разделены моды (Фабри–Перо из B2). Ширина пассивного резонатора намного больше ширины линии лазера: усиление ещё сужает линию (предел Шавлова–Таунса $\\Delta\\nu_L\\sim\\frac{\\pi h\\nu\\left(\\Delta\\nu_c\\right)^2}{P}$, Гц и меньше).",
+  "en": "**Mode width and quality factor.** The width of a cavity mode is $\\Delta\\nu_c=\\frac{1}{2\\pi\\tau_c}$, and the quality factor $Q=\\frac{\\nu}{\\Delta\\nu_c}=2\\pi\\nu\\tau_c$ is $10^7$–$10^{10}$ for optical cavities. The **finesse** $\\mathcal F=\\frac{\\Delta\\nu_{FSR}}{\\Delta\\nu_c}\\approx\\frac{\\pi\\sqrt R}{1-R}$ shows how sharply the modes are separated (the Fabry–Pérot of B2). The passive cavity width is much larger than the laser linewidth: gain narrows the line further (the Schawlow–Townes limit $\\Delta\\nu_L\\sim\\frac{\\pi h\\nu\\left(\\Delta\\nu_c\\right)^2}{P}$, a hertz or less)."
+ },
+ {
+  "t": "m",
+  "m": "\\Delta\\nu_c=\\frac{1}{2\\pi\\tau_c},\\qquad Q=2\\pi\\nu\\tau_c,\\qquad \\mathcal F=\\frac{\\Delta\\nu_{FSR}}{\\Delta\\nu_c}\\approx\\frac{\\pi\\sqrt R}{1-R}"
+ },
+ {
+  "t": "h2",
+  "uz": "8. Generatsiya bo'sag'asi",
+  "ru": "8. Порог генерации",
+  "en": "8. The lasing threshold"
+ },
+ {
+  "t": "li",
+  "uz": "**Bo'sag'a sharti.** Statsionar generatsiyada to'liq aylanishdagi kuchaytirish yo'qotishni aniq qoplaydi: $R_1R_2e^{2\\left(\\gamma-\\alpha\\right)L}=1$ (muhit butun rezonatorni to'ldiradi deb). Bundan bo'sag'a kuchaytirish va bo'sag'a inversiya (pastdagi formula). Masalan, $L=50\\ \\mathrm{cm}$, $R_1=1$, $R_2=0.98$, $\\alpha=0$: $\\gamma_{th}=0.020\\ \\mathrm{m^{-1}}$. Faza sharti ($2L$ ga butun son to'lqin) mod chastotalarini, amplituda sharti — bo'sag'ani beradi.",
+  "ru": "**Условие порога.** При стационарной генерации усиление за полный обход точно компенсирует потери: $R_1R_2e^{2\\left(\\gamma-\\alpha\\right)L}=1$ (среда заполняет весь резонатор). Отсюда пороговое усиление и пороговая инверсия (формула ниже). Например, $L=50\\ \\mathrm{cm}$, $R_1=1$, $R_2=0.98$, $\\alpha=0$: $\\gamma_{th}=0.020\\ \\mathrm{m^{-1}}$. Фазовое условие (целое число волн на $2L$) задаёт частоты мод, амплитудное — порог.",
+  "en": "**The threshold condition.** In steady-state lasing the round-trip gain exactly compensates the loss: $R_1R_2e^{2\\left(\\gamma-\\alpha\\right)L}=1$ (assuming the medium fills the cavity). This gives the threshold gain and threshold inversion (the formula below). For example, $L=50\\ \\mathrm{cm}$, $R_1=1$, $R_2=0.98$, $\\alpha=0$: $\\gamma_{th}=0.020\\ \\mathrm{m^{-1}}$. The phase condition (an integer number of waves in $2L$) sets the mode frequencies; the amplitude condition sets the threshold."
+ },
+ {
+  "t": "m",
+  "m": "\\gamma_{th}=\\alpha+\\frac{1}{2L}\\ln\\frac{1}{R_1R_2},\\qquad \\Delta N_{th}=\\frac{\\gamma_{th}}{\\sigma}"
+ },
+ {
+  "t": "li",
+  "uz": "**Kuchaytirishning «qisilishi».** Nasos bo'sag'adan oshsa, rezonatorda fotonlar soni o'sadi va majburiy nurlanish inversiyani kamaytiradi — statsionar holatda $\\gamma$ aynan $\\gamma_{th}$ da qoladi, ortiqcha nasos energiyasi to'liq lazer nurlanishiga aylanadi. Natijada chiqish quvvati bo'sag'adan yuqorida nasosga chiziqli (pastdagi formula, $\\eta_s$ — qiyalik samaradorligi). Bo'sag'adan pastda — faqat spontan nurlanish ([[F05]]).",
+  "ru": "**«Зажим» усиления.** Когда накачка превышает порог, число фотонов в резонаторе растёт и вынужденное излучение уменьшает инверсию — в стационаре $\\gamma$ остаётся ровно на $\\gamma_{th}$, а избыточная энергия накачки целиком уходит в лазерное излучение. Поэтому выходная мощность выше порога линейна по накачке (формула ниже, $\\eta_s$ — дифференциальный КПД). Ниже порога — только спонтанное излучение ([[F05]]).",
+  "en": "**Gain clamping.** When the pump exceeds threshold, the photon number in the cavity grows and stimulated emission reduces the inversion — in steady state $\\gamma$ stays exactly at $\\gamma_{th}$, and the excess pump energy goes entirely into laser output. Hence the output power above threshold is linear in the pump (the formula below, $\\eta_s$ is the slope efficiency). Below threshold there is only spontaneous emission ([[F05]])."
+ },
+ {
+  "t": "m",
+  "m": "P_{out}=\\eta_s\\left(P_p-P_{th}\\right),\\qquad P_p>P_{th};\\qquad \\gamma=\\gamma_{th}"
+ },
+ {
+  "t": "fig",
+  "fig": "F05",
+  "src": {
+   "uz": "figures/B3-L14-F05.png",
+   "ru": "figures/B3-L14-F05-ru.png",
+   "en": "figures/B3-L14-F05-en.png"
+  },
+  "cap": {
+   "uz": "5-rasm",
+   "ru": "Рис. 5",
+   "en": "Fig. 5"
+  }
+ },
+ {
+  "t": "li",
+  "uz": "**Tezlik tenglamalari.** Inversiya $\\Delta N$ va fotonlar soni $\\Phi$ uchun soddalashtirilgan model: $\\frac{d\\Delta N}{dt}=R_p-\\frac{\\Delta N}{\\tau}-K\\Delta N\\Phi$, $\\frac{d\\Phi}{dt}=K\\Delta N\\Phi-\\frac{\\Phi}{\\tau_c}$. Statsionar yechim: $\\Phi=0$ va $\\Delta N=R_p\\tau$ (bo'sag'adan past) yoki $\\Delta N=\\frac{1}{K\\tau_c}=\\Delta N_{th}$ va $\\Phi=\\tau_c\\left(R_p-\\frac{\\Delta N_{th}}{\\tau}\\right)$ (yuqori). Bo'sag'adan keyin $\\Delta N$ o'zgarmaydi — «qisilish»; nasosdagi bo'sag'a $R_{p,th}=\\frac{\\Delta N_{th}}{\\tau}$.",
+  "ru": "**Уравнения скоростей.** Упрощённая модель для инверсии $\\Delta N$ и числа фотонов $\\Phi$: $\\frac{d\\Delta N}{dt}=R_p-\\frac{\\Delta N}{\\tau}-K\\Delta N\\Phi$, $\\frac{d\\Phi}{dt}=K\\Delta N\\Phi-\\frac{\\Phi}{\\tau_c}$. Стационарное решение: $\\Phi=0$ и $\\Delta N=R_p\\tau$ (ниже порога) или $\\Delta N=\\frac{1}{K\\tau_c}=\\Delta N_{th}$ и $\\Phi=\\tau_c\\left(R_p-\\frac{\\Delta N_{th}}{\\tau}\\right)$ (выше). После порога $\\Delta N$ не меняется — «зажим»; пороговая скорость накачки $R_{p,th}=\\frac{\\Delta N_{th}}{\\tau}$.",
+  "en": "**Rate equations.** A simplified model for the inversion $\\Delta N$ and the photon number $\\Phi$: $\\frac{d\\Delta N}{dt}=R_p-\\frac{\\Delta N}{\\tau}-K\\Delta N\\Phi$, $\\frac{d\\Phi}{dt}=K\\Delta N\\Phi-\\frac{\\Phi}{\\tau_c}$. Steady-state solution: $\\Phi=0$ and $\\Delta N=R_p\\tau$ (below threshold), or $\\Delta N=\\frac{1}{K\\tau_c}=\\Delta N_{th}$ and $\\Phi=\\tau_c\\left(R_p-\\frac{\\Delta N_{th}}{\\tau}\\right)$ (above). Beyond threshold $\\Delta N$ no longer changes — «clamping»; the threshold pump rate is $R_{p,th}=\\frac{\\Delta N_{th}}{\\tau}$."
+ },
+ {
+  "t": "h2",
+  "uz": "9. Ko'ndalang modlar va Gauss dastasi",
+  "ru": "9. Поперечные моды и гауссов пучок",
+  "en": "9. Transverse modes and the Gaussian beam"
+ },
+ {
+  "t": "li",
+  "uz": "**$\\mathrm{TEM_{00}}$ moda.** Sferik ko'zguli rezonatorning asosiy ko'ndalang modasi — Gauss dastasi: intensivlik $I\\left(r\\right)=I_0e^{-\\frac{2r^2}{w^2}}$, $w$ — dasta radiusi (intensivlik $e^{-2}$ ga tushgan joy). Bel radiusi $w_0$ dan boshlab dasta pastdagi qonun bo'yicha kengayadi; Reley uzunligi $z_R$ — radius $\\sqrt2$ marta oshadigan masofa. Uzoqda $w\\approx\\theta z$, yoyilish burchagi $\\theta=\\frac{\\lambda}{\\pi w_0}$ — difraksiyaning ($\\sim\\frac{\\lambda}{D}$) minimal qiymati. $633\\ \\mathrm{nm}$, $w_0=1\\ \\mathrm{mm}$: $z_R=5.0\\ \\mathrm{m}$, $\\theta=0.20\\ \\mathrm{mrad}$ ([[F06]]).",
+  "ru": "**Мода $\\mathrm{TEM_{00}}$.** Основная поперечная мода резонатора со сферическими зеркалами — гауссов пучок: интенсивность $I\\left(r\\right)=I_0e^{-\\frac{2r^2}{w^2}}$, $w$ — радиус пучка (интенсивность падает до $e^{-2}$). От перетяжки радиуса $w_0$ пучок расширяется по закону ниже; рэлеевская длина $z_R$ — расстояние, где радиус растёт в $\\sqrt2$ раз. Вдали $w\\approx\\theta z$, угол расходимости $\\theta=\\frac{\\lambda}{\\pi w_0}$ — минимальное значение дифракции ($\\sim\\frac{\\lambda}{D}$). $633\\ \\mathrm{nm}$, $w_0=1\\ \\mathrm{mm}$: $z_R=5.0\\ \\mathrm{m}$, $\\theta=0.20\\ \\mathrm{mrad}$ ([[F06]]).",
+  "en": "**The $\\mathrm{TEM_{00}}$ mode.** The fundamental transverse mode of a cavity with spherical mirrors is a Gaussian beam: intensity $I\\left(r\\right)=I_0e^{-\\frac{2r^2}{w^2}}$, where $w$ is the beam radius (where the intensity falls to $e^{-2}$). From the waist of radius $w_0$ the beam expands by the law below; the Rayleigh length $z_R$ is the distance over which the radius grows by $\\sqrt2$. Far away $w\\approx\\theta z$, with divergence angle $\\theta=\\frac{\\lambda}{\\pi w_0}$ — the minimum allowed by diffraction ($\\sim\\frac{\\lambda}{D}$). $633\\ \\mathrm{nm}$, $w_0=1\\ \\mathrm{mm}$: $z_R=5.0\\ \\mathrm{m}$, $\\theta=0.20\\ \\mathrm{mrad}$ ([[F06]])."
+ },
+ {
+  "t": "m",
+  "m": "w\\left(z\\right)=w_0\\sqrt{1+\\left(\\frac{z}{z_R}\\right)^2},\\qquad z_R=\\frac{\\pi w_0^2}{\\lambda},\\qquad \\theta=\\frac{\\lambda}{\\pi w_0}"
+ },
+ {
+  "t": "fig",
+  "fig": "F06",
+  "src": {
+   "uz": "figures/B3-L14-F06.png",
+   "ru": "figures/B3-L14-F06-ru.png",
+   "en": "figures/B3-L14-F06-en.png"
+  },
+  "cap": {
+   "uz": "6-rasm",
+   "ru": "Рис. 6",
+   "en": "Fig. 6"
+  }
+ },
+ {
+  "t": "li",
+  "uz": "**Fokuslash.** Radiusi $w$ bo'lgan dasta fokus masofasi $f$ li linzadan keyin $w_f\\approx\\frac{\\lambda f}{\\pi w}$ radiusli dog'ga yig'iladi (pastdagi formula). Kengroq dasta — kichikroq dog'; chegara $\\sim\\lambda$. Shuning uchun bir necha vatt quvvat $10^{10}\\ \\mathrm{W/m^2}$ dan katta intensivlik beradi: kesish, payvandlash, nochiziqli optika. Markazdagi intensivlik $I_0=\\frac{2P}{\\pi w^2}$ (o'rtacha $\\frac{P}{\\pi w^2}$ dan ikki marta katta).",
+  "ru": "**Фокусировка.** Пучок радиуса $w$ за линзой с фокусным расстоянием $f$ собирается в пятно радиуса $w_f\\approx\\frac{\\lambda f}{\\pi w}$ (формула ниже). Шире пучок — меньше пятно; предел $\\sim\\lambda$. Поэтому несколько ватт дают интенсивность больше $10^{10}\\ \\mathrm{W/m^2}$: резка, сварка, нелинейная оптика. Интенсивность в центре $I_0=\\frac{2P}{\\pi w^2}$ (вдвое больше средней $\\frac{P}{\\pi w^2}$).",
+  "en": "**Focusing.** A beam of radius $w$ is focused by a lens of focal length $f$ to a spot of radius $w_f\\approx\\frac{\\lambda f}{\\pi w}$ (the formula below). A wider beam gives a smaller spot; the limit is $\\sim\\lambda$. That is why a few watts give intensities above $10^{10}\\ \\mathrm{W/m^2}$: cutting, welding, nonlinear optics. The peak intensity is $I_0=\\frac{2P}{\\pi w^2}$ (twice the average $\\frac{P}{\\pi w^2}$)."
+ },
+ {
+  "t": "m",
+  "m": "w_f\\approx\\frac{\\lambda f}{\\pi w},\\qquad I_0=\\frac{2P}{\\pi w^2}"
+ },
+ {
+  "t": "li",
+  "uz": "**Barqarorlik va yuqori modlar.** Egrilik radiuslari $R_1$, $R_2$ li ko'zgular rezonatori barqaror (nur o'q yonida qoladi), agar $0\\leq g_1g_2\\leq1$, $g_i=1-\\frac{L}{R_i}$. Tekis–tekis ($g_1=g_2=1$) va konfokal ($g_1=g_2=0$) — chegarada. Yuqori ko'ndalang modlar $\\mathrm{TEM_{mn}}$ (Ermit–Gauss) kengroq va ko'proq tarqaladi; sifat ko'rsatkichi $M^2\\geq1$ ($\\theta=M^2\\frac{\\lambda}{\\pi w_0}$). Bitta ko'ndalang moda uchun rezonator ichiga diafragma qo'yiladi.",
+  "ru": "**Устойчивость и высшие моды.** Резонатор из зеркал с радиусами кривизны $R_1$, $R_2$ устойчив (луч остаётся у оси), если $0\\leq g_1g_2\\leq1$, $g_i=1-\\frac{L}{R_i}$. Плоский ($g_1=g_2=1$) и конфокальный ($g_1=g_2=0$) — на границе. Высшие поперечные моды $\\mathrm{TEM_{mn}}$ (Эрмита–Гаусса) шире и сильнее расходятся; параметр качества $M^2\\geq1$ ($\\theta=M^2\\frac{\\lambda}{\\pi w_0}$). Для одной поперечной моды в резонатор ставят диафрагму.",
+  "en": "**Stability and higher modes.** A cavity of mirrors with radii of curvature $R_1$, $R_2$ is stable (rays stay near the axis) if $0\\leq g_1g_2\\leq1$, $g_i=1-\\frac{L}{R_i}$. Plane–plane ($g_1=g_2=1$) and confocal ($g_1=g_2=0$) lie on the boundary. Higher transverse modes $\\mathrm{TEM_{mn}}$ (Hermite–Gaussian) are wider and diverge more; the beam quality factor is $M^2\\geq1$ ($\\theta=M^2\\frac{\\lambda}{\\pi w_0}$). An aperture inside the cavity selects a single transverse mode."
+ },
+ {
+  "t": "m",
+  "m": "0\\leq g_1g_2\\leq1,\\qquad g_i=1-\\frac{L}{R_i}"
+ },
+ {
+  "t": "h2",
+  "uz": "10. Kogerentlik",
+  "ru": "10. Когерентность",
+  "en": "10. Coherence"
+ },
+ {
+  "t": "li",
+  "uz": "**Vaqt bo'yicha kogerentlik.** Spektral kengligi $\\Delta\\nu$ bo'lgan nurlanishning fazasi taxminan $\\tau_{coh}\\approx\\frac{1}{\\Delta\\nu}$ vaqt davomida saqlanadi; **kogerentlik uzunligi** $l_c=c\\tau_{coh}$ (pastdagi formula). Maykelson interferometrida yo'llar farqi $l_c$ dan katta bo'lsa, interferensiya polosalari yo'qoladi (B2). Oq yorug'lik ($\\Delta\\lambda\\sim300\\ \\mathrm{nm}$): $l_c\\sim1\\ \\mu\\mathrm{m}$; chastotasi barqarorlashtirilgan lazer ($\\Delta\\nu\\sim1\\ \\mathrm{Hz}$): $l_c\\sim3\\cdot10^8\\ \\mathrm{m}$.",
+  "ru": "**Временная когерентность.** Фаза излучения со спектральной шириной $\\Delta\\nu$ сохраняется примерно время $\\tau_{coh}\\approx\\frac{1}{\\Delta\\nu}$; **длина когерентности** $l_c=c\\tau_{coh}$ (формула ниже). В интерферометре Майкельсона при разности хода больше $l_c$ полосы исчезают (B2). Белый свет ($\\Delta\\lambda\\sim300\\ \\mathrm{nm}$): $l_c\\sim1\\ \\mu\\mathrm{m}$; лазер со стабилизированной частотой ($\\Delta\\nu\\sim1\\ \\mathrm{Hz}$): $l_c\\sim3\\cdot10^8\\ \\mathrm{m}$.",
+  "en": "**Temporal coherence.** The phase of radiation with spectral width $\\Delta\\nu$ is preserved for roughly $\\tau_{coh}\\approx\\frac{1}{\\Delta\\nu}$; the **coherence length** is $l_c=c\\tau_{coh}$ (the formula below). In a Michelson interferometer, fringes vanish when the path difference exceeds $l_c$ (B2). White light ($\\Delta\\lambda\\sim300\\ \\mathrm{nm}$): $l_c\\sim1\\ \\mu\\mathrm{m}$; a frequency-stabilized laser ($\\Delta\\nu\\sim1\\ \\mathrm{Hz}$): $l_c\\sim3\\cdot10^8\\ \\mathrm{m}$."
+ },
+ {
+  "t": "m",
+  "m": "\\tau_{coh}\\approx\\frac{1}{\\Delta\\nu},\\qquad l_c=\\frac{c}{\\Delta\\nu}=\\frac{\\lambda^2}{\\Delta\\lambda}"
+ },
+ {
+  "t": "li",
+  "uz": "**Fazoviy kogerentlik va yorqinlik.** Bitta ko'ndalang modli lazer dastasining butun kesimi bir xil fazada — u to'liq fazoviy kogerent, shuning uchun difraksiya chegarasigacha fokuslanadi. Issiqlik manbasi (lampa) ning fazoviy kogerentligi faqat kichik burchakda (Van Sittert–Sernike teoremasi). Asosiy farq: lazer barcha fotonlarni bir nechta modga joylaydi — modga to'g'ri keladigan fotonlar soni $\\bar n$ $\\sim10^{10}$ dan katta, issiqlik manbasida $\\bar n\\ll1$. Bu ulkan spektral yorqinlik.",
+  "ru": "**Пространственная когерентность и яркость.** Всё сечение пучка одномодового (по поперечным модам) лазера имеет одинаковую фазу — он полностью пространственно когерентен, поэтому фокусируется до дифракционного предела. Тепловой источник (лампа) пространственно когерентен лишь в малом угле (теорема Ван Циттерта–Цернике). Главное отличие: лазер помещает все фотоны в немногие моды — число фотонов на моду $\\bar n$ больше $\\sim10^{10}$, у теплового источника $\\bar n\\ll1$. Это огромная спектральная яркость.",
+  "en": "**Spatial coherence and brightness.** The whole cross section of a single-transverse-mode laser beam has the same phase — it is fully spatially coherent, so it focuses to the diffraction limit. A thermal source (a lamp) is spatially coherent only within a small angle (the Van Cittert–Zernike theorem). The key difference: a laser puts all its photons into a few modes — the number of photons per mode $\\bar n$ exceeds $\\sim10^{10}$, while for a thermal source $\\bar n\\ll1$. This is an enormous spectral brightness."
+ },
+ {
+  "t": "h2",
+  "uz": "11. Impulsli rejimlar",
+  "ru": "11. Импульсные режимы",
+  "en": "11. Pulsed regimes"
+ },
+ {
+  "t": "li",
+  "uz": "**Q-modulyatsiya.** Rezonator ichidagi «zatvor» (elektro-optik yoki akusto-optik, to'yinuvchi yutgich) yo'qotishni katta qilib turadi — generatsiya yo'q, nasos esa inversiyani bo'sag'adan ancha yuqoriga to'playdi (yuqori sath uzoq yashashi kerak: Nd:YAG $230\\ \\mu\\mathrm{s}$). Zatvor ochilganda to'plangan energiya bir necha rezonator aylanishida chiqadi: impuls $\\sim1$–$100\\ \\mathrm{ns}$, energiyasi $E\\approx\\Delta N\\,V\\,h\\nu$ (pastdagi formula), cho'qqi quvvati megavattlar.",
+  "ru": "**Модуляция добротности.** «Затвор» внутри резонатора (электрооптический или акустооптический, насыщающийся поглотитель) держит потери большими — генерации нет, а накачка накапливает инверсию намного выше порога (верхний уровень должен жить долго: Nd:YAG $230\\ \\mu\\mathrm{s}$). При открытии затвора накопленная энергия выходит за несколько обходов резонатора: импульс $\\sim1$–$100\\ \\mathrm{ns}$, энергия $E\\approx\\Delta N\\,V\\,h\\nu$ (формула ниже), пиковая мощность — мегаватты.",
+  "en": "**Q-switching.** A «shutter» inside the cavity (electro-optic or acousto-optic, or a saturable absorber) keeps the loss high — no lasing, while the pump builds the inversion far above threshold (the upper level must be long-lived: Nd:YAG $230\\ \\mu\\mathrm{s}$). When the shutter opens, the stored energy leaves within a few cavity round trips: a pulse of $\\sim1$–$100\\ \\mathrm{ns}$ with energy $E\\approx\\Delta N\\,V\\,h\\nu$ (the formula below) and megawatt peak power."
+ },
+ {
+  "t": "m",
+  "m": "E\\approx\\Delta N\\,V\\,h\\nu,\\qquad P_{peak}\\approx\\frac{E}{\\Delta t}"
+ },
+ {
+  "t": "li",
+  "uz": "**Modlar sinxronizatsiyasi.** Agar $N$ ta bo'ylama mod qat'iy faza munosabati bilan generatsiyalansa, ularning yig'indisi davri $T=\\frac{2L}{c}$ bo'lgan qisqa impulslar ketma-ketligini beradi — rezonator ichida bitta «foton to'dasi» aylanadi ([[F07]]). Impuls davomiyligi $\\Delta t\\approx\\frac{T}{N}=\\frac{1}{N\\Delta\\nu_{FSR}}\\approx\\frac{1}{\\Delta\\nu_g}$, cho'qqi intensivlik o'rtachadan $N$ marta katta. Ti:sapfir ($\\Delta\\nu_g\\sim100\\ \\mathrm{THz}$) $\\sim10\\ \\mathrm{fs}$ impulslar beradi; chastota taroqlari (2005 yil Nobel mukofoti) aynan shu modlar «taroq»i.",
+  "ru": "**Синхронизация мод.** Если $N$ продольных мод генерируют с жёстким фазовым соотношением, их сумма даёт последовательность коротких импульсов с периодом $T=\\frac{2L}{c}$ — внутри резонатора обходит один «сгусток фотонов» ([[F07]]). Длительность импульса $\\Delta t\\approx\\frac{T}{N}=\\frac{1}{N\\Delta\\nu_{FSR}}\\approx\\frac{1}{\\Delta\\nu_g}$, пиковая интенсивность в $N$ раз больше средней. Ti:сапфир ($\\Delta\\nu_g\\sim100\\ \\mathrm{THz}$) даёт импульсы $\\sim10\\ \\mathrm{fs}$; частотные гребёнки (Нобелевская премия 2005 года) — это именно «гребёнка» этих мод.",
+  "en": "**Mode locking.** If $N$ longitudinal modes lase with a fixed phase relation, their sum gives a train of short pulses with period $T=\\frac{2L}{c}$ — a single «bunch of photons» circulates in the cavity ([[F07]]). The pulse duration is $\\Delta t\\approx\\frac{T}{N}=\\frac{1}{N\\Delta\\nu_{FSR}}\\approx\\frac{1}{\\Delta\\nu_g}$, and the peak intensity is $N$ times the average. Ti:sapphire ($\\Delta\\nu_g\\sim100\\ \\mathrm{THz}$) gives pulses of $\\sim10\\ \\mathrm{fs}$; frequency combs (the 2005 Nobel Prize) are exactly this «comb» of modes."
+ },
+ {
+  "t": "m",
+  "m": "E\\left(t\\right)=\\sum_{q=0}^{N-1}E_0e^{i\\left(\\omega_0+q\\Delta\\omega\\right)t},\\qquad \\Delta t\\approx\\frac{1}{N\\Delta\\nu_{FSR}},\\qquad T=\\frac{2L}{c}"
+ },
+ {
+  "t": "fig",
+  "fig": "F07",
+  "src": {
+   "uz": "figures/B3-L14-F07.png",
+   "ru": "figures/B3-L14-F07-ru.png",
+   "en": "figures/B3-L14-F07-en.png"
+  },
+  "cap": {
+   "uz": "7-rasm",
+   "ru": "Рис. 7",
+   "en": "Fig. 7"
+  }
+ },
+ {
+  "t": "li",
+  "uz": "**Vaqt–chastota munosabati.** Fure noaniqligi: $\\Delta t\\,\\Delta\\nu\\geq K$ (Gauss impuls uchun $K=0.44$, $\\mathrm{sech}^2$ uchun $0.315$). $10\\ \\mathrm{fs}$ impuls uchun kamida $44\\ \\mathrm{THz}$ kenglik kerak — $800\\ \\mathrm{nm}$ da $\\Delta\\lambda\\approx94\\ \\mathrm{nm}$. Bunday impulslar kimyoviy reaksiyalarni «suratga olish» (femtokimyo), ko'zni operatsiya qilish, attosekund fizikasi uchun ishlatiladi.",
+  "ru": "**Соотношение время–частота.** Неопределённость Фурье: $\\Delta t\\,\\Delta\\nu\\geq K$ ($K=0.44$ для гауссова импульса, $0.315$ для $\\mathrm{sech}^2$). Для импульса $10\\ \\mathrm{fs}$ нужна ширина не менее $44\\ \\mathrm{THz}$ — при $800\\ \\mathrm{nm}$ $\\Delta\\lambda\\approx94\\ \\mathrm{nm}$. Такие импульсы используют для «съёмки» химических реакций (фемтохимия), глазной хирургии, аттосекундной физики.",
+  "en": "**The time–frequency relation.** The Fourier uncertainty: $\\Delta t\\,\\Delta\\nu\\geq K$ ($K=0.44$ for a Gaussian pulse, $0.315$ for $\\mathrm{sech}^2$). A $10\\ \\mathrm{fs}$ pulse needs at least $44\\ \\mathrm{THz}$ of bandwidth — $\\Delta\\lambda\\approx94\\ \\mathrm{nm}$ at $800\\ \\mathrm{nm}$. Such pulses are used to «film» chemical reactions (femtochemistry), for eye surgery and for attosecond physics."
+ },
+ {
+  "t": "h2",
+  "uz": "12. Lazer turlari",
+  "ru": "12. Типы лазеров",
+  "en": "12. Types of lasers"
+ },
+ {
+  "t": "li",
+  "uz": "**Geliy–neon lazeri.** Razryadda elektronlar geliyni metastabil $2^1S$ ($20.62\\ \\mathrm{eV}$) va $2^3S$ ($19.82\\ \\mathrm{eV}$) sathlarga uyg'otadi; to'qnashuvda energiya deyarli rezonans holda neonning $3s_2$ va $2s_2$ sathlariga uzatiladi (geliy — «nasos», neon — faol muhit). Lazer o'tishlari: $632.8\\ \\mathrm{nm}$, $1.15\\ \\mu\\mathrm{m}$, $3.39\\ \\mu\\mathrm{m}$ ([[F08]]). Pastki sathlar tez bo'shaydi — to'rt sathli sxema. Kuchaytirish kichik ($\\sim2\\%$ aylanishda), quvvat milliwattlar.",
+  "ru": "**Гелий-неоновый лазер.** В разряде электроны возбуждают гелий на метастабильные уровни $2^1S$ ($20.62\\ \\mathrm{eV}$) и $2^3S$ ($19.82\\ \\mathrm{eV}$); при столкновениях энергия почти резонансно передаётся уровням неона $3s_2$ и $2s_2$ (гелий — «накачка», неон — активная среда). Лазерные переходы: $632.8\\ \\mathrm{nm}$, $1.15\\ \\mu\\mathrm{m}$, $3.39\\ \\mu\\mathrm{m}$ ([[F08]]). Нижние уровни быстро опустошаются — четырёхуровневая схема. Усиление мало ($\\sim2\\%$ за обход), мощность — милливатты.",
+  "en": "**The helium–neon laser.** In a discharge, electrons excite helium to the metastable $2^1S$ ($20.62\\ \\mathrm{eV}$) and $2^3S$ ($19.82\\ \\mathrm{eV}$) levels; in collisions the energy is transferred almost resonantly to the $3s_2$ and $2s_2$ levels of neon (helium is the «pump», neon the active medium). Laser transitions: $632.8\\ \\mathrm{nm}$, $1.15\\ \\mu\\mathrm{m}$, $3.39\\ \\mu\\mathrm{m}$ ([[F08]]). The lower levels empty quickly — a four-level scheme. The gain is small ($\\sim2\\%$ per round trip), the power is milliwatts."
+ },
+ {
+  "t": "fig",
+  "fig": "F08",
+  "src": {
+   "uz": "figures/B3-L14-F08.png",
+   "ru": "figures/B3-L14-F08-ru.png",
+   "en": "figures/B3-L14-F08-en.png"
+  },
+  "cap": {
+   "uz": "8-rasm",
+   "ru": "Рис. 8",
+   "en": "Fig. 8"
+  }
+ },
+ {
+  "t": "li",
+  "uz": "**Boshqa gaz va qattiq jism lazerlari.** $\\mathrm{CO_2}$: tebranma-aylanma o'tishlar, $10.6\\ \\mu\\mathrm{m}$, samaradorlik $\\sim20\\%$, kilovattlar — kesish va payvandlash. Argon ioni: $488$ va $514.5\\ \\mathrm{nm}$. Eksimer ($\\mathrm{ArF}$ $193\\ \\mathrm{nm}$, $\\mathrm{KrF}$ $248\\ \\mathrm{nm}$): pastki sath — bog'lanmagan holat, avtomatik inversiya; litografiya va ko'z jarrohligi. Rubin $694.3\\ \\mathrm{nm}$, Nd:YAG $1064\\ \\mathrm{nm}$, Ti:sapfir $650$–$1100\\ \\mathrm{nm}$ (sozlanuvchi), tola lazerlari (Er $1550\\ \\mathrm{nm}$, Yb $1030$–$1080\\ \\mathrm{nm}$) — kilovattlarcha, yuqori dasta sifati.",
+  "ru": "**Другие газовые и твердотельные лазеры.** Лазер на $\\mathrm{CO_2}$ работает на колебательно-вращательных переходах, $10.6\\ \\mu\\mathrm{m}$, КПД $\\sim20\\%$, киловатты — резка и сварка. Аргоновый ионный: $488$ и $514.5\\ \\mathrm{nm}$. Эксимерные ($\\mathrm{ArF}$ $193\\ \\mathrm{nm}$, $\\mathrm{KrF}$ $248\\ \\mathrm{nm}$): нижнее состояние несвязанное — автоматическая инверсия; литография и глазная хирургия. Рубин $694.3\\ \\mathrm{nm}$, Nd:YAG $1064\\ \\mathrm{nm}$, Ti:сапфир $650$–$1100\\ \\mathrm{nm}$ (перестраиваемый), волоконные (Er $1550\\ \\mathrm{nm}$, Yb $1030$–$1080\\ \\mathrm{nm}$) — до киловатт, высокое качество пучка.",
+  "en": "**Other gas and solid-state lasers.** $\\mathrm{CO_2}$: vibrational–rotational transitions, $10.6\\ \\mu\\mathrm{m}$, efficiency $\\sim20\\%$, kilowatts — cutting and welding. The argon ion laser: $488$ and $514.5\\ \\mathrm{nm}$. Excimer lasers ($\\mathrm{ArF}$ $193\\ \\mathrm{nm}$, $\\mathrm{KrF}$ $248\\ \\mathrm{nm}$): the lower state is unbound — automatic inversion; lithography and eye surgery. Ruby $694.3\\ \\mathrm{nm}$, Nd:YAG $1064\\ \\mathrm{nm}$, Ti:sapphire $650$–$1100\\ \\mathrm{nm}$ (tunable), fibre lasers (Er $1550\\ \\mathrm{nm}$, Yb $1030$–$1080\\ \\mathrm{nm}$) — up to kilowatts with high beam quality."
+ },
+ {
+  "t": "li",
+  "uz": "**Yarimo'tkazgich lazerlari.** To'g'ri o'tishli p–n o'tishda ($\\mathrm{GaAs}$, $\\mathrm{InGaAsP}$) to'g'ri tok o'tkazuvchanlik zonasiga elektronlar, valent zonasiga kovaklar kiritadi — inversiya sharti: kvazi-Fermi sathlari farqi taqiqlangan zonadan katta, $E_{Fc}-E_{Fv}>E_g$. Foton energiyasi $h\\nu\\approx E_g$ ($\\lambda=\\frac{1240}{E_g}\\ \\mathrm{nm}$). Rezonator — kristallning yorilgan qirralari: Frenel qaytarishi $R=\\left(\\frac{n-1}{n+1}\\right)^2\\approx0.3$, kuchaytirish juda katta. Samaradorlik $50\\%$ dan yuqori; CD/DVD, tolali aloqa, boshqa lazerlarni damlash.",
+  "ru": "**Полупроводниковые лазеры.** В прямозонном p–n переходе ($\\mathrm{GaAs}$, $\\mathrm{InGaAsP}$) прямой ток вводит электроны в зону проводимости и дырки в валентную зону — условие инверсии: разность квазиуровней Ферми больше ширины запрещённой зоны, $E_{Fc}-E_{Fv}>E_g$. Энергия фотона $h\\nu\\approx E_g$ ($\\lambda=\\frac{1240}{E_g}\\ \\mathrm{nm}$). Резонатор — сколотые грани кристалла: френелевское отражение $R=\\left(\\frac{n-1}{n+1}\\right)^2\\approx0.3$, усиление очень велико. КПД выше $50\\%$; CD/DVD, волоконная связь, накачка других лазеров.",
+  "en": "**Semiconductor lasers.** In a direct-gap p–n junction ($\\mathrm{GaAs}$, $\\mathrm{InGaAsP}$) the forward current injects electrons into the conduction band and holes into the valence band — the inversion condition: the separation of the quasi-Fermi levels exceeds the band gap, $E_{Fc}-E_{Fv}>E_g$. The photon energy is $h\\nu\\approx E_g$ ($\\lambda=\\frac{1240}{E_g}\\ \\mathrm{nm}$). The cavity is the cleaved crystal facets: Fresnel reflection $R=\\left(\\frac{n-1}{n+1}\\right)^2\\approx0.3$, with very large gain. Efficiency above $50\\%$; CD/DVD, fibre communication, pumping other lasers."
+ },
+ {
+  "t": "m",
+  "m": "E_{Fc}-E_{Fv}>E_g,\\qquad \\lambda=\\frac{1240\\ \\mathrm{eV\\cdot nm}}{E_g},\\qquad R=\\left(\\frac{n-1}{n+1}\\right)^2"
+ },
+ {
+  "t": "h2",
+  "uz": "13. Nochiziqli optika va qo'llanishlar",
+  "ru": "13. Нелинейная оптика и применения",
+  "en": "13. Nonlinear optics and applications"
+ },
+ {
+  "t": "li",
+  "uz": "**Nochiziqli optika.** Katta maydonda muhitning qutblanishi maydonga chiziqli emas (pastdagi formula). $\\chi^{(2)}$ had chastotani ikkilantiradi (ikkinchi garmonika): Nd:YAG $1064\\ \\mathrm{nm}\\to532\\ \\mathrm{nm}$ (yashil ko'rsatkichlar), uchinchi garmonika $355\\ \\mathrm{nm}$. Energiyaning saqlanishi: $\\omega_1+\\omega_2=\\omega_3$; impulsning saqlanishi — faza sinxronizmi $\\vec k_1+\\vec k_2=\\vec k_3$. Parametrik generatorlar, Kerr effekti, o'z-o'zini fokuslash — barchasi lazer intensivligi tufayli kuzatiladi.",
+  "ru": "**Нелинейная оптика.** В сильном поле поляризация среды нелинейна по полю (формула ниже). Член $\\chi^{(2)}$ удваивает частоту (вторая гармоника): Nd:YAG $1064\\ \\mathrm{nm}\\to532\\ \\mathrm{nm}$ (зелёные указки), третья гармоника $355\\ \\mathrm{nm}$. Сохранение энергии: $\\omega_1+\\omega_2=\\omega_3$; сохранение импульса — фазовый синхронизм $\\vec k_1+\\vec k_2=\\vec k_3$. Параметрические генераторы, эффект Керра, самофокусировка — всё наблюдается благодаря интенсивности лазера.",
+  "en": "**Nonlinear optics.** In a strong field the polarization of a medium is nonlinear in the field (the formula below). The $\\chi^{(2)}$ term doubles the frequency (second harmonic): Nd:YAG $1064\\ \\mathrm{nm}\\to532\\ \\mathrm{nm}$ (green pointers), third harmonic $355\\ \\mathrm{nm}$. Energy conservation: $\\omega_1+\\omega_2=\\omega_3$; momentum conservation — phase matching $\\vec k_1+\\vec k_2=\\vec k_3$. Parametric oscillators, the Kerr effect, self-focusing — all are seen thanks to laser intensity."
+ },
+ {
+  "t": "m",
+  "m": "P=\\varepsilon_0\\left(\\chi^{(1)}E+\\chi^{(2)}E^2+\\chi^{(3)}E^3\\right),\\qquad 2\\omega:\\ \\lambda\\to\\frac{\\lambda}{2}"
+ },
+ {
+  "t": "li",
+  "uz": "**Qo'llanishlar.** 1) Metrologiya: LIGO interferometri ($4\\ \\mathrm{km}$ yelkalar) $10^{-18}\\ \\mathrm{m}$ siljishni sezadi — gravitatsion to'lqinlar (2015); metr ta'rifi yorug'lik tezligi orqali. 2) Oyga masofa: Apollon qaytargichlari, aniqlik millimetrlar. 3) LIDAR, geodeziya, avtomobil sensorlari. 4) Atomlarni sovutish va tutish (B3-L13), optik pinsetlar (2018 yil Nobel). 5) Tibbiyot: ko'z, teri, endoskopiya. 6) Aloqa: $1550\\ \\mathrm{nm}$ tolalar, Er-kuchaytirgichlar. 7) Termoyadro sintezi (NIF, $2\\ \\mathrm{MJ}$ UB impulslar).",
+  "ru": "**Применения.** 1) Метрология: интерферометр LIGO (плечи $4\\ \\mathrm{km}$) чувствует смещение $10^{-18}\\ \\mathrm{m}$ — гравитационные волны (2015); определение метра через скорость света. 2) Дальность до Луны: отражатели «Аполлонов», точность — миллиметры. 3) Лидары, геодезия, автомобильные датчики. 4) Охлаждение и захват атомов (B3-L13), оптический пинцет (Нобель 2018). 5) Медицина: глаза, кожа, эндоскопия. 6) Связь: волокна на $1550\\ \\mathrm{nm}$, Er-усилители. 7) Термоядерный синтез (NIF, УФ-импульсы $2\\ \\mathrm{MJ}$).",
+  "en": "**Applications.** 1) Metrology: the LIGO interferometer ($4\\ \\mathrm{km}$ arms) detects displacements of $10^{-18}\\ \\mathrm{m}$ — gravitational waves (2015); the metre is defined through the speed of light. 2) Lunar ranging: the Apollo retroreflectors, millimetre accuracy. 3) LIDAR, geodesy, car sensors. 4) Cooling and trapping of atoms (B3-L13), optical tweezers (the 2018 Nobel Prize). 5) Medicine: eyes, skin, endoscopy. 6) Communication: $1550\\ \\mathrm{nm}$ fibres, Er amplifiers. 7) Fusion (NIF, $2\\ \\mathrm{MJ}$ UV pulses)."
+ },
+ {
+  "t": "li",
+  "uz": "**Xavfsizlik va nurlanish bosimi.** Ko'z $400$–$1400\\ \\mathrm{nm}$ nurni to'r pardaga fokuslaydi — $1\\ \\mathrm{mW}$ li ko'rsatkich ham to'r pardada $\\sim10^{7}\\ \\mathrm{W/m^2}$ beradi; lazer sinflari (1–4) shunga asoslangan. Nurlanish bosimi: yutilgan quvvat $P$ kuch $F=\\frac{P}{c}$ beradi (qaytsa — $\\frac{2P}{c}$); $1\\ \\mathrm{W}$ — atigi $3.3\\ \\mathrm{nN}$, lekin mikrozarrachalar va atomlar uchun bu sezilarli.",
+  "ru": "**Безопасность и давление излучения.** Глаз фокусирует излучение $400$–$1400\\ \\mathrm{nm}$ на сетчатку — даже указка $1\\ \\mathrm{mW}$ даёт на сетчатке $\\sim10^{7}\\ \\mathrm{W/m^2}$; на этом основаны классы лазеров (1–4). Давление излучения: поглощённая мощность $P$ даёт силу $F=\\frac{P}{c}$ (при отражении — $\\frac{2P}{c}$); $1\\ \\mathrm{W}$ — всего $3.3\\ \\mathrm{nN}$, но для микрочастиц и атомов это заметно.",
+  "en": "**Safety and radiation pressure.** The eye focuses $400$–$1400\\ \\mathrm{nm}$ radiation onto the retina — even a $1\\ \\mathrm{mW}$ pointer gives $\\sim10^{7}\\ \\mathrm{W/m^2}$ there; the laser classes (1–4) are based on this. Radiation pressure: absorbed power $P$ gives a force $F=\\frac{P}{c}$ (reflected — $\\frac{2P}{c}$); $1\\ \\mathrm{W}$ gives only $3.3\\ \\mathrm{nN}$, but for microparticles and atoms this is significant."
+ },
+ {
+  "t": "h2",
+  "uz": "14. GRE tuzoqlari va tezkor usullar",
+  "ru": "14. Ловушки GRE и быстрые приёмы",
+  "en": "14. GRE traps and quick methods"
+ },
+ {
+  "t": "li",
+  "uz": "**Jarayonlar va inversiya.** 1) Majburiy nurlanish fotoni kelgan foton bilan bir xil chastota, yo'nalish, qutblanish va fazaga ega; spontan — tasodifiy. 2) $\\frac{A}{B}=\\frac{8\\pi h\\nu^3}{c^3}$ — $\\nu^3$; $\\lambda$ ikki marta kamaysa $\\times8$. 3) Muvozanatda majburiy/spontan $=\\frac{1}{e^{\\frac{h\\nu}{kT}}-1}$ — optikada juda kichik. 4) Inversiya muvozanatda yo'q ($T<0$ kerak); ikki sathli tizimda nasos bilan ham yo'q — maksimum $N_2=N_1$. 5) Kamida uch sath; to'rt sathli sxemada bo'sag'a ancha past. 6) Yuqori lazer sathi uzoq yashashi (metastabil), pastkisi tez bo'shashi kerak.",
+  "ru": "**Процессы и инверсия.** 1) Фотон вынужденного излучения имеет ту же частоту, направление, поляризацию и фазу, что и падающий; спонтанный — случайные. 2) $\\frac{A}{B}=\\frac{8\\pi h\\nu^3}{c^3}$ — $\\nu^3$; при уменьшении $\\lambda$ вдвое $\\times8$. 3) В равновесии вынужденное/спонтанное $=\\frac{1}{e^{\\frac{h\\nu}{kT}}-1}$ — в оптике очень мало. 4) Инверсии в равновесии нет (нужна $T<0$); в двухуровневой системе нет и при накачке — максимум $N_2=N_1$. 5) Нужно минимум три уровня; в четырёхуровневой схеме порог гораздо ниже. 6) Верхний лазерный уровень должен жить долго (метастабильный), нижний — быстро опустошаться.",
+  "en": "**Processes and inversion.** 1) A stimulated photon has the same frequency, direction, polarization and phase as the incoming one; a spontaneous one is random. 2) $\\frac{A}{B}=\\frac{8\\pi h\\nu^3}{c^3}$ — $\\nu^3$; halving $\\lambda$ gives $\\times8$. 3) In equilibrium stimulated/spontaneous $=\\frac{1}{e^{\\frac{h\\nu}{kT}}-1}$ — tiny in optics. 4) There is no inversion in equilibrium ($T<0$ needed); none in a two-level system even with pumping — at most $N_2=N_1$. 5) At least three levels are needed; a four-level scheme has a much lower threshold. 6) The upper laser level must be long-lived (metastable), the lower one must empty quickly."
+ },
+ {
+  "t": "li",
+  "uz": "**Rezonator va bo'sag'a.** 7) Modlar oralig'i $\\frac{c}{2L}$ (ichida muhit bo'lsa $\\frac{c}{2nL}$) — $2L$, $L$ emas! 8) Modlar soni $\\approx\\frac{\\Delta\\nu_g}{\\Delta\\nu_{FSR}}$; bitta mod uchun rezonatorni qisqartirish. 9) $\\gamma_{th}=\\alpha+\\frac{1}{2L}\\ln\\frac{1}{R_1R_2}$; kichik yo'qotishda $\\ln\\frac{1}{R}\\approx1-R$. 10) $\\tau_c=\\frac{2L}{c\\delta}$, $Q=2\\pi\\nu\\tau_c$. 11) Bo'sag'adan yuqorida kuchaytirish $\\gamma_{th}$ da «qisiladi», quvvat nasosga chiziqli. 12) Doppler kengligi $\\propto\\nu_0\\sqrt{\\frac{T}{m}}$, tabiiy $\\frac{1}{2\\pi\\tau}$ — Doppler odatda $10^2$ marta katta.",
+  "ru": "**Резонатор и порог.** 7) Интервал мод $\\frac{c}{2L}$ (со средой внутри $\\frac{c}{2nL}$) — $2L$, а не $L$! 8) Число мод $\\approx\\frac{\\Delta\\nu_g}{\\Delta\\nu_{FSR}}$; для одной моды укорачивают резонатор. 9) $\\gamma_{th}=\\alpha+\\frac{1}{2L}\\ln\\frac{1}{R_1R_2}$; при малых потерях $\\ln\\frac{1}{R}\\approx1-R$. 10) $\\tau_c=\\frac{2L}{c\\delta}$, $Q=2\\pi\\nu\\tau_c$. 11) Выше порога усиление «зажато» на $\\gamma_{th}$, мощность линейна по накачке. 12) Доплеровская ширина $\\propto\\nu_0\\sqrt{\\frac{T}{m}}$, естественная $\\frac{1}{2\\pi\\tau}$ — доплеровская обычно в $10^2$ раз больше.",
+  "en": "**Cavity and threshold.** 7) The mode spacing is $\\frac{c}{2L}$ ($\\frac{c}{2nL}$ with a medium inside) — $2L$, not $L$! 8) The number of modes is $\\approx\\frac{\\Delta\\nu_g}{\\Delta\\nu_{FSR}}$; shorten the cavity for a single mode. 9) $\\gamma_{th}=\\alpha+\\frac{1}{2L}\\ln\\frac{1}{R_1R_2}$; for small losses $\\ln\\frac{1}{R}\\approx1-R$. 10) $\\tau_c=\\frac{2L}{c\\delta}$, $Q=2\\pi\\nu\\tau_c$. 11) Above threshold the gain is «clamped» at $\\gamma_{th}$ and the power is linear in the pump. 12) The Doppler width is $\\propto\\nu_0\\sqrt{\\frac{T}{m}}$, the natural width is $\\frac{1}{2\\pi\\tau}$ — Doppler is usually $10^2$ times larger."
+ },
+ {
+  "t": "li",
+  "uz": "**Dasta, kogerentlik, impulslar.** 13) $\\theta=\\frac{\\lambda}{\\pi w_0}$ — kichik bel, katta yoyilish; $z_R=\\frac{\\pi w_0^2}{\\lambda}$. 14) Fokus dog'i $\\frac{\\lambda f}{\\pi w}$ — kengaytirilgan dasta kichikroq dog' beradi. 15) $l_c=\\frac{c}{\\Delta\\nu}=\\frac{\\lambda^2}{\\Delta\\lambda}$. 16) Modlar sinxronizatsiyasi: davr $\\frac{2L}{c}$, davomiylik $\\approx\\frac{1}{\\Delta\\nu_g}$, cho'qqi $\\times N$. 17) Q-modulyatsiya: $E=\\Delta NVh\\nu$, ns impulslar; uzoq yashovchi yuqori sath kerak. 18) Foton soni $\\frac{P}{h\\nu}=\\frac{P\\lambda}{hc}$: $1\\ \\mathrm{mW}$ qizil — $\\sim3\\cdot10^{15}\\ \\mathrm{s^{-1}}$. 19) Ikkinchi garmonika — $\\frac{\\lambda}{2}$. 20) Yarimo'tkazgich: $\\lambda=\\frac{1240}{E_g}$; qirralar $R=\\left(\\frac{n-1}{n+1}\\right)^2$.",
+  "ru": "**Пучок, когерентность, импульсы.** 13) $\\theta=\\frac{\\lambda}{\\pi w_0}$ — малая перетяжка, большая расходимость; $z_R=\\frac{\\pi w_0^2}{\\lambda}$. 14) Фокальное пятно $\\frac{\\lambda f}{\\pi w}$ — расширенный пучок даёт меньшее пятно. 15) $l_c=\\frac{c}{\\Delta\\nu}=\\frac{\\lambda^2}{\\Delta\\lambda}$. 16) Синхронизация мод: период $\\frac{2L}{c}$, длительность $\\approx\\frac{1}{\\Delta\\nu_g}$, пик $\\times N$. 17) Модуляция добротности: $E=\\Delta NVh\\nu$, нс-импульсы; нужен долгоживущий верхний уровень. 18) Число фотонов $\\frac{P}{h\\nu}=\\frac{P\\lambda}{hc}$: $1\\ \\mathrm{mW}$ красного — $\\sim3\\cdot10^{15}\\ \\mathrm{s^{-1}}$. 19) Вторая гармоника — $\\frac{\\lambda}{2}$. 20) Полупроводник: $\\lambda=\\frac{1240}{E_g}$; грани $R=\\left(\\frac{n-1}{n+1}\\right)^2$.",
+  "en": "**Beam, coherence, pulses.** 13) $\\theta=\\frac{\\lambda}{\\pi w_0}$ — a small waist means large divergence; $z_R=\\frac{\\pi w_0^2}{\\lambda}$. 14) The focal spot is $\\frac{\\lambda f}{\\pi w}$ — an expanded beam gives a smaller spot. 15) $l_c=\\frac{c}{\\Delta\\nu}=\\frac{\\lambda^2}{\\Delta\\lambda}$. 16) Mode locking: period $\\frac{2L}{c}$, duration $\\approx\\frac{1}{\\Delta\\nu_g}$, peak $\\times N$. 17) Q-switching: $E=\\Delta NVh\\nu$, ns pulses; a long-lived upper level is needed. 18) The photon rate is $\\frac{P}{h\\nu}=\\frac{P\\lambda}{hc}$: $1\\ \\mathrm{mW}$ of red light — $\\sim3\\cdot10^{15}\\ \\mathrm{s^{-1}}$. 19) The second harmonic is at $\\frac{\\lambda}{2}$. 20) Semiconductor: $\\lambda=\\frac{1240}{E_g}$; facets $R=\\left(\\frac{n-1}{n+1}\\right)^2$."
+ },
+ {
+  "t": "li",
+  "uz": "**Tezkor usullar.** a) $h\\nu$ eV da: $\\frac{1240}{\\lambda\\left[\\mathrm{nm}\\right]}$; $kT\\left(300\\ \\mathrm{K}\\right)=\\frac{1}{40}\\ \\mathrm{eV}$. b) $c=30\\ \\mathrm{cm/ns}$: $L=15\\ \\mathrm{cm}$ — $\\Delta\\nu_{FSR}=1\\ \\mathrm{GHz}$. c) $\\Delta\\nu$ va $\\Delta\\lambda$: $\\frac{\\Delta\\nu}{\\nu}=\\frac{\\Delta\\lambda}{\\lambda}$. d) Darajali bog'lanishlarni nisbat bilan tekshiring: $\\Delta\\nu_D\\propto\\sqrt T$, $\\frac{A}{B}\\propto\\lambda^{-3}$, $z_R\\propto w_0^2$. e) Javob variantlarida $2$ va $\\pi$ omillariga e'tibor bering ($\\frac{c}{2L}$ va $\\frac{c}{L}$, $\\frac{1}{2\\pi\\tau}$ va $\\frac{1}{\\tau}$).",
+  "ru": "**Быстрые приёмы.** а) $h\\nu$ в eV: $\\frac{1240}{\\lambda\\left[\\mathrm{nm}\\right]}$; $kT\\left(300\\ \\mathrm{K}\\right)=\\frac{1}{40}\\ \\mathrm{eV}$. б) $c=30\\ \\mathrm{cm/ns}$: $L=15\\ \\mathrm{cm}$ — $\\Delta\\nu_{FSR}=1\\ \\mathrm{GHz}$. в) $\\Delta\\nu$ и $\\Delta\\lambda$: $\\frac{\\Delta\\nu}{\\nu}=\\frac{\\Delta\\lambda}{\\lambda}$. г) Степенные зависимости проверяйте отношениями: $\\Delta\\nu_D\\propto\\sqrt T$, $\\frac{A}{B}\\propto\\lambda^{-3}$, $z_R\\propto w_0^2$. д) В вариантах ответа следите за множителями $2$ и $\\pi$ ($\\frac{c}{2L}$ и $\\frac{c}{L}$, $\\frac{1}{2\\pi\\tau}$ и $\\frac{1}{\\tau}$).",
+  "en": "**Quick methods.** a) $h\\nu$ in eV: $\\frac{1240}{\\lambda\\left[\\mathrm{nm}\\right]}$; $kT\\left(300\\ \\mathrm{K}\\right)=\\frac{1}{40}\\ \\mathrm{eV}$. b) $c=30\\ \\mathrm{cm/ns}$: $L=15\\ \\mathrm{cm}$ gives $\\Delta\\nu_{FSR}=1\\ \\mathrm{GHz}$. c) $\\Delta\\nu$ and $\\Delta\\lambda$: $\\frac{\\Delta\\nu}{\\nu}=\\frac{\\Delta\\lambda}{\\lambda}$. d) Check power laws with ratios: $\\Delta\\nu_D\\propto\\sqrt T$, $\\frac{A}{B}\\propto\\lambda^{-3}$, $z_R\\propto w_0^2$. e) Watch the factors of $2$ and $\\pi$ in the answer choices ($\\frac{c}{2L}$ versus $\\frac{c}{L}$, $\\frac{1}{2\\pi\\tau}$ versus $\\frac{1}{\\tau}$)."
+ },
+ {
+  "t": "h2",
+  "uz": "Asosiy formulalar",
+  "ru": "Основные формулы",
+  "en": "Key formulas"
+ },
+ {
+  "t": "tbl",
+  "rows": [
+   {
+    "uz": "Eynshteyn munosabatlari",
+    "ru": "Соотношения Эйнштейна",
+    "en": "Einstein relations",
+    "m": "g_1B_{12}=g_2B_{21},\\ \\frac{A_{21}}{B_{21}}=\\frac{8\\pi h\\nu^3}{c^3}"
+   },
+   {
+    "uz": "Majburiy/spontan nisbati",
+    "ru": "Отношение вынужд./спонт.",
+    "en": "Stimulated/spontaneous",
+    "m": "\\bar n=\\frac{1}{e^{\\frac{h\\nu}{kT}}-1}"
+   },
+   {
+    "uz": "Yashash vaqti",
+    "ru": "Время жизни",
+    "en": "Lifetime",
+    "m": "\\tau=\\frac{1}{A_{21}}"
+   },
+   {
+    "uz": "Inversiya",
+    "ru": "Инверсия",
+    "en": "Inversion",
+    "m": "\\Delta N=N_2-\\frac{g_2}{g_1}N_1>0"
+   },
+   {
+    "uz": "Ikki sathli to'yinish",
+    "ru": "Насыщение двух уровней",
+    "en": "Two-level saturation",
+    "m": "\\frac{N_2}{N_1}=\\frac{B\\rho}{B\\rho+A}<1"
+   },
+   {
+    "uz": "Kuchaytirish",
+    "ru": "Усиление",
+    "en": "Gain",
+    "m": "\\gamma=\\sigma\\Delta N,\\ I=I_0e^{\\gamma\\ell}"
+   },
+   {
+    "uz": "Kesim",
+    "ru": "Сечение",
+    "en": "Cross section",
+    "m": "\\sigma\\left(\\nu\\right)=\\frac{\\lambda^2A_{21}}{8\\pi n^2}g\\left(\\nu\\right)"
+   },
+   {
+    "uz": "To'yinish intensivligi",
+    "ru": "Интенсивность насыщения",
+    "en": "Saturation intensity",
+    "m": "I_s=\\frac{h\\nu}{\\sigma\\tau},\\ \\gamma=\\frac{\\gamma_0}{1+\\frac{I}{I_s}}"
+   },
+   {
+    "uz": "Tabiiy kenglik",
+    "ru": "Естественная ширина",
+    "en": "Natural width",
+    "m": "\\Delta\\nu_N=\\frac{1}{2\\pi\\tau}"
+   },
+   {
+    "uz": "Doppler kengligi",
+    "ru": "Доплеровская ширина",
+    "en": "Doppler width",
+    "m": "\\Delta\\nu_D=\\nu_0\\sqrt{\\frac{8kT\\ln2}{mc^2}}"
+   },
+   {
+    "uz": "Uch sathli sxema",
+    "ru": "Трёхуровневая схема",
+    "en": "Three-level scheme",
+    "m": "N_2>\\frac{N}{2}"
+   },
+   {
+    "uz": "Kvant samaradorligi",
+    "ru": "Квантовая эффективность",
+    "en": "Quantum efficiency",
+    "m": "\\eta_q=\\frac{\\lambda_p}{\\lambda_l}"
+   },
+   {
+    "uz": "Bo'ylama modlar",
+    "ru": "Продольные моды",
+    "en": "Longitudinal modes",
+    "m": "\\Delta\\nu_{FSR}=\\frac{c}{2nL}"
+   },
+   {
+    "uz": "Foton yashash vaqti",
+    "ru": "Время жизни фотона",
+    "en": "Photon lifetime",
+    "m": "\\tau_c=\\frac{2L}{c\\,\\delta},\\ \\delta=\\ln\\frac{1}{R_1R_2}+2\\alpha L"
+   },
+   {
+    "uz": "Asllik va finesse",
+    "ru": "Добротность и резкость",
+    "en": "Q and finesse",
+    "m": "Q=2\\pi\\nu\\tau_c,\\ \\mathcal F\\approx\\frac{\\pi\\sqrt R}{1-R}"
+   },
+   {
+    "uz": "Bo'sag'a",
+    "ru": "Порог",
+    "en": "Threshold",
+    "m": "\\gamma_{th}=\\alpha+\\frac{1}{2L}\\ln\\frac{1}{R_1R_2}"
+   },
+   {
+    "uz": "Chiqish quvvati",
+    "ru": "Выходная мощность",
+    "en": "Output power",
+    "m": "P_{out}=\\eta_s\\left(P_p-P_{th}\\right)"
+   },
+   {
+    "uz": "Gauss dastasi",
+    "ru": "Гауссов пучок",
+    "en": "Gaussian beam",
+    "m": "w\\left(z\\right)=w_0\\sqrt{1+\\left(\\frac{z}{z_R}\\right)^2},\\ z_R=\\frac{\\pi w_0^2}{\\lambda}"
+   },
+   {
+    "uz": "Yoyilish va fokus",
+    "ru": "Расходимость и фокус",
+    "en": "Divergence and focus",
+    "m": "\\theta=\\frac{\\lambda}{\\pi w_0},\\ w_f\\approx\\frac{\\lambda f}{\\pi w}"
+   },
+   {
+    "uz": "Barqarorlik",
+    "ru": "Устойчивость",
+    "en": "Stability",
+    "m": "0\\leq g_1g_2\\leq1,\\ g_i=1-\\frac{L}{R_i}"
+   },
+   {
+    "uz": "Kogerentlik uzunligi",
+    "ru": "Длина когерентности",
+    "en": "Coherence length",
+    "m": "l_c=\\frac{c}{\\Delta\\nu}=\\frac{\\lambda^2}{\\Delta\\lambda}"
+   },
+   {
+    "uz": "Modlar sinxronizatsiyasi",
+    "ru": "Синхронизация мод",
+    "en": "Mode locking",
+    "m": "T=\\frac{2L}{c},\\ \\Delta t\\approx\\frac{1}{N\\Delta\\nu_{FSR}}"
+   },
+   {
+    "uz": "Q-modulyatsiya",
+    "ru": "Модуляция добротности",
+    "en": "Q-switching",
+    "m": "E\\approx\\Delta NVh\\nu,\\ P_{peak}\\approx\\frac{E}{\\Delta t}"
+   },
+   {
+    "uz": "Yarimo'tkazgich lazeri",
+    "ru": "Полупроводниковый лазер",
+    "en": "Semiconductor laser",
+    "m": "\\lambda=\\frac{1240\\ \\mathrm{eV\\cdot nm}}{E_g},\\ R=\\left(\\frac{n-1}{n+1}\\right)^2"
+   }
+  ]
+ }
+]
