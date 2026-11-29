@@ -1,0 +1,651 @@
+[
+ {
+  "t": "h1",
+  "uz": "Qattiq jismlarning issiqlik sig'imi (Heat capacity of solids)",
+  "ru": "Теплоёмкость твёрдых тел",
+  "en": "Heat capacity of solids"
+ },
+ {
+  "t": "p",
+  "uz": "**Maqsad.** Dars oxirida siz Dyulong–Pti qonunini teng taqsimlanishdan keltirib chiqarasiz va uning past temperaturada buzilishini tushuntirasiz; Eynshteyn modelida issiqlik sig'imini hisoblaysiz; bir va ikki atomli zanjirning normal tebranishlari, akustik va optik shoxlarni topasiz; fononlar tushunchasini va Debay modelini qo'llab, $T^3$ qonunini olasiz; Debay temperaturasini tovush tezligidan baholaysiz; metallarda elektron va fonon hissalarini ajratasiz; $C_p-C_V$, entropiya va issiqlik o'tkazuvchanlikni baholaysiz.",
+  "ru": "**Цель.** После урока вы выведете закон Дюлонга–Пти из равнораспределения и объясните его нарушение при низких температурах; вычислите теплоёмкость в модели Эйнштейна; найдёте нормальные колебания одноатомной и двухатомной цепочек, акустическую и оптическую ветви; применив понятие фононов и модель Дебая, получите закон $T^3$; оцените температуру Дебая по скорости звука; разделите электронный и фононный вклады в металлах; оцените $C_p-C_V$, энтропию и теплопроводность.",
+  "en": "**Goal.** After this lesson you will derive the Dulong–Petit law from equipartition and explain its failure at low temperature; compute the heat capacity in the Einstein model; find the normal modes of the monatomic and diatomic chains and the acoustic and optical branches; using phonons and the Debye model, obtain the $T^3$ law; estimate the Debye temperature from the speed of sound; separate the electron and phonon contributions in metals; and estimate $C_p-C_V$, the entropy and the thermal conductivity."
+ },
+ {
+  "t": "p",
+  "uz": "Qattiq jism issiqlik sig'imi kvant fizikasining birinchi «laboratoriya dalillaridan» biri bo'ldi. Klassik fizika har qanday kristall uchun bir molga $3R$ ni bashorat qiladi, lekin olmos xona temperaturasida bundan to'rt marta kam issiqlik sig'imiga ega, past temperaturada esa barcha jismlarda issiqlik sig'imi nolga intiladi. 1907 yilda Eynshteyn Plankning kvant g'oyasini kristall tebranishlariga qo'lladi, 1912 yilda Debay modelni takomillashtirdi. GRE da Dyulong–Pti, $T^3$ qonuni, $\\gamma T+\\beta T^3$ grafigi va Debay temperaturasi muntazam uchraydi. **Avval takrorlang:** B2-L31 (teng taqsimlanish), B3-L06 (kvant ossilyatori), B3-L16 (Eynshteyn funksiyasi), B3-L18 (Plank taqsimoti).",
+  "ru": "Теплоёмкость твёрдого тела стала одним из первых «лабораторных доказательств» квантовой физики. Классическая физика предсказывает для любого кристалла $3R$ на моль, но алмаз при комнатной температуре имеет теплоёмкость вчетверо меньше, а при низких температурах теплоёмкость всех тел стремится к нулю. В 1907 году Эйнштейн применил квантовую идею Планка к колебаниям кристалла, в 1912 году Дебай улучшил модель. В GRE регулярно встречаются закон Дюлонга–Пти, закон $T^3$, график $\\gamma T+\\beta T^3$ и температура Дебая. **Повторите сначала:** B2-L31 (равнораспределение), B3-L06 (квантовый осциллятор), B3-L16 (функция Эйнштейна), B3-L18 (распределение Планка).",
+  "en": "The heat capacity of solids was one of the first «laboratory proofs» of quantum physics. Classical physics predicts $3R$ per mole for every crystal, yet diamond at room temperature has a heat capacity four times smaller, and at low temperature the heat capacity of every body tends to zero. In 1907 Einstein applied Planck's quantum idea to crystal vibrations, and in 1912 Debye refined the model. The GRE regularly features the Dulong–Petit law, the $T^3$ law, the $\\gamma T+\\beta T^3$ plot and the Debye temperature. **Review first:** B2-L31 (equipartition), B3-L06 (the quantum oscillator), B3-L16 (the Einstein function), B3-L18 (the Planck distribution)."
+ },
+ {
+  "t": "h2",
+  "uz": "1. Issiqlik sig'imi va Dyulong–Pti qonuni",
+  "ru": "1. Теплоёмкость и закон Дюлонга–Пти",
+  "en": "1. Heat capacity and the Dulong–Petit law"
+ },
+ {
+  "t": "li",
+  "uz": "**Ta'riflar.** Issiqlik sig'imi — jismni $1\\ \\mathrm{K}$ ga isitish uchun kerak bo'lgan issiqlik. Hajm o'zgarmas bo'lsa, $C_V=\\left(\\frac{\\partial U}{\\partial T}\\right)_V$; bosim o'zgarmas bo'lsa, $C_p$. Bir molga $C_m$ ($\\mathrm{J/(mol\\cdot K)}$), massa birligiga **solishtirma issiqlik sig'imi** $c=\\frac{C_m}{\\mu}$ ($\\mu$ — molyar massa). Qattiq jismlarda $C_p$ va $C_V$ juda yaqin (12-bo'lim), nazariya $C_V$ ni, tajriba $C_p$ ni beradi.",
+  "ru": "**Определения.** Теплоёмкость — тепло, нужное для нагрева тела на $1\\ \\mathrm{K}$. При постоянном объёме $C_V=\\left(\\frac{\\partial U}{\\partial T}\\right)_V$; при постоянном давлении $C_p$. На моль $C_m$ ($\\mathrm{J/(mol\\cdot K)}$), на единицу массы — **удельная теплоёмкость** $c=\\frac{C_m}{\\mu}$ ($\\mu$ — молярная масса). У твёрдых тел $C_p$ и $C_V$ очень близки (раздел 12); теория даёт $C_V$, опыт — $C_p$.",
+  "en": "**Definitions.** The heat capacity is the heat needed to warm a body by $1\\ \\mathrm{K}$. At constant volume $C_V=\\left(\\frac{\\partial U}{\\partial T}\\right)_V$; at constant pressure $C_p$. Per mole $C_m$ ($\\mathrm{J/(mol\\cdot K)}$); per unit mass the **specific heat** $c=\\frac{C_m}{\\mu}$ ($\\mu$ is the molar mass). For solids $C_p$ and $C_V$ are very close (section 12); theory gives $C_V$, experiment gives $C_p$."
+ },
+ {
+  "t": "li",
+  "uz": "**Klassik hisob.** Kristalldagi har bir atom muvozanat holati atrofida uch yo'nalishda garmonik tebranadi. Bitta atomning energiyasida $6$ ta kvadratik had bor: $3$ ta kinetik $\\frac{p_i^2}{2m}$ va $3$ ta potensial $\\frac{\\kappa x_i^2}{2}$. Teng taqsimlanish qonuni (B2-L31, B3-L16) bo'yicha har biriga $\\frac{kT}{2}$ to'g'ri keladi, demak atomga $3kT$. $N$ ta atomli jism uchun $U=3NkT$ va pastdagi formula — **Dyulong–Pti qonuni** (1819): barcha oddiy qattiq jismlarning molyar issiqlik sig'imi taxminan $25\\ \\mathrm{J/(mol\\cdot K)}$.",
+  "ru": "**Классический расчёт.** Каждый атом кристалла гармонически колеблется около положения равновесия в трёх направлениях. В энергии одного атома $6$ квадратичных слагаемых: $3$ кинетических $\\frac{p_i^2}{2m}$ и $3$ потенциальных $\\frac{\\kappa x_i^2}{2}$. По закону равнораспределения (B2-L31, B3-L16) на каждое приходится $\\frac{kT}{2}$, т. е. на атом $3kT$. Для тела из $N$ атомов $U=3NkT$ и формула ниже — **закон Дюлонга–Пти** (1819): молярная теплоёмкость всех простых твёрдых тел около $25\\ \\mathrm{J/(mol\\cdot K)}$.",
+  "en": "**The classical count.** Each atom of a crystal vibrates harmonically about its equilibrium position in three directions. The energy of one atom has $6$ quadratic terms: $3$ kinetic $\\frac{p_i^2}{2m}$ and $3$ potential $\\frac{\\kappa x_i^2}{2}$. By equipartition (B2-L31, B3-L16) each gets $\\frac{kT}{2}$, i.e. $3kT$ per atom. For a body of $N$ atoms $U=3NkT$, and the formula below is the **Dulong–Petit law** (1819): the molar heat capacity of all simple solids is about $25\\ \\mathrm{J/(mol\\cdot K)}$."
+ },
+ {
+  "t": "m",
+  "m": "U=3NkT,\\qquad C_V=3Nk,\\qquad C_m=3R=24.9\\ \\mathrm{\\frac{J}{mol\\cdot K}},\\qquad c=\\frac{3R}{\\mu}"
+ },
+ {
+  "t": "li",
+  "uz": "**Tez misollar va istisnolar.** Mis: $c=\\frac{24.9}{63.5}=0.39\\ \\mathrm{J/(g\\cdot K)}$ (tajribada $0.385$). Qonun massani emas, **atomlar sonini** sanaydi: yengil element grammiga ko'p issiqlik oladi (litiy $3.6$, qo'rg'oshin $0.13\\ \\mathrm{J/(g\\cdot K)}$). Birikmada formula birligidagi atomlar soni ko'paytiriladi (Neyman–Kopp qoidasi): $\\mathrm{NaCl}$ uchun $6R$. Istisnolar — yengil va qattiq jismlar: xona temperaturasida olmos uchun $6.1$, berilliy uchun $16\\ \\mathrm{J/(mol\\cdot K)}$. Ular uchun $300\\ \\mathrm{K}$ «past» temperatura — buni kvant nazariyasi tushuntiradi.",
+  "ru": "**Быстрые примеры и исключения.** Медь: $c=\\frac{24.9}{63.5}=0.39\\ \\mathrm{J/(g\\cdot K)}$ (опыт $0.385$). Закон считает не массу, а **число атомов**: лёгкий элемент берёт больше тепла на грамм (литий $3.6$, свинец $0.13\\ \\mathrm{J/(g\\cdot K)}$). Для соединения умножают на число атомов в формульной единице (правило Неймана–Коппа): для $\\mathrm{NaCl}$ $6R$. Исключения — лёгкие и жёсткие тела: при комнатной температуре у алмаза $6.1$, у бериллия $16\\ \\mathrm{J/(mol\\cdot K)}$. Для них $300\\ \\mathrm{K}$ — «низкая» температура, и это объясняет квантовая теория.",
+  "en": "**Quick examples and exceptions.** Copper: $c=\\frac{24.9}{63.5}=0.39\\ \\mathrm{J/(g\\cdot K)}$ (experiment $0.385$). The law counts not mass but **the number of atoms**: a light element takes more heat per gram (lithium $3.6$, lead $0.13\\ \\mathrm{J/(g\\cdot K)}$). For a compound multiply by the number of atoms per formula unit (the Neumann–Kopp rule): $6R$ for $\\mathrm{NaCl}$. The exceptions are light, stiff solids: at room temperature diamond has $6.1$ and beryllium $16\\ \\mathrm{J/(mol\\cdot K)}$. For them $300\\ \\mathrm{K}$ is a «low» temperature, which quantum theory explains."
+ },
+ {
+  "t": "h2",
+  "uz": "2. Tajriba faktlari va termodinamikaning uchinchi qonuni",
+  "ru": "2. Опытные факты и третий закон термодинамики",
+  "en": "2. Experimental facts and the third law"
+ },
+ {
+  "t": "li",
+  "uz": "**Uchta fakt.** (1) Yuqori temperaturada $C_m\\to3R$. (2) Temperatura pasayganda $C_m$ kamayadi va $T\\to0$ da nolga intiladi; dielektriklarda past temperaturada $C\\propto T^3$, metallarda $C=\\gamma T+\\beta T^3$. (3) Egri chiziqlar bitta universal ko'rinishga ega: $C$ ni $\\frac{T}{\\theta}$ funksiyasi sifatida chizsak, har bir modda uchun o'z $\\theta$ (Debay temperaturasi) tanlansa, barcha nuqtalar bitta egri chiziqqa tushadi ([[F01]]).",
+  "ru": "**Три факта.** (1) При высоких температурах $C_m\\to3R$. (2) С понижением температуры $C_m$ падает и при $T\\to0$ стремится к нулю; у диэлектриков при низких температурах $C\\propto T^3$, у металлов $C=\\gamma T+\\beta T^3$. (3) Кривые универсальны: если строить $C$ как функцию $\\frac{T}{\\theta}$ и для каждого вещества выбрать своё $\\theta$ (температуру Дебая), все точки ложатся на одну кривую ([[F01]]).",
+  "en": "**Three facts.** (1) At high temperature $C_m\\to3R$. (2) As the temperature falls $C_m$ decreases and tends to zero as $T\\to0$; in insulators at low temperature $C\\propto T^3$, in metals $C=\\gamma T+\\beta T^3$. (3) The curves are universal: if $C$ is plotted against $\\frac{T}{\\theta}$ with a suitable $\\theta$ (the Debye temperature) for each substance, all points fall on one curve ([[F01]])."
+ },
+ {
+  "t": "fig",
+  "fig": "F01",
+  "src": {
+   "uz": "figures/B3-L19-F01.png",
+   "ru": "figures/B3-L19-F01-ru.png",
+   "en": "figures/B3-L19-F01-en.png"
+  },
+  "cap": {
+   "uz": "1-rasm",
+   "ru": "Рис. 1",
+   "en": "Fig. 1"
+  }
+ },
+ {
+  "t": "li",
+  "uz": "**Uchinchi qonun.** Entropiya $S\\left(T\\right)=\\int_0^T\\frac{C\\left(T'\\right)}{T'}dT'$ chekli bo'lishi uchun $T\\to0$ da $C\\to0$ bo'lishi shart: agar $C$ o'zgarmas bo'lganda integral logarifmik ravishda uzoqlashardi. Nernst teoremasi ($S\\to0$) klassik Dyulong–Pti bilan mos kelmaydi — demak past temperaturada tebranishlar kvantlanishi kerak. Klassik teng taqsimlanish faqat $kT$ tebranish kvantidan ancha katta bo'lganda ishlaydi.",
+  "ru": "**Третий закон.** Чтобы энтропия $S\\left(T\\right)=\\int_0^T\\frac{C\\left(T'\\right)}{T'}dT'$ была конечной, при $T\\to0$ должно быть $C\\to0$: при постоянной $C$ интеграл расходился бы логарифмически. Теорема Нернста ($S\\to0$) несовместима с классическим законом Дюлонга–Пти — значит, при низких температурах колебания должны квантоваться. Классическое равнораспределение работает лишь при $kT$, много большем кванта колебаний.",
+  "en": "**The third law.** For the entropy $S\\left(T\\right)=\\int_0^T\\frac{C\\left(T'\\right)}{T'}dT'$ to be finite, $C\\to0$ as $T\\to0$: with constant $C$ the integral would diverge logarithmically. Nernst's theorem ($S\\to0$) is incompatible with the classical Dulong–Petit law — so at low temperature the vibrations must be quantized. Classical equipartition works only when $kT$ is much larger than the vibration quantum."
+ },
+ {
+  "t": "h2",
+  "uz": "3. Eynshteyn modeli",
+  "ru": "3. Модель Эйнштейна",
+  "en": "3. The Einstein model"
+ },
+ {
+  "t": "li",
+  "uz": "**Faraz.** Eynshteyn (1907) kristallni bir xil chastotali $3N$ ta mustaqil kvant ossilyatori deb oldi: $\\omega_E$ hamma atom uchun bir xil. Kvant ossilyatorining sathlari $\\left(n+\\frac{1}{2}\\right)\\hbar\\omega_E$ (B3-L06), o'rtacha uyg'onish soni — Plank taqsimoti $\\bar n=\\frac{1}{e^x-1}$, $x=\\frac{\\hbar\\omega_E}{kT}$ (B3-L18). **Eynshteyn temperaturasi** $\\theta_E=\\frac{\\hbar\\omega_E}{k}$ kiritamiz. Ichki energiyani $T$ bo'yicha differensiallab, pastdagi natijani olamiz; $E\\left(x\\right)$ — Eynshteyn funksiyasi (B3-L16).",
+  "ru": "**Предположение.** Эйнштейн (1907) считал кристалл набором $3N$ независимых квантовых осцилляторов одной частоты: $\\omega_E$ одинакова для всех атомов. Уровни квантового осциллятора $\\left(n+\\frac{1}{2}\\right)\\hbar\\omega_E$ (B3-L06), среднее число возбуждений — распределение Планка $\\bar n=\\frac{1}{e^x-1}$, $x=\\frac{\\hbar\\omega_E}{kT}$ (B3-L18). Введём **температуру Эйнштейна** $\\theta_E=\\frac{\\hbar\\omega_E}{k}$. Дифференцируя внутреннюю энергию по $T$, получаем результат ниже; $E\\left(x\\right)$ — функция Эйнштейна (B3-L16).",
+  "en": "**The assumption.** Einstein (1907) treated the crystal as $3N$ independent quantum oscillators of a single frequency: $\\omega_E$ is the same for all atoms. The levels of a quantum oscillator are $\\left(n+\\frac{1}{2}\\right)\\hbar\\omega_E$ (B3-L06), and the mean excitation number is the Planck distribution $\\bar n=\\frac{1}{e^x-1}$, $x=\\frac{\\hbar\\omega_E}{kT}$ (B3-L18). Introduce the **Einstein temperature** $\\theta_E=\\frac{\\hbar\\omega_E}{k}$. Differentiating the internal energy with respect to $T$ gives the result below; $E\\left(x\\right)$ is the Einstein function (B3-L16)."
+ },
+ {
+  "t": "m",
+  "m": "U=3N\\hbar\\omega_E\\left(\\frac{1}{2}+\\frac{1}{e^{\\theta_E/T}-1}\\right),\\qquad C_V=3Nk\\frac{x^2e^x}{\\left(e^x-1\\right)^2},\\qquad x=\\frac{\\theta_E}{T}"
+ },
+ {
+  "t": "li",
+  "uz": "**Chegaralar.** Yuqori temperaturada ($x\\ll1$) $C_V=3Nk\\left(1-\\frac{x^2}{12}\\right)$ — Dyulong–Pti tiklanadi; $T=\\theta_E$ da $C_V=0.921\\cdot3Nk$. Past temperaturada ($x\\gg1$) $C_V\\approx3Nkx^2e^{-x}$ — **eksponensial** kamayish: ossilyatorni uyg'otish uchun $\\hbar\\omega_E$ kerak, ehtimollik esa Boltsman omili $e^{-\\hbar\\omega_E/kT}$. Bu kvantlanishning asosiy natijasi: tebranishlar «muzlaydi». $\\frac{C}{3Nk}=\\frac{1}{2}$ shartiga $T=0.335\\theta_E$ mos keladi. Olmos uchun Eynshteyn $\\theta_E\\approx1320\\ \\mathrm{K}$ ni tanlab, $300\\ \\mathrm{K}$ dagi kichik qiymatni tushuntirdi.",
+  "ru": "**Пределы.** При высоких температурах ($x\\ll1$) $C_V=3Nk\\left(1-\\frac{x^2}{12}\\right)$ — восстанавливается Дюлонг–Пти; при $T=\\theta_E$ $C_V=0.921\\cdot3Nk$. При низких ($x\\gg1$) $C_V\\approx3Nkx^2e^{-x}$ — **экспоненциальное** убывание: для возбуждения осциллятора нужно $\\hbar\\omega_E$, а вероятность даётся множителем Больцмана $e^{-\\hbar\\omega_E/kT}$. Это главное следствие квантования: колебания «вымерзают». Условию $\\frac{C}{3Nk}=\\frac{1}{2}$ отвечает $T=0.335\\theta_E$. Для алмаза Эйнштейн выбрал $\\theta_E\\approx1320\\ \\mathrm{K}$ и объяснил малое значение при $300\\ \\mathrm{K}$.",
+  "en": "**Limits.** At high temperature ($x\\ll1$) $C_V=3Nk\\left(1-\\frac{x^2}{12}\\right)$ — Dulong–Petit is recovered; at $T=\\theta_E$, $C_V=0.921\\cdot3Nk$. At low temperature ($x\\gg1$) $C_V\\approx3Nkx^2e^{-x}$ — an **exponential** fall: exciting an oscillator costs $\\hbar\\omega_E$, and the probability is the Boltzmann factor $e^{-\\hbar\\omega_E/kT}$. This is the key consequence of quantization: the vibrations «freeze out». The condition $\\frac{C}{3Nk}=\\frac{1}{2}$ corresponds to $T=0.335\\theta_E$. For diamond Einstein chose $\\theta_E\\approx1320\\ \\mathrm{K}$ and explained the small value at $300\\ \\mathrm{K}$."
+ },
+ {
+  "t": "li",
+  "uz": "**Kamchilik.** Tajribada past temperaturada $C\\propto T^3$ — eksponensialdan ancha sekin kamayadi. Sabab: haqiqiy kristallda atomlar bog'langan, tebranishlar jamoaviy va ularning chastotalari noldan boshlab uzluksiz taqsimlangan. Uzun to'lqinli (tovush) tebranishlarning chastotasi juda kichik, ular har qanday past temperaturada ham uyg'onadi. Shu sababli bir chastota o'rniga butun spektr kerak (4–8-bo'limlar).",
+  "ru": "**Недостаток.** На опыте при низких температурах $C\\propto T^3$ — убывание гораздо медленнее экспоненциального. Причина: в реальном кристалле атомы связаны, колебания коллективные, и их частоты распределены непрерывно начиная с нуля. Длинноволновые (звуковые) колебания имеют очень малую частоту и возбуждаются при любой низкой температуре. Поэтому вместо одной частоты нужен весь спектр (разделы 4–8).",
+  "en": "**The shortcoming.** Experimentally $C\\propto T^3$ at low temperature — a much slower fall than exponential. The reason: in a real crystal the atoms are coupled, the vibrations are collective, and their frequencies are distributed continuously starting from zero. Long-wavelength (sound) vibrations have very low frequency and are excited at any low temperature. So instead of a single frequency the whole spectrum is needed (sections 4–8)."
+ },
+ {
+  "t": "h2",
+  "uz": "4. Bir atomli zanjirning tebranishlari",
+  "ru": "4. Колебания одноатомной цепочки",
+  "en": "4. Vibrations of a monatomic chain"
+ },
+ {
+  "t": "li",
+  "uz": "**Model.** Massasi $m$ bo'lgan atomlar $a$ oraliqda joylashgan va qo'shnilar bilan bikirligi $K$ bo'lgan prujinalar orqali bog'langan. $n$-atomning siljishi $u_n$ uchun Nyuton tenglamasi pastda. Yechimni yuguruvchi to'lqin $u_n=Ae^{i\\left(kna-\\omega t\\right)}$ ko'rinishida izlaymiz; $e^{\\pm ika}$ hadlar $2\\cos ka$ ni beradi va **dispersiya munosabati** olinadi.",
+  "ru": "**Модель.** Атомы массы $m$ расположены с шагом $a$ и связаны с соседями пружинами жёсткости $K$. Уравнение Ньютона для смещения $n$-го атома $u_n$ — ниже. Ищем решение в виде бегущей волны $u_n=Ae^{i\\left(kna-\\omega t\\right)}$; слагаемые $e^{\\pm ika}$ дают $2\\cos ka$, и получается **закон дисперсии**.",
+  "en": "**The model.** Atoms of mass $m$ sit at spacing $a$ and are connected to their neighbours by springs of stiffness $K$. Newton's equation for the displacement $u_n$ of the $n$-th atom is below. Seek a travelling-wave solution $u_n=Ae^{i\\left(kna-\\omega t\\right)}$; the terms $e^{\\pm ika}$ give $2\\cos ka$ and we obtain the **dispersion relation**."
+ },
+ {
+  "t": "m",
+  "m": "m\\ddot u_n=K\\left(u_{n+1}+u_{n-1}-2u_n\\right),\\qquad \\omega\\left(k\\right)=2\\sqrt{\\frac{K}{m}}\\left|\\sin\\frac{ka}{2}\\right|"
+ },
+ {
+  "t": "fig",
+  "fig": "F02",
+  "src": {
+   "uz": "figures/B3-L19-F02.png",
+   "ru": "figures/B3-L19-F02-ru.png",
+   "en": "figures/B3-L19-F02-en.png"
+  },
+  "cap": {
+   "uz": "2-rasm",
+   "ru": "Рис. 2",
+   "en": "Fig. 2"
+  }
+ },
+ {
+  "t": "li",
+  "uz": "**Xossalar** ([[F02]]). (1) $k$ va $k+\\frac{2\\pi}{a}$ bir xil harakatni beradi — mustaqil to'lqin sonlari **birinchi Brillyuen zonasida**: $-\\frac{\\pi}{a}<k\\leq\\frac{\\pi}{a}$. (2) Uzun to'lqinlarda ($ka\\ll1$) $\\omega=v_sk$, tovush tezligi $v_s=a\\sqrt{\\frac{K}{m}}$ — kristall uzluksiz muhitdek ishlaydi. (3) Eng katta chastota $\\omega_{max}=2\\sqrt{\\frac{K}{m}}$ zona chegarasida; u yerda guruh tezligi $v_g=\\frac{d\\omega}{dk}=v_s\\cos\\frac{ka}{2}$ nolga teng — to'lqin turg'un (qo'shni atomlar qarama-qarshi tebranadi). (4) Davriy chegaraviy shartda $N$ ta atomli zanjirda $k$ ning ruxsat etilgan qiymatlari $\\frac{2\\pi}{Na}$ qadam bilan, zonada roppa-rosa $N$ ta — **modalar soni erkinlik darajalari soniga teng**.",
+  "ru": "**Свойства** ([[F02]]). (1) $k$ и $k+\\frac{2\\pi}{a}$ дают одинаковое движение — независимые волновые числа лежат в **первой зоне Бриллюэна**: $-\\frac{\\pi}{a}<k\\leq\\frac{\\pi}{a}$. (2) Для длинных волн ($ka\\ll1$) $\\omega=v_sk$, скорость звука $v_s=a\\sqrt{\\frac{K}{m}}$ — кристалл ведёт себя как сплошная среда. (3) Наибольшая частота $\\omega_{max}=2\\sqrt{\\frac{K}{m}}$ на границе зоны; там групповая скорость $v_g=\\frac{d\\omega}{dk}=v_s\\cos\\frac{ka}{2}$ равна нулю — волна стоячая (соседние атомы колеблются в противофазе). (4) При периодических граничных условиях в цепочке из $N$ атомов разрешённые $k$ идут с шагом $\\frac{2\\pi}{Na}$, и в зоне их ровно $N$ — **число мод равно числу степеней свободы**.",
+  "en": "**Properties** ([[F02]]). (1) $k$ and $k+\\frac{2\\pi}{a}$ give the same motion — the independent wave numbers lie in the **first Brillouin zone**: $-\\frac{\\pi}{a}<k\\leq\\frac{\\pi}{a}$. (2) For long waves ($ka\\ll1$) $\\omega=v_sk$, with the speed of sound $v_s=a\\sqrt{\\frac{K}{m}}$ — the crystal behaves as a continuous medium. (3) The highest frequency $\\omega_{max}=2\\sqrt{\\frac{K}{m}}$ is at the zone boundary; there the group velocity $v_g=\\frac{d\\omega}{dk}=v_s\\cos\\frac{ka}{2}$ is zero — the wave is standing (neighbouring atoms move in antiphase). (4) With periodic boundary conditions a chain of $N$ atoms has allowed $k$ spaced by $\\frac{2\\pi}{Na}$, exactly $N$ of them in the zone — **the number of modes equals the number of degrees of freedom**."
+ },
+ {
+  "t": "h2",
+  "uz": "5. Ikki atomli zanjir: akustik va optik shoxlar",
+  "ru": "5. Двухатомная цепочка: акустическая и оптическая ветви",
+  "en": "5. The diatomic chain: acoustic and optical branches"
+ },
+ {
+  "t": "li",
+  "uz": "**Model.** Elementar yacheykada massalari $m_1<m_2$ bo'lgan ikki atom, barcha prujinalar $K$, davr $a$. Har bir $k$ uchun ikki yechim chiqadi (pastdagi formula): pastki — **akustik shox** ($k\\to0$ da $\\omega\\to0$, ikki atom birga siljiydi — tovush), yuqori — **optik shox** ($k=0$ da ham chastota chekli, atomlar qarama-qarshi tebranadi). Ion kristallida ($\\mathrm{NaCl}$) optik tebranish dipol momentini o'zgartiradi va infraqizil yorug'lik bilan kuchli ta'sirlashadi — shundan nomi.",
+  "ru": "**Модель.** В элементарной ячейке два атома массами $m_1<m_2$, все пружины $K$, период $a$. Для каждого $k$ получаются два решения (формула ниже): нижнее — **акустическая ветвь** (при $k\\to0$ $\\omega\\to0$, оба атома смещаются вместе — звук), верхнее — **оптическая ветвь** (частота конечна и при $k=0$, атомы колеблются навстречу). В ионном кристалле ($\\mathrm{NaCl}$) оптическое колебание меняет дипольный момент и сильно взаимодействует с инфракрасным светом — отсюда название.",
+  "en": "**The model.** The unit cell holds two atoms of masses $m_1<m_2$, all springs are $K$, period $a$. For each $k$ there are two solutions (formula below): the lower is the **acoustic branch** ($\\omega\\to0$ as $k\\to0$, the two atoms move together — sound), the upper is the **optical branch** (finite frequency even at $k=0$, the atoms move against each other). In an ionic crystal ($\\mathrm{NaCl}$) the optical vibration changes the dipole moment and couples strongly to infrared light — hence the name."
+ },
+ {
+  "t": "m",
+  "m": "\\omega^2=K\\left(\\frac{1}{m_1}+\\frac{1}{m_2}\\right)\\pm K\\sqrt{\\left(\\frac{1}{m_1}+\\frac{1}{m_2}\\right)^2-\\frac{4\\sin^2\\left(ka/2\\right)}{m_1m_2}}"
+ },
+ {
+  "t": "fig",
+  "fig": "F03",
+  "src": {
+   "uz": "figures/B3-L19-F03.png",
+   "ru": "figures/B3-L19-F03-ru.png",
+   "en": "figures/B3-L19-F03-en.png"
+  },
+  "cap": {
+   "uz": "3-rasm",
+   "ru": "Рис. 3",
+   "en": "Fig. 3"
+  }
+ },
+ {
+  "t": "li",
+  "uz": "**Muhim nuqtalar** ([[F03]]). $k=0$ da optik chastota $\\omega_O=\\sqrt{\\frac{2K}{\\mu}}$, $\\mu=\\frac{m_1m_2}{m_1+m_2}$ — keltirilgan massa. Zona chegarasida ($k=\\frac{\\pi}{a}$) akustik shox $\\sqrt{\\frac{2K}{m_2}}$ da (faqat og'ir atomlar tebranadi), optik shox $\\sqrt{\\frac{2K}{m_1}}$ da (faqat yengillari) tugaydi; oraliqda **taqiqlangan chastotalar zonasi** — bu chastotalarda to'lqin kristallda tarqalmaydi. $m_1=m_2$ da zona yopiladi va bir atomli zanjir (davri $\\frac{a}{2}$) qaytadi.",
+  "ru": "**Важные точки** ([[F03]]). При $k=0$ оптическая частота $\\omega_O=\\sqrt{\\frac{2K}{\\mu}}$, $\\mu=\\frac{m_1m_2}{m_1+m_2}$ — приведённая масса. На границе зоны ($k=\\frac{\\pi}{a}$) акустическая ветвь заканчивается на $\\sqrt{\\frac{2K}{m_2}}$ (колеблются только тяжёлые атомы), оптическая — на $\\sqrt{\\frac{2K}{m_1}}$ (только лёгкие); между ними **запрещённая зона частот** — на этих частотах волна в кристалле не распространяется. При $m_1=m_2$ щель закрывается и возвращается одноатомная цепочка (с периодом $\\frac{a}{2}$).",
+  "en": "**Key points** ([[F03]]). At $k=0$ the optical frequency is $\\omega_O=\\sqrt{\\frac{2K}{\\mu}}$, where $\\mu=\\frac{m_1m_2}{m_1+m_2}$ is the reduced mass. At the zone boundary ($k=\\frac{\\pi}{a}$) the acoustic branch ends at $\\sqrt{\\frac{2K}{m_2}}$ (only the heavy atoms move) and the optical branch at $\\sqrt{\\frac{2K}{m_1}}$ (only the light ones); in between is a **frequency gap** — waves at these frequencies do not propagate in the crystal. For $m_1=m_2$ the gap closes and the monatomic chain (period $\\frac{a}{2}$) returns."
+ },
+ {
+  "t": "li",
+  "uz": "**Uch o'lchovli kristall.** Har bir $\\vec k$ uchun $3p$ ta shox bor ($p$ — elementar yacheykadagi atomlar soni): $3$ ta akustik (bitta bo'ylama $L$, ikkita ko'ndalang $T$) va $3\\left(p-1\\right)$ ta optik. Jami modalar soni $3pN_c=3N$. Masalan, olmos va kremniyda $p=2$: $3$ akustik + $3$ optik shox. Bo'ylama tovush tezligi odatda ko'ndalangdan $1.5$–$2$ marta katta.",
+  "ru": "**Трёхмерный кристалл.** Для каждого $\\vec k$ есть $3p$ ветвей ($p$ — число атомов в элементарной ячейке): $3$ акустические (одна продольная $L$, две поперечные $T$) и $3\\left(p-1\\right)$ оптических. Всего мод $3pN_c=3N$. Например, у алмаза и кремния $p=2$: $3$ акустические + $3$ оптические ветви. Продольная скорость звука обычно в $1.5$–$2$ раза больше поперечной.",
+  "en": "**A three-dimensional crystal.** For each $\\vec k$ there are $3p$ branches ($p$ is the number of atoms per unit cell): $3$ acoustic (one longitudinal $L$, two transverse $T$) and $3\\left(p-1\\right)$ optical. The total number of modes is $3pN_c=3N$. For example diamond and silicon have $p=2$: $3$ acoustic + $3$ optical branches. The longitudinal speed of sound is usually $1.5$–$2$ times the transverse one."
+ },
+ {
+  "t": "h2",
+  "uz": "6. Fononlar",
+  "ru": "6. Фононы",
+  "en": "6. Phonons"
+ },
+ {
+  "t": "li",
+  "uz": "**Normal modalar — mustaqil ossilyatorlar.** Garmonik kristallning $3N$ ta bog'langan tenglamasi $3N$ ta mustaqil normal modaga ajraladi; har bir moda ($\\vec k$, shox $s$) chastotasi $\\omega_s\\left(\\vec k\\right)$ bo'lgan ossilyator. Kvantlansa, modaning energiyasi $\\left(n+\\frac{1}{2}\\right)\\hbar\\omega$. Bu $n$ ni «modada $n$ ta **fonon** bor» deb o'qiymiz: fonon — panjara tebranishi energiyasining kvanti, energiyasi $\\hbar\\omega$, kvazi-impulsi $\\hbar\\vec k$. Bu yorug'lik va foton munosabatining aynan o'xshashi (B3-L18).",
+  "ru": "**Нормальные моды — независимые осцилляторы.** $3N$ связанных уравнений гармонического кристалла распадаются на $3N$ независимых нормальных мод; каждая мода ($\\vec k$, ветвь $s$) — осциллятор с частотой $\\omega_s\\left(\\vec k\\right)$. При квантовании энергия моды $\\left(n+\\frac{1}{2}\\right)\\hbar\\omega$. Это $n$ читают как «в моде $n$ **фононов**»: фонон — квант энергии колебаний решётки с энергией $\\hbar\\omega$ и квазиимпульсом $\\hbar\\vec k$. Это точная аналогия отношения света и фотона (B3-L18).",
+  "en": "**Normal modes are independent oscillators.** The $3N$ coupled equations of a harmonic crystal separate into $3N$ independent normal modes; each mode ($\\vec k$, branch $s$) is an oscillator of frequency $\\omega_s\\left(\\vec k\\right)$. Quantized, the energy of a mode is $\\left(n+\\frac{1}{2}\\right)\\hbar\\omega$. We read this $n$ as «the mode holds $n$ **phonons**»: a phonon is a quantum of lattice-vibration energy, with energy $\\hbar\\omega$ and crystal momentum $\\hbar\\vec k$. This is the exact analogue of the relation between light and photons (B3-L18)."
+ },
+ {
+  "t": "li",
+  "uz": "**Statistika.** Fononlar bozonlar, ularning soni saqlanmaydi (isitish yangi fononlar tug'diradi), shuning uchun kimyoviy potensial $\\mu=0$ va o'rtacha soni Plank taqsimoti. Ichki energiya — barcha modalar bo'yicha yig'indi (pastdagi formula). Butun issiqlik sig'imi masalasi shunday qilib bitta savolga keltiriladi: **qaysi chastotada nechta moda bor**, ya'ni $g\\left(\\omega\\right)$ qanday? Eynshteyn modeli $g$ ni bitta chiziq deb oladi; Debay — tovush to'lqinlarining spektri deb.",
+  "ru": "**Статистика.** Фононы — бозоны, их число не сохраняется (нагрев рождает новые фононы), поэтому химический потенциал $\\mu=0$, а среднее число даётся распределением Планка. Внутренняя энергия — сумма по всем модам (формула ниже). Вся задача о теплоёмкости сводится к одному вопросу: **сколько мод на какой частоте**, т. е. какова $g\\left(\\omega\\right)$? Модель Эйнштейна берёт $g$ в виде одной линии; Дебай — как спектр звуковых волн.",
+  "en": "**Statistics.** Phonons are bosons and their number is not conserved (heating creates new phonons), so the chemical potential is $\\mu=0$ and the mean number is the Planck distribution. The internal energy is a sum over all modes (formula below). The whole heat-capacity problem thus reduces to one question: **how many modes are at which frequency**, i.e. what is $g\\left(\\omega\\right)$? The Einstein model takes $g$ as a single line; Debye takes it as the spectrum of sound waves."
+ },
+ {
+  "t": "m",
+  "m": "\\bar n=\\frac{1}{e^{\\hbar\\omega/kT}-1},\\qquad U=U_0+\\int_0^{\\omega_{max}}\\frac{\\hbar\\omega\\,g\\left(\\omega\\right)d\\omega}{e^{\\hbar\\omega/kT}-1},\\qquad \\int_0^{\\omega_{max}}g\\left(\\omega\\right)d\\omega=3N"
+ },
+ {
+  "t": "li",
+  "uz": "**Foton gazi bilan farqlar.** (1) Fononning uchta qutblanishi bor (bitta bo'ylama, ikkita ko'ndalang), fotonning ikkita. (2) Fonon spektri yuqoridan chegaralangan: modalar soni $3N$ ga teng, bo'shliqdagi modalar esa cheksiz. Shuning uchun yuqori temperaturada fonon energiyasi $3NkT$ ga to'yinadi, foton gazi energiyasi esa $T^4$ bo'yicha o'saveradi. (3) Past temperaturada faqat tovush modalari uyg'onadi va fonon gazi foton gaziga o'xshaydi — $U\\propto T^4$, $C\\propto T^3$.",
+  "ru": "**Отличия от фотонного газа.** (1) У фонона три поляризации (одна продольная, две поперечные), у фотона две. (2) Спектр фононов ограничен сверху: число мод равно $3N$, а мод в полости бесконечно много. Поэтому при высоких температурах энергия фононов насыщается до $3NkT$, а энергия фотонного газа продолжает расти как $T^4$. (3) При низких температурах возбуждены только звуковые моды, и фононный газ похож на фотонный — $U\\propto T^4$, $C\\propto T^3$.",
+  "en": "**Differences from the photon gas.** (1) A phonon has three polarizations (one longitudinal, two transverse), a photon two. (2) The phonon spectrum is bounded above: the number of modes is $3N$, whereas a cavity has infinitely many. So at high temperature the phonon energy saturates at $3NkT$, while the photon-gas energy keeps growing as $T^4$. (3) At low temperature only sound modes are excited and the phonon gas resembles the photon gas — $U\\propto T^4$, $C\\propto T^3$."
+ },
+ {
+  "t": "h2",
+  "uz": "7. Debay modeli: holatlar zichligi",
+  "ru": "7. Модель Дебая: плотность состояний",
+  "en": "7. The Debye model: density of states"
+ },
+ {
+  "t": "li",
+  "uz": "**Faraz.** Debay (1912) har bir shox uchun dispersiyani chiziqli deb oladi, $\\omega=vk$, va $k$-fazodagi sfera ichidagi modalarni sanaydi (B3-L18 dagi bo'shliq modalari kabi): bir qutblanish uchun $k$ dan kichik modalar soni $\\frac{Vk^3}{6\\pi^2}$. Uch qutblanishni qo'shib, **o'rtacha tovush tezligi** $\\bar v$ ni kiritamiz (pastdagi birinchi formula). Shunda holatlar zichligi $g\\left(\\omega\\right)\\propto\\omega^2$.",
+  "ru": "**Предположение.** Дебай (1912) считает дисперсию каждой ветви линейной, $\\omega=vk$, и подсчитывает моды внутри сферы в $k$-пространстве (как моды полости в B3-L18): для одной поляризации число мод с волновым числом меньше $k$ равно $\\frac{Vk^3}{6\\pi^2}$. Сложив три поляризации, вводим **среднюю скорость звука** $\\bar v$ (первая формула ниже). Тогда плотность состояний $g\\left(\\omega\\right)\\propto\\omega^2$.",
+  "en": "**The assumption.** Debye (1912) takes the dispersion of every branch as linear, $\\omega=vk$, and counts the modes inside a sphere in $k$-space (like the cavity modes of B3-L18): for one polarization the number of modes with wave number below $k$ is $\\frac{Vk^3}{6\\pi^2}$. Adding the three polarizations, we introduce the **mean speed of sound** $\\bar v$ (first formula below). Then the density of states is $g\\left(\\omega\\right)\\propto\\omega^2$."
+ },
+ {
+  "t": "m",
+  "m": "\\frac{3}{\\bar v^3}=\\frac{1}{v_L^3}+\\frac{2}{v_T^3},\\qquad g\\left(\\omega\\right)=\\frac{3V\\omega^2}{2\\pi^2\\bar v^3},\\qquad \\omega<\\omega_D"
+ },
+ {
+  "t": "li",
+  "uz": "**Debay chastotasi.** Parabola cheksiz davom eta olmaydi: jami modalar soni $3N$ bo'lishi uchun uni $\\omega_D$ da kesamiz. $\\int_0^{\\omega_D}g\\,d\\omega=3N$ shartidan pastdagi formulalar chiqadi; $n=\\frac{N}{V}$ — atomlar konsentratsiyasi. Debay sferasi radiusi $k_D=\\left(6\\pi^2n\\right)^{1/3}$ Brillyuen zonasi o'lchami $\\frac{\\pi}{a}$ tartibida. **Debay temperaturasi** $\\theta_D=\\frac{\\hbar\\omega_D}{k}$ — eng yuqori fonon energiyasi temperatura birligida.",
+  "ru": "**Частота Дебая.** Парабола не может продолжаться бесконечно: чтобы полное число мод было $3N$, обрежем её на $\\omega_D$. Из условия $\\int_0^{\\omega_D}g\\,d\\omega=3N$ следуют формулы ниже; $n=\\frac{N}{V}$ — концентрация атомов. Радиус сферы Дебая $k_D=\\left(6\\pi^2n\\right)^{1/3}$ порядка размера зоны Бриллюэна $\\frac{\\pi}{a}$. **Температура Дебая** $\\theta_D=\\frac{\\hbar\\omega_D}{k}$ — наибольшая энергия фонона в единицах температуры.",
+  "en": "**The Debye frequency.** The parabola cannot go on forever: to make the total number of modes $3N$ we cut it at $\\omega_D$. The condition $\\int_0^{\\omega_D}g\\,d\\omega=3N$ gives the formulas below; $n=\\frac{N}{V}$ is the atom concentration. The Debye-sphere radius $k_D=\\left(6\\pi^2n\\right)^{1/3}$ is of the order of the Brillouin-zone size $\\frac{\\pi}{a}$. The **Debye temperature** $\\theta_D=\\frac{\\hbar\\omega_D}{k}$ is the highest phonon energy expressed as a temperature."
+ },
+ {
+  "t": "m",
+  "m": "\\omega_D=\\bar v\\left(6\\pi^2n\\right)^{1/3},\\qquad \\theta_D=\\frac{\\hbar\\bar v}{k}\\left(6\\pi^2n\\right)^{1/3},\\qquad g\\left(\\omega\\right)=9N\\frac{\\omega^2}{\\omega_D^3}"
+ },
+ {
+  "t": "fig",
+  "fig": "F04",
+  "src": {
+   "uz": "figures/B3-L19-F04.png",
+   "ru": "figures/B3-L19-F04-ru.png",
+   "en": "figures/B3-L19-F04-en.png"
+  },
+  "cap": {
+   "uz": "4-rasm",
+   "ru": "Рис. 4",
+   "en": "Fig. 4"
+  }
+ },
+ {
+  "t": "li",
+  "uz": "**Ikki model taqqoslanishi** ([[F04]]). Eynshteyn modelida barcha $3N$ moda bitta chastotada; Debay modelida ular $0$ dan $\\omega_D$ gacha parabola bo'yicha taqsimlangan. Haqiqiy spektr oraliq: past chastotalarda Debay parabolasi aniq (tovush), yuqorida esa zona chegarasidagi tekis dispersiya tufayli cho'qqilar bor. Shu bois Debay modeli past temperaturada aniq, Eynshteyn modeli esa optik shoxlarni (tor chastota polosasi) yaxshi tavsiflaydi. Murakkab kristallarda ikkalasi birga ishlatiladi: akustik shoxlar — Debay, optik — Eynshteyn.",
+  "ru": "**Сравнение двух моделей** ([[F04]]). В модели Эйнштейна все $3N$ мод на одной частоте; в модели Дебая они распределены по параболе от $0$ до $\\omega_D$. Реальный спектр промежуточный: на низких частотах парабола Дебая точна (звук), а наверху из-за плоской дисперсии у границы зоны есть пики. Поэтому модель Дебая точна при низких температурах, а модель Эйнштейна хорошо описывает оптические ветви (узкая полоса частот). В сложных кристаллах используют обе: акустические ветви — Дебай, оптические — Эйнштейн.",
+  "en": "**Comparing the two models** ([[F04]]). In the Einstein model all $3N$ modes are at one frequency; in the Debye model they are spread along a parabola from $0$ to $\\omega_D$. The real spectrum lies in between: at low frequency the Debye parabola is exact (sound), while at the top the flat dispersion near the zone boundary produces peaks. So the Debye model is accurate at low temperature, and the Einstein model describes optical branches (a narrow frequency band) well. In complex crystals both are used: acoustic branches with Debye, optical with Einstein."
+ },
+ {
+  "t": "h2",
+  "uz": "8. Debay issiqlik sig'imi va T³ qonuni",
+  "ru": "8. Теплоёмкость Дебая и закон T³",
+  "en": "8. The Debye heat capacity and the T³ law"
+ },
+ {
+  "t": "li",
+  "uz": "**Umumiy formula.** $g\\left(\\omega\\right)=9N\\frac{\\omega^2}{\\omega_D^3}$ ni energiya integraliga qo'yib, $T$ bo'yicha differensiallaymiz; $x=\\frac{\\hbar\\omega}{kT}$ o'zgaruvchiga o'tamiz. Natija bitta universal funksiya — u faqat $\\frac{T}{\\theta_D}$ ga bog'liq. Bu 2-bo'limdagi «universal egri chiziq» faktini tushuntiradi.",
+  "ru": "**Общая формула.** Подставив $g\\left(\\omega\\right)=9N\\frac{\\omega^2}{\\omega_D^3}$ в интеграл энергии, дифференцируем по $T$ и переходим к $x=\\frac{\\hbar\\omega}{kT}$. Результат — одна универсальная функция, зависящая только от $\\frac{T}{\\theta_D}$. Это объясняет факт «универсальной кривой» из раздела 2.",
+  "en": "**The general formula.** Substitute $g\\left(\\omega\\right)=9N\\frac{\\omega^2}{\\omega_D^3}$ into the energy integral, differentiate with respect to $T$ and switch to $x=\\frac{\\hbar\\omega}{kT}$. The result is a single universal function depending only on $\\frac{T}{\\theta_D}$. This explains the «universal curve» fact of section 2."
+ },
+ {
+  "t": "m",
+  "m": "C_V=9Nk\\left(\\frac{T}{\\theta_D}\\right)^3\\int_0^{\\theta_D/T}\\frac{x^4e^x}{\\left(e^x-1\\right)^2}dx"
+ },
+ {
+  "t": "li",
+  "uz": "**Yuqori temperatura** ($T\\gg\\theta_D$). Integral ostida $x\\ll1$, $\\frac{x^4e^x}{\\left(e^x-1\\right)^2}\\approx x^2$ va $C_V\\to3Nk$ — Dyulong–Pti. Keyingi tuzatma $C_V=3Nk\\left(1-\\frac{1}{20}\\frac{\\theta_D^2}{T^2}\\right)$. Eynshteyn tuzatmasi $\\frac{1}{12}\\frac{\\theta_E^2}{T^2}$ bilan solishtirib, $\\theta_E=\\sqrt{\\frac{3}{5}}\\theta_D=0.775\\theta_D$ — ikki model yuqori temperaturada bir xil bo'lishi uchun. Raqamlar: $T=\\theta_D$ da $C_V=0.952\\cdot3Nk$, $T=\\frac{\\theta_D}{2}$ da $0.825\\cdot3Nk$, $C_V=\\frac{3Nk}{2}$ esa $T=0.249\\theta_D$ da.",
+  "ru": "**Высокие температуры** ($T\\gg\\theta_D$). Под интегралом $x\\ll1$, $\\frac{x^4e^x}{\\left(e^x-1\\right)^2}\\approx x^2$ и $C_V\\to3Nk$ — Дюлонг–Пти. Следующая поправка $C_V=3Nk\\left(1-\\frac{1}{20}\\frac{\\theta_D^2}{T^2}\\right)$. Сравнивая с поправкой Эйнштейна $\\frac{1}{12}\\frac{\\theta_E^2}{T^2}$, получаем $\\theta_E=\\sqrt{\\frac{3}{5}}\\theta_D=0.775\\theta_D$ — чтобы обе модели совпадали при высоких температурах. Числа: при $T=\\theta_D$ $C_V=0.952\\cdot3Nk$, при $T=\\frac{\\theta_D}{2}$ $0.825\\cdot3Nk$, а $C_V=\\frac{3Nk}{2}$ при $T=0.249\\theta_D$.",
+  "en": "**High temperature** ($T\\gg\\theta_D$). Under the integral $x\\ll1$, $\\frac{x^4e^x}{\\left(e^x-1\\right)^2}\\approx x^2$ and $C_V\\to3Nk$ — Dulong–Petit. The next correction is $C_V=3Nk\\left(1-\\frac{1}{20}\\frac{\\theta_D^2}{T^2}\\right)$. Comparing with Einstein's correction $\\frac{1}{12}\\frac{\\theta_E^2}{T^2}$ gives $\\theta_E=\\sqrt{\\frac{3}{5}}\\theta_D=0.775\\theta_D$ — so that the two models agree at high temperature. Numbers: at $T=\\theta_D$, $C_V=0.952\\cdot3Nk$; at $T=\\frac{\\theta_D}{2}$, $0.825\\cdot3Nk$; and $C_V=\\frac{3Nk}{2}$ at $T=0.249\\theta_D$."
+ },
+ {
+  "t": "li",
+  "uz": "**Past temperatura** ($T\\ll\\theta_D$). Yuqori chegarani cheksizlikka suramiz: $\\int_0^\\infty\\frac{x^4e^x}{\\left(e^x-1\\right)^2}dx=\\frac{4\\pi^4}{15}$. Natija — **Debay $T^3$ qonuni** (pastda). Bir mol uchun koeffitsiyent $\\frac{12\\pi^4}{5}R=1944\\ \\mathrm{J/(mol\\cdot K)}$ — yodlash foydali. Fizik ma'nosi: faqat $\\hbar\\omega\\lesssim kT$ modalar uyg'onadi; ularning ulushi $\\left(\\frac{T}{\\theta_D}\\right)^3$ (sfera hajmi), har biri $k$ beradi. $T<\\frac{\\theta_D}{10}$ da $T^3$ qonunining xatosi $3$ foizdan kam; amalda u $\\frac{\\theta_D}{50}$ dan pastda yaxshi ishlaydi.",
+  "ru": "**Низкие температуры** ($T\\ll\\theta_D$). Отодвигаем верхний предел на бесконечность: $\\int_0^\\infty\\frac{x^4e^x}{\\left(e^x-1\\right)^2}dx=\\frac{4\\pi^4}{15}$. Результат — **закон $T^3$ Дебая** (ниже). Коэффициент на моль $\\frac{12\\pi^4}{5}R=1944\\ \\mathrm{J/(mol\\cdot K)}$ полезно запомнить. Физический смысл: возбуждены только моды с $\\hbar\\omega\\lesssim kT$; их доля $\\left(\\frac{T}{\\theta_D}\\right)^3$ (объём сферы), и каждая даёт $k$. При $T<\\frac{\\theta_D}{10}$ ошибка закона $T^3$ меньше $3$ процентов; на практике он хорошо работает ниже $\\frac{\\theta_D}{50}$.",
+  "en": "**Low temperature** ($T\\ll\\theta_D$). Push the upper limit to infinity: $\\int_0^\\infty\\frac{x^4e^x}{\\left(e^x-1\\right)^2}dx=\\frac{4\\pi^4}{15}$. The result is the **Debye $T^3$ law** (below). The per-mole coefficient $\\frac{12\\pi^4}{5}R=1944\\ \\mathrm{J/(mol\\cdot K)}$ is worth memorizing. Physical meaning: only modes with $\\hbar\\omega\\lesssim kT$ are excited; their fraction is $\\left(\\frac{T}{\\theta_D}\\right)^3$ (the volume of a sphere), and each gives $k$. For $T<\\frac{\\theta_D}{10}$ the error of the $T^3$ law is below $3$ percent; in practice it works well below $\\frac{\\theta_D}{50}$."
+ },
+ {
+  "t": "m",
+  "m": "C_V=\\frac{12\\pi^4}{5}Nk\\left(\\frac{T}{\\theta_D}\\right)^3,\\qquad C_m=1944\\left(\\frac{T}{\\theta_D}\\right)^3\\ \\mathrm{\\frac{J}{mol\\cdot K}},\\qquad U-U_0=\\frac{3\\pi^4}{5}\\frac{NkT^4}{\\theta_D^3}"
+ },
+ {
+  "t": "fig",
+  "fig": "F05",
+  "src": {
+   "uz": "figures/B3-L19-F05.png",
+   "ru": "figures/B3-L19-F05-ru.png",
+   "en": "figures/B3-L19-F05-en.png"
+  },
+  "cap": {
+   "uz": "5-rasm",
+   "ru": "Рис. 5",
+   "en": "Fig. 5"
+  }
+ },
+ {
+  "t": "li",
+  "uz": "**Logarifmik o'qlarda** ([[F05]]) Debay egri chizig'i past temperaturada qiyaligi $3$ bo'lgan to'g'ri chiziq, Eynshteyniki esa keskin pastga ketadi. Masalan, $T=\\frac{\\theta}{20}$ da (bir xil $\\theta$ bilan) Debay $\\frac{C}{3Nk}=9.7\\cdot10^{-3}$, Eynshteyn esa $\\approx8\\cdot10^{-7}$ beradi. Shuningdek Debay modeli nol tebranishlar energiyasini beradi: $U_0=\\frac{9}{8}Nk\\theta_D$.",
+  "ru": "**В логарифмических осях** ([[F05]]) кривая Дебая при низких температурах — прямая с наклоном $3$, а кривая Эйнштейна резко уходит вниз. Например, при $T=\\frac{\\theta}{20}$ (с одинаковым $\\theta$) Дебай даёт $\\frac{C}{3Nk}=9.7\\cdot10^{-3}$, а Эйнштейн $\\approx8\\cdot10^{-7}$. Модель Дебая даёт также энергию нулевых колебаний $U_0=\\frac{9}{8}Nk\\theta_D$.",
+  "en": "**On logarithmic axes** ([[F05]]) the Debye curve at low temperature is a straight line of slope $3$, while the Einstein curve plunges. For example, at $T=\\frac{\\theta}{20}$ (with the same $\\theta$) Debye gives $\\frac{C}{3Nk}=9.7\\cdot10^{-3}$, Einstein only $\\approx8\\cdot10^{-7}$. The Debye model also gives the zero-point energy $U_0=\\frac{9}{8}Nk\\theta_D$."
+ },
+ {
+  "t": "h2",
+  "uz": "9. Debay temperaturasi",
+  "ru": "9. Температура Дебая",
+  "en": "9. The Debye temperature"
+ },
+ {
+  "t": "li",
+  "uz": "**Ikki yo'l bilan o'lchanadi.** (1) Issiqlik sig'imidan: past temperaturada $\\beta=\\frac{1944}{\\theta_D^3}$ dan. (2) Elastik xossalardan: tovush tezliklari va zichlikdan, 7-bo'lim formulasi bilan. Mis uchun $v_L=4760\\ \\mathrm{m/s}$, $v_T=2325\\ \\mathrm{m/s}$, $n=8.49\\cdot10^{28}\\ \\mathrm{m^{-3}}$ dan $\\bar v=2612\\ \\mathrm{m/s}$ va $\\theta_D=342\\ \\mathrm{K}$; kalorimetrik qiymat $343\\ \\mathrm{K}$ — ikki mustaqil o'lchash ajoyib mos keladi. Bu Debay modelining eng kuchli tasdig'i.",
+  "ru": "**Измеряется двумя путями.** (1) По теплоёмкости: из низкотемпературного $\\beta=\\frac{1944}{\\theta_D^3}$. (2) По упругим свойствам: из скоростей звука и плотности по формуле раздела 7. Для меди из $v_L=4760\\ \\mathrm{m/s}$, $v_T=2325\\ \\mathrm{m/s}$, $n=8.49\\cdot10^{28}\\ \\mathrm{m^{-3}}$ получаем $\\bar v=2612\\ \\mathrm{m/s}$ и $\\theta_D=342\\ \\mathrm{K}$; калориметрическое значение $343\\ \\mathrm{K}$ — два независимых измерения прекрасно согласуются. Это сильнейшее подтверждение модели Дебая.",
+  "en": "**It is measured in two ways.** (1) From the heat capacity: from the low-temperature $\\beta=\\frac{1944}{\\theta_D^3}$. (2) From elastic properties: from the sound speeds and density using the formula of section 7. For copper $v_L=4760\\ \\mathrm{m/s}$, $v_T=2325\\ \\mathrm{m/s}$, $n=8.49\\cdot10^{28}\\ \\mathrm{m^{-3}}$ give $\\bar v=2612\\ \\mathrm{m/s}$ and $\\theta_D=342\\ \\mathrm{K}$; the calorimetric value is $343\\ \\mathrm{K}$ — two independent measurements agree beautifully. This is the strongest confirmation of the Debye model."
+ },
+ {
+  "t": "fig",
+  "fig": "F06",
+  "src": {
+   "uz": "figures/B3-L19-F06.png",
+   "ru": "figures/B3-L19-F06-ru.png",
+   "en": "figures/B3-L19-F06-en.png"
+  },
+  "cap": {
+   "uz": "6-rasm",
+   "ru": "Рис. 6",
+   "en": "Fig. 6"
+  }
+ },
+ {
+  "t": "li",
+  "uz": "**Tendensiyalar** ([[F06]]). $\\theta_D\\propto\\bar v\\propto\\sqrt{\\frac{K}{m}}$: yengil va qattiq jismlarda katta (olmos $2230$, kremniy $645\\ \\mathrm{K}$), og'ir va yumshoqlarda kichik (qo'rg'oshin $105$, oltin $165$, natriy $158\\ \\mathrm{K}$). Xona temperaturasi $\\theta_D$ dan yuqori bo'lsa, $C\\approx3R$; olmos uchun $T=0.13\\theta_D$ va $C$ atigi $0.25\\cdot3R$ (tajriba). Izotop effekti: bikirlik elektronlar bilan aniqlanadi va massaga bog'liq emas, shuning uchun $\\theta_D\\propto m^{-1/2}$.",
+  "ru": "**Тенденции** ([[F06]]). $\\theta_D\\propto\\bar v\\propto\\sqrt{\\frac{K}{m}}$: велика у лёгких и жёстких тел (алмаз $2230$, кремний $645\\ \\mathrm{K}$), мала у тяжёлых и мягких (свинец $105$, золото $165$, натрий $158\\ \\mathrm{K}$). Если комнатная температура выше $\\theta_D$, то $C\\approx3R$; для алмаза $T=0.13\\theta_D$, и $C$ лишь $0.25\\cdot3R$ (опыт). Изотопный эффект: жёсткость определяется электронами и не зависит от массы, поэтому $\\theta_D\\propto m^{-1/2}$.",
+  "en": "**Trends** ([[F06]]). $\\theta_D\\propto\\bar v\\propto\\sqrt{\\frac{K}{m}}$: large for light, stiff solids (diamond $2230$, silicon $645\\ \\mathrm{K}$), small for heavy, soft ones (lead $105$, gold $165$, sodium $158\\ \\mathrm{K}$). If room temperature is above $\\theta_D$, then $C\\approx3R$; for diamond $T=0.13\\theta_D$ and $C$ is only $0.25\\cdot3R$ (experiment). The isotope effect: the stiffness is set by the electrons and does not depend on mass, so $\\theta_D\\propto m^{-1/2}$."
+ },
+ {
+  "t": "h2",
+  "uz": "10. Metallar: elektron issiqlik sig'imi",
+  "ru": "10. Металлы: электронная теплоёмкость",
+  "en": "10. Metals: the electronic heat capacity"
+ },
+ {
+  "t": "li",
+  "uz": "**Nega elektronlar kam hissa qo'shadi.** Klassik erkin elektron gazi har bir elektronga $\\frac{3}{2}k$ qo'shishi kerak edi, ammo tajribada metallar ham taxminan $3R$ beradi. Sabab Pauli prinsipi (B3-L17): Fermi sathidan $kT$ atrofidagi elektronlargina uyg'ona oladi, ularning ulushi $\\frac{kT}{E_F}\\sim10^{-2}$. Zommerfeld hisobi pastdagi $\\gamma T$ ni beradi; $z$ — atomdagi valent elektronlar soni, $T_F=\\frac{E_F}{k}$.",
+  "ru": "**Почему электроны вносят мало.** Классический свободный электронный газ должен был бы добавлять $\\frac{3}{2}k$ на электрон, однако и у металлов на опыте около $3R$. Причина — принцип Паули (B3-L17): возбуждаться могут только электроны в полосе $kT$ у уровня Ферми, их доля $\\frac{kT}{E_F}\\sim10^{-2}$. Расчёт Зоммерфельда даёт $\\gamma T$ ниже; $z$ — число валентных электронов на атом, $T_F=\\frac{E_F}{k}$.",
+  "en": "**Why the electrons contribute little.** A classical free-electron gas should add $\\frac{3}{2}k$ per electron, yet experimentally metals too give about $3R$. The reason is the Pauli principle (B3-L17): only electrons within $kT$ of the Fermi level can be excited, a fraction $\\frac{kT}{E_F}\\sim10^{-2}$. Sommerfeld's calculation gives the $\\gamma T$ below; $z$ is the number of valence electrons per atom, $T_F=\\frac{E_F}{k}$."
+ },
+ {
+  "t": "m",
+  "m": "C_{el}=\\gamma T,\\qquad \\gamma=\\frac{\\pi^2}{2}\\frac{zR}{T_F},\\qquad C=\\gamma T+\\beta T^3,\\qquad \\frac{C}{T}=\\gamma+\\beta T^2"
+ },
+ {
+  "t": "fig",
+  "fig": "F07",
+  "src": {
+   "uz": "figures/B3-L19-F07.png",
+   "ru": "figures/B3-L19-F07-ru.png",
+   "en": "figures/B3-L19-F07-en.png"
+  },
+  "cap": {
+   "uz": "7-rasm",
+   "ru": "Рис. 7",
+   "en": "Fig. 7"
+  }
+ },
+ {
+  "t": "li",
+  "uz": "**$\\frac{C}{T}$ ga $T^2$ grafigi** ([[F07]]). Past temperaturadagi o'lchashlar shu o'qlarda to'g'ri chiziqqa tushadi: kesmasi $\\gamma$, qiyaligi $\\beta$ — ikkala koeffitsiyent bitta grafikdan olinadi. Kaliy uchun $\\gamma=2.08\\ \\mathrm{mJ/(mol\\cdot K^2)}$, $\\theta_D=91\\ \\mathrm{K}$ dan $\\beta=2.58\\ \\mathrm{mJ/(mol\\cdot K^4)}$. Tajribadagi $\\gamma$ erkin elektron qiymatidan farq qiladi; nisbat **issiqlik effektiv massasini** beradi: $\\frac{m^*}{m}=\\frac{\\gamma}{\\gamma_0}$. Og'ir fermionli birikmalarda $\\gamma$ yuzlab va minglab marta katta.",
+  "ru": "**График $\\frac{C}{T}$ от $T^2$** ([[F07]]). Низкотемпературные измерения в этих осях ложатся на прямую: отрезок даёт $\\gamma$, наклон — $\\beta$; оба коэффициента получаются из одного графика. Для калия $\\gamma=2.08\\ \\mathrm{mJ/(mol\\cdot K^2)}$, а из $\\theta_D=91\\ \\mathrm{K}$ $\\beta=2.58\\ \\mathrm{mJ/(mol\\cdot K^4)}$. Опытное $\\gamma$ отличается от значения для свободных электронов; отношение даёт **тепловую эффективную массу**: $\\frac{m^*}{m}=\\frac{\\gamma}{\\gamma_0}$. У соединений с тяжёлыми фермионами $\\gamma$ в сотни и тысячи раз больше.",
+  "en": "**The plot of $\\frac{C}{T}$ against $T^2$** ([[F07]]). Low-temperature data on these axes fall on a straight line: the intercept is $\\gamma$ and the slope is $\\beta$ — both coefficients come from one plot. For potassium $\\gamma=2.08\\ \\mathrm{mJ/(mol\\cdot K^2)}$, and $\\theta_D=91\\ \\mathrm{K}$ gives $\\beta=2.58\\ \\mathrm{mJ/(mol\\cdot K^4)}$. The measured $\\gamma$ differs from the free-electron value; the ratio gives the **thermal effective mass**: $\\frac{m^*}{m}=\\frac{\\gamma}{\\gamma_0}$. In heavy-fermion compounds $\\gamma$ is hundreds or thousands of times larger."
+ },
+ {
+  "t": "fig",
+  "fig": "F08",
+  "src": {
+   "uz": "figures/B3-L19-F08.png",
+   "ru": "figures/B3-L19-F08-ru.png",
+   "en": "figures/B3-L19-F08-en.png"
+  },
+  "cap": {
+   "uz": "8-rasm",
+   "ru": "Рис. 8",
+   "en": "Fig. 8"
+  }
+ },
+ {
+  "t": "li",
+  "uz": "**Kesishish temperaturasi** ([[F08]]). Elektron va fonon hissalari $T^*=\\sqrt{\\frac{\\gamma}{\\beta}}$ da tenglashadi; undan past temperaturada elektronlar ustun. Mis uchun ($\\gamma=0.695\\ \\mathrm{mJ/(mol\\cdot K^2)}$, $\\theta_D=343\\ \\mathrm{K}$) $T^*=3.8\\ \\mathrm{K}$, kaliy uchun $0.90\\ \\mathrm{K}$. Xona temperaturasida elektron hissasi kichik: misda $\\gamma T=0.21\\ \\mathrm{J/(mol\\cdot K)}$, ya'ni $3R$ ning taxminan $1$ foizi. O'ta o'tkazgichlarda $T_c$ dan past $C_{el}\\propto e^{-\\Delta/kT}$, $T_c$ da esa sakrash $\\Delta C=1.43\\gamma T_c$ (BCS).",
+  "ru": "**Температура пересечения** ([[F08]]). Электронный и фононный вклады равны при $T^*=\\sqrt{\\frac{\\gamma}{\\beta}}$; ниже неё преобладают электроны. Для меди ($\\gamma=0.695\\ \\mathrm{mJ/(mol\\cdot K^2)}$, $\\theta_D=343\\ \\mathrm{K}$) $T^*=3.8\\ \\mathrm{K}$, для калия $0.90\\ \\mathrm{K}$. При комнатной температуре электронный вклад мал: у меди $\\gamma T=0.21\\ \\mathrm{J/(mol\\cdot K)}$, т. е. около $1$ процента от $3R$. У сверхпроводников ниже $T_c$ $C_{el}\\propto e^{-\\Delta/kT}$, а при $T_c$ скачок $\\Delta C=1.43\\gamma T_c$ (БКШ).",
+  "en": "**The crossover temperature** ([[F08]]). The electron and phonon contributions are equal at $T^*=\\sqrt{\\frac{\\gamma}{\\beta}}$; below it the electrons dominate. For copper ($\\gamma=0.695\\ \\mathrm{mJ/(mol\\cdot K^2)}$, $\\theta_D=343\\ \\mathrm{K}$) $T^*=3.8\\ \\mathrm{K}$; for potassium $0.90\\ \\mathrm{K}$. At room temperature the electronic part is small: in copper $\\gamma T=0.21\\ \\mathrm{J/(mol\\cdot K)}$, about $1$ percent of $3R$. In superconductors below $T_c$, $C_{el}\\propto e^{-\\Delta/kT}$, and at $T_c$ there is a jump $\\Delta C=1.43\\gamma T_c$ (BCS)."
+ },
+ {
+  "t": "h2",
+  "uz": "11. O'lchamlilik, magnonlar va boshqa hissalar",
+  "ru": "11. Размерность, магноны и другие вклады",
+  "en": "11. Dimensionality, magnons and other contributions"
+ },
+ {
+  "t": "li",
+  "uz": "**Umumiy qoida.** Agar past energiyali uyg'onishlar dispersiyasi $\\omega\\propto k^s$ bo'lsa va fazo $d$ o'lchovli bo'lsa, $kT$ dan past modalar soni $k^d\\propto T^{d/s}$, har biri $k$ beradi. Shuning uchun past temperaturada pastdagi qonun. Fononlar uchun $s=1$: uch o'lchovda $T^3$, yupqa qatlamda (grafitning bir qismi, grafen) $T^2$, zanjirda $T$. Bu qoida GRE da tez-tez «o'lcham bo'yicha» savollarda ishlatiladi.",
+  "ru": "**Общее правило.** Если дисперсия низкоэнергетических возбуждений $\\omega\\propto k^s$, а пространство $d$-мерно, число мод ниже $kT$ пропорционально $k^d\\propto T^{d/s}$, и каждая даёт $k$. Поэтому при низких температурах закон ниже. Для фононов $s=1$: в трёх измерениях $T^3$, в тонком слое (частично графит, графен) $T^2$, в цепочке $T$. Это правило часто используется в вопросах GRE «по размерности».",
+  "en": "**The general rule.** If the low-energy excitations have dispersion $\\omega\\propto k^s$ and space is $d$-dimensional, the number of modes below $kT$ scales as $k^d\\propto T^{d/s}$, and each gives $k$. Hence the low-temperature law below. For phonons $s=1$: $T^3$ in three dimensions, $T^2$ in a thin layer (partly graphite, graphene), $T$ in a chain. The GRE often uses this rule in «dimensional» questions."
+ },
+ {
+  "t": "m",
+  "m": "\\omega\\propto k^s:\\qquad C\\propto T^{d/s};\\qquad d=3,\\ s=1:\\ T^3;\\qquad d=2:\\ T^2;\\qquad d=1:\\ T"
+ },
+ {
+  "t": "li",
+  "uz": "**Magnonlar.** Ferromagnetikda spin to'lqinlari (magnonlar) dispersiyasi kvadratik, $\\omega\\propto k^2$, shuning uchun $C_{mag}\\propto T^{3/2}$ (Blox qonuni) va magnitlanish $M\\left(0\\right)-M\\left(T\\right)\\propto T^{3/2}$. Antiferromagnetikda magnon dispersiyasi chiziqli — $T^3$, fononlar bilan bir xil. **Shottki anomaliyasi** (B3-L16): ikki sathli tizimlar (paramagnit ionlar, yadro spinlari) tor cho'qqi beradi. **Shishalar** (amorf jismlar) juda past temperaturada qo'shimcha chiziqli hissaga ega — tunnel ikki sathli tizimlar.",
+  "ru": "**Магноны.** В ферромагнетике у спиновых волн (магнонов) квадратичная дисперсия $\\omega\\propto k^2$, поэтому $C_{mag}\\propto T^{3/2}$ (закон Блоха), и намагниченность $M\\left(0\\right)-M\\left(T\\right)\\propto T^{3/2}$. В антиферромагнетике дисперсия магнонов линейна — $T^3$, как у фононов. **Аномалия Шоттки** (B3-L16): двухуровневые системы (парамагнитные ионы, ядерные спины) дают узкий пик. **Стёкла** (аморфные тела) при очень низких температурах имеют дополнительный линейный вклад — туннельные двухуровневые системы.",
+  "en": "**Magnons.** In a ferromagnet spin waves (magnons) have quadratic dispersion $\\omega\\propto k^2$, so $C_{mag}\\propto T^{3/2}$ (Bloch's law), and the magnetization $M\\left(0\\right)-M\\left(T\\right)\\propto T^{3/2}$. In an antiferromagnet the magnon dispersion is linear — $T^3$, like phonons. The **Schottky anomaly** (B3-L16): two-level systems (paramagnetic ions, nuclear spins) give a narrow peak. **Glasses** (amorphous solids) have an extra linear contribution at very low temperature — tunnelling two-level systems."
+ },
+ {
+  "t": "li",
+  "uz": "**Tajribada hissalarni ajratish.** Past temperaturadagi $C\\left(T\\right)$ ni $C=aT^{3/2}+bT^3$ yoki $\\gamma T+\\beta T^3$ ko'rinishida yozib, $\\frac{C}{T^{p}}$ ni mos darajaga qarab chiziq bo'yicha moslashtiriladi. Logarifmik o'qlarda qiyalik darajani to'g'ridan-to'g'ri beradi: dielektrikda $3$, metallda juda past temperaturada $1$.",
+  "ru": "**Разделение вкладов на опыте.** Записав низкотемпературную $C\\left(T\\right)$ в виде $C=aT^{3/2}+bT^3$ или $\\gamma T+\\beta T^3$, подгоняют прямой $\\frac{C}{T^{p}}$ в подходящей степени. В логарифмических осях наклон прямо даёт показатель: у диэлектрика $3$, у металла при очень низких температурах $1$.",
+  "en": "**Separating contributions experimentally.** Writing the low-temperature $C\\left(T\\right)$ as $C=aT^{3/2}+bT^3$ or $\\gamma T+\\beta T^3$, one fits $\\frac{C}{T^{p}}$ against the appropriate power with a straight line. On logarithmic axes the slope gives the exponent directly: $3$ for an insulator, $1$ for a metal at very low temperature."
+ },
+ {
+  "t": "h2",
+  "uz": "12. Cp − Cv, issiqlikdan kengayish va nogarmoniklik",
+  "ru": "12. Cp − Cv, тепловое расширение и ангармонизм",
+  "en": "12. Cp − Cv, thermal expansion and anharmonicity"
+ },
+ {
+  "t": "li",
+  "uz": "**Termodinamik ayirma.** Umumiy munosabat $C_p-C_V=\\frac{TV\\alpha_V^2}{\\kappa_T}$ ($\\alpha_V$ — hajmiy kengayish koeffitsiyenti, $\\kappa_T$ — siqiluvchanlik). Qattiq jism uchun $\\alpha_V=3\\alpha$ ($\\alpha$ — chiziqli), $\\frac{1}{\\kappa_T}=B$ — hajmiy siqilish moduli; bir mol uchun pastdagi formula. Metallarda xona temperaturasida ayirma $C_V$ ning $2$–$4$ foizi; past temperaturada $\\alpha\\propto T^3$ bo'lgani uchun $C_p-C_V\\propto T^7$ — amalda nol. Gazdagi $C_p-C_V=R$ bilan adashtirmang.",
+  "ru": "**Термодинамическая разность.** Общее соотношение $C_p-C_V=\\frac{TV\\alpha_V^2}{\\kappa_T}$ ($\\alpha_V$ — объёмный коэффициент расширения, $\\kappa_T$ — сжимаемость). Для твёрдого тела $\\alpha_V=3\\alpha$ ($\\alpha$ — линейный), $\\frac{1}{\\kappa_T}=B$ — модуль всестороннего сжатия; на моль — формула ниже. У металлов при комнатной температуре разность составляет $2$–$4$ процента от $C_V$; при низких температурах $\\alpha\\propto T^3$, поэтому $C_p-C_V\\propto T^7$ — практически нуль. Не путайте с $C_p-C_V=R$ для газа.",
+  "en": "**The thermodynamic difference.** The general relation is $C_p-C_V=\\frac{TV\\alpha_V^2}{\\kappa_T}$ ($\\alpha_V$ is the volume expansion coefficient, $\\kappa_T$ the compressibility). For a solid $\\alpha_V=3\\alpha$ ($\\alpha$ linear) and $\\frac{1}{\\kappa_T}=B$, the bulk modulus; per mole, the formula below. In metals at room temperature the difference is $2$–$4$ percent of $C_V$; at low temperature $\\alpha\\propto T^3$, so $C_p-C_V\\propto T^7$ — practically zero. Do not confuse with $C_p-C_V=R$ for a gas."
+ },
+ {
+  "t": "m",
+  "m": "C_p-C_V=9\\alpha^2BV_mT,\\qquad \\gamma_G=\\frac{3\\alpha BV_m}{C_V}\\approx2,\\qquad \\alpha\\propto C_V"
+ },
+ {
+  "t": "li",
+  "uz": "**Nogarmoniklik.** Sof garmonik kristall kengaymaydi: simmetrik parabolik potensialda o'rtacha siljish temperaturaga bog'liq emas. Kengayish potensialning nosimmetrikligidan ($-gx^3$ hadi) kelib chiqadi; o'rtacha siljish $\\langle x\\rangle\\propto\\frac{gkT}{K^2}$. Grünayzen parametri $\\gamma_G$ (odatda $1$–$3$) chastotalarning hajmga bog'liqligini tavsiflaydi va $\\alpha$ ni $C_V$ bilan bog'laydi: ikkalasi temperatura bo'yicha bir xil o'zgaradi. Nogarmoniklik yuqori temperaturada $C$ ni $3R$ dan biroz oshiradi va fononlar to'qnashuvini — issiqlik qarshiligini beradi.",
+  "ru": "**Ангармонизм.** Чисто гармонический кристалл не расширяется: в симметричном параболическом потенциале среднее смещение от температуры не зависит. Расширение возникает из несимметричности потенциала (слагаемое $-gx^3$); среднее смещение $\\langle x\\rangle\\propto\\frac{gkT}{K^2}$. Параметр Грюнайзена $\\gamma_G$ (обычно $1$–$3$) описывает зависимость частот от объёма и связывает $\\alpha$ с $C_V$: обе величины одинаково меняются с температурой. Ангармонизм при высоких температурах немного поднимает $C$ над $3R$ и даёт столкновения фононов — тепловое сопротивление.",
+  "en": "**Anharmonicity.** A purely harmonic crystal does not expand: in a symmetric parabolic potential the mean displacement does not depend on temperature. Expansion comes from the asymmetry of the potential (a $-gx^3$ term); the mean displacement is $\\langle x\\rangle\\propto\\frac{gkT}{K^2}$. The Grüneisen parameter $\\gamma_G$ (typically $1$–$3$) describes how frequencies depend on volume and links $\\alpha$ to $C_V$: both vary with temperature in the same way. Anharmonicity raises $C$ slightly above $3R$ at high temperature and causes phonon collisions — thermal resistance."
+ },
+ {
+  "t": "h2",
+  "uz": "13. Entropiya, energiya va issiqlik o'tkazuvchanlik",
+  "ru": "13. Энтропия, энергия и теплопроводность",
+  "en": "13. Entropy, energy and thermal conductivity"
+ },
+ {
+  "t": "li",
+  "uz": "**$T^3$ sohasidagi qulay munosabatlar.** $C=AT^3$ bo'lsa, $U-U_0=\\int_0^TC\\,dT=\\frac{CT}{4}$ va $S=\\int_0^T\\frac{C}{T}dT=\\frac{C}{3}$. Chiziqli $\\gamma T$ hissa uchun $S_{el}=\\gamma T=C_{el}$, $U_{el}=\\frac{\\gamma T^2}{2}$. Shuning uchun jismni past temperaturagacha sovitish uchun olinadigan issiqlik juda kichik: $1\\ \\mathrm{mol}$ misni $4\\ \\mathrm{K}$ dan $0$ gacha sovitishda atigi millijoullar tartibida issiqlik ajratiladi — kriogenikada asosiy yuk xona temperaturasidan sovitishdadir.",
+  "ru": "**Удобные соотношения в области $T^3$.** Если $C=AT^3$, то $U-U_0=\\int_0^TC\\,dT=\\frac{CT}{4}$ и $S=\\int_0^T\\frac{C}{T}dT=\\frac{C}{3}$. Для линейного вклада $\\gamma T$: $S_{el}=\\gamma T=C_{el}$, $U_{el}=\\frac{\\gamma T^2}{2}$. Поэтому тепло, отводимое при охлаждении тела до низких температур, очень мало: при охлаждении $1\\ \\mathrm{mol}$ меди от $4\\ \\mathrm{K}$ до $0$ выделяются лишь миллиджоули — в криогенике основная нагрузка приходится на охлаждение от комнатной температуры.",
+  "en": "**Handy relations in the $T^3$ region.** If $C=AT^3$, then $U-U_0=\\int_0^TC\\,dT=\\frac{CT}{4}$ and $S=\\int_0^T\\frac{C}{T}dT=\\frac{C}{3}$. For the linear $\\gamma T$ term, $S_{el}=\\gamma T=C_{el}$ and $U_{el}=\\frac{\\gamma T^2}{2}$. Hence the heat removed in cooling a body to low temperature is tiny: cooling $1\\ \\mathrm{mol}$ of copper from $4\\ \\mathrm{K}$ to $0$ releases only millijoules — in cryogenics the main load is cooling from room temperature."
+ },
+ {
+  "t": "m",
+  "m": "C=AT^3:\\quad U-U_0=\\frac{CT}{4},\\qquad S=\\frac{C}{3};\\qquad C=\\gamma T:\\quad S=C"
+ },
+ {
+  "t": "li",
+  "uz": "**Fonon issiqlik o'tkazuvchanligi.** Gazlar kinetik nazariyasidagi kabi (B2-L31) issiqlik o'tkazuvchanlik $\\kappa=\\frac{1}{3}C_vv\\ell$; $C_v$ — hajm birligidagi issiqlik sig'imi, $v$ — tovush tezligi, $\\ell$ — fononning erkin yugurish yo'li. Yuqori temperaturada fononlar bir-biri bilan sochiladi (umklapp jarayonlari), $\\ell\\propto\\frac{1}{T}$ va $\\kappa\\propto\\frac{1}{T}$. Past temperaturada $\\ell$ namuna o'lchamiga teng bo'ladi va $\\kappa\\propto C\\propto T^3$. Orada $\\kappa$ maksimumga ega. Olmos xona temperaturasida $\\kappa\\approx2000\\ \\mathrm{W/(m\\cdot K)}$ — misdan $5$ marta katta: yuqori $\\theta_D$ tufayli umklapp kam.",
+  "ru": "**Фононная теплопроводность.** Как в кинетической теории газов (B2-L31), теплопроводность $\\kappa=\\frac{1}{3}C_vv\\ell$; $C_v$ — теплоёмкость единицы объёма, $v$ — скорость звука, $\\ell$ — длина свободного пробега фонона. При высоких температурах фононы рассеиваются друг на друге (процессы переброса), $\\ell\\propto\\frac{1}{T}$ и $\\kappa\\propto\\frac{1}{T}$. При низких температурах $\\ell$ становится равной размеру образца и $\\kappa\\propto C\\propto T^3$. Между ними $\\kappa$ имеет максимум. У алмаза при комнатной температуре $\\kappa\\approx2000\\ \\mathrm{W/(m\\cdot K)}$ — в $5$ раз больше, чем у меди: из-за высокой $\\theta_D$ перебросов мало.",
+  "en": "**Phonon thermal conductivity.** As in the kinetic theory of gases (B2-L31), the thermal conductivity is $\\kappa=\\frac{1}{3}C_vv\\ell$; $C_v$ is the heat capacity per unit volume, $v$ the speed of sound, $\\ell$ the phonon mean free path. At high temperature phonons scatter off each other (umklapp processes), $\\ell\\propto\\frac{1}{T}$ and $\\kappa\\propto\\frac{1}{T}$. At low temperature $\\ell$ becomes the sample size and $\\kappa\\propto C\\propto T^3$. In between $\\kappa$ has a maximum. Diamond at room temperature has $\\kappa\\approx2000\\ \\mathrm{W/(m\\cdot K)}$ — $5$ times that of copper: thanks to its high $\\theta_D$, umklapp is rare."
+ },
+ {
+  "t": "h2",
+  "uz": "14. GRE tuzoqlari va tezkor usullar",
+  "ru": "14. Ловушки GRE и быстрые приёмы",
+  "en": "14. GRE traps and quick methods"
+ },
+ {
+  "t": "li",
+  "uz": "**Tuzoqlar (1–10).** (1) Dyulong–Pti — **mol** uchun $3R$, gramm uchun emas: yengil element grammiga ko'p oladi. (2) Birikmada $3R$ ni formula birligidagi atomlar soniga ko'paytirish ($\\mathrm{NaCl}$ — $6R$). (3) Qattiq jism atomida $6$ ta kvadratik had ($3kT$), gaz atomida $3$ ta ($\\frac{3}{2}kT$). (4) Eynshteyn modeli past temperaturada **eksponensial**, Debay — $T^3$. (5) $T^3$ qonuni faqat $T\\ll\\theta_D$ da; $T=\\theta_D$ da $C$ deyarli $3R$. (6) $T$ ikki marta kamaysa, $C$ sakkiz marta kamayadi; energiya $U-U_0$ esa $16$ marta. (7) Debay chastotasi modalar soni $3N$ shartidan topiladi, atom chastotasidan emas. (8) $\\theta_D\\propto\\bar v\\,n^{1/3}$; $\\bar v$ ning o'rtachasi kublar bo'yicha, ko'ndalang tezlik og'ir vaznli. (9) $\\theta_D\\propto m^{-1/2}$ (izotop), shuning uchun past temperaturadagi $C\\propto m^{3/2}$. (10) Zona chegarasida guruh tezligi nol, fazaviy tezlik emas.",
+  "ru": "**Ловушки (1–10).** (1) Дюлонг–Пти — $3R$ на **моль**, а не на грамм: лёгкий элемент берёт больше тепла на грамм. (2) Для соединения $3R$ умножают на число атомов в формульной единице ($\\mathrm{NaCl}$ — $6R$). (3) У атома твёрдого тела $6$ квадратичных слагаемых ($3kT$), у атома газа $3$ ($\\frac{3}{2}kT$). (4) Модель Эйнштейна при низких температурах даёт **экспоненту**, Дебая — $T^3$. (5) Закон $T^3$ только при $T\\ll\\theta_D$; при $T=\\theta_D$ $C$ почти $3R$. (6) Если $T$ уменьшить вдвое, $C$ уменьшится в восемь раз, а энергия $U-U_0$ — в $16$. (7) Частота Дебая находится из условия числа мод $3N$, а не из частоты атома. (8) $\\theta_D\\propto\\bar v\\,n^{1/3}$; $\\bar v$ усредняется по кубам, поперечная скорость имеет больший вес. (9) $\\theta_D\\propto m^{-1/2}$ (изотопы), поэтому низкотемпературная $C\\propto m^{3/2}$. (10) На границе зоны нулю равна групповая скорость, а не фазовая.",
+  "en": "**Traps (1–10).** (1) Dulong–Petit is $3R$ per **mole**, not per gram: a light element takes more heat per gram. (2) For a compound multiply $3R$ by the number of atoms per formula unit ($\\mathrm{NaCl}$ — $6R$). (3) An atom in a solid has $6$ quadratic terms ($3kT$), a gas atom $3$ ($\\frac{3}{2}kT$). (4) The Einstein model is **exponential** at low temperature, Debye gives $T^3$. (5) The $T^3$ law holds only for $T\\ll\\theta_D$; at $T=\\theta_D$, $C$ is almost $3R$. (6) Halving $T$ reduces $C$ eightfold, but the energy $U-U_0$ by a factor of $16$. (7) The Debye frequency follows from the mode count $3N$, not from an atomic frequency. (8) $\\theta_D\\propto\\bar v\\,n^{1/3}$; $\\bar v$ is a cubic average, so the transverse speed weighs more. (9) $\\theta_D\\propto m^{-1/2}$ (isotopes), so the low-temperature $C\\propto m^{3/2}$. (10) At the zone boundary the group velocity vanishes, not the phase velocity."
+ },
+ {
+  "t": "li",
+  "uz": "**Tuzoqlar (11–20).** (11) Metallarda past temperaturada $C=\\gamma T+\\beta T^3$: $\\frac{C}{T}$ ni $T^2$ ga qarab chizing, $C$ ni $T$ ga emas. (12) Elektron hissasi $\\frac{kT}{E_F}$ marta kichik — klassik $\\frac{3}{2}R$ emas. (13) Kesishish $T^*=\\sqrt{\\frac{\\gamma}{\\beta}}$ bir necha kelvin; undan pastda elektronlar ustun. (14) Fononlar uchun $\\mu=0$ — ular soni saqlanmaydi. (15) Modalar soni $3N$; ikki atomli yacheykada $3$ akustik + $3$ optik shox. (16) Optik shox $k=0$ da $\\sqrt{\\frac{2K}{\\mu}}$, keltirilgan massa bilan. (17) $d$ o'lchovda $C\\propto T^{d}$, magnonlarda $T^{3/2}$. (18) $T^3$ sohasida $S=\\frac{C}{3}$, $U-U_0=\\frac{CT}{4}$. (19) Qattiq jismda $C_p\\approx C_V$ — gazdagi $R$ ayirmasi yo'q. (20) Nol tebranishlar energiyasi issiqlik sig'imiga hissa qo'shmaydi — u temperaturaga bog'liq emas.",
+  "ru": "**Ловушки (11–20).** (11) У металлов при низких температурах $C=\\gamma T+\\beta T^3$: стройте $\\frac{C}{T}$ от $T^2$, а не $C$ от $T$. (12) Электронный вклад меньше в $\\frac{kT}{E_F}$ раз — не классические $\\frac{3}{2}R$. (13) Пересечение $T^*=\\sqrt{\\frac{\\gamma}{\\beta}}$ — несколько кельвинов; ниже преобладают электроны. (14) Для фононов $\\mu=0$ — их число не сохраняется. (15) Число мод $3N$; в двухатомной ячейке $3$ акустические + $3$ оптические ветви. (16) Оптическая ветвь при $k=0$ равна $\\sqrt{\\frac{2K}{\\mu}}$ с приведённой массой. (17) В $d$ измерениях $C\\propto T^{d}$, у магнонов $T^{3/2}$. (18) В области $T^3$ $S=\\frac{C}{3}$, $U-U_0=\\frac{CT}{4}$. (19) У твёрдого тела $C_p\\approx C_V$ — разности $R$, как у газа, нет. (20) Энергия нулевых колебаний не вносит вклада в теплоёмкость — она не зависит от температуры.",
+  "en": "**Traps (11–20).** (11) In metals at low temperature $C=\\gamma T+\\beta T^3$: plot $\\frac{C}{T}$ against $T^2$, not $C$ against $T$. (12) The electronic part is smaller by $\\frac{kT}{E_F}$ — not the classical $\\frac{3}{2}R$. (13) The crossover $T^*=\\sqrt{\\frac{\\gamma}{\\beta}}$ is a few kelvin; below it electrons dominate. (14) For phonons $\\mu=0$ — their number is not conserved. (15) There are $3N$ modes; a two-atom cell has $3$ acoustic + $3$ optical branches. (16) The optical branch at $k=0$ is $\\sqrt{\\frac{2K}{\\mu}}$ with the reduced mass. (17) In $d$ dimensions $C\\propto T^{d}$; magnons give $T^{3/2}$. (18) In the $T^3$ region $S=\\frac{C}{3}$ and $U-U_0=\\frac{CT}{4}$. (19) For a solid $C_p\\approx C_V$ — there is no gas-like difference $R$. (20) The zero-point energy does not contribute to the heat capacity — it does not depend on temperature."
+ },
+ {
+  "t": "li",
+  "uz": "**Tezkor usullar.** (1) $1944$ ni yodlang: $C_m=1944\\left(\\frac{T}{\\theta_D}\\right)^3$; $T=\\frac{\\theta_D}{10}$ da $\\approx2\\ \\mathrm{J/(mol\\cdot K)}$. (2) Nisbatlar bilan ishlang: $\\frac{C_2}{C_1}=\\left(\\frac{T_2}{T_1}\\right)^3$ yoki $\\left(\\frac{\\theta_1}{\\theta_2}\\right)^3$. (3) Eynshteyn chegaralari: $T=\\theta_E$ da $0.92$, $T=\\frac{\\theta_E}{2}$ da $0.72$, $T=\\frac{\\theta_E}{4}$ da $0.30$ ($3Nk$ birligida). (4) Zanjir: $\\omega_{max}=\\frac{2v_s}{a}$. (5) Darajani logarifmik grafik qiyaligidan oling. (6) O'lchov tahlili: $kT$ ni $\\hbar\\omega$ bilan solishtiring — $kT\\gg\\hbar\\omega$ klassik, $kT\\ll\\hbar\\omega$ muzlagan.",
+  "ru": "**Быстрые приёмы.** (1) Запомните $1944$: $C_m=1944\\left(\\frac{T}{\\theta_D}\\right)^3$; при $T=\\frac{\\theta_D}{10}$ $\\approx2\\ \\mathrm{J/(mol\\cdot K)}$. (2) Работайте с отношениями: $\\frac{C_2}{C_1}=\\left(\\frac{T_2}{T_1}\\right)^3$ или $\\left(\\frac{\\theta_1}{\\theta_2}\\right)^3$. (3) Ориентиры Эйнштейна: при $T=\\theta_E$ $0.92$, при $T=\\frac{\\theta_E}{2}$ $0.72$, при $T=\\frac{\\theta_E}{4}$ $0.30$ (в единицах $3Nk$). (4) Цепочка: $\\omega_{max}=\\frac{2v_s}{a}$. (5) Показатель берите из наклона логарифмического графика. (6) Анализ размерностей: сравните $kT$ с $\\hbar\\omega$ — $kT\\gg\\hbar\\omega$ классика, $kT\\ll\\hbar\\omega$ вымерзание.",
+  "en": "**Quick methods.** (1) Memorize $1944$: $C_m=1944\\left(\\frac{T}{\\theta_D}\\right)^3$; at $T=\\frac{\\theta_D}{10}$ it is $\\approx2\\ \\mathrm{J/(mol\\cdot K)}$. (2) Work with ratios: $\\frac{C_2}{C_1}=\\left(\\frac{T_2}{T_1}\\right)^3$ or $\\left(\\frac{\\theta_1}{\\theta_2}\\right)^3$. (3) Einstein landmarks: $0.92$ at $T=\\theta_E$, $0.72$ at $T=\\frac{\\theta_E}{2}$, $0.30$ at $T=\\frac{\\theta_E}{4}$ (in units of $3Nk$). (4) The chain: $\\omega_{max}=\\frac{2v_s}{a}$. (5) Take the exponent from the slope of a logarithmic plot. (6) Dimensional check: compare $kT$ with $\\hbar\\omega$ — $kT\\gg\\hbar\\omega$ is classical, $kT\\ll\\hbar\\omega$ is frozen out."
+ },
+ {
+  "t": "h2",
+  "uz": "Asosiy formulalar",
+  "ru": "Основные формулы",
+  "en": "Key formulas"
+ },
+ {
+  "t": "tbl",
+  "rows": [
+   {
+    "uz": "Issiqlik sig'imi",
+    "ru": "Теплоёмкость",
+    "en": "Heat capacity",
+    "m": "C_V=\\left(\\frac{\\partial U}{\\partial T}\\right)_V,\\ c=\\frac{C_m}{\\mu}"
+   },
+   {
+    "uz": "Dyulong–Pti qonuni",
+    "ru": "Закон Дюлонга–Пти",
+    "en": "Dulong–Petit law",
+    "m": "C_m=3R=24.9\\ \\mathrm{\\frac{J}{mol\\cdot K}}"
+   },
+   {
+    "uz": "Neyman–Kopp qoidasi",
+    "ru": "Правило Неймана–Коппа",
+    "en": "Neumann–Kopp rule",
+    "m": "C_m=3pR"
+   },
+   {
+    "uz": "Uchinchi qonun",
+    "ru": "Третий закон",
+    "en": "Third law",
+    "m": "S=\\int_0^T\\frac{C}{T}dT,\\ C\\to0"
+   },
+   {
+    "uz": "Eynshteyn modeli",
+    "ru": "Модель Эйнштейна",
+    "en": "Einstein model",
+    "m": "C_V=3Nk\\frac{x^2e^x}{\\left(e^x-1\\right)^2},\\ x=\\frac{\\theta_E}{T}"
+   },
+   {
+    "uz": "Eynshteyn chegaralari",
+    "ru": "Пределы Эйнштейна",
+    "en": "Einstein limits",
+    "m": "3Nk\\left(1-\\frac{x^2}{12}\\right);\\ 3Nkx^2e^{-x}"
+   },
+   {
+    "uz": "Bir atomli zanjir",
+    "ru": "Одноатомная цепочка",
+    "en": "Monatomic chain",
+    "m": "\\omega=2\\sqrt{\\frac{K}{m}}\\left|\\sin\\frac{ka}{2}\\right|"
+   },
+   {
+    "uz": "Tovush tezligi va guruh tezligi",
+    "ru": "Скорость звука и групповая",
+    "en": "Sound and group velocity",
+    "m": "v_s=a\\sqrt{\\frac{K}{m}},\\ v_g=v_s\\cos\\frac{ka}{2}"
+   },
+   {
+    "uz": "Ikki atomli zanjir",
+    "ru": "Двухатомная цепочка",
+    "en": "Diatomic chain",
+    "m": "\\omega_O=\\sqrt{\\frac{2K}{\\mu}};\\ \\sqrt{\\frac{2K}{m_2}},\\ \\sqrt{\\frac{2K}{m_1}}"
+   },
+   {
+    "uz": "Shoxlar soni",
+    "ru": "Число ветвей",
+    "en": "Number of branches",
+    "m": "3\\ \\mathrm{A}+3\\left(p-1\\right)\\ \\mathrm{O}"
+   },
+   {
+    "uz": "Fononlar statistikasi",
+    "ru": "Статистика фононов",
+    "en": "Phonon statistics",
+    "m": "\\bar n=\\frac{1}{e^{\\hbar\\omega/kT}-1},\\ \\mu=0"
+   },
+   {
+    "uz": "O'rtacha tovush tezligi",
+    "ru": "Средняя скорость звука",
+    "en": "Mean sound speed",
+    "m": "\\frac{3}{\\bar v^3}=\\frac{1}{v_L^3}+\\frac{2}{v_T^3}"
+   },
+   {
+    "uz": "Debay holatlar zichligi",
+    "ru": "Плотность состояний Дебая",
+    "en": "Debye density of states",
+    "m": "g\\left(\\omega\\right)=9N\\frac{\\omega^2}{\\omega_D^3}"
+   },
+   {
+    "uz": "Debay temperaturasi",
+    "ru": "Температура Дебая",
+    "en": "Debye temperature",
+    "m": "\\theta_D=\\frac{\\hbar\\bar v}{k}\\left(6\\pi^2n\\right)^{1/3}"
+   },
+   {
+    "uz": "Debay issiqlik sig'imi",
+    "ru": "Теплоёмкость Дебая",
+    "en": "Debye heat capacity",
+    "m": "9Nk\\left(\\frac{T}{\\theta_D}\\right)^3\\int_0^{\\theta_D/T}\\frac{x^4e^xdx}{\\left(e^x-1\\right)^2}"
+   },
+   {
+    "uz": "Debay T³ qonuni",
+    "ru": "Закон T³ Дебая",
+    "en": "Debye T³ law",
+    "m": "C_m=1944\\left(\\frac{T}{\\theta_D}\\right)^3"
+   },
+   {
+    "uz": "Yuqori temperatura tuzatmasi",
+    "ru": "Высокотемпературная поправка",
+    "en": "High-temperature correction",
+    "m": "3Nk\\left(1-\\frac{\\theta_D^2}{20T^2}\\right),\\ \\theta_E=0.775\\theta_D"
+   },
+   {
+    "uz": "Nol tebranishlar energiyasi",
+    "ru": "Энергия нулевых колебаний",
+    "en": "Zero-point energy",
+    "m": "U_0=\\frac{9}{8}Nk\\theta_D"
+   },
+   {
+    "uz": "Elektron issiqlik sig'imi",
+    "ru": "Электронная теплоёмкость",
+    "en": "Electronic heat capacity",
+    "m": "\\gamma=\\frac{\\pi^2}{2}\\frac{zR}{T_F}"
+   },
+   {
+    "uz": "Metall past temperaturada",
+    "ru": "Металл при низких T",
+    "en": "Metal at low T",
+    "m": "\\frac{C}{T}=\\gamma+\\beta T^2,\\ T^*=\\sqrt{\\frac{\\gamma}{\\beta}}"
+   },
+   {
+    "uz": "O'lchamlilik qoidasi",
+    "ru": "Правило размерности",
+    "en": "Dimensionality rule",
+    "m": "\\omega\\propto k^s:\\ C\\propto T^{d/s}"
+   },
+   {
+    "uz": "Cp va Cv ayirmasi",
+    "ru": "Разность Cp и Cv",
+    "en": "Cp minus Cv",
+    "m": "C_p-C_V=9\\alpha^2BV_mT"
+   },
+   {
+    "uz": "T³ sohasida entropiya va energiya",
+    "ru": "Энтропия и энергия в области T³",
+    "en": "Entropy and energy in the T³ region",
+    "m": "S=\\frac{C}{3},\\ U-U_0=\\frac{CT}{4}"
+   },
+   {
+    "uz": "Issiqlik o'tkazuvchanlik",
+    "ru": "Теплопроводность",
+    "en": "Thermal conductivity",
+    "m": "\\kappa=\\frac{1}{3}C_vv\\ell"
+   }
+  ]
+ }
+]
