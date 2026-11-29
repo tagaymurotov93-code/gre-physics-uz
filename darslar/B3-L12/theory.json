@@ -1,0 +1,751 @@
+[
+ {
+  "t": "h1",
+  "uz": "Ko'p elektronli atomlar (Many-electron atoms)",
+  "ru": "Многоэлектронные атомы",
+  "en": "Many-electron atoms"
+ },
+ {
+  "t": "p",
+  "uz": "**Maqsad.** Dars oxirida siz ko'p elektronli atom uchun markaziy maydon yaqinlashuvini va ekranlashni tushuntirasiz; effektiv zaryadni ionlanish energiyasidan va Sleyter qoidalaridan topasiz; nima uchun bir $n$ dagi sathlar $l$ ga bog'liq ekanini (penetratsiya) asoslaysiz; har qanday element va ionning elektron konfiguratsiyasini yozasiz va istisnolarni bilasiz; davriy sistema va ionlanish energiyalari o'zgarishini tahlil qilasiz; LS bog'lanishda spektroskopik termlarni ($^{2S+1}L_J$) quraysiz, ekvivalent elektronlar uchun mikroholatlarni sanaysiz; Xund qoidalari bilan asosiy holat termini topasiz; Lande interval qoidasi va jj bog'lanishni qo'llaysiz; tanlash qoidalarini ishlatib ruxsat etilgan o'tishlarni ajratasiz; ishqoriy metallar spektrini kvant defekti bilan, ikki valent elektronli atomlar spektrini singlet va triplet sistemalari bilan tushuntirasiz; Lande g-omili va atomning magnit momentini hisoblaysiz.",
+  "ru": "**Цель.** После урока вы объясните приближение центрального поля и экранирование в многоэлектронном атоме; будете находить эффективный заряд по энергии ионизации и по правилам Слейтера; обоснуете, почему уровни с одним $n$ зависят от $l$ (проникновение); запишете электронную конфигурацию любого элемента и иона и будете знать исключения; проанализируете периодическую систему и изменение энергий ионизации; построите спектроскопические термы ($^{2S+1}L_J$) в LS-связи и посчитаете микросостояния эквивалентных электронов; найдёте терм основного состояния по правилам Хунда; примените правило интервалов Ланде и jj-связь; отделите разрешённые переходы с помощью правил отбора; объясните спектр щелочных металлов квантовым дефектом, а спектр атомов с двумя валентными электронами — синглетной и триплетной системами; вычислите g-фактор Ланде и магнитный момент атома.",
+  "en": "**Goal.** After this lesson you will explain the central-field approximation and screening in a many-electron atom; find the effective charge from the ionization energy and from Slater's rules; justify why levels of one $n$ depend on $l$ (penetration); write the electron configuration of any element or ion and know the exceptions; analyse the periodic table and the trends of ionization energies; build the spectroscopic terms ($^{2S+1}L_J$) in LS coupling and count the microstates of equivalent electrons; find the ground-state term with Hund's rules; apply the Landé interval rule and jj coupling; separate allowed transitions with the selection rules; explain the spectra of alkali metals with the quantum defect and those of atoms with two valence electrons with singlet and triplet systems; and compute the Landé g-factor and the magnetic moment of an atom."
+ },
+ {
+  "t": "p",
+  "uz": "Vodorod atomi aniq yechiladi, geliy esa endi yechilmaydi (B3-L10) — elektronlar orasidagi itarish tizimni murakkablashtiradi. Shunga qaramay, butun kimyo va spektroskopiya oddiy modelga tayanadi: har bir elektron yadro va boshqa elektronlarning o'rtacha maydonida harakat qiladi. Shu model qobiqlar, davriy sistema, ionlanish energiyalari, spektral seriyalar va atomlarning magnit xossalarini tushuntiradi. GRE da bu mavzudan doimo savol tushadi: konfiguratsiya va asosiy holat termi (Xund qoidalari), $J$ ning mumkin bo'lgan qiymatlari, tanlash qoidalari, ishqoriy metallarning nima uchun vodorodga o'xshashi, ionlanish energiyasi grafigining xususiyatlari. **Avval takrorlang:** B3-L08 (impuls momentlarini qo'shish), B3-L09 (vodorod atomi), B3-L10 (Pauli prinsipi, geliy), B3-L11 (g'alayonlar, spin–orbita).",
+  "ru": "Атом водорода решается точно, а гелий уже нет (B3-L10) — отталкивание электронов усложняет систему. Тем не менее вся химия и спектроскопия опираются на простую модель: каждый электрон движется в усреднённом поле ядра и остальных электронов. Эта модель объясняет оболочки, периодическую систему, энергии ионизации, спектральные серии и магнитные свойства атомов. На GRE по этой теме вопросы есть всегда: конфигурация и терм основного состояния (правила Хунда), возможные значения $J$, правила отбора, почему щелочные металлы похожи на водород, особенности графика энергий ионизации. **Сначала повторите:** B3-L08 (сложение моментов), B3-L09 (атом водорода), B3-L10 (принцип Паули, гелий), B3-L11 (теория возмущений, спин-орбита).",
+  "en": "The hydrogen atom is solved exactly, but helium no longer is (B3-L10) — the repulsion between electrons complicates the system. Nevertheless all of chemistry and spectroscopy rests on a simple model: each electron moves in the averaged field of the nucleus and the other electrons. This model explains shells, the periodic table, ionization energies, spectral series and the magnetic properties of atoms. The GRE always has questions on this topic: the configuration and ground-state term (Hund's rules), the possible values of $J$, selection rules, why alkali metals resemble hydrogen, the features of the ionization-energy graph. **Review first:** B3-L08 (addition of angular momenta), B3-L09 (the hydrogen atom), B3-L10 (the Pauli principle, helium), B3-L11 (perturbation theory, spin–orbit)."
+ },
+ {
+  "t": "h2",
+  "uz": "1. Ko'p elektronli atom masalasi",
+  "ru": "1. Задача многоэлектронного атома",
+  "en": "1. The many-electron problem"
+ },
+ {
+  "t": "li",
+  "uz": "**Gamiltonian.** $Z$ zaryadli yadro va $N$ ta elektron (neytral atomda $N=Z$). Norelyativistik Gamiltonianda uch xil had bor: kinetik energiya, yadroga tortilish va elektronlararo itarish (pastdagi formula). Oxirgi had ikki elektronning koordinatalarini bog'laydi, shuning uchun to'lqin funksiyasi bir elektronli funksiyalar ko'paytmasiga ajralmaydi va aniq yechim yo'q. Bundan tashqari, Pauli prinsipi (B3-L10) to'la to'lqin funksiyasining istalgan ikki elektron almashtirilganda antisimmetrik bo'lishini talab qiladi.",
+  "ru": "**Гамильтониан.** Ядро с зарядом $Z$ и $N$ электронов (в нейтральном атоме $N=Z$). Нерелятивистский гамильтониан содержит три вида членов: кинетическую энергию, притяжение к ядру и межэлектронное отталкивание (формула ниже). Последний член связывает координаты двух электронов, поэтому волновая функция не разделяется на произведение одноэлектронных функций и точного решения нет. Кроме того, принцип Паули (B3-L10) требует, чтобы полная волновая функция была антисимметрична при перестановке любых двух электронов.",
+  "en": "**The Hamiltonian.** A nucleus of charge $Z$ and $N$ electrons ($N=Z$ in a neutral atom). The non-relativistic Hamiltonian contains three kinds of terms: kinetic energy, attraction to the nucleus and electron–electron repulsion (the formula below). The last term couples the coordinates of two electrons, so the wave function does not separate into a product of one-electron functions and there is no exact solution. In addition, the Pauli principle (B3-L10) requires the total wave function to be antisymmetric under the exchange of any two electrons."
+ },
+ {
+  "t": "m",
+  "m": "\\hat H=\\sum_{i=1}^{N}\\left(\\frac{\\hat p_i^2}{2m}-\\frac{Zke^2}{r_i}\\right)+\\sum_{i<j}\\frac{ke^2}{\\left|\\vec r_i-\\vec r_j\\right|}"
+ },
+ {
+  "t": "li",
+  "uz": "**Kattaliklar tartibi.** Itarishlar soni $\\frac{N\\left(N-1\\right)}{2}$, tortilish hadlari esa $N$ ta, lekin har biri $Z$ ga proporsional. Shuning uchun itarishni e'tiborsiz qoldirib bo'lmaydi: geliyda u asosiy holat energiyasini $-108.8\\ \\mathrm{eV}$ dan $-79.0\\ \\mathrm{eV}$ gacha o'zgartiradi (B3-L10). Ichki elektronlar uchun tortilish ustun ($Z$ ning to'liq qiymati sezilarli), tashqi elektronlar uchun esa ichki elektronlar yadroni deyarli butunlay «yopadi».",
+  "ru": "**Порядки величин.** Число отталкиваний $\\frac{N\\left(N-1\\right)}{2}$, а членов притяжения $N$, но каждый пропорционален $Z$. Поэтому отталкиванием пренебречь нельзя: в гелии оно меняет энергию основного состояния с $-108.8\\ \\mathrm{eV}$ до $-79.0\\ \\mathrm{eV}$ (B3-L10). Для внутренних электронов преобладает притяжение (полный $Z$ ощущается сильно), а для внешних внутренние электроны почти полностью «закрывают» ядро.",
+  "en": "**Orders of magnitude.** There are $\\frac{N\\left(N-1\\right)}{2}$ repulsions and $N$ attraction terms, but each of the latter is proportional to $Z$. So the repulsion cannot be neglected: in helium it changes the ground-state energy from $-108.8\\ \\mathrm{eV}$ to $-79.0\\ \\mathrm{eV}$ (B3-L10). For inner electrons the attraction dominates (the full $Z$ is strongly felt), while for outer electrons the inner electrons «cover» the nucleus almost completely."
+ },
+ {
+  "t": "li",
+  "uz": "**Mustaqil elektronlar g'oyasi.** Eng muhim yaqinlashuv: har bir elektron qolgan elektronlarning o'rtacha zaryad taqsimoti yaratgan maydonda mustaqil harakat qiladi. Shunda har bir elektronga o'z orbitali (bir elektronli holat) beriladi, to'la holat esa Sleyter determinanti (B3-L10) ko'rinishida yoziladi. Bu Xartri–Fok usulining asosi; qolgan tuzatishlar (elektronlar korrelyatsiyasi) odatda umumiy energiyaning 1% atrofida, lekin spektral termlarning ajralishi aynan ulardan kelib chiqadi (6-bo'lim).",
+  "ru": "**Идея независимых электронов.** Важнейшее приближение: каждый электрон движется независимо в поле, создаваемом средним распределением заряда остальных электронов. Тогда каждому электрону приписывается своя орбиталь (одноэлектронное состояние), а полное состояние записывается в виде детерминанта Слэтера (B3-L10). Это основа метода Хартри–Фока; оставшиеся поправки (корреляция электронов) обычно около 1% полной энергии, но именно из них возникает расщепление спектральных термов (раздел 6).",
+  "en": "**The independent-electron idea.** The key approximation: each electron moves independently in the field created by the average charge distribution of the other electrons. Each electron is then assigned its own orbital (a one-electron state), and the total state is written as a Slater determinant (B3-L10). This is the basis of the Hartree–Fock method; the remaining corrections (electron correlation) are typically about 1% of the total energy, but it is precisely they that split the spectral terms (section 6)."
+ },
+ {
+  "t": "li",
+  "uz": "**Yechish yo'llari.** 1) Variatsion usul (B3-L11): sinov funksiyasida $Z$ o'rniga parametr $Z'$ — geliyda $Z'=\\frac{27}{16}$. 2) O'z-o'ziga muvofiq maydon (Xartri): orbitallar → zaryad zichligi → potensial → yangi orbitallar, takrorlash yaqinlashguncha. 3) Statistik model (Tomas–Fermi, 13-bo'lim): elektronlarni Fermi gazi deb qarash — og'ir atomlar uchun. 4) Empirik: ionlanish energiyalari va spektrlardan effektiv zaryad va kvant defektini olish.",
+  "ru": "**Пути решения.** 1) Вариационный метод (B3-L11): в пробной функции вместо $Z$ параметр $Z'$ — для гелия $Z'=\\frac{27}{16}$. 2) Самосогласованное поле (Хартри): орбитали → плотность заряда → потенциал → новые орбитали, повторять до сходимости. 3) Статистическая модель (Томас–Ферми, раздел 13): электроны как ферми-газ — для тяжёлых атомов. 4) Эмпирический путь: извлечь эффективный заряд и квантовый дефект из энергий ионизации и спектров.",
+  "en": "**Ways to solve it.** 1) The variational method (B3-L11): a parameter $Z'$ in place of $Z$ in the trial function — $Z'=\\frac{27}{16}$ for helium. 2) The self-consistent field (Hartree): orbitals → charge density → potential → new orbitals, repeated until convergence. 3) The statistical model (Thomas–Fermi, section 13): treating the electrons as a Fermi gas — for heavy atoms. 4) The empirical route: extracting the effective charge and the quantum defect from ionization energies and spectra."
+ },
+ {
+  "t": "h2",
+  "uz": "2. Markaziy maydon yaqinlashuvi va ekranlash",
+  "ru": "2. Приближение центрального поля и экранирование",
+  "en": "2. The central-field approximation and screening"
+ },
+ {
+  "t": "li",
+  "uz": "**Markaziy maydon.** Yopiq qobiqlarning zaryad taqsimoti sferik simmetrik, shuning uchun o'rtacha maydonni yaxshi yaqinlashuvda faqat $r$ ga bog'liq $V\\left(r\\right)$ deb olish mumkin. Uning ikki chegarasi bor (pastdagi formula): yadro yonida elektron to'liq $Z$ ni sezadi, uzoqda esa qolgan $N-1$ elektron yadroni ekranlaydi va neytral atomda effektiv zaryad $1$ ga tushadi. Oraliqda $Z_{eff}\\left(r\\right)$ silliq kamayadi ([[F01]]).",
+  "ru": "**Центральное поле.** Распределение заряда замкнутых оболочек сферически симметрично, поэтому усреднённое поле в хорошем приближении можно считать зависящим только от $r$: $V\\left(r\\right)$. У него два предела (формула ниже): у ядра электрон чувствует полный $Z$, а вдали остальные $N-1$ электронов экранируют ядро, и в нейтральном атоме эффективный заряд падает до $1$. В промежутке $Z_{eff}\\left(r\\right)$ плавно убывает ([[F01]]).",
+  "en": "**The central field.** The charge distribution of closed shells is spherically symmetric, so to a good approximation the averaged field can be taken to depend only on $r$: $V\\left(r\\right)$. It has two limits (the formula below): near the nucleus the electron feels the full $Z$, while far away the other $N-1$ electrons screen the nucleus and in a neutral atom the effective charge falls to $1$. In between, $Z_{eff}\\left(r\\right)$ decreases smoothly ([[F01]])."
+ },
+ {
+  "t": "m",
+  "m": "V\\left(r\\right)=-\\frac{ke^2Z_{eff}\\left(r\\right)}{r},\\qquad Z_{eff}\\left(r\\to0\\right)=Z,\\qquad Z_{eff}\\left(r\\to\\infty\\right)=Z-N+1"
+ },
+ {
+  "t": "li",
+  "uz": "**Kvant sonlari saqlanadi.** Potensial markaziy bo'lgani uchun impuls momenti saqlanadi va bir elektronli holatlar vodoroddagi kabi $n$, $l$, $m_l$, $m_s$ bilan belgilanadi: $\\psi=R_{nl}\\left(r\\right)Y_{lm}\\left(\\theta,\\phi\\right)\\chi_{m_s}$. Burchak qismi aynan vodorodniki, faqat radial funksiya va energiya boshqacha. $n-l-1$ — radial tugunlar soni, xuddi vodoroddagidek. Har bir $\\left(n,l\\right)$ qobiqchada $2\\left(2l+1\\right)$ holat bor.",
+  "ru": "**Квантовые числа сохраняются.** Поскольку потенциал центральный, момент импульса сохраняется, и одноэлектронные состояния нумеруются, как в водороде, числами $n$, $l$, $m_l$, $m_s$: $\\psi=R_{nl}\\left(r\\right)Y_{lm}\\left(\\theta,\\phi\\right)\\chi_{m_s}$. Угловая часть в точности водородная, отличаются лишь радиальная функция и энергия. $n-l-1$ — число радиальных узлов, как в водороде. В каждой подоболочке $\\left(n,l\\right)$ имеется $2\\left(2l+1\\right)$ состояний.",
+  "en": "**The quantum numbers survive.** Because the potential is central, angular momentum is conserved and the one-electron states are labelled, as in hydrogen, by $n$, $l$, $m_l$, $m_s$: $\\psi=R_{nl}\\left(r\\right)Y_{lm}\\left(\\theta,\\phi\\right)\\chi_{m_s}$. The angular part is exactly that of hydrogen; only the radial function and the energy differ. $n-l-1$ is the number of radial nodes, as in hydrogen. Each $\\left(n,l\\right)$ subshell holds $2\\left(2l+1\\right)$ states."
+ },
+ {
+  "t": "li",
+  "uz": "**$l$ bo'yicha aynish olinadi.** Vodoroddagi $l$ bo'yicha «tasodifiy» aynish (B3-L09) faqat sof $\\frac{1}{r}$ potensialga xos. Ekranlangan potensialda $l$ kichik bo'lgan elektron yadroga yaqinroq kiradi (**penetratsiya**): $s$ orbitalning yadro yonida noldan farqli zichligi va ichki «bo'rtiqlari» bor ([[F01]]), u ekranlanmagan zaryadni ko'proq sezadi va chuqurroq bog'lanadi. Natija: bir $n$ da $E_{ns}<E_{np}<E_{nd}<E_{nf}$. Masalan, natriyda $3s$ ning bog'lanish energiyasi $5.14\\ \\mathrm{eV}$, $3p$ — $3.04\\ \\mathrm{eV}$, $3d$ — $1.52\\ \\mathrm{eV}$ (vodorodning $n=3$ sathi $1.51\\ \\mathrm{eV}$).",
+  "ru": "**Вырождение по $l$ снимается.** «Случайное» вырождение по $l$ в водороде (B3-L09) присуще только чистому потенциалу $\\frac{1}{r}$. В экранированном потенциале электрон с меньшим $l$ ближе подходит к ядру (**проникновение**): у $s$-орбитали ненулевая плотность у ядра и внутренние «горбы» ([[F01]]), она сильнее чувствует неэкранированный заряд и связана глубже. Итог: при одном $n$ имеем $E_{ns}<E_{np}<E_{nd}<E_{nf}$. Например, в натрии энергия связи $3s$ равна $5.14\\ \\mathrm{eV}$, $3p$ — $3.04\\ \\mathrm{eV}$, $3d$ — $1.52\\ \\mathrm{eV}$ (уровень $n=3$ водорода — $1.51\\ \\mathrm{eV}$).",
+  "en": "**The degeneracy in $l$ is lifted.** The «accidental» degeneracy in $l$ of hydrogen (B3-L09) belongs only to the pure $\\frac{1}{r}$ potential. In a screened potential an electron with smaller $l$ gets closer to the nucleus (**penetration**): an $s$ orbital has non-zero density at the nucleus and inner «humps» ([[F01]]), feels more of the unscreened charge and is bound more deeply. Result: for one $n$, $E_{ns}<E_{np}<E_{nd}<E_{nf}$. For example, in sodium the binding energy of $3s$ is $5.14\\ \\mathrm{eV}$, of $3p$ $3.04\\ \\mathrm{eV}$, of $3d$ $1.52\\ \\mathrm{eV}$ (the $n=3$ level of hydrogen is $1.51\\ \\mathrm{eV}$)."
+ },
+ {
+  "t": "fig",
+  "fig": "F01",
+  "src": {
+   "uz": "figures/B3-L12-F01.png",
+   "ru": "figures/B3-L12-F01-ru.png",
+   "en": "figures/B3-L12-F01-en.png"
+  },
+  "cap": {
+   "uz": "1-rasm",
+   "ru": "Рис. 1",
+   "en": "Fig. 1"
+  }
+ },
+ {
+  "t": "li",
+  "uz": "**Markazdan qochma to'siq.** Radial tenglamadagi $\\frac{\\hbar^2l\\left(l+1\\right)}{2mr^2}$ had (B3-L09) katta $l$ li elektronni yadrodan uzoqda ushlaydi. $d$ va $f$ elektronlar uchun bu to'siq penetratsiyani deyarli yo'q qiladi: natriyning $3d$ sathi vodorodnikidan atigi $0.01\\ \\mathrm{eV}$ farq qiladi. Aksincha, $4f$ elektronlar og'ir atomlarda ichki sohaga «tushadi» va tashqi qobiq ostida yashirinadi — lantanoidlarning kimyoviy o'xshashligi shundan.",
+  "ru": "**Центробежный барьер.** Член $\\frac{\\hbar^2l\\left(l+1\\right)}{2mr^2}$ радиального уравнения (B3-L09) удерживает электрон с большим $l$ вдали от ядра. Для $d$- и $f$-электронов этот барьер почти устраняет проникновение: уровень $3d$ натрия отличается от водородного всего на $0.01\\ \\mathrm{eV}$. Напротив, $4f$-электроны в тяжёлых атомах «проваливаются» во внутреннюю область и прячутся под внешней оболочкой — отсюда химическое сходство лантаноидов.",
+  "en": "**The centrifugal barrier.** The term $\\frac{\\hbar^2l\\left(l+1\\right)}{2mr^2}$ of the radial equation (B3-L09) keeps an electron of large $l$ away from the nucleus. For $d$ and $f$ electrons this barrier almost removes penetration: the $3d$ level of sodium differs from hydrogen's by only $0.01\\ \\mathrm{eV}$. Conversely, $4f$ electrons in heavy atoms «fall» into the inner region and hide under the outer shell — hence the chemical similarity of the lanthanides."
+ },
+ {
+  "t": "h2",
+  "uz": "3. Effektiv zaryad va Sleyter qoidalari",
+  "ru": "3. Эффективный заряд и правила Слейтера",
+  "en": "3. Effective charge and Slater's rules"
+ },
+ {
+  "t": "li",
+  "uz": "**Ta'rif.** Elektron sezadigan o'rtacha zaryad $Z_{eff}=Z-\\sigma$, bunda $\\sigma$ — ekranlash doimiysi. Vodorodsimon formulani shu zaryad bilan yozib (pastdagi formula), tajribadagi ionlanish energiyasidan $Z_{eff}$ ni topish mumkin. Litiyning $2s$ elektroni ($5.39\\ \\mathrm{eV}$): $Z_{eff}=2\\sqrt{\\frac{5.39}{13.6}}\\approx1.26$ — ikki $1s$ elektron yadroning $3$ zaryadidan $1.74$ ni yopadi, to'liq emas, chunki $2s$ qisman ichkariga kiradi.",
+  "ru": "**Определение.** Средний заряд, ощущаемый электроном, $Z_{eff}=Z-\\sigma$, где $\\sigma$ — постоянная экранирования. Записав водородоподобную формулу с этим зарядом (формула ниже), можно найти $Z_{eff}$ по опытной энергии ионизации. Для $2s$-электрона лития ($5.39\\ \\mathrm{eV}$): $Z_{eff}=2\\sqrt{\\frac{5.39}{13.6}}\\approx1.26$ — два $1s$-электрона закрывают $1.74$ из заряда ядра $3$, не полностью, потому что $2s$ частично проникает внутрь.",
+  "en": "**Definition.** The average charge felt by an electron is $Z_{eff}=Z-\\sigma$, where $\\sigma$ is the screening constant. Writing the hydrogen-like formula with this charge (the formula below), one can find $Z_{eff}$ from the measured ionization energy. For the $2s$ electron of lithium ($5.39\\ \\mathrm{eV}$): $Z_{eff}=2\\sqrt{\\frac{5.39}{13.6}}\\approx1.26$ — the two $1s$ electrons cover $1.74$ of the nuclear charge $3$, not all of it, because $2s$ partly penetrates inside."
+ },
+ {
+  "t": "m",
+  "m": "E_{ion}\\approx13.6\\ \\mathrm{eV}\\cdot\\frac{Z_{eff}^2}{n^2}\\qquad\\Rightarrow\\qquad Z_{eff}=n\\sqrt{\\frac{E_{ion}}{13.6\\ \\mathrm{eV}}}"
+ },
+ {
+  "t": "li",
+  "uz": "**Sleyter qoidalari.** Ekranlash doimiysini baholashning empirik retsepti. Elektronlar guruhlarga bo'linadi: $\\left(1s\\right)\\left(2s,2p\\right)\\left(3s,3p\\right)$, $\\left(3d\\right)\\left(4s,4p\\right)$, $\\left(4d\\right)\\left(4f\\right)\\ldots$ Qaralayotgan $ns$ yoki $np$ elektron uchun: o'ng tomondagi guruhlar hissa qo'shmaydi; o'z guruhidagi har bir elektron $0.35$ ($1s$ da $0.30$); $n-1$ qobiqdagi har biri $0.85$; undan ichkaridagilar $1.00$. $nd$ yoki $nf$ elektron uchun o'z guruhi $0.35$, chapdagi barcha elektronlar $1.00$.",
+  "ru": "**Правила Слейтера.** Эмпирический рецепт оценки постоянной экранирования. Электроны делятся на группы: $\\left(1s\\right)\\left(2s,2p\\right)\\left(3s,3p\\right)$, $\\left(3d\\right)\\left(4s,4p\\right)$, $\\left(4d\\right)\\left(4f\\right)\\ldots$ Для рассматриваемого $ns$- или $np$-электрона: группы справа не дают вклада; каждый электрон своей группы — $0.35$ (в $1s$ — $0.30$); каждый в оболочке $n-1$ — $0.85$; более глубокие — $1.00$. Для $nd$- или $nf$-электрона своя группа — $0.35$, все электроны слева — $1.00$.",
+  "en": "**Slater's rules.** An empirical recipe for estimating the screening constant. The electrons are split into groups: $\\left(1s\\right)\\left(2s,2p\\right)\\left(3s,3p\\right)$, $\\left(3d\\right)\\left(4s,4p\\right)$, $\\left(4d\\right)\\left(4f\\right)\\ldots$ For the $ns$ or $np$ electron considered: groups to the right contribute nothing; each electron of its own group gives $0.35$ ($0.30$ in $1s$); each in shell $n-1$ gives $0.85$; deeper ones give $1.00$. For an $nd$ or $nf$ electron its own group gives $0.35$ and every electron to the left $1.00$."
+ },
+ {
+  "t": "m",
+  "m": "Z_{eff}=Z-\\sigma,\\qquad \\sigma=0.35\\,N_{n}+0.85\\,N_{n-1}+1.00\\,N_{\\leq n-2}"
+ },
+ {
+  "t": "li",
+  "uz": "**Misollar.** Kislorod $2p$ ($1s^22s^22p^4$): $\\sigma=5\\cdot0.35+2\\cdot0.85=3.45$, $Z_{eff}=4.55$. Kaliy $4s$ ($\\left[\\mathrm{Ar}\\right]4s^1$): $\\sigma=8\\cdot0.85+10\\cdot1.00=16.8$, $Z_{eff}=2.2$ — shuning uchun kaliyning $4s$ elektroni $3d$ dan oldin to'ladi ($3d$ uchun $\\sigma=18$, $Z_{eff}=1$). Qoidalar orbital o'lchamini ham baholaydi: $\\langle r\\rangle\\sim\\frac{n^2a_0}{Z_{eff}}$. Davr bo'ylab $Z_{eff}$ deyarli birga oshadi, atomlar kichrayadi; guruh bo'ylab pastga $n$ oshadi, atomlar kattalashadi.",
+  "ru": "**Примеры.** Кислород $2p$ ($1s^22s^22p^4$): $\\sigma=5\\cdot0.35+2\\cdot0.85=3.45$, $Z_{eff}=4.55$. Калий $4s$ ($\\left[\\mathrm{Ar}\\right]4s^1$): $\\sigma=8\\cdot0.85+10\\cdot1.00=16.8$, $Z_{eff}=2.2$ — поэтому $4s$-электрон калия заполняется раньше $3d$ (для $3d$ $\\sigma=18$, $Z_{eff}=1$). Правила оценивают и размер орбитали: $\\langle r\\rangle\\sim\\frac{n^2a_0}{Z_{eff}}$. Вдоль периода $Z_{eff}$ растёт почти на единицу, атомы уменьшаются; вниз по группе растёт $n$, атомы увеличиваются.",
+  "en": "**Examples.** Oxygen $2p$ ($1s^22s^22p^4$): $\\sigma=5\\cdot0.35+2\\cdot0.85=3.45$, $Z_{eff}=4.55$. Potassium $4s$ ($\\left[\\mathrm{Ar}\\right]4s^1$): $\\sigma=8\\cdot0.85+10\\cdot1.00=16.8$, $Z_{eff}=2.2$ — that is why the $4s$ electron of potassium fills before $3d$ (for $3d$, $\\sigma=18$, $Z_{eff}=1$). The rules also estimate orbital size: $\\langle r\\rangle\\sim\\frac{n^2a_0}{Z_{eff}}$. Along a period $Z_{eff}$ grows by almost one and atoms shrink; down a group $n$ grows and atoms get larger."
+ },
+ {
+  "t": "li",
+  "uz": "**Ichki elektronlar.** Eng ichki $1s$ elektron deyarli ekranlanmaydi: $Z_{eff}\\approx Z-0.3$. Uning bog'lanish energiyasi taxminan $13.6\\left(Z-1\\right)^2\\ \\mathrm{eV}$ tartibida — og'ir atomlarda o'nlab keV, ya'ni rentgen sohasi (Mozli qonuni, B3-L15). Bu ichki elektronlarning kimyoviy bog'lanishga deyarli qatnashmasligining sababi ham.",
+  "ru": "**Внутренние электроны.** Самый внутренний $1s$-электрон почти не экранирован: $Z_{eff}\\approx Z-0.3$. Его энергия связи порядка $13.6\\left(Z-1\\right)^2\\ \\mathrm{eV}$ — у тяжёлых атомов десятки кэВ, т. е. рентгеновская область (закон Мозли, B3-L15). Это же причина того, что внутренние электроны почти не участвуют в химической связи.",
+  "en": "**Inner electrons.** The innermost $1s$ electron is barely screened: $Z_{eff}\\approx Z-0.3$. Its binding energy is of order $13.6\\left(Z-1\\right)^2\\ \\mathrm{eV}$ — tens of keV in heavy atoms, i.e. the X-ray region (Moseley's law, B3-L15). This is also why inner electrons hardly take part in chemical bonding."
+ },
+ {
+  "t": "h2",
+  "uz": "4. Elektron konfiguratsiyalar",
+  "ru": "4. Электронные конфигурации",
+  "en": "4. Electron configurations"
+ },
+ {
+  "t": "li",
+  "uz": "**Yozilishi.** Konfiguratsiya har bir qobiqchadagi elektronlar sonini ko'rsatadi: $1s^22s^22p^63s^1$ — natriy. Qisqa yozuvda yaqin inert gaz qavsda: $\\left[\\mathrm{Ne}\\right]3s^1$. Sig'imlar Pauli prinsipidan: qobiqchada $2\\left(2l+1\\right)$ — $s$: 2, $p$: 6, $d$: 10, $f$: 14; qobiqda $\\sum_{l=0}^{n-1}2\\left(2l+1\\right)=2n^2$ — 2, 8, 18, 32 (pastdagi formula). Spektroskopik harflar: $l=0,1,2,3,4$ uchun $s$, $p$, $d$, $f$, $g$.",
+  "ru": "**Запись.** Конфигурация указывает число электронов в каждой подоболочке: $1s^22s^22p^63s^1$ — натрий. В краткой записи ближайший инертный газ в скобках: $\\left[\\mathrm{Ne}\\right]3s^1$. Ёмкости — из принципа Паули: в подоболочке $2\\left(2l+1\\right)$ — $s$: 2, $p$: 6, $d$: 10, $f$: 14; в оболочке $\\sum_{l=0}^{n-1}2\\left(2l+1\\right)=2n^2$ — 2, 8, 18, 32 (формула ниже). Спектроскопические буквы: для $l=0,1,2,3,4$ — $s$, $p$, $d$, $f$, $g$.",
+  "en": "**Notation.** A configuration gives the number of electrons in each subshell: $1s^22s^22p^63s^1$ is sodium. In short notation the nearest noble gas goes in brackets: $\\left[\\mathrm{Ne}\\right]3s^1$. The capacities follow from the Pauli principle: $2\\left(2l+1\\right)$ per subshell — $s$: 2, $p$: 6, $d$: 10, $f$: 14; $\\sum_{l=0}^{n-1}2\\left(2l+1\\right)=2n^2$ per shell — 2, 8, 18, 32 (the formula below). Spectroscopic letters: $s$, $p$, $d$, $f$, $g$ for $l=0,1,2,3,4$."
+ },
+ {
+  "t": "m",
+  "m": "N_{nl}=2\\left(2l+1\\right),\\qquad N_n=\\sum_{l=0}^{n-1}2\\left(2l+1\\right)=2n^2"
+ },
+ {
+  "t": "li",
+  "uz": "**To'ldirish tartibi (Aufbau).** Asosiy holatda elektronlar eng past qobiqchalarni ketma-ket egallaydi. Ekranlash tufayli tartib $n$ bo'yicha emas, balki taxminan **Madelung qoidasi** bo'yicha: $n+l$ kichik bo'lgan qobiqcha oldin, $n+l$ teng bo'lsa — $n$ kichigi oldin ([[F02]]). Natija: $1s$, $2s$, $2p$, $3s$, $3p$, $4s$, $3d$, $4p$, $5s$, $4d$, $5p$, $6s$, $4f$, $5d$, $6p$, $7s$, $5f$, $6d$, $7p$. Masalan, temir ($Z=26$): $\\left[\\mathrm{Ar}\\right]3d^64s^2$.",
+  "ru": "**Порядок заполнения (принцип Ауфбау).** В основном состоянии электроны последовательно занимают низшие подоболочки. Из-за экранирования порядок не по $n$, а приблизительно по **правилу Маделунга**: сначала подоболочка с меньшим $n+l$, при равных $n+l$ — с меньшим $n$ ([[F02]]). Итог: $1s$, $2s$, $2p$, $3s$, $3p$, $4s$, $3d$, $4p$, $5s$, $4d$, $5p$, $6s$, $4f$, $5d$, $6p$, $7s$, $5f$, $6d$, $7p$. Например, железо ($Z=26$): $\\left[\\mathrm{Ar}\\right]3d^64s^2$.",
+  "en": "**The filling order (Aufbau).** In the ground state the electrons occupy the lowest subshells in turn. Because of screening the order is not by $n$ but approximately by the **Madelung rule**: the subshell with smaller $n+l$ first; for equal $n+l$, the one with smaller $n$ ([[F02]]). Result: $1s$, $2s$, $2p$, $3s$, $3p$, $4s$, $3d$, $4p$, $5s$, $4d$, $5p$, $6s$, $4f$, $5d$, $6p$, $7s$, $5f$, $6d$, $7p$. For example, iron ($Z=26$): $\\left[\\mathrm{Ar}\\right]3d^64s^2$."
+ },
+ {
+  "t": "fig",
+  "fig": "F02",
+  "src": {
+   "uz": "figures/B3-L12-F02.png",
+   "ru": "figures/B3-L12-F02-ru.png",
+   "en": "figures/B3-L12-F02-en.png"
+  },
+  "cap": {
+   "uz": "2-rasm",
+   "ru": "Рис. 2",
+   "en": "Fig. 2"
+  }
+ },
+ {
+  "t": "li",
+  "uz": "**Istisnolar.** $3d$ va $4s$ sathlari juda yaqin, shuning uchun yarim to'lgan ($d^5$) va to'la ($d^{10}$) qobiqchalarning qo'shimcha barqarorligi (almashinuv energiyasi, 8-bo'lim) tartibni o'zgartiradi: xrom $\\left[\\mathrm{Ar}\\right]3d^54s^1$ ($3d^44s^2$ emas), mis $\\left[\\mathrm{Ar}\\right]3d^{10}4s^1$ ($3d^94s^2$ emas). Xuddi shunday molibden, kumush, oltin. GRE da ko'pincha aynan Cr va Cu so'raladi.",
+  "ru": "**Исключения.** Уровни $3d$ и $4s$ очень близки, поэтому дополнительная устойчивость наполовину ($d^5$) и полностью ($d^{10}$) заполненных подоболочек (обменная энергия, раздел 8) меняет порядок: хром $\\left[\\mathrm{Ar}\\right]3d^54s^1$ (а не $3d^44s^2$), медь $\\left[\\mathrm{Ar}\\right]3d^{10}4s^1$ (а не $3d^94s^2$). Так же молибден, серебро, золото. На GRE чаще всего спрашивают именно Cr и Cu.",
+  "en": "**Exceptions.** The $3d$ and $4s$ levels are very close, so the extra stability of half-filled ($d^5$) and filled ($d^{10}$) subshells (exchange energy, section 8) changes the order: chromium is $\\left[\\mathrm{Ar}\\right]3d^54s^1$ (not $3d^44s^2$), copper $\\left[\\mathrm{Ar}\\right]3d^{10}4s^1$ (not $3d^94s^2$). Likewise molybdenum, silver and gold. The GRE most often asks about Cr and Cu."
+ },
+ {
+  "t": "li",
+  "uz": "**Ionlar.** O'tish metallari ionlanganda avval $4s$ elektronlar ketadi, $3d$ emas: $\\mathrm{Fe}^{2+}=\\left[\\mathrm{Ar}\\right]3d^6$, $\\mathrm{Fe}^{3+}=\\left[\\mathrm{Ar}\\right]3d^5$, $\\mathrm{Cu}^{+}=\\left[\\mathrm{Ar}\\right]3d^{10}$. Sababi: ionda ekranlash kamayadi va $3d$ sathi $4s$ dan pastga tushadi — Madelung tartibi faqat neytral atomlar uchun taxminiy qoida. Izoelektron qatorlar ($\\mathrm{Na}$, $\\mathrm{Mg}^+$, $\\mathrm{Al}^{2+}$) bir xil konfiguratsiyaga ega, lekin $Z$ oshgan sari sathlar vodorodsimon tartibga yaqinlashadi.",
+  "ru": "**Ионы.** При ионизации переходных металлов сначала уходят $4s$-электроны, а не $3d$: $\\mathrm{Fe}^{2+}=\\left[\\mathrm{Ar}\\right]3d^6$, $\\mathrm{Fe}^{3+}=\\left[\\mathrm{Ar}\\right]3d^5$, $\\mathrm{Cu}^{+}=\\left[\\mathrm{Ar}\\right]3d^{10}$. Причина: в ионе экранирование уменьшается и уровень $3d$ опускается ниже $4s$ — порядок Маделунга лишь приближённое правило для нейтральных атомов. Изоэлектронные ряды ($\\mathrm{Na}$, $\\mathrm{Mg}^+$, $\\mathrm{Al}^{2+}$) имеют одинаковую конфигурацию, но с ростом $Z$ уровни приближаются к водородоподобному порядку.",
+  "en": "**Ions.** When transition metals ionize, the $4s$ electrons leave first, not $3d$: $\\mathrm{Fe}^{2+}=\\left[\\mathrm{Ar}\\right]3d^6$, $\\mathrm{Fe}^{3+}=\\left[\\mathrm{Ar}\\right]3d^5$, $\\mathrm{Cu}^{+}=\\left[\\mathrm{Ar}\\right]3d^{10}$. The reason: screening is weaker in the ion and the $3d$ level drops below $4s$ — the Madelung order is only an approximate rule for neutral atoms. Isoelectronic sequences ($\\mathrm{Na}$, $\\mathrm{Mg}^+$, $\\mathrm{Al}^{2+}$) share a configuration, but as $Z$ grows the levels approach the hydrogen-like order."
+ },
+ {
+  "t": "h2",
+  "uz": "5. Davriy sistema va ionlanish energiyalari",
+  "ru": "5. Периодическая система и энергии ионизации",
+  "en": "5. The periodic table and ionization energies"
+ },
+ {
+  "t": "li",
+  "uz": "**Davriy sistemaning tuzilishi.** Davr — bitta $ns$ qobiqchadan boshlanib, $np$ to'lishi bilan tugaydi; uzunliklar $2,8,8,18,18,32,32$ to'ldirish tartibidan kelib chiqadi. Guruh — bir xil tashqi (valent) konfiguratsiya: ishqoriy metallar $ns^1$, galogenlar $ns^2np^5$, inert gazlar $ns^2np^6$. $s$-, $p$-, $d$-, $f$-bloklar oxirgi to'layotgan qobiqchaga mos. Kimyoviy xossalar asosan valent elektronlar bilan belgilanadi — shuning uchun bir guruh elementlari o'xshash.",
+  "ru": "**Строение периодической системы.** Период начинается с одной подоболочки $ns$ и заканчивается заполнением $np$; длины $2,8,8,18,18,32,32$ следуют из порядка заполнения. Группа — одинаковая внешняя (валентная) конфигурация: щелочные металлы $ns^1$, галогены $ns^2np^5$, инертные газы $ns^2np^6$. $s$-, $p$-, $d$-, $f$-блоки соответствуют последней заполняемой подоболочке. Химические свойства определяются в основном валентными электронами — поэтому элементы одной группы похожи.",
+  "en": "**The structure of the periodic table.** A period starts with an $ns$ subshell and ends with the filling of $np$; the lengths $2,8,8,18,18,32,32$ follow from the filling order. A group shares the same outer (valence) configuration: alkali metals $ns^1$, halogens $ns^2np^5$, noble gases $ns^2np^6$. The $s$, $p$, $d$, $f$ blocks correspond to the last subshell being filled. Chemical properties are set mainly by the valence electrons — that is why elements of one group are similar."
+ },
+ {
+  "t": "li",
+  "uz": "**Ionlanish energiyasining o'zgarishi.** Birinchi ionlanish energiyasi davr bo'ylab oshadi ($Z_{eff}$ oshadi, radius kamayadi) va inert gazlarda maksimum: He $24.6\\ \\mathrm{eV}$, Ne $21.6\\ \\mathrm{eV}$, Ar $15.8\\ \\mathrm{eV}$. Yangi qobiqning birinchi elektroni keskin kuchsiz bog'langan: Li $5.39$, Na $5.14$, K $4.34\\ \\mathrm{eV}$ — grafikdagi «arra tishlari» ([[F03]]). Guruh bo'ylab pastga energiya kamayadi.",
+  "ru": "**Изменение энергии ионизации.** Первая энергия ионизации растёт вдоль периода ($Z_{eff}$ растёт, радиус уменьшается) и максимальна у инертных газов: He $24.6\\ \\mathrm{eV}$, Ne $21.6\\ \\mathrm{eV}$, Ar $15.8\\ \\mathrm{eV}$. Первый электрон новой оболочки связан резко слабее: Li $5.39$, Na $5.14$, K $4.34\\ \\mathrm{eV}$ — «зубья пилы» на графике ([[F03]]). Вниз по группе энергия уменьшается.",
+  "en": "**The trend of ionization energy.** The first ionization energy rises along a period ($Z_{eff}$ grows, the radius shrinks) and is largest for the noble gases: He $24.6\\ \\mathrm{eV}$, Ne $21.6\\ \\mathrm{eV}$, Ar $15.8\\ \\mathrm{eV}$. The first electron of a new shell is bound much more weakly: Li $5.39$, Na $5.14$, K $4.34\\ \\mathrm{eV}$ — the «saw teeth» of the graph ([[F03]]). Down a group the energy decreases."
+ },
+ {
+  "t": "fig",
+  "fig": "F03",
+  "src": {
+   "uz": "figures/B3-L12-F03.png",
+   "ru": "figures/B3-L12-F03-ru.png",
+   "en": "figures/B3-L12-F03-en.png"
+  },
+  "cap": {
+   "uz": "3-rasm",
+   "ru": "Рис. 3",
+   "en": "Fig. 3"
+  }
+ },
+ {
+  "t": "li",
+  "uz": "**Ikki kichik anomaliya.** 1) Be ($9.32\\ \\mathrm{eV}$) dan B ($8.30\\ \\mathrm{eV}$) ga kamayish: borning yangi elektroni $2p$ da, u $2s$ dan kuchsizroq bog'langan (penetratsiya kamroq). 2) N ($14.53\\ \\mathrm{eV}$) dan O ($13.62\\ \\mathrm{eV}$) ga kamayish: azotning $2p^3$ qobiqchasi yarim to'la, barcha spinlar parallel (Xund); kislorodda to'rtinchi elektron qarama-qarshi spin bilan band orbitalga kiradi va qo'shimcha itarishni sezadi. Xuddi shu naqsh 3-davrda (Mg–Al, P–S) takrorlanadi.",
+  "ru": "**Две небольшие аномалии.** 1) Спад от Be ($9.32\\ \\mathrm{eV}$) к B ($8.30\\ \\mathrm{eV}$): новый электрон бора — в $2p$, он связан слабее, чем $2s$ (меньше проникновение). 2) Спад от N ($14.53\\ \\mathrm{eV}$) к O ($13.62\\ \\mathrm{eV}$): у азота подоболочка $2p^3$ заполнена наполовину, все спины параллельны (Хунд); у кислорода четвёртый электрон входит на занятую орбиталь с противоположным спином и испытывает дополнительное отталкивание. Та же картина повторяется в 3-м периоде (Mg–Al, P–S).",
+  "en": "**Two small anomalies.** 1) The drop from Be ($9.32\\ \\mathrm{eV}$) to B ($8.30\\ \\mathrm{eV}$): boron's new electron is in $2p$, which is bound more weakly than $2s$ (less penetration). 2) The drop from N ($14.53\\ \\mathrm{eV}$) to O ($13.62\\ \\mathrm{eV}$): nitrogen's $2p^3$ subshell is half full with all spins parallel (Hund); in oxygen the fourth electron enters an occupied orbital with opposite spin and feels extra repulsion. The same pattern repeats in period 3 (Mg–Al, P–S)."
+ },
+ {
+  "t": "li",
+  "uz": "**Ketma-ket ionlanish energiyalari.** Litiy: $5.39$, $75.6$, $122.4\\ \\mathrm{eV}$. Oxirgisi aniq vodorodsimon: $9\\cdot13.6=122.4\\ \\mathrm{eV}$. Ikkinchisi — geliysimon $\\mathrm{Li}^+$ ning birinchi ionlanishi; birinchi bilan ikkinchisi orasidagi keskin sakrash yopiq $1s^2$ qobiqni buzish qiyinligini ko'rsatadi. Umuman, ketma-ket energiyalardagi katta sakrashlar valent elektronlar sonini beradi (Mg: $7.6$, $15.0$, $80.1\\ \\mathrm{eV}$ — ikki valent elektron).",
+  "ru": "**Последовательные энергии ионизации.** Литий: $5.39$, $75.6$, $122.4\\ \\mathrm{eV}$. Последняя точно водородоподобна: $9\\cdot13.6=122.4\\ \\mathrm{eV}$. Вторая — первая ионизация гелиеподобного $\\mathrm{Li}^+$; резкий скачок между первой и второй показывает, как трудно разрушить замкнутую оболочку $1s^2$. Вообще, большие скачки в последовательных энергиях дают число валентных электронов (Mg: $7.6$, $15.0$, $80.1\\ \\mathrm{eV}$ — два валентных электрона).",
+  "en": "**Successive ionization energies.** Lithium: $5.39$, $75.6$, $122.4\\ \\mathrm{eV}$. The last is exactly hydrogen-like: $9\\cdot13.6=122.4\\ \\mathrm{eV}$. The second is the first ionization of helium-like $\\mathrm{Li}^+$; the sharp jump between the first and second shows how hard it is to break the closed $1s^2$ shell. In general, large jumps in successive energies give the number of valence electrons (Mg: $7.6$, $15.0$, $80.1\\ \\mathrm{eV}$ — two valence electrons)."
+ },
+ {
+  "t": "h2",
+  "uz": "6. LS bog'lanish va spektroskopik termlar",
+  "ru": "6. LS-связь и спектроскопические термы",
+  "en": "6. LS coupling and spectroscopic terms"
+ },
+ {
+  "t": "li",
+  "uz": "**Konfiguratsiya yetarli emas.** Markaziy maydon yaqinlashuvida bir konfiguratsiyaning barcha holatlari bir xil energiyaga ega. Ularni ikki kichik g'alayon ajratadi: elektronlar itarishining nomarkaziy qismi (qoldiq elektrostatik o'zaro ta'sir) va spin–orbita. Yengil atomlarda birinchisi ancha katta — shunda **LS (Rassel–Saunders) bog'lanish** ishlaydi: avval barcha orbital momentlar $\\vec L$ ga, barcha spinlar $\\vec S$ ga qo'shiladi, so'ng ular $\\vec J$ ga birlashadi (B3-L08 dagi qo'shish qoidasi).",
+  "ru": "**Конфигурации недостаточно.** В приближении центрального поля все состояния одной конфигурации имеют одинаковую энергию. Их расщепляют два малых возмущения: нецентральная часть отталкивания электронов (остаточное электростатическое взаимодействие) и спин-орбита. В лёгких атомах первое значительно больше — тогда работает **LS-связь (Рассела–Саундерса)**: сначала все орбитальные моменты складываются в $\\vec L$, все спины в $\\vec S$, затем они объединяются в $\\vec J$ (правило сложения B3-L08).",
+  "en": "**A configuration is not enough.** In the central-field approximation all states of one configuration have the same energy. Two small perturbations split them: the non-central part of the electron repulsion (the residual electrostatic interaction) and spin–orbit coupling. In light atoms the first is much larger — then **LS (Russell–Saunders) coupling** applies: first all orbital momenta add to $\\vec L$, all spins to $\\vec S$, and then these combine into $\\vec J$ (the addition rule of B3-L08)."
+ },
+ {
+  "t": "m",
+  "m": "\\vec L=\\sum_i\\vec l_i,\\qquad \\vec S=\\sum_i\\vec s_i,\\qquad \\vec J=\\vec L+\\vec S,\\qquad J=\\left|L-S\\right|,\\ldots,L+S"
+ },
+ {
+  "t": "li",
+  "uz": "**Term belgisi.** $^{2S+1}L_J$: yuqori chap indeks — multipletlik $2S+1$, harf — $L$ ($L=0,1,2,3,4,5$ uchun S, P, D, F, G, H, katta harflar), pastki indeks — $J$. Masalan, $^3P_2$: $S=1$, $L=1$, $J=2$. **Term** ($^{2S+1}L$) $\\left(2L+1\\right)\\left(2S+1\\right)$ holatni o'z ichiga oladi va spin–orbita uni $J$ bo'yicha **sathlarga** ajratadi; har bir sath $2J+1$ karra aynigan. Sathlar soni $2S+1$ va $2L+1$ ning kichigiga teng — shuning uchun multipletlik faqat $L\\geq S$ da haqiqiy sathlar sonini beradi.",
+  "ru": "**Символ терма.** $^{2S+1}L_J$: верхний левый индекс — мультиплетность $2S+1$, буква — $L$ (для $L=0,1,2,3,4,5$ S, P, D, F, G, H, заглавные), нижний индекс — $J$. Например, $^3P_2$: $S=1$, $L=1$, $J=2$. **Терм** ($^{2S+1}L$) содержит $\\left(2L+1\\right)\\left(2S+1\\right)$ состояний, и спин-орбита расщепляет его по $J$ на **уровни**; каждый уровень $2J+1$-кратно вырожден. Число уровней равно меньшему из $2S+1$ и $2L+1$ — поэтому мультиплетность даёт реальное число уровней лишь при $L\\geq S$.",
+  "en": "**The term symbol.** $^{2S+1}L_J$: the upper-left index is the multiplicity $2S+1$, the letter is $L$ (S, P, D, F, G, H for $L=0,1,2,3,4,5$, capitals), the subscript is $J$. For example, $^3P_2$: $S=1$, $L=1$, $J=2$. A **term** ($^{2S+1}L$) contains $\\left(2L+1\\right)\\left(2S+1\\right)$ states, and spin–orbit coupling splits it by $J$ into **levels**; each level is $2J+1$-fold degenerate. The number of levels is the smaller of $2S+1$ and $2L+1$ — so the multiplicity gives the actual number of levels only when $L\\geq S$."
+ },
+ {
+  "t": "m",
+  "m": "\\sum_{J=\\left|L-S\\right|}^{L+S}\\left(2J+1\\right)=\\left(2L+1\\right)\\left(2S+1\\right)"
+ },
+ {
+  "t": "li",
+  "uz": "**Yopiq qobiqlar.** To'la qobiqchada har bir $m_l$ va $m_s$ juft bo'lib band, shuning uchun $M_L=\\sum m_l=0$ va $M_S=0$ yagona holat: $L=S=J=0$, term $^1S_0$. Demak termni faqat ochiq qobiqcha elektronlari belgilaydi. Inert gazlar va ishqoriy-yer metallari ($ns^2$) asosiy holati $^1S_0$, ishqoriy metallar ($ns^1$) — $^2S_{1/2}$, galogenlar ($np^5$) — $^2P_{3/2}$.",
+  "ru": "**Замкнутые оболочки.** В полной подоболочке каждые $m_l$ и $m_s$ заняты парами, поэтому $M_L=\\sum m_l=0$ и $M_S=0$ — единственное состояние: $L=S=J=0$, терм $^1S_0$. Значит, терм определяют только электроны открытой подоболочки. Основное состояние инертных газов и щёлочноземельных металлов ($ns^2$) — $^1S_0$, щелочных металлов ($ns^1$) — $^2S_{1/2}$, галогенов ($np^5$) — $^2P_{3/2}$.",
+  "en": "**Closed shells.** In a full subshell every $m_l$ and $m_s$ is occupied in pairs, so $M_L=\\sum m_l=0$ and $M_S=0$ is the only state: $L=S=J=0$, the term $^1S_0$. So only the electrons of the open subshell determine the term. The ground state of noble gases and alkaline-earth metals ($ns^2$) is $^1S_0$, of alkali metals ($ns^1$) $^2S_{1/2}$, of halogens ($np^5$) $^2P_{3/2}$."
+ },
+ {
+  "t": "li",
+  "uz": "**Nega termlar ajraladi.** Har xil $S$: almashinuv effekti (B3-L10) — spin bo'yicha simmetrik (katta $S$) holatning fazoviy qismi antisimmetrik, elektronlar bir-biridan uzoqroq va itarish kamroq; shuning uchun katta $S$ li term pastda. Har xil $L$: katta $L$ da elektronlar bir yo'nalishda «aylanadi» va kamroq to'qnashadi. Uglerodning $2p^2$ konfiguratsiyasi: $^3P$ asosiy, $^1D$ $1.26\\ \\mathrm{eV}$ va $^1S$ $2.68\\ \\mathrm{eV}$ yuqorida; $^3P$ esa $J=0,1,2$ sathlarga atigi $2.0$ va $5.4\\ \\mathrm{meV}$ ga ajraladi ([[F04]]).",
+  "ru": "**Почему термы расщеплены.** Разные $S$: обменный эффект (B3-L10) — у симметричного по спину состояния (большое $S$) пространственная часть антисимметрична, электроны дальше друг от друга и отталкивание меньше; поэтому терм с большим $S$ ниже. Разные $L$: при большом $L$ электроны «вращаются» в одну сторону и реже сталкиваются. Конфигурация $2p^2$ углерода: $^3P$ основной, $^1D$ на $1.26\\ \\mathrm{eV}$ и $^1S$ на $2.68\\ \\mathrm{eV}$ выше; а $^3P$ расщепляется на уровни $J=0,1,2$ всего на $2.0$ и $5.4\\ \\mathrm{meV}$ ([[F04]]).",
+  "en": "**Why the terms split.** Different $S$: the exchange effect (B3-L10) — a spin-symmetric state (large $S$) has an antisymmetric spatial part, the electrons are farther apart and repel less; so the term with large $S$ lies lower. Different $L$: for large $L$ the electrons «orbit» in the same sense and collide less often. The $2p^2$ configuration of carbon: $^3P$ is the ground term, $^1D$ lies $1.26\\ \\mathrm{eV}$ and $^1S$ $2.68\\ \\mathrm{eV}$ above; while $^3P$ splits into $J=0,1,2$ levels by only $2.0$ and $5.4\\ \\mathrm{meV}$ ([[F04]])."
+ },
+ {
+  "t": "fig",
+  "fig": "F04",
+  "src": {
+   "uz": "figures/B3-L12-F04.png",
+   "ru": "figures/B3-L12-F04-ru.png",
+   "en": "figures/B3-L12-F04-en.png"
+  },
+  "cap": {
+   "uz": "4-rasm",
+   "ru": "Рис. 4",
+   "en": "Fig. 4"
+  }
+ },
+ {
+  "t": "h2",
+  "uz": "7. Ekvivalent va noekvivalent elektronlar termlari",
+  "ru": "7. Термы эквивалентных и неэквивалентных электронов",
+  "en": "7. Terms of equivalent and non-equivalent electrons"
+ },
+ {
+  "t": "li",
+  "uz": "**Noekvivalent elektronlar.** Elektronlar turli qobiqchalarda bo'lsa ($n$ yoki $l$ farq qiladi), Pauli prinsipi hech narsani taqiqlamaydi va barcha kombinatsiyalar mumkin: $L$ — $\\left|l_1-l_2\\right|$ dan $l_1+l_2$ gacha, $S=0$ yoki $1$. Masalan, $2p3p$: $^1S$, $^1P$, $^1D$, $^3S$, $^3P$, $^3D$ — jami $\\left(1+3+5\\right)\\cdot\\left(1+3\\right)=36=6\\cdot6$ holat. $ns\\,n'p$: $^1P$ va $^3P$; $np\\,n'd$: $^{1,3}P$, $^{1,3}D$, $^{1,3}F$.",
+  "ru": "**Неэквивалентные электроны.** Если электроны в разных подоболочках (различаются $n$ или $l$), принцип Паули ничего не запрещает, и возможны все комбинации: $L$ от $\\left|l_1-l_2\\right|$ до $l_1+l_2$, $S=0$ или $1$. Например, $2p3p$: $^1S$, $^1P$, $^1D$, $^3S$, $^3P$, $^3D$ — всего $\\left(1+3+5\\right)\\cdot\\left(1+3\\right)=36=6\\cdot6$ состояний. $ns\\,n'p$: $^1P$ и $^3P$; $np\\,n'd$: $^{1,3}P$, $^{1,3}D$, $^{1,3}F$.",
+  "en": "**Non-equivalent electrons.** If the electrons are in different subshells ($n$ or $l$ differ), the Pauli principle forbids nothing and all combinations occur: $L$ from $\\left|l_1-l_2\\right|$ to $l_1+l_2$, $S=0$ or $1$. For example, $2p3p$: $^1S$, $^1P$, $^1D$, $^3S$, $^3P$, $^3D$ — in total $\\left(1+3+5\\right)\\cdot\\left(1+3\\right)=36=6\\cdot6$ states. $ns\\,n'p$: $^1P$ and $^3P$; $np\\,n'd$: $^{1,3}P$, $^{1,3}D$, $^{1,3}F$."
+ },
+ {
+  "t": "li",
+  "uz": "**Ekvivalent elektronlar.** Bir qobiqchada ($n$, $l$ bir xil) $k$ ta elektron uchun ruxsat etilgan mikroholatlar soni — $2\\left(2l+1\\right)$ ta bir elektronli holatdan $k$ tasini tanlash usullari soni (pastdagi formula). $p^2$: $\\binom{6}{2}=15$, $p^3$: $20$, $d^2$: $45$. Ikki ekvivalent $p$ elektron uchun $^3D$ yo'q: u $M_L=2$, $M_S=1$ holatni talab qiladi, ya'ni ikkala elektron $m_l=1$, $m_s=+\\frac{1}{2}$ da — Pauli taqiqlaydi.",
+  "ru": "**Эквивалентные электроны.** Для $k$ электронов в одной подоболочке (одинаковые $n$, $l$) число разрешённых микросостояний — число способов выбрать $k$ из $2\\left(2l+1\\right)$ одноэлектронных состояний (формула ниже). $p^2$: $\\binom{6}{2}=15$, $p^3$: $20$, $d^2$: $45$. Для двух эквивалентных $p$-электронов терма $^3D$ нет: он требует состояния $M_L=2$, $M_S=1$, т. е. оба электрона с $m_l=1$, $m_s=+\\frac{1}{2}$ — запрещено Паули.",
+  "en": "**Equivalent electrons.** For $k$ electrons in one subshell (same $n$, $l$) the number of allowed microstates is the number of ways to choose $k$ of the $2\\left(2l+1\\right)$ one-electron states (the formula below). $p^2$: $\\binom{6}{2}=15$, $p^3$: $20$, $d^2$: $45$. There is no $^3D$ term for two equivalent $p$ electrons: it would need the state $M_L=2$, $M_S=1$, i.e. both electrons with $m_l=1$, $m_s=+\\frac{1}{2}$ — forbidden by Pauli."
+ },
+ {
+  "t": "m",
+  "m": "N_{micro}=\\binom{2\\left(2l+1\\right)}{k},\\qquad p^2:\\ 15,\\qquad p^3:\\ 20,\\qquad d^2:\\ 45"
+ },
+ {
+  "t": "li",
+  "uz": "**Jadval usuli.** Barcha mikroholatlarni $\\left(M_L,M_S\\right)$ jadvaliga yozamiz ([[F05]]). Eng katta $M_L$ ni topamiz — u termning $L$ ini beradi, shu qatordagi eng katta $M_S$ esa $S$ ni. Termning barcha $\\left(2L+1\\right)\\left(2S+1\\right)$ holatini jadvaldan ayiramiz va qaytaramiz. $p^2$ uchun: $M_L=2$ faqat $M_S=0$ bilan → $^1D$ (5 holat); qolganida $M_L=1$, $M_S=1$ → $^3P$ (9 holat); qolgan bitta holat → $^1S$. Tekshiruv: $5+9+1=15$.",
+  "ru": "**Табличный метод.** Записываем все микросостояния в таблицу $\\left(M_L,M_S\\right)$ ([[F05]]). Находим наибольшее $M_L$ — оно даёт $L$ терма, а наибольшее $M_S$ в этой строке — $S$. Вычитаем из таблицы все $\\left(2L+1\\right)\\left(2S+1\\right)$ состояний терма и повторяем. Для $p^2$: $M_L=2$ только с $M_S=0$ → $^1D$ (5 состояний); в остатке $M_L=1$, $M_S=1$ → $^3P$ (9 состояний); последнее оставшееся → $^1S$. Проверка: $5+9+1=15$.",
+  "en": "**The table method.** Write all microstates in an $\\left(M_L,M_S\\right)$ table ([[F05]]). Find the largest $M_L$ — it gives the term's $L$, and the largest $M_S$ in that row gives $S$. Remove all $\\left(2L+1\\right)\\left(2S+1\\right)$ states of the term from the table and repeat. For $p^2$: $M_L=2$ only with $M_S=0$ → $^1D$ (5 states); in the remainder $M_L=1$, $M_S=1$ → $^3P$ (9 states); the last remaining state → $^1S$. Check: $5+9+1=15$."
+ },
+ {
+  "t": "fig",
+  "fig": "F05",
+  "src": {
+   "uz": "figures/B3-L12-F05.png",
+   "ru": "figures/B3-L12-F05-ru.png",
+   "en": "figures/B3-L12-F05-en.png"
+  },
+  "cap": {
+   "uz": "5-rasm",
+   "ru": "Рис. 5",
+   "en": "Fig. 5"
+  }
+ },
+ {
+  "t": "li",
+  "uz": "**Foydali natijalar.** $p^2$ va $p^4$: $^1S$, $^1D$, $^3P$. $p^3$: $^4S$, $^2D$, $^2P$ ($4+10+6=20$). $d^2$ va $d^8$: $^1S$, $^1D$, $^1G$, $^3P$, $^3F$ ($1+5+9+9+21=45$). **Teshiklar qoidasi:** $l^k$ va $l^{4l+2-k}$ konfiguratsiyalar bir xil termlarga ega — to'la qobiqchadan $k$ ta elektron olib tashlash $k$ ta «teshik» qo'shishga teng. Ikki ekvivalent elektron uchun qo'shimcha qoida: faqat $L+S$ juft bo'lgan termlar ($^1S$, $^3P$, $^1D$, $^3F$, $^1G$ …) ruxsat etilgan.",
+  "ru": "**Полезные результаты.** $p^2$ и $p^4$: $^1S$, $^1D$, $^3P$. $p^3$: $^4S$, $^2D$, $^2P$ ($4+10+6=20$). $d^2$ и $d^8$: $^1S$, $^1D$, $^1G$, $^3P$, $^3F$ ($1+5+9+9+21=45$). **Правило дырок:** конфигурации $l^k$ и $l^{4l+2-k}$ имеют одинаковые термы — удалить $k$ электронов из полной подоболочки то же, что добавить $k$ «дырок». Дополнительное правило для двух эквивалентных электронов: разрешены только термы с чётным $L+S$ ($^1S$, $^3P$, $^1D$, $^3F$, $^1G$ …).",
+  "en": "**Useful results.** $p^2$ and $p^4$: $^1S$, $^1D$, $^3P$. $p^3$: $^4S$, $^2D$, $^2P$ ($4+10+6=20$). $d^2$ and $d^8$: $^1S$, $^1D$, $^1G$, $^3P$, $^3F$ ($1+5+9+9+21=45$). **The hole rule:** the configurations $l^k$ and $l^{4l+2-k}$ have the same terms — removing $k$ electrons from a full subshell is the same as adding $k$ «holes». An extra rule for two equivalent electrons: only terms with even $L+S$ ($^1S$, $^3P$, $^1D$, $^3F$, $^1G$ …) are allowed."
+ },
+ {
+  "t": "h2",
+  "uz": "8. Xund qoidalari",
+  "ru": "8. Правила Хунда",
+  "en": "8. Hund's rules"
+ },
+ {
+  "t": "li",
+  "uz": "**Uch qoida (asosiy holat uchun).** 1) Eng katta $S$ li term eng pastda. 2) Shu $S$ bilan eng katta $L$ li term eng pastda. 3) Qobiqcha yarmidan kam to'lgan bo'lsa, eng kichik $J=\\left|L-S\\right|$; yarmidan ko'p bo'lsa, eng katta $J=L+S$ eng pastda (yarim to'la qobiqchada $L=0$ va $J=S$). Qoidalar faqat **asosiy** termni ishonchli beradi; uyg'ongan termlar tartibi ulardan kelib chiqmaydi.",
+  "ru": "**Три правила (для основного состояния).** 1) Ниже всех терм с наибольшим $S$. 2) При этом $S$ ниже терм с наибольшим $L$. 3) Если подоболочка заполнена меньше чем наполовину, ниже наименьшее $J=\\left|L-S\\right|$; если больше — наибольшее $J=L+S$ (в наполовину заполненной подоболочке $L=0$ и $J=S$). Правила надёжно дают только **основной** терм; порядок возбуждённых термов из них не следует.",
+  "en": "**Three rules (for the ground state).** 1) The term with the largest $S$ lies lowest. 2) For that $S$, the term with the largest $L$ lies lowest. 3) If the subshell is less than half full, the smallest $J=\\left|L-S\\right|$ is lowest; if more than half full, the largest $J=L+S$ is lowest (in a half-full subshell $L=0$ and $J=S$). The rules reliably give only the **ground** term; the order of excited terms does not follow from them."
+ },
+ {
+  "t": "li",
+  "uz": "**Amaliy usul.** $m_l=l,l-1,\\ldots,-l$ «qutichalarini» chapdan o'ngga avval yuqoriga yo'nalgan spinlar bilan, keyin pastga yo'nalganlar bilan to'ldiramiz ([[F06]]). $S=\\frac{1}{2}\\cdot$(juftlanmagan elektronlar soni), $L=\\left|\\sum m_l\\right|$, $J$ — uchinchi qoida bo'yicha. Misollar: C ($2p^2$): $S=1$, $L=1$ → $^3P_0$. N ($2p^3$): $S=\\frac{3}{2}$, $L=0$ → $^4S_{3/2}$. O ($2p^4$): $S=1$, $L=1$, yarmidan ko'p → $^3P_2$. F ($2p^5$): $^2P_{3/2}$.",
+  "ru": "**Практический способ.** Заполняем «ячейки» $m_l=l,l-1,\\ldots,-l$ слева направо сначала спинами вверх, затем спинами вниз ([[F06]]). $S=\\frac{1}{2}\\cdot$(число неспаренных электронов), $L=\\left|\\sum m_l\\right|$, $J$ — по третьему правилу. Примеры: C ($2p^2$): $S=1$, $L=1$ → $^3P_0$. N ($2p^3$): $S=\\frac{3}{2}$, $L=0$ → $^4S_{3/2}$. O ($2p^4$): $S=1$, $L=1$, больше половины → $^3P_2$. F ($2p^5$): $^2P_{3/2}$.",
+  "en": "**The practical method.** Fill the «boxes» $m_l=l,l-1,\\ldots,-l$ from left to right, first with spin-up electrons, then with spin-down ones ([[F06]]). $S=\\frac{1}{2}\\cdot$(the number of unpaired electrons), $L=\\left|\\sum m_l\\right|$, $J$ by the third rule. Examples: C ($2p^2$): $S=1$, $L=1$ → $^3P_0$. N ($2p^3$): $S=\\frac{3}{2}$, $L=0$ → $^4S_{3/2}$. O ($2p^4$): $S=1$, $L=1$, more than half → $^3P_2$. F ($2p^5$): $^2P_{3/2}$."
+ },
+ {
+  "t": "m",
+  "m": "S=\\frac{N_\\uparrow-N_\\downarrow}{2},\\qquad L=\\left|\\sum m_l\\right|,\\qquad J=\\begin{cases}\\left|L-S\\right|,&k<2l+1\\\\ L+S,&k>2l+1\\end{cases}"
+ },
+ {
+  "t": "fig",
+  "fig": "F06",
+  "src": {
+   "uz": "figures/B3-L12-F06.png",
+   "ru": "figures/B3-L12-F06-ru.png",
+   "en": "figures/B3-L12-F06-en.png"
+  },
+  "cap": {
+   "uz": "6-rasm",
+   "ru": "Рис. 6",
+   "en": "Fig. 6"
+  }
+ },
+ {
+  "t": "li",
+  "uz": "**$d$ elektronlar.** Ti ($3d^2$): $m_l=2,1$, $S=1$, $L=3$ → $^3F_2$. $\\mathrm{Cr}^{3+}$ ($3d^3$): $S=\\frac{3}{2}$, $L=3$ → $^4F_{3/2}$. $\\mathrm{Mn}^{2+}$, $\\mathrm{Fe}^{3+}$ ($3d^5$): $S=\\frac{5}{2}$, $L=0$ → $^6S_{5/2}$. Fe ($3d^6$): beshta yuqoriga, oltinchisi $m_l=2$ da pastga: $S=2$, $L=2$, yarmidan ko'p → $^5D_4$. Ni ($3d^8$): $^3F_4$. Cu ($3d^{10}4s^1$): $^2S_{1/2}$.",
+  "ru": "**$d$-электроны.** Ti ($3d^2$): $m_l=2,1$, $S=1$, $L=3$ → $^3F_2$. $\\mathrm{Cr}^{3+}$ ($3d^3$): $S=\\frac{3}{2}$, $L=3$ → $^4F_{3/2}$. $\\mathrm{Mn}^{2+}$, $\\mathrm{Fe}^{3+}$ ($3d^5$): $S=\\frac{5}{2}$, $L=0$ → $^6S_{5/2}$. Fe ($3d^6$): пять вверх, шестой вниз в $m_l=2$: $S=2$, $L=2$, больше половины → $^5D_4$. Ni ($3d^8$): $^3F_4$. Cu ($3d^{10}4s^1$): $^2S_{1/2}$.",
+  "en": "**$d$ electrons.** Ti ($3d^2$): $m_l=2,1$, $S=1$, $L=3$ → $^3F_2$. $\\mathrm{Cr}^{3+}$ ($3d^3$): $S=\\frac{3}{2}$, $L=3$ → $^4F_{3/2}$. $\\mathrm{Mn}^{2+}$, $\\mathrm{Fe}^{3+}$ ($3d^5$): $S=\\frac{5}{2}$, $L=0$ → $^6S_{5/2}$. Fe ($3d^6$): five up, the sixth down in $m_l=2$: $S=2$, $L=2$, more than half → $^5D_4$. Ni ($3d^8$): $^3F_4$. Cu ($3d^{10}4s^1$): $^2S_{1/2}$."
+ },
+ {
+  "t": "li",
+  "uz": "**Fizik sabablar.** Birinchi qoida — almashinuv: parallel spinli elektronlar fazoviy antisimmetrik holatda, bir-biridan qochadi (B3-L10). Ikkinchi qoida — bir yo'nalishda aylanuvchi elektronlar kamroq uchrashadi. Uchinchi qoida — spin–orbita doimiysining ishorasi: elektronlar uchun $A>0$ (normal multiplet, kichik $J$ pastda), yarmidan ko'p to'lgan qobiqchada «teshiklar» uchun $A<0$ (teskari multiplet). Shu sababli kislorodning asosiy sathi $^3P_2$, uglerodniki esa $^3P_0$.",
+  "ru": "**Физические причины.** Первое правило — обмен: электроны с параллельными спинами в пространственно антисимметричном состоянии избегают друг друга (B3-L10). Второе — электроны, вращающиеся в одну сторону, реже встречаются. Третье — знак постоянной спин-орбиты: для электронов $A>0$ (нормальный мультиплет, малое $J$ ниже), для «дырок» в заполненной больше чем наполовину подоболочке $A<0$ (обращённый мультиплет). Поэтому основной уровень кислорода $^3P_2$, а углерода $^3P_0$.",
+  "en": "**The physical reasons.** Rule 1 is exchange: electrons with parallel spins are in a spatially antisymmetric state and avoid each other (B3-L10). Rule 2: electrons circulating in the same sense meet less often. Rule 3 is the sign of the spin–orbit constant: $A>0$ for electrons (a normal multiplet, small $J$ lowest), $A<0$ for the «holes» of a more-than-half-full subshell (an inverted multiplet). That is why the ground level of oxygen is $^3P_2$ while that of carbon is $^3P_0$."
+ },
+ {
+  "t": "h2",
+  "uz": "9. Nozik struktura: Lande qoidasi va jj bog'lanish",
+  "ru": "9. Тонкая структура: правило Ланде и jj-связь",
+  "en": "9. Fine structure: the Landé rule and jj coupling"
+ },
+ {
+  "t": "li",
+  "uz": "**Term ichida spin–orbita.** LS bog'lanishda term ichidagi spin–orbita g'alayoni $A\\vec L\\cdot\\vec S$ ko'rinishida (B3-L11) va $J$ yaxshi kvant soni. Sath energiyasi va **Lande interval qoidasi** pastda: qo'shni sathlar oralig'i kattaroq $J$ ga proporsional. $^3P$ uchun oraliqlar nisbati $2:1$, $^3D$ uchun $3:2$, $^4F$ uchun $\\frac{9}{2}:\\frac{7}{2}:\\frac{5}{2}$. Og'irlik markazi ($2J+1$ vaznlar bilan) siljimaydi.",
+  "ru": "**Спин-орбита внутри терма.** В LS-связи спин-орбитальное возмущение внутри терма имеет вид $A\\vec L\\cdot\\vec S$ (B3-L11), и $J$ — хорошее квантовое число. Энергия уровня и **правило интервалов Ланде** ниже: интервал между соседними уровнями пропорционален большему $J$. Для $^3P$ отношение интервалов $2:1$, для $^3D$ — $3:2$, для $^4F$ — $\\frac{9}{2}:\\frac{7}{2}:\\frac{5}{2}$. Центр тяжести (с весами $2J+1$) не смещается.",
+  "en": "**Spin–orbit within a term.** In LS coupling the spin–orbit perturbation within a term has the form $A\\vec L\\cdot\\vec S$ (B3-L11), and $J$ is a good quantum number. The level energy and the **Landé interval rule** are below: the spacing between neighbouring levels is proportional to the larger $J$. For $^3P$ the ratio of intervals is $2:1$, for $^3D$ $3:2$, for $^4F$ $\\frac{9}{2}:\\frac{7}{2}:\\frac{5}{2}$. The centre of gravity (with weights $2J+1$) does not move."
+ },
+ {
+  "t": "m",
+  "m": "E_J=\\frac{A}{2}\\left[J\\left(J+1\\right)-L\\left(L+1\\right)-S\\left(S+1\\right)\\right],\\qquad E_J-E_{J-1}=AJ"
+ },
+ {
+  "t": "li",
+  "uz": "**Real atomlar.** Uglerodning $^3P$ oraliqlari $2.03$ va $3.35\\ \\mathrm{meV}$ — nisbat $1.65$, ideal $2$ dan biroz farq qiladi: LS bog'lanish taxminiy. Interval qoidasidan chetlanish bog'lanish sxemasining sifatini o'lchaydi. Spin–orbita $Z$ bilan tez o'sadi (valent elektron uchun taxminan $Z^2$, ichki uchun $Z^4$), qoldiq elektrostatik o'zaro ta'sir esa sekin — shuning uchun og'ir atomlarda LS bog'lanish buziladi.",
+  "ru": "**Реальные атомы.** Интервалы $^3P$ углерода $2.03$ и $3.35\\ \\mathrm{meV}$ — отношение $1.65$, немного отличается от идеального $2$: LS-связь приближённа. Отклонение от правила интервалов измеряет качество схемы связи. Спин-орбита быстро растёт с $Z$ (для валентного электрона примерно как $Z^2$, для внутреннего — $Z^4$), а остаточное электростатическое взаимодействие медленно — поэтому в тяжёлых атомах LS-связь нарушается.",
+  "en": "**Real atoms.** The $^3P$ intervals of carbon are $2.03$ and $3.35\\ \\mathrm{meV}$ — a ratio of $1.65$, a little off the ideal $2$: LS coupling is approximate. The deviation from the interval rule measures the quality of the coupling scheme. Spin–orbit coupling grows fast with $Z$ (roughly as $Z^2$ for a valence electron, $Z^4$ for an inner one), while the residual electrostatic interaction grows slowly — so LS coupling breaks down in heavy atoms."
+ },
+ {
+  "t": "li",
+  "uz": "**jj bog'lanish.** Spin–orbita qoldiq itarishdan katta bo'lsa, avval har bir elektronning $\\vec j_i=\\vec l_i+\\vec s_i$ ($j_i=l_i\\pm\\frac{1}{2}$) momenti hosil bo'ladi, so'ng ular $\\vec J=\\sum\\vec j_i$ ga qo'shiladi. Sathlar soni va $J$ qiymatlari ikkala sxemada bir xil, faqat guruhlanishi boshqa. $np\\,n's$ misoli: LS da $^1P_1$ va $^3P_{0,1,2}$; jj da $\\left(\\frac{1}{2},\\frac{1}{2}\\right)_{0,1}$ va $\\left(\\frac{3}{2},\\frac{1}{2}\\right)_{1,2}$. Og'ir atomlar (Pb, Sn ning uyg'ongan holatlari) jj ga yaqin, ko'pchilik oraliq bog'lanishda.",
+  "ru": "**jj-связь.** Если спин-орбита больше остаточного отталкивания, сначала образуется момент каждого электрона $\\vec j_i=\\vec l_i+\\vec s_i$ ($j_i=l_i\\pm\\frac{1}{2}$), затем они складываются в $\\vec J=\\sum\\vec j_i$. Число уровней и значения $J$ в обеих схемах одинаковы, отличается только группировка. Пример $np\\,n's$: в LS $^1P_1$ и $^3P_{0,1,2}$; в jj $\\left(\\frac{1}{2},\\frac{1}{2}\\right)_{0,1}$ и $\\left(\\frac{3}{2},\\frac{1}{2}\\right)_{1,2}$. Тяжёлые атомы (возбуждённые состояния Pb, Sn) близки к jj, большинство — в промежуточной связи.",
+  "en": "**jj coupling.** If spin–orbit exceeds the residual repulsion, each electron first forms $\\vec j_i=\\vec l_i+\\vec s_i$ ($j_i=l_i\\pm\\frac{1}{2}$), and these then add to $\\vec J=\\sum\\vec j_i$. The number of levels and the $J$ values are the same in both schemes; only the grouping differs. Example $np\\,n's$: in LS, $^1P_1$ and $^3P_{0,1,2}$; in jj, $\\left(\\frac{1}{2},\\frac{1}{2}\\right)_{0,1}$ and $\\left(\\frac{3}{2},\\frac{1}{2}\\right)_{1,2}$. Heavy atoms (excited states of Pb, Sn) are close to jj; most are in intermediate coupling."
+ },
+ {
+  "t": "m",
+  "m": "\\vec j_i=\\vec l_i+\\vec s_i,\\qquad j_i=l_i\\pm\\frac{1}{2},\\qquad \\vec J=\\sum_i\\vec j_i"
+ },
+ {
+  "t": "h2",
+  "uz": "10. Tanlash qoidalari va interkombinatsion o'tishlar",
+  "ru": "10. Правила отбора и интеркомбинационные переходы",
+  "en": "10. Selection rules and intercombination transitions"
+ },
+ {
+  "t": "li",
+  "uz": "**Elektr dipol o'tishlari (LS).** Dipol operatori $\\vec d=-e\\sum\\vec r_i$ spinga ta'sir qilmaydi va toq (B3-L11). Natija pastdagi qoidalar: $\\Delta S=0$; $\\Delta L=0,\\pm1$, lekin $L=0\\to L=0$ taqiqlangan; $\\Delta J=0,\\pm1$, lekin $J=0\\to J=0$ taqiqlangan; juftlik o'zgarishi shart. Konfiguratsiya juftligi $\\left(-1\\right)^{\\sum l_i}$ bo'lgani uchun aslida bitta elektron $\\Delta l=\\pm1$ bilan o'tadi; ikki elektronning bir vaqtda o'tishi birinchi tartibda taqiqlangan.",
+  "ru": "**Электрические дипольные переходы (LS).** Дипольный оператор $\\vec d=-e\\sum\\vec r_i$ не действует на спин и нечётен (B3-L11). Отсюда правила ниже: $\\Delta S=0$; $\\Delta L=0,\\pm1$, но $L=0\\to L=0$ запрещён; $\\Delta J=0,\\pm1$, но $J=0\\to J=0$ запрещён; чётность должна меняться. Так как чётность конфигурации равна $\\left(-1\\right)^{\\sum l_i}$, фактически переходит один электрон с $\\Delta l=\\pm1$; одновременный переход двух электронов в первом порядке запрещён.",
+  "en": "**Electric dipole transitions (LS).** The dipole operator $\\vec d=-e\\sum\\vec r_i$ does not act on spin and is odd (B3-L11). Hence the rules below: $\\Delta S=0$; $\\Delta L=0,\\pm1$, but $L=0\\to L=0$ forbidden; $\\Delta J=0,\\pm1$, but $J=0\\to J=0$ forbidden; parity must change. Since the parity of a configuration is $\\left(-1\\right)^{\\sum l_i}$, in practice one electron jumps with $\\Delta l=\\pm1$; two electrons jumping at once is forbidden in first order."
+ },
+ {
+  "t": "m",
+  "m": "\\Delta S=0,\\qquad \\Delta L=0,\\pm1,\\qquad \\Delta J=0,\\pm1\\ \\left(0\\not\\to0\\right),\\qquad \\Delta l=\\pm1,\\qquad \\pi_f=-\\pi_i"
+ },
+ {
+  "t": "li",
+  "uz": "**Misollar.** $^3P_1\\to{}^3S_1$ ruxsat ($\\Delta S=0$, $\\Delta L=-1$, $\\Delta J=0$, $p\\to s$). $^1D_2\\to{}^1S_0$ taqiqlangan ($\\Delta L=2$, $\\Delta J=2$). $^3P_0\\to{}^3P_0$ ikki marta taqiqlangan ($J=0\\to0$ va juftlik o'zgarmaydi). $^1P_1\\to{}^1S_0$ — eng kuchli rezonans chiziqlar. Juftlik termda alohida belgilanishi mumkin: toq termlarga «o» indeks qo'yiladi, masalan $^2P^o_{3/2}$.",
+  "ru": "**Примеры.** $^3P_1\\to{}^3S_1$ разрешён ($\\Delta S=0$, $\\Delta L=-1$, $\\Delta J=0$, $p\\to s$). $^1D_2\\to{}^1S_0$ запрещён ($\\Delta L=2$, $\\Delta J=2$). $^3P_0\\to{}^3P_0$ запрещён дважды ($J=0\\to0$ и чётность не меняется). $^1P_1\\to{}^1S_0$ — самые сильные резонансные линии. Чётность можно указать в терме: у нечётных термов ставят индекс «o», например $^2P^o_{3/2}$.",
+  "en": "**Examples.** $^3P_1\\to{}^3S_1$ is allowed ($\\Delta S=0$, $\\Delta L=-1$, $\\Delta J=0$, $p\\to s$). $^1D_2\\to{}^1S_0$ is forbidden ($\\Delta L=2$, $\\Delta J=2$). $^3P_0\\to{}^3P_0$ is doubly forbidden ($J=0\\to0$ and parity unchanged). $^1P_1\\to{}^1S_0$ gives the strongest resonance lines. Parity can be marked in the term: odd terms get the index «o», for example $^2P^o_{3/2}$."
+ },
+ {
+  "t": "li",
+  "uz": "**Interkombinatsion chiziqlar.** $\\Delta S\\neq0$ o'tishlar sof LS bog'lanishda taqiqlangan, lekin spin–orbita singlet va triplet holatlarni biroz aralashtiradi, shuning uchun ular kuchsiz kuzatiladi. Aralashish $Z$ bilan o'sadi: geliyda $2^3P_1\\to1^1S_0$ juda kuchsiz, magniyda $457\\ \\mathrm{nm}$ chizig'i kuchsiz, simobda esa $253.7\\ \\mathrm{nm}$ ($6^3P_1\\to6^1S_0$) — eng yorqin chiziqlardan biri (lyuminessent lampalar shu chiziqdan foydalanadi).",
+  "ru": "**Интеркомбинационные линии.** Переходы с $\\Delta S\\neq0$ в чистой LS-связи запрещены, но спин-орбита слегка смешивает синглетные и триплетные состояния, поэтому они наблюдаются слабыми. Смешивание растёт с $Z$: в гелии $2^3P_1\\to1^1S_0$ очень слаба, в магнии линия $457\\ \\mathrm{nm}$ слаба, а в ртути $253.7\\ \\mathrm{nm}$ ($6^3P_1\\to6^1S_0$) — одна из самых ярких линий (её используют люминесцентные лампы).",
+  "en": "**Intercombination lines.** Transitions with $\\Delta S\\neq0$ are forbidden in pure LS coupling, but spin–orbit coupling slightly mixes singlet and triplet states, so they are seen weakly. The mixing grows with $Z$: in helium $2^3P_1\\to1^1S_0$ is very weak, in magnesium the $457\\ \\mathrm{nm}$ line is weak, while in mercury $253.7\\ \\mathrm{nm}$ ($6^3P_1\\to6^1S_0$) is one of the brightest lines (fluorescent lamps use it)."
+ },
+ {
+  "t": "li",
+  "uz": "**Metastabil holatlar va «taqiqlangan» chiziqlar.** Pastga dipol o'tishi yo'q holat uzoq yashaydi: geliyning $2^3S_1$ (soatlar tartibida), ishqoriy-yer metallarining $^3P_0$ va $^3P_2$. Ular faqat magnit dipol, kvadrupol yoki to'qnashuvlar orqali bo'shaydi. Siyrak astrofizik tumanliklarda to'qnashuvlar kam, shuning uchun «taqiqlangan» chiziqlar ko'rinadi — masalan, kislorod ionining $500.7\\ \\mathrm{nm}$ chizig'i (kvadrat qavsda yoziladi: [O III]).",
+  "ru": "**Метастабильные состояния и «запрещённые» линии.** Состояние без дипольного перехода вниз живёт долго: $2^3S_1$ гелия (порядка часов), $^3P_0$ и $^3P_2$ щёлочноземельных металлов. Они распадаются только через магнитный диполь, квадруполь или столкновения. В разреженных астрофизических туманностях столкновений мало, поэтому видны «запрещённые» линии — например, линия иона кислорода $500.7\\ \\mathrm{nm}$ (пишется в квадратных скобках: [O III]).",
+  "en": "**Metastable states and «forbidden» lines.** A state with no dipole transition downward lives long: $2^3S_1$ of helium (of order hours), $^3P_0$ and $^3P_2$ of the alkaline-earth metals. They decay only through magnetic dipole, quadrupole or collisions. In rarefied astrophysical nebulae collisions are rare, so «forbidden» lines are seen — for example, the $500.7\\ \\mathrm{nm}$ line of an oxygen ion (written in square brackets: [O III])."
+ },
+ {
+  "t": "h2",
+  "uz": "11. Ishqoriy metallar: kvant defekti va spektral seriyalar",
+  "ru": "11. Щелочные металлы: квантовый дефект и спектральные серии",
+  "en": "11. Alkali metals: the quantum defect and spectral series"
+ },
+ {
+  "t": "li",
+  "uz": "**Vodorodsimon spektr.** Ishqoriy metallarda bitta valent elektron yopiq qobiqlar ($\\left[\\mathrm{Ne}\\right]$, $\\left[\\mathrm{Ar}\\right]$ …) atrofida harakat qiladi. Uzoqda u $Z_{eff}=1$ ni sezadi va sathlar vodorodnikiga o'xshaydi; yadro yoniga kirgan sari kuchliroq tortiladi. Buni **kvant defekti** $\\delta_l$ bilan hisobga olamiz: $n$ o'rniga $n^{*}=n-\\delta_l$ (pastdagi formula). $\\delta_l$ asosan $l$ ga bog'liq va $n$ ga deyarli bog'liq emas: penetratsiya qancha kuchli bo'lsa, $\\delta_l$ shuncha katta.",
+  "ru": "**Водородоподобный спектр.** У щелочных металлов один валентный электрон движется вокруг замкнутых оболочек ($\\left[\\mathrm{Ne}\\right]$, $\\left[\\mathrm{Ar}\\right]$ …). Вдали он чувствует $Z_{eff}=1$, и уровни похожи на водородные; проникая к ядру, он притягивается сильнее. Это учитывают **квантовым дефектом** $\\delta_l$: вместо $n$ берут $n^{*}=n-\\delta_l$ (формула ниже). $\\delta_l$ зависит в основном от $l$ и почти не зависит от $n$: чем сильнее проникновение, тем больше $\\delta_l$.",
+  "en": "**A hydrogen-like spectrum.** In alkali metals one valence electron moves around closed shells ($\\left[\\mathrm{Ne}\\right]$, $\\left[\\mathrm{Ar}\\right]$ …). Far away it feels $Z_{eff}=1$ and the levels look like hydrogen's; penetrating towards the nucleus it is attracted more strongly. This is accounted for by the **quantum defect** $\\delta_l$: $n$ is replaced by $n^{*}=n-\\delta_l$ (the formula below). $\\delta_l$ depends mainly on $l$ and hardly at all on $n$: the stronger the penetration, the larger $\\delta_l$."
+ },
+ {
+  "t": "m",
+  "m": "E_{nl}=-\\frac{13.6\\ \\mathrm{eV}}{\\left(n-\\delta_l\\right)^2},\\qquad \\delta_l=n-\\sqrt{\\frac{13.6\\ \\mathrm{eV}}{\\left|E_{nl}\\right|}}"
+ },
+ {
+  "t": "li",
+  "uz": "**Natriy.** Bog'lanish energiyalari: $3s$ — $5.14\\ \\mathrm{eV}$, $3p$ — $3.04\\ \\mathrm{eV}$, $3d$ — $1.52\\ \\mathrm{eV}$. Kvant defektlari: $\\delta_s\\approx1.37$, $\\delta_p\\approx0.88$, $\\delta_d\\approx0.01$, $\\delta_f\\approx0$. Shu sonlar bilan butun spektr bir necha parametrda tasvirlanadi: masalan, $4s$ uchun $\\frac{13.6}{\\left(4-1.37\\right)^2}\\approx1.97\\ \\mathrm{eV}$ (tajriba $1.95\\ \\mathrm{eV}$). Kaliyda $\\delta_s\\approx2.23$ — og'irroq o'zakka chuqurroq penetratsiya. Ionlanish chegarasi — $n\\to\\infty$ ([[F07]]).",
+  "ru": "**Натрий.** Энергии связи: $3s$ — $5.14\\ \\mathrm{eV}$, $3p$ — $3.04\\ \\mathrm{eV}$, $3d$ — $1.52\\ \\mathrm{eV}$. Квантовые дефекты: $\\delta_s\\approx1.37$, $\\delta_p\\approx0.88$, $\\delta_d\\approx0.01$, $\\delta_f\\approx0$. С этими числами весь спектр описывается несколькими параметрами: например, для $4s$ $\\frac{13.6}{\\left(4-1.37\\right)^2}\\approx1.97\\ \\mathrm{eV}$ (опыт $1.95\\ \\mathrm{eV}$). У калия $\\delta_s\\approx2.23$ — более глубокое проникновение в более тяжёлый остов. Граница ионизации — $n\\to\\infty$ ([[F07]]).",
+  "en": "**Sodium.** Binding energies: $3s$ — $5.14\\ \\mathrm{eV}$, $3p$ — $3.04\\ \\mathrm{eV}$, $3d$ — $1.52\\ \\mathrm{eV}$. Quantum defects: $\\delta_s\\approx1.37$, $\\delta_p\\approx0.88$, $\\delta_d\\approx0.01$, $\\delta_f\\approx0$. With these numbers the whole spectrum is described by a few parameters: for example, for $4s$, $\\frac{13.6}{\\left(4-1.37\\right)^2}\\approx1.97\\ \\mathrm{eV}$ (experiment $1.95\\ \\mathrm{eV}$). In potassium $\\delta_s\\approx2.23$ — deeper penetration into a heavier core. The ionization limit is $n\\to\\infty$ ([[F07]])."
+ },
+ {
+  "t": "fig",
+  "fig": "F07",
+  "src": {
+   "uz": "figures/B3-L12-F07.png",
+   "ru": "figures/B3-L12-F07-ru.png",
+   "en": "figures/B3-L12-F07-en.png"
+  },
+  "cap": {
+   "uz": "7-rasm",
+   "ru": "Рис. 7",
+   "en": "Fig. 7"
+  }
+ },
+ {
+  "t": "li",
+  "uz": "**Seriyalar va harflarning kelib chiqishi.** Tanlash qoidasi $\\Delta l=\\pm1$ bo'yicha natriyda to'rt seriya bor: **bosh** (principal) $np\\to3s$ — rezonans $D$ chiziqlari $589\\ \\mathrm{nm}$; **o'tkir** (sharp) $ns\\to3p$; **diffuz** (diffuse) $nd\\to3p$; **fundamental** $nf\\to3d$. $s$, $p$, $d$, $f$ harflari aynan shu nomlardan olingan. Har bir seriya Ridberg formulasi bilan tasvirlanadi va o'z chegarasiga yaqinlashadi (pastdagi formula).",
+  "ru": "**Серии и происхождение букв.** По правилу отбора $\\Delta l=\\pm1$ в натрии четыре серии: **главная** (principal) $np\\to3s$ — резонансные линии $D$ $589\\ \\mathrm{nm}$; **резкая** (sharp) $ns\\to3p$; **диффузная** (diffuse) $nd\\to3p$; **фундаментальная** $nf\\to3d$. Буквы $s$, $p$, $d$, $f$ взяты именно из этих названий. Каждая серия описывается формулой Ридберга и сходится к своей границе (формула ниже).",
+  "en": "**Series and the origin of the letters.** By the selection rule $\\Delta l=\\pm1$ sodium has four series: the **principal** $np\\to3s$ — the resonance $D$ lines at $589\\ \\mathrm{nm}$; the **sharp** $ns\\to3p$; the **diffuse** $nd\\to3p$; the **fundamental** $nf\\to3d$. The letters $s$, $p$, $d$, $f$ come exactly from these names. Each series is described by the Rydberg formula and converges to its own limit (the formula below)."
+ },
+ {
+  "t": "m",
+  "m": "\\frac{1}{\\lambda}=R\\left[\\frac{1}{\\left(n_1-\\delta_{l_1}\\right)^2}-\\frac{1}{\\left(n_2-\\delta_{l_2}\\right)^2}\\right],\\qquad \\frac{1}{R}=91.2\\ \\mathrm{nm}"
+ },
+ {
+  "t": "li",
+  "uz": "**Nozik struktura.** $p$, $d$ sathlar spin–orbita bilan $j=l\\pm\\frac{1}{2}$ dubletlarga ajraladi: natriyning $3p$ sathi $2.1\\ \\mathrm{meV}$ ga ($D_1$ $589.6$ va $D_2$ $589.0\\ \\mathrm{nm}$, B3-L11). Ajralish og'ir ishqoriy metallarda tez o'sadi: K $7\\ \\mathrm{meV}$, Rb $29\\ \\mathrm{meV}$, Cs $69\\ \\mathrm{meV}$. $s$ sathlar ajralmaydi ($l=0$). Shuning uchun bosh seriya — dubletlar, o'tkir seriya ham dubletlar (yuqori $s$, pastki $p$ dublet), diffuz seriya — murakkab dubletlar.",
+  "ru": "**Тонкая структура.** Уровни $p$, $d$ спин-орбитой расщепляются на дублеты $j=l\\pm\\frac{1}{2}$: уровень $3p$ натрия — на $2.1\\ \\mathrm{meV}$ ($D_1$ $589.6$ и $D_2$ $589.0\\ \\mathrm{nm}$, B3-L11). Расщепление быстро растёт у тяжёлых щелочных металлов: K $7\\ \\mathrm{meV}$, Rb $29\\ \\mathrm{meV}$, Cs $69\\ \\mathrm{meV}$. Уровни $s$ не расщепляются ($l=0$). Поэтому главная серия — дублеты, резкая тоже дублеты (верхний $s$, нижний дублет $p$), диффузная — сложные дублеты.",
+  "en": "**Fine structure.** The $p$, $d$ levels split by spin–orbit into $j=l\\pm\\frac{1}{2}$ doublets: the $3p$ level of sodium by $2.1\\ \\mathrm{meV}$ ($D_1$ $589.6$ and $D_2$ $589.0\\ \\mathrm{nm}$, B3-L11). The splitting grows quickly in heavier alkali metals: K $7\\ \\mathrm{meV}$, Rb $29\\ \\mathrm{meV}$, Cs $69\\ \\mathrm{meV}$. $s$ levels do not split ($l=0$). Hence the principal series consists of doublets, the sharp series of doublets too (upper $s$, lower $p$ doublet), and the diffuse series of compound doublets."
+ },
+ {
+  "t": "h2",
+  "uz": "12. Ikki valent elektronli atomlar: singlet va triplet sistemalar",
+  "ru": "12. Атомы с двумя валентными электронами: синглетная и триплетная системы",
+  "en": "12. Atoms with two valence electrons: singlet and triplet systems"
+ },
+ {
+  "t": "li",
+  "uz": "**Ikki sistema.** He, Be, Mg, Ca, Zn, Hg da yopiq o'zak ustida ikkita valent elektron bor. Ularning umumiy spini $S=0$ (singlet) yoki $S=1$ (triplet), va $\\Delta S=0$ tufayli spektr ikki deyarli mustaqil sistemaga bo'linadi — xuddi parageliy va ortogeliy kabi (B3-L10). Asosiy holat $ns^2$ $^1S_0$ — faqat singlet (ekvivalent $s$ elektronlar uchun Pauli tripletni taqiqlaydi).",
+  "ru": "**Две системы.** У He, Be, Mg, Ca, Zn, Hg над замкнутым остовом два валентных электрона. Их полный спин $S=0$ (синглет) или $S=1$ (триплет), и из-за $\\Delta S=0$ спектр распадается на две почти независимые системы — как парагелий и ортогелий (B3-L10). Основное состояние $ns^2$ $^1S_0$ — только синглет (для эквивалентных $s$-электронов Паули запрещает триплет).",
+  "en": "**Two systems.** He, Be, Mg, Ca, Zn and Hg have two valence electrons over a closed core. Their total spin is $S=0$ (singlet) or $S=1$ (triplet), and because $\\Delta S=0$ the spectrum divides into two nearly independent systems — just like para- and orthohelium (B3-L10). The ground state $ns^2$ $^1S_0$ is a singlet only (for equivalent $s$ electrons Pauli forbids the triplet)."
+ },
+ {
+  "t": "li",
+  "uz": "**Birinchi uyg'ongan konfiguratsiya $ns\\,np$.** U $^1P_1$ va $^3P_{0,1,2}$ termlarni beradi; triplet pastda (almashinuv, Xundning 1-qoidasi). Magniy: $3s3p$ $^3P$ $\\approx2.71\\ \\mathrm{eV}$, $^1P_1$ $4.35\\ \\mathrm{eV}$; ajralish $\\approx1.6\\ \\mathrm{eV}$ — bu $2K_{ex}$, almashinuv integralining ikki baravari. $^1P_1\\to{}^1S_0$ — kuchli rezonans chiziq $285.2\\ \\mathrm{nm}$; $^3P_1\\to{}^1S_0$ — interkombinatsion chiziq $457.1\\ \\mathrm{nm}$, ancha kuchsiz. $^3P_0$ va $^3P_2$ dan asosiy holatga dipol o'tish umuman yo'q ($J=0\\to0$; $\\Delta J=2$) — ular metastabil ([[F08]]).",
+  "ru": "**Первая возбуждённая конфигурация $ns\\,np$.** Она даёт термы $^1P_1$ и $^3P_{0,1,2}$; триплет ниже (обмен, первое правило Хунда). Магний: $3s3p$ $^3P$ $\\approx2.71\\ \\mathrm{eV}$, $^1P_1$ $4.35\\ \\mathrm{eV}$; расщепление $\\approx1.6\\ \\mathrm{eV}$ — это $2K_{ex}$, удвоенный обменный интеграл. $^1P_1\\to{}^1S_0$ — сильная резонансная линия $285.2\\ \\mathrm{nm}$; $^3P_1\\to{}^1S_0$ — интеркомбинационная линия $457.1\\ \\mathrm{nm}$, гораздо слабее. Из $^3P_0$ и $^3P_2$ дипольного перехода в основное состояние нет вовсе ($J=0\\to0$; $\\Delta J=2$) — они метастабильны ([[F08]]).",
+  "en": "**The first excited configuration $ns\\,np$.** It gives the terms $^1P_1$ and $^3P_{0,1,2}$; the triplet is lower (exchange, Hund's first rule). Magnesium: $3s3p$ $^3P$ at $\\approx2.71\\ \\mathrm{eV}$, $^1P_1$ at $4.35\\ \\mathrm{eV}$; the splitting $\\approx1.6\\ \\mathrm{eV}$ is $2K_{ex}$, twice the exchange integral. $^1P_1\\to{}^1S_0$ is the strong resonance line at $285.2\\ \\mathrm{nm}$; $^3P_1\\to{}^1S_0$ is the intercombination line at $457.1\\ \\mathrm{nm}$, much weaker. From $^3P_0$ and $^3P_2$ there is no dipole transition to the ground state at all ($J=0\\to0$; $\\Delta J=2$) — they are metastable ([[F08]])."
+ },
+ {
+  "t": "m",
+  "m": "ns\\,np:\\quad ^1P_1,\\ ^3P_{0,1,2};\\qquad E\\left(^1P\\right)-E\\left(^3P\\right)\\approx2K_{ex}"
+ },
+ {
+  "t": "fig",
+  "fig": "F08",
+  "src": {
+   "uz": "figures/B3-L12-F08.png",
+   "ru": "figures/B3-L12-F08-ru.png",
+   "en": "figures/B3-L12-F08-en.png"
+  },
+  "cap": {
+   "uz": "8-rasm",
+   "ru": "Рис. 8",
+   "en": "Fig. 8"
+  }
+ },
+ {
+  "t": "li",
+  "uz": "**Simob va optik soatlar.** Simobda spin–orbita kuchli, singlet–triplet aralashishi katta va $253.7\\ \\mathrm{nm}$ interkombinatsion chizig'i ruxsat etilgandek yorqin; $^3P$ oraliqlari ham Lande qoidasidan uzoq — LS bog'lanish yomonlashadi. Stronsiy va itterbiyning juda tor $^1S_0\\to{}^3P_0$ chiziqlari (yadro spini tufayli zo'rg'a ruxsat etilgan) zamonaviy optik atom soatlarining asosi: chiziq kengligi millihertz tartibida.",
+  "ru": "**Ртуть и оптические часы.** В ртути спин-орбита сильна, смешивание синглета и триплета велико, и интеркомбинационная линия $253.7\\ \\mathrm{nm}$ ярка, как разрешённая; интервалы $^3P$ тоже далеки от правила Ланде — LS-связь ухудшается. Очень узкие линии $^1S_0\\to{}^3P_0$ стронция и иттербия (едва разрешённые благодаря спину ядра) — основа современных оптических атомных часов: ширина линии порядка миллигерц.",
+  "en": "**Mercury and optical clocks.** In mercury spin–orbit coupling is strong, singlet–triplet mixing is large, and the $253.7\\ \\mathrm{nm}$ intercombination line is as bright as an allowed one; the $^3P$ intervals are also far from the Landé rule — LS coupling degrades. The very narrow $^1S_0\\to{}^3P_0$ lines of strontium and ytterbium (barely allowed thanks to nuclear spin) are the basis of modern optical atomic clocks: line widths of order millihertz."
+ },
+ {
+  "t": "h2",
+  "uz": "13. Atomning magnit momenti va Tomas–Fermi modeli",
+  "ru": "13. Магнитный момент атома и модель Томаса–Ферми",
+  "en": "13. The magnetic moment of the atom and the Thomas–Fermi model"
+ },
+ {
+  "t": "li",
+  "uz": "**Lande g-omili.** Orbital moment $g_L=1$, spin $g_S\\approx2$ bilan magnit moment beradi (B3-L08), shuning uchun $\\vec\\mu$ $\\vec J$ ga parallel emas va $\\vec J$ atrofida pretsessiyalanadi. O'rtacha moment $\\vec J$ bo'ylab yo'nalgan va **Lande omili** $g_J$ bilan ifodalanadi (pastdagi formula). Chegaralar: $S=0$ da $g_J=1$, $L=0$ da $g_J=2$. Masalan, $^2P_{3/2}$: $g_J=\\frac{4}{3}$; $^2P_{1/2}$: $\\frac{2}{3}$; $^3P_2$: $\\frac{3}{2}$; $^5D_4$: $\\frac{3}{2}$. $g_J$ Zeeman effektida sathlar ajralishini belgilaydi: $\\Delta E=g_J\\mu_BBm_J$ (batafsil — B3-L13).",
+  "ru": "**g-фактор Ланде.** Орбитальный момент даёт магнитный момент с $g_L=1$, спин — с $g_S\\approx2$ (B3-L08), поэтому $\\vec\\mu$ не параллелен $\\vec J$ и прецессирует вокруг $\\vec J$. Средний момент направлен вдоль $\\vec J$ и выражается через **фактор Ланде** $g_J$ (формула ниже). Пределы: при $S=0$ $g_J=1$, при $L=0$ $g_J=2$. Например, $^2P_{3/2}$: $g_J=\\frac{4}{3}$; $^2P_{1/2}$: $\\frac{2}{3}$; $^3P_2$: $\\frac{3}{2}$; $^5D_4$: $\\frac{3}{2}$. $g_J$ определяет расщепление уровней в эффекте Зеемана: $\\Delta E=g_J\\mu_BBm_J$ (подробно — B3-L13).",
+  "en": "**The Landé g-factor.** The orbital moment gives a magnetic moment with $g_L=1$, the spin one with $g_S\\approx2$ (B3-L08), so $\\vec\\mu$ is not parallel to $\\vec J$ and precesses about $\\vec J$. The average moment points along $\\vec J$ and is expressed through the **Landé factor** $g_J$ (the formula below). Limits: $g_J=1$ for $S=0$, $g_J=2$ for $L=0$. For example, $^2P_{3/2}$: $g_J=\\frac{4}{3}$; $^2P_{1/2}$: $\\frac{2}{3}$; $^3P_2$: $\\frac{3}{2}$; $^5D_4$: $\\frac{3}{2}$. $g_J$ sets the splitting of levels in the Zeeman effect: $\\Delta E=g_J\\mu_BBm_J$ (in detail — B3-L13)."
+ },
+ {
+  "t": "m",
+  "m": "g_J=1+\\frac{J\\left(J+1\\right)+S\\left(S+1\\right)-L\\left(L+1\\right)}{2J\\left(J+1\\right)},\\qquad \\mu_{eff}=g_J\\sqrt{J\\left(J+1\\right)}\\,\\mu_B"
+ },
+ {
+  "t": "li",
+  "uz": "**Paramagnit ionlar.** To'la qobiqli atom va ionlar ($^1S_0$) magnit momentga ega emas — diamagnit. Ochiq qobiqli ionlar paramagnit, effektiv momenti $\\mu_{eff}=g_J\\sqrt{J\\left(J+1\\right)}\\mu_B$. $\\mathrm{Fe}^{3+}$ va $\\mathrm{Mn}^{2+}$ ($^6S_{5/2}$): $2\\sqrt{\\frac{35}{4}}\\approx5.92\\mu_B$ — tajriba bilan mos. Kristallarda $3d$ ionlarning orbital momenti ko'pincha «muzlaydi» va $\\mu_{eff}\\approx2\\sqrt{S\\left(S+1\\right)}\\mu_B$; lantanoidlarning $4f$ qobig'i ichkarida yashiringani uchun ular $g_J$ formulasiga yaxshi bo'ysunadi.",
+  "ru": "**Парамагнитные ионы.** Атомы и ионы с полными оболочками ($^1S_0$) магнитного момента не имеют — диамагнитны. Ионы с открытыми оболочками парамагнитны, их эффективный момент $\\mu_{eff}=g_J\\sqrt{J\\left(J+1\\right)}\\mu_B$. $\\mathrm{Fe}^{3+}$ и $\\mathrm{Mn}^{2+}$ ($^6S_{5/2}$): $2\\sqrt{\\frac{35}{4}}\\approx5.92\\mu_B$ — согласуется с опытом. В кристаллах орбитальный момент ионов $3d$ часто «заморожен», и $\\mu_{eff}\\approx2\\sqrt{S\\left(S+1\\right)}\\mu_B$; лантаноиды, у которых оболочка $4f$ спрятана внутри, хорошо подчиняются формуле с $g_J$.",
+  "en": "**Paramagnetic ions.** Atoms and ions with full shells ($^1S_0$) have no magnetic moment — they are diamagnetic. Open-shell ions are paramagnetic, with effective moment $\\mu_{eff}=g_J\\sqrt{J\\left(J+1\\right)}\\mu_B$. $\\mathrm{Fe}^{3+}$ and $\\mathrm{Mn}^{2+}$ ($^6S_{5/2}$): $2\\sqrt{\\frac{35}{4}}\\approx5.92\\mu_B$ — in agreement with experiment. In crystals the orbital moment of $3d$ ions is often «quenched» and $\\mu_{eff}\\approx2\\sqrt{S\\left(S+1\\right)}\\mu_B$; the lanthanides, whose $4f$ shell is hidden inside, follow the $g_J$ formula well."
+ },
+ {
+  "t": "li",
+  "uz": "**Tomas–Fermi modeli.** Og'ir atomda elektronlar ko'p, va har bir nuqtada ularni mahalliy Fermi gazi deb qarash mumkin (B3-L10): $n\\left(r\\right)=\\frac{p_F^3\\left(r\\right)}{3\\pi^2\\hbar^3}$, bunda $\\frac{p_F^2}{2m}=-V\\left(r\\right)$. Puasson tenglamasi bilan birga bu universal tenglamani beradi. Natijalar: atomning xarakterli o'lchami $\\propto Z^{-1/3}$, to'la bog'lanish energiyasi $\\approx20.9Z^{7/3}\\ \\mathrm{eV}$ (pastdagi formula). Neon uchun model $4.5\\ \\mathrm{keV}$ beradi (aniq $3.5\\ \\mathrm{keV}$) — og'ir atomlarda aniqroq. Model qobiq tuzilishini bermaydi, lekin atomlar o'lchamining $Z$ ga juda sust bog'liqligini tushuntiradi.",
+  "ru": "**Модель Томаса–Ферми.** В тяжёлом атоме электронов много, и в каждой точке их можно считать локальным ферми-газом (B3-L10): $n\\left(r\\right)=\\frac{p_F^3\\left(r\\right)}{3\\pi^2\\hbar^3}$, где $\\frac{p_F^2}{2m}=-V\\left(r\\right)$. Вместе с уравнением Пуассона это даёт универсальное уравнение. Результаты: характерный размер атома $\\propto Z^{-1/3}$, полная энергия связи $\\approx20.9Z^{7/3}\\ \\mathrm{eV}$ (формула ниже). Для неона модель даёт $4.5\\ \\mathrm{keV}$ (точно $3.5\\ \\mathrm{keV}$) — точнее для тяжёлых атомов. Модель не даёт оболочечной структуры, но объясняет очень слабую зависимость размеров атомов от $Z$.",
+  "en": "**The Thomas–Fermi model.** A heavy atom has many electrons, and at each point they can be treated as a local Fermi gas (B3-L10): $n\\left(r\\right)=\\frac{p_F^3\\left(r\\right)}{3\\pi^2\\hbar^3}$, where $\\frac{p_F^2}{2m}=-V\\left(r\\right)$. Together with Poisson's equation this gives a universal equation. Results: the characteristic size of the atom $\\propto Z^{-1/3}$, the total binding energy $\\approx20.9Z^{7/3}\\ \\mathrm{eV}$ (the formula below). For neon the model gives $4.5\\ \\mathrm{keV}$ (exactly $3.5\\ \\mathrm{keV}$) — it is more accurate for heavy atoms. The model gives no shell structure, but it explains the very weak dependence of atomic sizes on $Z$."
+ },
+ {
+  "t": "m",
+  "m": "E_{tot}\\approx-0.769Z^{7/3}\\frac{ke^2}{a_0}\\approx-20.9Z^{7/3}\\ \\mathrm{eV},\\qquad r_{TF}\\approx0.885a_0Z^{-1/3}"
+ },
+ {
+  "t": "h2",
+  "uz": "14. GRE tuzoqlari va tezkor usullar",
+  "ru": "14. Ловушки GRE и быстрые приёмы",
+  "en": "14. GRE traps and quick methods"
+ },
+ {
+  "t": "li",
+  "uz": "**Konfiguratsiyalar.** 1) Qobiqchada $2\\left(2l+1\\right)$, qobiqda $2n^2$ elektron. 2) $4s$ $3d$ dan oldin to'ladi, lekin ionlanishda avval ketadi: $\\mathrm{Fe}^{2+}=\\left[\\mathrm{Ar}\\right]3d^6$. 3) Istisnolar: Cr $3d^54s^1$, Cu $3d^{10}4s^1$. 4) Bir $n$ da $s<p<d$ — penetratsiya; vodorodda esa aynish. 5) Ionlanish energiyasi: inert gazlarda maksimum, ishqoriy metallarda minimum; Be→B va N→O da kichik pasayish. 6) $Z_{eff}=n\\sqrt{\\frac{E_{ion}}{13.6\\ \\mathrm{eV}}}$; Sleyter: $0.35$, $0.85$, $1.00$. 7) Oxirgi ionlanish energiyasi vodorodsimon: $13.6Z^2\\ \\mathrm{eV}$.",
+  "ru": "**Конфигурации.** 1) В подоболочке $2\\left(2l+1\\right)$, в оболочке $2n^2$ электронов. 2) $4s$ заполняется раньше $3d$, но при ионизации уходит первым: $\\mathrm{Fe}^{2+}=\\left[\\mathrm{Ar}\\right]3d^6$. 3) Исключения: Cr $3d^54s^1$, Cu $3d^{10}4s^1$. 4) При одном $n$ $s<p<d$ — проникновение; в водороде же вырождение. 5) Энергия ионизации: максимум у инертных газов, минимум у щелочных металлов; небольшие спады Be→B и N→O. 6) $Z_{eff}=n\\sqrt{\\frac{E_{ion}}{13.6\\ \\mathrm{eV}}}$; Слейтер: $0.35$, $0.85$, $1.00$. 7) Последняя энергия ионизации водородоподобна: $13.6Z^2\\ \\mathrm{eV}$.",
+  "en": "**Configurations.** 1) A subshell holds $2\\left(2l+1\\right)$ electrons, a shell $2n^2$. 2) $4s$ fills before $3d$ but leaves first on ionization: $\\mathrm{Fe}^{2+}=\\left[\\mathrm{Ar}\\right]3d^6$. 3) Exceptions: Cr $3d^54s^1$, Cu $3d^{10}4s^1$. 4) For one $n$, $s<p<d$ — penetration; in hydrogen they are degenerate. 5) Ionization energy: maximum for noble gases, minimum for alkali metals; small dips Be→B and N→O. 6) $Z_{eff}=n\\sqrt{\\frac{E_{ion}}{13.6\\ \\mathrm{eV}}}$; Slater: $0.35$, $0.85$, $1.00$. 7) The last ionization energy is hydrogen-like: $13.6Z^2\\ \\mathrm{eV}$."
+ },
+ {
+  "t": "li",
+  "uz": "**Termlar.** 8) Yopiq qobiq — $^1S_0$; termni faqat ochiq qobiqcha belgilaydi. 9) $^{2S+1}L_J$: $J$ — $\\left|L-S\\right|$ dan $L+S$ gacha; termdagi holatlar $\\left(2L+1\\right)\\left(2S+1\\right)$. 10) Multipletlik $2S+1$ sathlar soniga faqat $L\\geq S$ da teng ($^4S$ — bitta sath). 11) Ekvivalent elektronlar: $p^2$ → $^1S$, $^3P$, $^1D$ (15 mikroholat), $^3D$ yo'q; $p^4$ — xuddi shunday. 12) Xund: max $S$, max $L$, $J$: yarmidan kam — min, ko'p — max. 13) C $^3P_0$, N $^4S_{3/2}$, O $^3P_2$, F $^2P_{3/2}$, Fe $^5D_4$, $d^5$ $^6S_{5/2}$. 14) Lande: $E_J-E_{J-1}=AJ$; $^3P$ da $2:1$.",
+  "ru": "**Термы.** 8) Замкнутая оболочка — $^1S_0$; терм определяет только открытая подоболочка. 9) $^{2S+1}L_J$: $J$ от $\\left|L-S\\right|$ до $L+S$; состояний в терме $\\left(2L+1\\right)\\left(2S+1\\right)$. 10) Мультиплетность $2S+1$ равна числу уровней лишь при $L\\geq S$ ($^4S$ — один уровень). 11) Эквивалентные электроны: $p^2$ → $^1S$, $^3P$, $^1D$ (15 микросостояний), $^3D$ нет; $p^4$ — то же. 12) Хунд: max $S$, max $L$, $J$: меньше половины — min, больше — max. 13) C $^3P_0$, N $^4S_{3/2}$, O $^3P_2$, F $^2P_{3/2}$, Fe $^5D_4$, $d^5$ $^6S_{5/2}$. 14) Ланде: $E_J-E_{J-1}=AJ$; для $^3P$ — $2:1$.",
+  "en": "**Terms.** 8) A closed shell is $^1S_0$; only the open subshell determines the term. 9) $^{2S+1}L_J$: $J$ from $\\left|L-S\\right|$ to $L+S$; a term holds $\\left(2L+1\\right)\\left(2S+1\\right)$ states. 10) The multiplicity $2S+1$ equals the number of levels only for $L\\geq S$ ($^4S$ is a single level). 11) Equivalent electrons: $p^2$ → $^1S$, $^3P$, $^1D$ (15 microstates), no $^3D$; $p^4$ the same. 12) Hund: max $S$, max $L$, $J$: less than half — min, more — max. 13) C $^3P_0$, N $^4S_{3/2}$, O $^3P_2$, F $^2P_{3/2}$, Fe $^5D_4$, $d^5$ $^6S_{5/2}$. 14) Landé: $E_J-E_{J-1}=AJ$; $2:1$ for $^3P$."
+ },
+ {
+  "t": "li",
+  "uz": "**Spektrlar.** 15) Dipol o'tishi: $\\Delta S=0$, $\\Delta L=0,\\pm1$, $\\Delta J=0,\\pm1$ ($0\\not\\to0$), juftlik o'zgaradi, bitta elektron $\\Delta l=\\pm1$. 16) $\\Delta S\\neq0$ — interkombinatsion, kuchsiz (og'ir atomlarda kuchliroq: Hg $253.7\\ \\mathrm{nm}$). 17) Ishqoriy metallar: $E=-\\frac{13.6\\ \\mathrm{eV}}{\\left(n-\\delta_l\\right)^2}$, $\\delta_s>\\delta_p>\\delta_d\\approx0$. 18) Na $D$ dubleti $589.0$/$589.6\\ \\mathrm{nm}$ — $3p$ ning spin–orbita ajralishi. 19) Ikki valent elektron: singlet va triplet sistemalar, triplet pastda; asosiy holat $^1S_0$. 20) $g_J$: $S=0$ da $1$, $L=0$ da $2$; $\\mu_{eff}=g_J\\sqrt{J\\left(J+1\\right)}\\mu_B$. 21) Tomas–Fermi: $E\\propto Z^{7/3}$, o'lcham $\\propto Z^{-1/3}$.",
+  "ru": "**Спектры.** 15) Дипольный переход: $\\Delta S=0$, $\\Delta L=0,\\pm1$, $\\Delta J=0,\\pm1$ ($0\\not\\to0$), чётность меняется, один электрон $\\Delta l=\\pm1$. 16) $\\Delta S\\neq0$ — интеркомбинационные, слабые (в тяжёлых атомах сильнее: Hg $253.7\\ \\mathrm{nm}$). 17) Щелочные металлы: $E=-\\frac{13.6\\ \\mathrm{eV}}{\\left(n-\\delta_l\\right)^2}$, $\\delta_s>\\delta_p>\\delta_d\\approx0$. 18) Дублет $D$ натрия $589.0$/$589.6\\ \\mathrm{nm}$ — спин-орбитальное расщепление $3p$. 19) Два валентных электрона: синглетная и триплетная системы, триплет ниже; основное состояние $^1S_0$. 20) $g_J$: при $S=0$ равен $1$, при $L=0$ — $2$; $\\mu_{eff}=g_J\\sqrt{J\\left(J+1\\right)}\\mu_B$. 21) Томас–Ферми: $E\\propto Z^{7/3}$, размер $\\propto Z^{-1/3}$.",
+  "en": "**Spectra.** 15) Dipole transitions: $\\Delta S=0$, $\\Delta L=0,\\pm1$, $\\Delta J=0,\\pm1$ ($0\\not\\to0$), parity changes, one electron with $\\Delta l=\\pm1$. 16) $\\Delta S\\neq0$ — intercombination lines, weak (stronger in heavy atoms: Hg $253.7\\ \\mathrm{nm}$). 17) Alkali metals: $E=-\\frac{13.6\\ \\mathrm{eV}}{\\left(n-\\delta_l\\right)^2}$, $\\delta_s>\\delta_p>\\delta_d\\approx0$. 18) The Na $D$ doublet $589.0$/$589.6\\ \\mathrm{nm}$ is the spin–orbit splitting of $3p$. 19) Two valence electrons: singlet and triplet systems, the triplet lower; ground state $^1S_0$. 20) $g_J$: $1$ for $S=0$, $2$ for $L=0$; $\\mu_{eff}=g_J\\sqrt{J\\left(J+1\\right)}\\mu_B$. 21) Thomas–Fermi: $E\\propto Z^{7/3}$, size $\\propto Z^{-1/3}$."
+ },
+ {
+  "t": "h2",
+  "uz": "Asosiy formulalar",
+  "ru": "Основные формулы",
+  "en": "Key formulas"
+ },
+ {
+  "t": "tbl",
+  "rows": [
+   {
+    "uz": "Gamiltonian",
+    "ru": "Гамильтониан",
+    "en": "Hamiltonian",
+    "m": "\\hat H=\\sum_i\\left(\\frac{p_i^2}{2m}-\\frac{Zke^2}{r_i}\\right)+\\sum_{i<j}\\frac{ke^2}{r_{ij}}"
+   },
+   {
+    "uz": "Markaziy maydon",
+    "ru": "Центральное поле",
+    "en": "Central field",
+    "m": "V\\left(r\\right)=-\\frac{ke^2Z_{eff}\\left(r\\right)}{r}"
+   },
+   {
+    "uz": "Effektiv zaryad",
+    "ru": "Эффективный заряд",
+    "en": "Effective charge",
+    "m": "Z_{eff}=n\\sqrt{\\frac{E_{ion}}{13.6\\ \\mathrm{eV}}}"
+   },
+   {
+    "uz": "Sleyter qoidalari",
+    "ru": "Правила Слейтера",
+    "en": "Slater's rules",
+    "m": "\\sigma=0.35N_n+0.85N_{n-1}+1.00N_{\\leq n-2}"
+   },
+   {
+    "uz": "Qobiqcha sig'imi",
+    "ru": "Ёмкость подоболочки",
+    "en": "Subshell capacity",
+    "m": "2\\left(2l+1\\right)"
+   },
+   {
+    "uz": "Qobiq sig'imi",
+    "ru": "Ёмкость оболочки",
+    "en": "Shell capacity",
+    "m": "2n^2"
+   },
+   {
+    "uz": "Madelung qoidasi",
+    "ru": "Правило Маделунга",
+    "en": "Madelung rule",
+    "m": "\\left(n+l\\right)_{min},\\ n_{min}"
+   },
+   {
+    "uz": "Vodorodsimon ion",
+    "ru": "Водородоподобный ион",
+    "en": "Hydrogen-like ion",
+    "m": "E_{ion}=13.6Z^2\\ \\mathrm{eV}"
+   },
+   {
+    "uz": "LS bog'lanish",
+    "ru": "LS-связь",
+    "en": "LS coupling",
+    "m": "\\vec J=\\vec L+\\vec S,\\quad J=\\left|L-S\\right|,\\ldots,L+S"
+   },
+   {
+    "uz": "Term belgisi",
+    "ru": "Символ терма",
+    "en": "Term symbol",
+    "m": "^{2S+1}L_J"
+   },
+   {
+    "uz": "Termdagi holatlar",
+    "ru": "Состояния терма",
+    "en": "States in a term",
+    "m": "\\left(2L+1\\right)\\left(2S+1\\right)"
+   },
+   {
+    "uz": "Mikroholatlar",
+    "ru": "Микросостояния",
+    "en": "Microstates",
+    "m": "\\binom{2\\left(2l+1\\right)}{k}"
+   },
+   {
+    "uz": "p² termlari",
+    "ru": "Термы p²",
+    "en": "Terms of p²",
+    "m": "^1S,\\ ^3P,\\ ^1D"
+   },
+   {
+    "uz": "Xund qoidalari",
+    "ru": "Правила Хунда",
+    "en": "Hund's rules",
+    "m": "S_{max},\\ L_{max},\\ J=\\left|L\\mp S\\right|"
+   },
+   {
+    "uz": "Sath energiyasi",
+    "ru": "Энергия уровня",
+    "en": "Level energy",
+    "m": "E_J=\\frac{A}{2}\\left[J\\left(J+1\\right)-L\\left(L+1\\right)-S\\left(S+1\\right)\\right]"
+   },
+   {
+    "uz": "Lande interval qoidasi",
+    "ru": "Правило интервалов",
+    "en": "Interval rule",
+    "m": "E_J-E_{J-1}=AJ"
+   },
+   {
+    "uz": "jj bog'lanish",
+    "ru": "jj-связь",
+    "en": "jj coupling",
+    "m": "j_i=l_i\\pm\\frac{1}{2},\\quad \\vec J=\\sum\\vec j_i"
+   },
+   {
+    "uz": "Tanlash qoidalari",
+    "ru": "Правила отбора",
+    "en": "Selection rules",
+    "m": "\\Delta S=0,\\ \\Delta L=0,\\pm1,\\ \\Delta J=0,\\pm1"
+   },
+   {
+    "uz": "Juftlik",
+    "ru": "Чётность",
+    "en": "Parity",
+    "m": "\\pi=\\left(-1\\right)^{\\sum l_i},\\quad \\Delta l=\\pm1"
+   },
+   {
+    "uz": "Kvant defekti",
+    "ru": "Квантовый дефект",
+    "en": "Quantum defect",
+    "m": "E_{nl}=-\\frac{13.6\\ \\mathrm{eV}}{\\left(n-\\delta_l\\right)^2}"
+   },
+   {
+    "uz": "Natriy defektlari",
+    "ru": "Дефекты натрия",
+    "en": "Sodium defects",
+    "m": "\\delta_s=1.37,\\ \\delta_p=0.88,\\ \\delta_d=0.01"
+   },
+   {
+    "uz": "Lande omili",
+    "ru": "Фактор Ланде",
+    "en": "Landé factor",
+    "m": "g_J=1+\\frac{J\\left(J+1\\right)+S\\left(S+1\\right)-L\\left(L+1\\right)}{2J\\left(J+1\\right)}"
+   },
+   {
+    "uz": "Effektiv moment",
+    "ru": "Эффективный момент",
+    "en": "Effective moment",
+    "m": "\\mu_{eff}=g_J\\sqrt{J\\left(J+1\\right)}\\,\\mu_B"
+   },
+   {
+    "uz": "Tomas–Fermi",
+    "ru": "Томас–Ферми",
+    "en": "Thomas–Fermi",
+    "m": "E_{tot}\\approx-20.9Z^{7/3}\\ \\mathrm{eV}"
+   }
+  ]
+ }
+]
