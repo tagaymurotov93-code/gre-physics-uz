@@ -1,0 +1,703 @@
+[
+ {
+  "t": "h1",
+  "uz": "Boltsman taqsimoti, statistik yig'indi (Boltzmann distribution, partition function)",
+  "ru": "Распределение Больцмана, статистическая сумма",
+  "en": "The Boltzmann distribution and the partition function"
+ },
+ {
+  "t": "p",
+  "uz": "**Maqsad.** Dars oxirida siz mikroholat va makroholatni ajratasiz va entropiyani $S=k\\ln W$ orqali hisoblaysiz; termostatdagi tizim uchun Boltsman omilini keltirib chiqarasiz va sathlar bandligini aynishni hisobga olib topasiz; statistik yig'indi $Z$ ni tuzib, undan o'rtacha energiya, erkin energiya, entropiya, issiqlik sig'imi va energiya fluktuatsiyasini olasiz; ikki sathli tizim va kvant ossilyatorini to'liq tahlil qilasiz; teng taqsimlanish qonunini va uning qachon buzilishini tushuntirasiz; ideal gazning statistik yig'indisi, Saker–Tetrod formulasi va Gibbs paradoksini ko'rasiz; Maksvell taqsimoti va barometrik formulani Boltsman omilidan keltirib chiqarasiz; ikki atomli gaz issiqlik sig'imining «zinapoyasini», paramagnetizm va Kyuri qonunini, Arrenius, Saxa tenglamalarini hisoblaysiz.",
+  "ru": "**Цель.** После урока вы различите микро- и макросостояния и вычислите энтропию через $S=k\\ln W$; выведете больцмановский множитель для системы в термостате и найдёте заселённости уровней с учётом вырождения; составите статистическую сумму $Z$ и получите из неё среднюю энергию, свободную энергию, энтропию, теплоёмкость и флуктуацию энергии; полностью разберёте двухуровневую систему и квантовый осциллятор; объясните закон равнораспределения и когда он нарушается; увидите статистическую сумму идеального газа, формулу Саккура–Тетроде и парадокс Гиббса; выведете распределение Максвелла и барометрическую формулу из больцмановского множителя; рассчитаете «лестницу» теплоёмкости двухатомного газа, парамагнетизм и закон Кюри, уравнения Аррениуса и Саха.",
+  "en": "**Goal.** After this lesson you will distinguish microstates from macrostates and compute the entropy via $S=k\\ln W$; derive the Boltzmann factor for a system in a heat bath and find level populations including degeneracy; build the partition function $Z$ and obtain from it the mean energy, the free energy, the entropy, the heat capacity and the energy fluctuation; fully analyse the two-level system and the quantum oscillator; explain the equipartition theorem and when it fails; see the partition function of an ideal gas, the Sackur–Tetrode formula and the Gibbs paradox; derive the Maxwell distribution and the barometric formula from the Boltzmann factor; and compute the heat-capacity «staircase» of a diatomic gas, paramagnetism and Curie's law, and the Arrhenius and Saha equations."
+ },
+ {
+  "t": "p",
+  "uz": "Termodinamika makroskopik qonunlarni beradi, lekin ularning sababini aytmaydi. Statistik fizika ularni atomlar darajasidan keltirib chiqaradi: Boltsman (1877) entropiyani mikroholatlar soni bilan bog'ladi, Gibbs (1902) ansambllar usulini yaratdi. Butun mavzuning yuragi bitta formula — $T$ temperaturadagi tizim $E$ energiyali holatda $e^{-\\frac{E}{kT}}$ ga proporsional ehtimollik bilan bo'ladi. Shu bitta omildan Maksvell taqsimoti, barometrik formula, issiqlik sig'imlari, paramagnetizm, kimyoviy reaksiyalar tezligi va yulduzlar spektrlari kelib chiqadi. GRE da bu bo'lim ($\\sim10$ foiz) asosan Boltsman omili, statistik yig'indi va teng taqsimlanish qonuni bo'yicha. **Avval takrorlang:** B2-L30 ($S=k\\ln W$), B2-L31 (Maksvell taqsimoti), B2-L32 (statistik yig'indi, Shottki anomaliyasi), B3-L06 (kvant ossilyatori), B3-L10 (aynan bir xil zarralar).",
+  "ru": "Термодинамика даёт макроскопические законы, но не объясняет их причину. Статистическая физика выводит их из атомного уровня: Больцман (1877) связал энтропию с числом микросостояний, Гиббс (1902) создал метод ансамблей. Сердце всей темы — одна формула: система при температуре $T$ находится в состоянии с энергией $E$ с вероятностью, пропорциональной $e^{-\\frac{E}{kT}}$. Из одного этого множителя следуют распределение Максвелла, барометрическая формула, теплоёмкости, парамагнетизм, скорости химических реакций и спектры звёзд. В GRE этот раздел ($\\sim10$ процентов) посвящён в основном больцмановскому множителю, статистической сумме и закону равнораспределения. **Сначала повторите:** B2-L30 ($S=k\\ln W$), B2-L31 (распределение Максвелла), B2-L32 (статистическая сумма, аномалия Шоттки), B3-L06 (квантовый осциллятор), B3-L10 (тождественные частицы).",
+  "en": "Thermodynamics gives macroscopic laws but does not say why they hold. Statistical physics derives them from the atomic level: Boltzmann (1877) linked entropy to the number of microstates, and Gibbs (1902) created the method of ensembles. The heart of the whole topic is one formula — a system at temperature $T$ is in a state of energy $E$ with probability proportional to $e^{-\\frac{E}{kT}}$. From this single factor follow the Maxwell distribution, the barometric formula, heat capacities, paramagnetism, chemical reaction rates and stellar spectra. On the GRE this area ($\\sim10$ percent) is mostly about the Boltzmann factor, the partition function and the equipartition theorem. **Review first:** B2-L30 ($S=k\\ln W$), B2-L31 (the Maxwell distribution), B2-L32 (the partition function, the Schottky anomaly), B3-L06 (the quantum oscillator), B3-L10 (identical particles)."
+ },
+ {
+  "t": "h2",
+  "uz": "1. Mikroholatlar, makroholatlar va entropiya",
+  "ru": "1. Микросостояния, макросостояния и энтропия",
+  "en": "1. Microstates, macrostates and entropy"
+ },
+ {
+  "t": "li",
+  "uz": "**Ta'riflar.** **Mikroholat** — tizimning to'liq kvant holati (har bir zarra qaysi holatda). **Makroholat** — o'lchanadigan kattaliklar bilan berilgan holat ($E$, $V$, $N$ yoki «$N$ ta spindan $n$ tasi yuqorida»). Bitta makroholatga mos mikroholatlar soni — **statistik vazn** $W$. Masalan, $4$ ta spin-$\\frac{1}{2}$ uchun «yuqoridagilar soni» $0,\\ 1,\\ 2,\\ 3,\\ 4$ bo'lgan makroholatlar vaznlari $1,\\ 4,\\ 6,\\ 4,\\ 1$ (jami $2^4=16$). Umumiy holda $W=\\frac{N!}{n!\\left(N-n\\right)!}$.",
+  "ru": "**Определения.** **Микросостояние** — полное квантовое состояние системы (в каком состоянии каждая частица). **Макросостояние** — состояние, заданное измеримыми величинами ($E$, $V$, $N$ или «из $N$ спинов $n$ направлены вверх»). Число микросостояний, отвечающих одному макросостоянию, — **статистический вес** $W$. Например, для $4$ спинов-$\\frac{1}{2}$ макросостояния с числом «вверх» $0,\\ 1,\\ 2,\\ 3,\\ 4$ имеют веса $1,\\ 4,\\ 6,\\ 4,\\ 1$ (всего $2^4=16$). В общем случае $W=\\frac{N!}{n!\\left(N-n\\right)!}$.",
+  "en": "**Definitions.** A **microstate** is the complete quantum state of the system (which state each particle is in). A **macrostate** is a state specified by measurable quantities ($E$, $V$, $N$, or «$n$ of the $N$ spins point up»). The number of microstates belonging to one macrostate is the **statistical weight** $W$. For example, for $4$ spin-$\\frac{1}{2}$ particles the macrostates with $0,\\ 1,\\ 2,\\ 3,\\ 4$ spins up have weights $1,\\ 4,\\ 6,\\ 4,\\ 1$ (a total of $2^4=16$). In general $W=\\frac{N!}{n!\\left(N-n\\right)!}$."
+ },
+ {
+  "t": "li",
+  "uz": "**Asosiy postulat va entropiya.** Yakkalangan tizimda bir xil energiyali barcha mikroholatlar teng ehtimolli. Demak, muvozanat — $W$ eng katta bo'lgan makroholat, entropiya esa Boltsman formulasi bilan beriladi. $N$ katta bo'lganda $W$ ning maksimumi juda keskin: $N=10^{20}$ spinda $n$ ning $\\frac{N}{2}$ dan nisbiy chetlanishi $\\sim\\frac{1}{\\sqrt N}=10^{-10}$. Ikki tizim issiqlik kontaktida $W_1W_2$ maksimal bo'lganda muvozanatda bo'ladi: $\\frac{\\partial S_1}{\\partial E_1}=\\frac{\\partial S_2}{\\partial E_2}$ — bu umumiy kattalik $\\frac{1}{T}$, ya'ni **temperaturaning statistik ta'rifi**.",
+  "ru": "**Основной постулат и энтропия.** В изолированной системе все микросостояния с одинаковой энергией равновероятны. Значит, равновесие — макросостояние с наибольшим $W$, а энтропия задаётся формулой Больцмана. При большом $N$ максимум $W$ очень острый: для $N=10^{20}$ спинов относительное отклонение $n$ от $\\frac{N}{2}$ $\\sim\\frac{1}{\\sqrt N}=10^{-10}$. Две системы в тепловом контакте находятся в равновесии, когда максимально $W_1W_2$: $\\frac{\\partial S_1}{\\partial E_1}=\\frac{\\partial S_2}{\\partial E_2}$ — эта общая величина есть $\\frac{1}{T}$, то есть **статистическое определение температуры**.",
+  "en": "**The fundamental postulate and entropy.** In an isolated system all microstates of the same energy are equally probable. So equilibrium is the macrostate with the largest $W$, and the entropy is given by Boltzmann's formula. For large $N$ the maximum of $W$ is extremely sharp: for $N=10^{20}$ spins the relative deviation of $n$ from $\\frac{N}{2}$ is $\\sim\\frac{1}{\\sqrt N}=10^{-10}$. Two systems in thermal contact are in equilibrium when $W_1W_2$ is maximal: $\\frac{\\partial S_1}{\\partial E_1}=\\frac{\\partial S_2}{\\partial E_2}$ — this common quantity is $\\frac{1}{T}$, the **statistical definition of temperature**."
+ },
+ {
+  "t": "m",
+  "m": "S=k\\ln W,\\qquad \\frac{1}{T}=\\left(\\frac{\\partial S}{\\partial E}\\right)_{V,N},\\qquad W=\\frac{N!}{n!\\left(N-n\\right)!}"
+ },
+ {
+  "t": "li",
+  "uz": "**Stirling formulasi.** Katta sonlarning faktoriallari uchun $\\ln N!\\approx N\\ln N-N$. Shu bilan $N$ ta spin uchun $\\frac{S}{k}=-N\\left[p\\ln p+\\left(1-p\\right)\\ln\\left(1-p\\right)\\right]$, $p=\\frac{n}{N}$; maksimum $p=\\frac{1}{2}$ da va $S_{max}=Nk\\ln2$. Bu **Gibbs entropiyasi** $S=-k\\sum_iP_i\\ln P_i$ ning xususiy holi: barcha $\\Omega$ ta holat teng ehtimolli ($P_i=\\frac{1}{\\Omega}$) bo'lsa, yana $S=k\\ln\\Omega$ chiqadi.",
+  "ru": "**Формула Стирлинга.** Для факториалов больших чисел $\\ln N!\\approx N\\ln N-N$. С её помощью для $N$ спинов $\\frac{S}{k}=-N\\left[p\\ln p+\\left(1-p\\right)\\ln\\left(1-p\\right)\\right]$, $p=\\frac{n}{N}$; максимум при $p=\\frac{1}{2}$ и $S_{max}=Nk\\ln2$. Это частный случай **энтропии Гиббса** $S=-k\\sum_iP_i\\ln P_i$: если все $\\Omega$ состояний равновероятны ($P_i=\\frac{1}{\\Omega}$), снова получается $S=k\\ln\\Omega$.",
+  "en": "**Stirling's formula.** For factorials of large numbers $\\ln N!\\approx N\\ln N-N$. With it, for $N$ spins $\\frac{S}{k}=-N\\left[p\\ln p+\\left(1-p\\right)\\ln\\left(1-p\\right)\\right]$, $p=\\frac{n}{N}$; the maximum is at $p=\\frac{1}{2}$, with $S_{max}=Nk\\ln2$. This is a special case of the **Gibbs entropy** $S=-k\\sum_iP_i\\ln P_i$: if all $\\Omega$ states are equally probable ($P_i=\\frac{1}{\\Omega}$), one again gets $S=k\\ln\\Omega$."
+ },
+ {
+  "t": "h2",
+  "uz": "2. Boltsman omili",
+  "ru": "2. Больцмановский множитель",
+  "en": "2. The Boltzmann factor"
+ },
+ {
+  "t": "li",
+  "uz": "**Keltirib chiqarish.** Kichik tizim katta **termostat** (rezervuar) bilan energiya almashadi, umumiy energiya $E_0$ o'zgarmas. Tizim $E_i$ energiyali **bitta** mikroholatda bo'lish ehtimolligi rezervuarning mos mikroholatlari soniga proporsional: $P_i\\propto W_R\\left(E_0-E_i\\right)=e^{\\frac{S_R\\left(E_0-E_i\\right)}{k}}$. $E_i\\ll E_0$ bo'lgani uchun $S_R$ ni yoyamiz: $S_R\\left(E_0-E_i\\right)\\approx S_R\\left(E_0\\right)-\\frac{E_i}{T}$. Natija — pastdagi **Boltsman omili** (kanonik taqsimot). Unda faqat termostat temperaturasi qatnashadi; tizim bitta atom ham, makroskopik jism ham bo'lishi mumkin.",
+  "ru": "**Вывод.** Малая система обменивается энергией с большим **термостатом** (резервуаром), полная энергия $E_0$ постоянна. Вероятность того, что система находится в **одном** микросостоянии с энергией $E_i$, пропорциональна числу соответствующих микросостояний резервуара: $P_i\\propto W_R\\left(E_0-E_i\\right)=e^{\\frac{S_R\\left(E_0-E_i\\right)}{k}}$. Поскольку $E_i\\ll E_0$, разлагаем $S_R$: $S_R\\left(E_0-E_i\\right)\\approx S_R\\left(E_0\\right)-\\frac{E_i}{T}$. Результат — **больцмановский множитель** ниже (каноническое распределение). В нём участвует только температура термостата; система может быть как одним атомом, так и макроскопическим телом.",
+  "en": "**Derivation.** A small system exchanges energy with a large **heat bath** (reservoir); the total energy $E_0$ is fixed. The probability that the system is in **one** microstate of energy $E_i$ is proportional to the number of corresponding microstates of the reservoir: $P_i\\propto W_R\\left(E_0-E_i\\right)=e^{\\frac{S_R\\left(E_0-E_i\\right)}{k}}$. Since $E_i\\ll E_0$, expand $S_R$: $S_R\\left(E_0-E_i\\right)\\approx S_R\\left(E_0\\right)-\\frac{E_i}{T}$. The result is the **Boltzmann factor** below (the canonical distribution). Only the bath temperature enters; the system may be a single atom or a macroscopic body."
+ },
+ {
+  "t": "m",
+  "m": "P_i=\\frac{e^{-\\beta E_i}}{Z},\\qquad \\beta=\\frac{1}{kT},\\qquad \\frac{N_2}{N_1}=\\frac{g_2}{g_1}\\,e^{-\\frac{E_2-E_1}{kT}}"
+ },
+ {
+  "t": "li",
+  "uz": "**Aynish.** Bir sathga $g$ ta holat to'g'ri kelsa (masalan, $2J+1$ ta $m_J$), sath bandligi $g\\,e^{-\\beta E}$ ga proporsional. Ikki sath nisbatida aynishni unutish — eng ko'p uchraydigan xato. Masalan, natriyning $3p$ ($g=6$) va $3s$ ($g=2$) sathlari orasida $2.10\\ \\mathrm{eV}$; $T=2000\\ \\mathrm{K}$ da $kT=0.172\\ \\mathrm{eV}$ va $\\frac{N_{3p}}{N_{3s}}=3e^{-12.2}=1.5\\cdot10^{-5}$ — alangadagi natriy sariq nur chiqaradi, lekin atomlarning juda oz qismi uyg'ongan.",
+  "ru": "**Вырождение.** Если уровню соответствует $g$ состояний (например, $2J+1$ значений $m_J$), заселённость уровня пропорциональна $g\\,e^{-\\beta E}$. Забыть вырождение в отношении двух уровней — самая частая ошибка. Например, между уровнями $3p$ ($g=6$) и $3s$ ($g=2$) натрия $2.10\\ \\mathrm{eV}$; при $T=2000\\ \\mathrm{K}$ $kT=0.172\\ \\mathrm{eV}$ и $\\frac{N_{3p}}{N_{3s}}=3e^{-12.2}=1.5\\cdot10^{-5}$ — натрий в пламени светит жёлтым, но возбуждена очень малая доля атомов.",
+  "en": "**Degeneracy.** If a level contains $g$ states (for example $2J+1$ values of $m_J$), its population is proportional to $g\\,e^{-\\beta E}$. Forgetting the degeneracy in a ratio of two levels is the most common mistake. For example, sodium's $3p$ ($g=6$) and $3s$ ($g=2$) levels are $2.10\\ \\mathrm{eV}$ apart; at $T=2000\\ \\mathrm{K}$, $kT=0.172\\ \\mathrm{eV}$ and $\\frac{N_{3p}}{N_{3s}}=3e^{-12.2}=1.5\\cdot10^{-5}$ — sodium in a flame glows yellow, yet only a tiny fraction of the atoms is excited."
+ },
+ {
+  "t": "li",
+  "uz": "**Energiya shkalasi.** Xona temperaturasida $kT=0.0259\\ \\mathrm{eV}\\approx\\frac{1}{40}\\ \\mathrm{eV}$. Solishtiring: atomlarning elektron uyg'onishi bir necha eV — xona temperaturasida deyarli hamma atom asosiy holatda; molekulalar tebranishi $0.1$–$0.5\\ \\mathrm{eV}$ — asosan «muzlagan»; aylanishi $10^{-4}$–$10^{-2}\\ \\mathrm{eV}$ — to'liq uyg'ongan; yadro spinining magnit maydondagi sathlari $\\sim10^{-7}\\ \\mathrm{eV}$ — deyarli teng bandlik (YaMR signali kuchsiz). Qoida: $\\Delta E\\gg kT$ — yuqori sath bo'sh, $\\Delta E\\ll kT$ — sathlar aynishiga mos teng band ([[F01]]).",
+  "ru": "**Шкала энергий.** При комнатной температуре $kT=0.0259\\ \\mathrm{eV}\\approx\\frac{1}{40}\\ \\mathrm{eV}$. Сравните: электронное возбуждение атомов — несколько эВ, при комнатной температуре почти все атомы в основном состоянии; колебания молекул $0.1$–$0.5\\ \\mathrm{eV}$ — в основном «заморожены»; вращения $10^{-4}$–$10^{-2}\\ \\mathrm{eV}$ — полностью возбуждены; уровни ядерного спина в магнитном поле $\\sim10^{-7}\\ \\mathrm{eV}$ — почти равная заселённость (сигнал ЯМР слабый). Правило: $\\Delta E\\gg kT$ — верхний уровень пуст, $\\Delta E\\ll kT$ — уровни заселены одинаково с учётом вырождения ([[F01]]).",
+  "en": "**The energy scale.** At room temperature $kT=0.0259\\ \\mathrm{eV}\\approx\\frac{1}{40}\\ \\mathrm{eV}$. Compare: electronic excitation of atoms is a few eV — at room temperature almost all atoms are in the ground state; molecular vibrations are $0.1$–$0.5\\ \\mathrm{eV}$ — mostly «frozen»; rotations are $10^{-4}$–$10^{-2}\\ \\mathrm{eV}$ — fully excited; nuclear-spin levels in a magnetic field are $\\sim10^{-7}\\ \\mathrm{eV}$ — almost equal populations (a weak NMR signal). Rule: $\\Delta E\\gg kT$ — the upper level is empty; $\\Delta E\\ll kT$ — the levels are equally populated according to their degeneracy ([[F01]])."
+ },
+ {
+  "t": "fig",
+  "fig": "F01",
+  "src": {
+   "uz": "figures/B3-L16-F01.png",
+   "ru": "figures/B3-L16-F01-ru.png",
+   "en": "figures/B3-L16-F01-en.png"
+  },
+  "cap": {
+   "uz": "1-rasm",
+   "ru": "Рис. 1",
+   "en": "Fig. 1"
+  }
+ },
+ {
+  "t": "h2",
+  "uz": "3. Statistik yig'indi",
+  "ru": "3. Статистическая сумма",
+  "en": "3. The partition function"
+ },
+ {
+  "t": "li",
+  "uz": "**Ta'rif.** Ehtimolliklar yig'indisi birga teng bo'lishi uchun Boltsman omillarini normallovchi kattalik — **statistik yig'indi** (nemischa Zustandssumme — «holatlar yig'indisi»). Yig'indi barcha **holatlar** bo'yicha yoki barcha **sathlar** bo'yicha aynish bilan olinadi. $Z$ — o'lchamsiz son va u taxminan «$kT$ ichida termik ravishda erishiladigan holatlar soni»ni bildiradi: past temperaturada $Z\\to g_0$ (asosiy sath aynishi), yuqorida esa barcha holatlar soniga intiladi.",
+  "ru": "**Определение.** Величина, нормирующая больцмановские множители так, чтобы сумма вероятностей была равна единице, — **статистическая сумма** (нем. Zustandssumme — «сумма по состояниям»). Сумма берётся по всем **состояниям** или по всем **уровням** с учётом вырождения. $Z$ — безразмерное число, примерно равное «числу состояний, термически доступных в пределах $kT$»: при низкой температуре $Z\\to g_0$ (вырождение основного уровня), при высокой стремится к полному числу состояний.",
+  "en": "**Definition.** The quantity that normalizes the Boltzmann factors so that the probabilities sum to one is the **partition function** (German Zustandssumme — «sum over states»). The sum is taken over all **states**, or over all **levels** with their degeneracy. $Z$ is a dimensionless number, roughly «the number of states thermally accessible within $kT$»: at low temperature $Z\\to g_0$ (the ground-level degeneracy); at high temperature it tends to the total number of states."
+ },
+ {
+  "t": "m",
+  "m": "Z=\\sum_se^{-\\beta E_s}=\\sum_ig_ie^{-\\beta E_i},\\qquad P_i=\\frac{g_ie^{-\\beta E_i}}{Z}"
+ },
+ {
+  "t": "li",
+  "uz": "**Uchta muhim xossa.** 1) **Energiya nolini siljitish**: barcha $E_i\\to E_i+E_0$ bo'lsa, $Z\\to Ze^{-\\beta E_0}$ — ehtimolliklar o'zgarmaydi, $U$ va $F$ esa $E_0$ ga siljiydi. 2) **Mustaqil qismlar**: energiya $E=E_a+E_b$ (masalan, ilgarilanma, aylanma, tebranma harakat) bo'lsa, $Z=Z_aZ_b$, ya'ni $\\ln Z$ — yig'indi, va barcha termodinamik kattaliklar qo'shiladi. 3) **$N$ ta mustaqil zarra**: farqlanadigan (panjara tugunlaridagi) zarralar uchun $Z_N=Z_1^N$, aynan bir xil gaz zarralari uchun (klassik chegarada) $Z_N=\\frac{Z_1^N}{N!}$ (8-bo'lim, B3-L10).",
+  "ru": "**Три важных свойства.** 1) **Сдвиг нуля энергии**: если все $E_i\\to E_i+E_0$, то $Z\\to Ze^{-\\beta E_0}$ — вероятности не меняются, а $U$ и $F$ сдвигаются на $E_0$. 2) **Независимые части**: если энергия $E=E_a+E_b$ (например, поступательное, вращательное, колебательное движение), то $Z=Z_aZ_b$, то есть $\\ln Z$ — сумма, и все термодинамические величины складываются. 3) **$N$ независимых частиц**: для различимых частиц (в узлах решётки) $Z_N=Z_1^N$, для тождественных частиц газа (в классическом пределе) $Z_N=\\frac{Z_1^N}{N!}$ (раздел 8, B3-L10).",
+  "en": "**Three important properties.** 1) **Shifting the energy zero**: if all $E_i\\to E_i+E_0$, then $Z\\to Ze^{-\\beta E_0}$ — the probabilities are unchanged, while $U$ and $F$ shift by $E_0$. 2) **Independent parts**: if the energy is $E=E_a+E_b$ (for example translational, rotational and vibrational motion), then $Z=Z_aZ_b$, so $\\ln Z$ is a sum and all thermodynamic quantities add. 3) **$N$ independent particles**: for distinguishable particles (on lattice sites) $Z_N=Z_1^N$; for identical gas particles (in the classical limit) $Z_N=\\frac{Z_1^N}{N!}$ (section 8, B3-L10)."
+ },
+ {
+  "t": "m",
+  "m": "Z=Z_{tr}Z_{rot}Z_{vib}Z_{el},\\qquad Z_N=Z_1^N,\\qquad Z_N=\\frac{Z_1^N}{N!}"
+ },
+ {
+  "t": "h2",
+  "uz": "4. Termodinamika statistik yig'indidan",
+  "ru": "4. Термодинамика из статистической суммы",
+  "en": "4. Thermodynamics from the partition function"
+ },
+ {
+  "t": "li",
+  "uz": "**O'rtacha energiya.** $U=\\sum_iE_iP_i=\\frac{1}{Z}\\sum_iE_ie^{-\\beta E_i}$, va $\\frac{\\partial Z}{\\partial\\beta}=-\\sum_iE_ie^{-\\beta E_i}$ bo'lgani uchun $U=-\\frac{\\partial\\ln Z}{\\partial\\beta}$. $\\beta$ bo'yicha hosila olish «energiya bo'yicha o'rtacha olish» usulidir; ikkinchi hosila esa dispersiyani beradi. Shuning uchun $Z\\left(\\beta\\right)$ ni bilish — tizim termodinamikasini to'liq bilish demak.",
+  "ru": "**Средняя энергия.** $U=\\sum_iE_iP_i=\\frac{1}{Z}\\sum_iE_ie^{-\\beta E_i}$, а поскольку $\\frac{\\partial Z}{\\partial\\beta}=-\\sum_iE_ie^{-\\beta E_i}$, то $U=-\\frac{\\partial\\ln Z}{\\partial\\beta}$. Дифференцирование по $\\beta$ — это способ «усреднения по энергии»; вторая производная даёт дисперсию. Поэтому знать $Z\\left(\\beta\\right)$ — значит полностью знать термодинамику системы.",
+  "en": "**The mean energy.** $U=\\sum_iE_iP_i=\\frac{1}{Z}\\sum_iE_ie^{-\\beta E_i}$, and since $\\frac{\\partial Z}{\\partial\\beta}=-\\sum_iE_ie^{-\\beta E_i}$, we get $U=-\\frac{\\partial\\ln Z}{\\partial\\beta}$. Differentiating with respect to $\\beta$ is a way of «averaging over energy»; the second derivative gives the variance. So knowing $Z\\left(\\beta\\right)$ means knowing the thermodynamics of the system completely."
+ },
+ {
+  "t": "m",
+  "m": "U=-\\frac{\\partial\\ln Z}{\\partial\\beta}=kT^2\\frac{\\partial\\ln Z}{\\partial T},\\qquad F=-kT\\ln Z,\\qquad S=\\frac{U-F}{T}=-\\frac{\\partial F}{\\partial T}"
+ },
+ {
+  "t": "li",
+  "uz": "**Erkin energiya ko'prik vazifasini bajaradi.** $F=U-TS=-kT\\ln Z$ (B2-L32) — undan bosim $p=-\\left(\\frac{\\partial F}{\\partial V}\\right)_T$, kimyoviy potensial $\\mu=\\left(\\frac{\\partial F}{\\partial N}\\right)_{T,V}$ va magnitlanish $M=-\\left(\\frac{\\partial F}{\\partial B}\\right)_T$ olinadi. Entropiyani $S=k\\left(\\ln Z+\\beta U\\right)$ ko'rinishida ham yozish mumkin; u Gibbs ifodasi $-k\\sum P_i\\ln P_i$ bilan aynan bir xil (buni $\\ln P_i=-\\beta E_i-\\ln Z$ ni qo'yib tekshiring).",
+  "ru": "**Свободная энергия служит мостом.** $F=U-TS=-kT\\ln Z$ (B2-L32) — из неё получают давление $p=-\\left(\\frac{\\partial F}{\\partial V}\\right)_T$, химический потенциал $\\mu=\\left(\\frac{\\partial F}{\\partial N}\\right)_{T,V}$ и намагниченность $M=-\\left(\\frac{\\partial F}{\\partial B}\\right)_T$. Энтропию можно записать и как $S=k\\left(\\ln Z+\\beta U\\right)$; она тождественна выражению Гиббса $-k\\sum P_i\\ln P_i$ (проверьте, подставив $\\ln P_i=-\\beta E_i-\\ln Z$).",
+  "en": "**The free energy is the bridge.** $F=U-TS=-kT\\ln Z$ (B2-L32) gives the pressure $p=-\\left(\\frac{\\partial F}{\\partial V}\\right)_T$, the chemical potential $\\mu=\\left(\\frac{\\partial F}{\\partial N}\\right)_{T,V}$ and the magnetization $M=-\\left(\\frac{\\partial F}{\\partial B}\\right)_T$. The entropy can also be written as $S=k\\left(\\ln Z+\\beta U\\right)$; it is identical to the Gibbs expression $-k\\sum P_i\\ln P_i$ (check by substituting $\\ln P_i=-\\beta E_i-\\ln Z$)."
+ },
+ {
+  "t": "li",
+  "uz": "**Issiqlik sig'imi va fluktuatsiya.** $C_V=\\frac{\\partial U}{\\partial T}$. Ikkinchi hosiladan muhim natija: issiqlik sig'imi energiya fluktuatsiyasi bilan bog'langan (pastdagi formula). Demak, $C_V\\geq0$ har doim (termostatdagi barqaror tizim uchun). Ideal bir atomli gazda $U=\\frac{3}{2}NkT$, $C_V=\\frac{3}{2}Nk$ va nisbiy fluktuatsiya $\\frac{\\Delta E}{U}=\\sqrt{\\frac{2}{3N}}$: $1\\ \\mathrm{mol}$ da $\\sim10^{-12}$ — sezilmaydi; shuning uchun makroskopik tizimda kanonik va mikrokanonik ansambllar bir xil natija beradi.",
+  "ru": "**Теплоёмкость и флуктуация.** $C_V=\\frac{\\partial U}{\\partial T}$. Из второй производной следует важный результат: теплоёмкость связана с флуктуацией энергии (формула ниже). Значит, $C_V\\geq0$ всегда (для устойчивой системы в термостате). Для идеального одноатомного газа $U=\\frac{3}{2}NkT$, $C_V=\\frac{3}{2}Nk$ и относительная флуктуация $\\frac{\\Delta E}{U}=\\sqrt{\\frac{2}{3N}}$: для $1\\ \\mathrm{mol}$ $\\sim10^{-12}$ — незаметна; поэтому для макроскопической системы канонический и микроканонический ансамбли дают одинаковые результаты.",
+  "en": "**Heat capacity and fluctuation.** $C_V=\\frac{\\partial U}{\\partial T}$. The second derivative gives an important result: the heat capacity is tied to the energy fluctuation (formula below). Hence $C_V\\geq0$ always (for a stable system in a heat bath). For an ideal monatomic gas $U=\\frac{3}{2}NkT$, $C_V=\\frac{3}{2}Nk$, and the relative fluctuation is $\\frac{\\Delta E}{U}=\\sqrt{\\frac{2}{3N}}$: for $1\\ \\mathrm{mol}$ it is $\\sim10^{-12}$ — unnoticeable; that is why the canonical and microcanonical ensembles give the same results for a macroscopic system."
+ },
+ {
+  "t": "m",
+  "m": "\\left\\langle\\Delta E^2\\right\\rangle=\\left\\langle E^2\\right\\rangle-\\left\\langle E\\right\\rangle^2=\\frac{\\partial^2\\ln Z}{\\partial\\beta^2}=kT^2C_V,\\qquad \\frac{\\Delta E}{U}\\propto\\frac{1}{\\sqrt N}"
+ },
+ {
+  "t": "h2",
+  "uz": "5. Ikki sathli tizim",
+  "ru": "5. Двухуровневая система",
+  "en": "5. The two-level system"
+ },
+ {
+  "t": "li",
+  "uz": "**Statistik yig'indi.** Sathlar $0$ va $\\Delta$ (aynishsiz), $x=\\frac{\\Delta}{kT}$: $Z_1=1+e^{-x}$. Yuqori sath bandligi $\\frac{1}{e^x+1}$ — past temperaturada eksponensial kichik, yuqori temperaturada $\\frac{1}{2}$ ga intiladi, lekin **hech qachon undan oshmaydi** (oddiy termik muvozanatda inversiya yo'q, B3-L14). $N$ ta mustaqil tizim uchun pastdagi formulalar (B2-L32 da yuqori va past chegaralar ko'rilgan edi).",
+  "ru": "**Статистическая сумма.** Уровни $0$ и $\\Delta$ (без вырождения), $x=\\frac{\\Delta}{kT}$: $Z_1=1+e^{-x}$. Заселённость верхнего уровня $\\frac{1}{e^x+1}$ — при низкой температуре экспоненциально мала, при высокой стремится к $\\frac{1}{2}$, но **никогда её не превышает** (в обычном тепловом равновесии инверсии нет, B3-L14). Для $N$ независимых систем — формулы ниже (в B2-L32 рассмотрены предельные случаи).",
+  "en": "**The partition function.** Levels $0$ and $\\Delta$ (no degeneracy), $x=\\frac{\\Delta}{kT}$: $Z_1=1+e^{-x}$. The upper-level population $\\frac{1}{e^x+1}$ is exponentially small at low temperature and tends to $\\frac{1}{2}$ at high temperature, but **never exceeds it** (there is no inversion in ordinary thermal equilibrium, B3-L14). For $N$ independent systems — the formulas below (the limiting cases were treated in B2-L32)."
+ },
+ {
+  "t": "m",
+  "m": "U=\\frac{N\\Delta}{e^{x}+1},\\qquad C=Nk\\,\\frac{x^2e^x}{\\left(e^x+1\\right)^2},\\qquad \\frac{S}{Nk}=\\ln\\left(1+e^{-x}\\right)+\\frac{x}{e^x+1}"
+ },
+ {
+  "t": "li",
+  "uz": "**Shottki anomaliyasi** ([[F02]]). $C\\left(T\\right)$ ning $kT\\approx0.42\\Delta$ ($x\\approx2.40$) da keng cho'qqisi bor, $C_{max}\\approx0.44Nk$. Sababi: $kT\\ll\\Delta$ da tizim uyg'onmaydi ($C\\to0$), $kT\\gg\\Delta$ da ikkala sath allaqachon teng band va energiya qo'shish uchun «joy» yo'q ($C\\propto\\frac{1}{T^2}$). Bunday cho'qqi chiziqli $C\\propto T$ yoki Debay $C\\propto T^3$ fonida past haroratda tajribada ko'rinadi va kristall maydonida ajralgan sathlar yoki yadro spinlari mavjudligini bildiradi. Entropiya $0$ dan $Nk\\ln2$ gacha o'sadi.",
+  "ru": "**Аномалия Шоттки** ([[F02]]). У $C\\left(T\\right)$ широкий пик при $kT\\approx0.42\\Delta$ ($x\\approx2.40$), $C_{max}\\approx0.44Nk$. Причина: при $kT\\ll\\Delta$ система не возбуждается ($C\\to0$), при $kT\\gg\\Delta$ оба уровня уже заселены одинаково и «некуда» добавлять энергию ($C\\propto\\frac{1}{T^2}$). Такой пик виден в опыте при низких температурах на фоне линейной $C\\propto T$ или дебаевской $C\\propto T^3$ и указывает на уровни, расщеплённые кристаллическим полем, или на ядерные спины. Энтропия растёт от $0$ до $Nk\\ln2$.",
+  "en": "**The Schottky anomaly** ([[F02]]). $C\\left(T\\right)$ has a broad peak at $kT\\approx0.42\\Delta$ ($x\\approx2.40$), with $C_{max}\\approx0.44Nk$. The reason: for $kT\\ll\\Delta$ the system is not excited ($C\\to0$); for $kT\\gg\\Delta$ both levels are already equally populated and there is «no room» to add energy ($C\\propto\\frac{1}{T^2}$). Such a peak is seen experimentally at low temperatures on top of a linear $C\\propto T$ or Debye $C\\propto T^3$ background and signals crystal-field-split levels or nuclear spins. The entropy rises from $0$ to $Nk\\ln2$."
+ },
+ {
+  "t": "li",
+  "uz": "**Manfiy temperatura.** Agar yuqori sath bandligi $\\frac{1}{2}$ dan oshirilsa (masalan, spinlarni tez burib), $\\frac{\\partial S}{\\partial E}<0$ bo'ladi — formal ravishda $T<0$. Bu «absolyut noldan sovuq» emas, aksincha «cheksizdan issiq»: bunday tizim istalgan musbat temperaturali tizimga energiya beradi. Manfiy temperatura faqat energiyasi yuqoridan chegaralangan tizimlarda (spinlar, lazer muhiti) mumkin; ilgarilanma harakat uchun mumkin emas.",
+  "ru": "**Отрицательная температура.** Если заселённость верхнего уровня сделать больше $\\frac{1}{2}$ (например, быстро перевернув спины), то $\\frac{\\partial S}{\\partial E}<0$ — формально $T<0$. Это не «холоднее абсолютного нуля», а наоборот «горячее бесконечности»: такая система отдаёт энергию любой системе с положительной температурой. Отрицательная температура возможна только в системах с ограниченной сверху энергией (спины, лазерная среда), но не для поступательного движения.",
+  "en": "**Negative temperature.** If the upper-level population is pushed above $\\frac{1}{2}$ (for example by quickly flipping the spins), $\\frac{\\partial S}{\\partial E}<0$ — formally $T<0$. This is not «colder than absolute zero» but «hotter than infinity»: such a system gives energy to any system at positive temperature. Negative temperature is possible only in systems whose energy is bounded above (spins, a laser medium), never for translational motion."
+ },
+ {
+  "t": "fig",
+  "fig": "F02",
+  "src": {
+   "uz": "figures/B3-L16-F02.png",
+   "ru": "figures/B3-L16-F02-ru.png",
+   "en": "figures/B3-L16-F02-en.png"
+  },
+  "cap": {
+   "uz": "2-rasm",
+   "ru": "Рис. 2",
+   "en": "Fig. 2"
+  }
+ },
+ {
+  "t": "h2",
+  "uz": "6. Kvant garmonik ossilyatori",
+  "ru": "6. Квантовый гармонический осциллятор",
+  "en": "6. The quantum harmonic oscillator"
+ },
+ {
+  "t": "li",
+  "uz": "**Statistik yig'indi.** Sathlar $E_n=\\hbar\\omega\\left(n+\\frac{1}{2}\\right)$ (B3-L06), aynishsiz; $x=\\frac{\\hbar\\omega}{kT}$. Geometrik progressiya yig'indisi pastdagi $Z_1$ ni beradi. Undan o'rtacha energiya chiqadi: nol tebranishlar energiyasi $\\frac{\\hbar\\omega}{2}$ ga o'rtacha kvantlar soni $\\bar n=\\frac{1}{e^x-1}$ (Plank taqsimoti, B3-L14) marta $\\hbar\\omega$ qo'shiladi. Ossilyatorning statistik yig'indisi — Eynshteyn va Debay modellari (B3-L19), qora jism nurlanishi (B3-L18) va molekulalar tebranishining asosi.",
+  "ru": "**Статистическая сумма.** Уровни $E_n=\\hbar\\omega\\left(n+\\frac{1}{2}\\right)$ (B3-L06), без вырождения; $x=\\frac{\\hbar\\omega}{kT}$. Сумма геометрической прогрессии даёт $Z_1$ ниже. Из неё — средняя энергия: к энергии нулевых колебаний $\\frac{\\hbar\\omega}{2}$ добавляется среднее число квантов $\\bar n=\\frac{1}{e^x-1}$ (распределение Планка, B3-L14), умноженное на $\\hbar\\omega$. Статистическая сумма осциллятора — основа моделей Эйнштейна и Дебая (B3-L19), излучения чёрного тела (B3-L18) и колебаний молекул.",
+  "en": "**The partition function.** The levels are $E_n=\\hbar\\omega\\left(n+\\frac{1}{2}\\right)$ (B3-L06), non-degenerate; $x=\\frac{\\hbar\\omega}{kT}$. Summing the geometric series gives $Z_1$ below. From it comes the mean energy: to the zero-point energy $\\frac{\\hbar\\omega}{2}$ one adds $\\hbar\\omega$ times the mean number of quanta $\\bar n=\\frac{1}{e^x-1}$ (the Planck distribution, B3-L14). The oscillator partition function underlies the Einstein and Debye models (B3-L19), blackbody radiation (B3-L18) and molecular vibrations."
+ },
+ {
+  "t": "m",
+  "m": "Z_1=\\sum_{n=0}^{\\infty}e^{-x\\left(n+\\frac{1}{2}\\right)}=\\frac{e^{-\\frac{x}{2}}}{1-e^{-x}}=\\frac{1}{2\\sinh\\frac{x}{2}},\\qquad U=\\hbar\\omega\\left(\\frac{1}{2}+\\frac{1}{e^x-1}\\right)"
+ },
+ {
+  "t": "li",
+  "uz": "**Ikki chegara** ([[F03]]). Yuqori temperaturada ($x\\ll1$) $\\frac{1}{e^x-1}\\approx\\frac{1}{x}-\\frac{1}{2}$, ya'ni $U\\approx kT$ — klassik natija (ikki kvadratik had: kinetik va potensial, har biri $\\frac{kT}{2}$). Past temperaturada ($x\\gg1$) $U\\approx\\frac{\\hbar\\omega}{2}+\\hbar\\omega e^{-x}$ — ossilyator «muzlaydi», issiqlik sig'imi eksponensial kichik. Issiqlik sig'imi (Eynshteyn funksiyasi) pastdagi formula: $x=1$ da $C=0.92k$, $x=3$ da $0.50k$, $x=10$ da $0.0045k$. Masalan, HCl tebranishida $\\hbar\\omega=0.358\\ \\mathrm{eV}$ ($\\theta_v=4150\\ \\mathrm{K}$): $300\\ \\mathrm{K}$ da $\\bar n\\approx e^{-13.8}=10^{-6}$ — tebranish to'liq muzlagan.",
+  "ru": "**Два предела** ([[F03]]). При высокой температуре ($x\\ll1$) $\\frac{1}{e^x-1}\\approx\\frac{1}{x}-\\frac{1}{2}$, то есть $U\\approx kT$ — классический результат (два квадратичных члена: кинетический и потенциальный, каждый по $\\frac{kT}{2}$). При низкой температуре ($x\\gg1$) $U\\approx\\frac{\\hbar\\omega}{2}+\\hbar\\omega e^{-x}$ — осциллятор «замерзает», теплоёмкость экспоненциально мала. Теплоёмкость (функция Эйнштейна) — формула ниже: при $x=1$ $C=0.92k$, при $x=3$ $0.50k$, при $x=10$ $0.0045k$. Например, для колебания HCl $\\hbar\\omega=0.358\\ \\mathrm{eV}$ ($\\theta_v=4150\\ \\mathrm{K}$): при $300\\ \\mathrm{K}$ $\\bar n\\approx e^{-13.8}=10^{-6}$ — колебание полностью заморожено.",
+  "en": "**Two limits** ([[F03]]). At high temperature ($x\\ll1$), $\\frac{1}{e^x-1}\\approx\\frac{1}{x}-\\frac{1}{2}$, so $U\\approx kT$ — the classical result (two quadratic terms, kinetic and potential, each $\\frac{kT}{2}$). At low temperature ($x\\gg1$), $U\\approx\\frac{\\hbar\\omega}{2}+\\hbar\\omega e^{-x}$ — the oscillator «freezes out» and its heat capacity is exponentially small. The heat capacity (the Einstein function) is the formula below: at $x=1$, $C=0.92k$; at $x=3$, $0.50k$; at $x=10$, $0.0045k$. For example, the HCl vibration has $\\hbar\\omega=0.358\\ \\mathrm{eV}$ ($\\theta_v=4150\\ \\mathrm{K}$): at $300\\ \\mathrm{K}$, $\\bar n\\approx e^{-13.8}=10^{-6}$ — the vibration is completely frozen."
+ },
+ {
+  "t": "m",
+  "m": "C=k\\,\\frac{x^2e^x}{\\left(e^x-1\\right)^2},\\qquad x=\\frac{\\hbar\\omega}{kT}=\\frac{\\theta_v}{T},\\qquad \\bar n=\\frac{1}{e^x-1}"
+ },
+ {
+  "t": "fig",
+  "fig": "F03",
+  "src": {
+   "uz": "figures/B3-L16-F03.png",
+   "ru": "figures/B3-L16-F03-ru.png",
+   "en": "figures/B3-L16-F03-en.png"
+  },
+  "cap": {
+   "uz": "3-rasm",
+   "ru": "Рис. 3",
+   "en": "Fig. 3"
+  }
+ },
+ {
+  "t": "h2",
+  "uz": "7. Teng taqsimlanish qonuni",
+  "ru": "7. Закон равнораспределения",
+  "en": "7. The equipartition theorem"
+ },
+ {
+  "t": "li",
+  "uz": "**Isbot.** Klassik tizim energiyasi biror o'zgaruvchiga (koordinata yoki impuls) kvadratik bog'liq bo'lsa, $\\varepsilon=aq^2$, Boltsman omili bo'yicha o'rtacha $\\left\\langle aq^2\\right\\rangle=\\frac{\\int aq^2e^{-\\beta aq^2}dq}{\\int e^{-\\beta aq^2}dq}=\\frac{1}{2\\beta}=\\frac{kT}{2}$ — $a$ ga bog'liq emas. Har bir **kvadratik** erkinlik darajasiga $\\frac{kT}{2}$ energiya va $\\frac{k}{2}$ issiqlik sig'imi to'g'ri keladi. Bir atomli gaz: $3$ ta kinetik had, $C_V=\\frac{3}{2}R$; ikki atomli (qattiq): $+2$ aylanma, $\\frac{5}{2}R$; tebranish uyg'onsa yana $+2$ (kinetik va potensial), $\\frac{7}{2}R$; qattiq jism: har atomga $6$ ta had, $C=3R=24.9\\ \\mathrm{J/\\left(mol\\cdot K\\right)}$ (Dyulong–Pti qonuni).",
+  "ru": "**Доказательство.** Если энергия классической системы квадратично зависит от некоторой переменной (координаты или импульса), $\\varepsilon=aq^2$, то по больцмановскому множителю среднее $\\left\\langle aq^2\\right\\rangle=\\frac{\\int aq^2e^{-\\beta aq^2}dq}{\\int e^{-\\beta aq^2}dq}=\\frac{1}{2\\beta}=\\frac{kT}{2}$ — не зависит от $a$. На каждую **квадратичную** степень свободы приходится энергия $\\frac{kT}{2}$ и теплоёмкость $\\frac{k}{2}$. Одноатомный газ: $3$ кинетических члена, $C_V=\\frac{3}{2}R$; двухатомный (жёсткий): $+2$ вращательных, $\\frac{5}{2}R$; при возбуждении колебаний ещё $+2$ (кинетический и потенциальный), $\\frac{7}{2}R$; твёрдое тело: $6$ членов на атом, $C=3R=24.9\\ \\mathrm{J/\\left(mol\\cdot K\\right)}$ (закон Дюлонга–Пти).",
+  "en": "**Proof.** If the energy of a classical system depends quadratically on some variable (a coordinate or a momentum), $\\varepsilon=aq^2$, the Boltzmann average is $\\left\\langle aq^2\\right\\rangle=\\frac{\\int aq^2e^{-\\beta aq^2}dq}{\\int e^{-\\beta aq^2}dq}=\\frac{1}{2\\beta}=\\frac{kT}{2}$ — independent of $a$. Each **quadratic** degree of freedom carries energy $\\frac{kT}{2}$ and heat capacity $\\frac{k}{2}$. A monatomic gas: $3$ kinetic terms, $C_V=\\frac{3}{2}R$; a (rigid) diatomic: $+2$ rotational, $\\frac{5}{2}R$; with vibration excited another $+2$ (kinetic and potential), $\\frac{7}{2}R$; a solid: $6$ terms per atom, $C=3R=24.9\\ \\mathrm{J/\\left(mol\\cdot K\\right)}$ (the Dulong–Petit law)."
+ },
+ {
+  "t": "m",
+  "m": "\\left\\langle aq^2\\right\\rangle=\\frac{kT}{2},\\qquad U=\\frac{f}{2}NkT,\\qquad C_V=\\frac{f}{2}R,\\qquad \\gamma=\\frac{C_p}{C_V}=1+\\frac{2}{f}"
+ },
+ {
+  "t": "li",
+  "uz": "**Qachon ishlamaydi.** 1) **Kvant muzlashi**: sathlar oralig'i $kT$ dan katta bo'lsa, daraja uyg'onmaydi (6-bo'lim) — shuning uchun xona temperaturasida ikki atomli gazda $\\frac{5}{2}R$, $\\frac{7}{2}R$ emas, qattiq jismlar esa past temperaturada $3R$ dan kam (B3-L19). 2) **Kvadratik bo'lmagan energiya**: $U=a\\left|q\\right|^n$ uchun $\\left\\langle U\\right\\rangle=\\frac{kT}{n}$ (masalan, $\\left|x\\right|$ potensialda $kT$, $x^4$ da $\\frac{kT}{4}$); ultrarelyativistik zarra $E=pc$ ning har bir yo'nalishi $kT$ beradi, $3$ o'lchovda $\\left\\langle E\\right\\rangle=3kT$. 3) Bir atom yadrosi atrofidagi «aylanish» yoki chiziqli molekulaning o'qi atrofidagi aylanish hisoblanmaydi: inersiya momenti juda kichik, sathlar juda baland.",
+  "ru": "**Когда не работает.** 1) **Квантовое вымораживание**: если расстояние между уровнями больше $kT$, степень свободы не возбуждается (раздел 6) — поэтому у двухатомного газа при комнатной температуре $\\frac{5}{2}R$, а не $\\frac{7}{2}R$, а твёрдые тела при низких температурах имеют меньше $3R$ (B3-L19). 2) **Неквадратичная энергия**: для $U=a\\left|q\\right|^n$ $\\left\\langle U\\right\\rangle=\\frac{kT}{n}$ (например, в потенциале $\\left|x\\right|$ это $kT$, в $x^4$ — $\\frac{kT}{4}$); каждое направление ультрарелятивистской частицы $E=pc$ даёт $kT$, в $3$ измерениях $\\left\\langle E\\right\\rangle=3kT$. 3) «Вращение» одного атома вокруг ядра или вращение линейной молекулы вокруг своей оси не учитываются: момент инерции очень мал, уровни очень высоки.",
+  "en": "**When it fails.** 1) **Quantum freeze-out**: if the level spacing exceeds $kT$, the degree of freedom is not excited (section 6) — that is why a diatomic gas at room temperature has $\\frac{5}{2}R$, not $\\frac{7}{2}R$, and solids have less than $3R$ at low temperature (B3-L19). 2) **Non-quadratic energy**: for $U=a\\left|q\\right|^n$, $\\left\\langle U\\right\\rangle=\\frac{kT}{n}$ (for example $kT$ in an $\\left|x\\right|$ potential, $\\frac{kT}{4}$ in $x^4$); each direction of an ultrarelativistic particle with $E=pc$ gives $kT$, so in $3$ dimensions $\\left\\langle E\\right\\rangle=3kT$. 3) «Rotation» of a single atom about its nucleus, or of a linear molecule about its own axis, does not count: the moment of inertia is tiny and the levels are very high."
+ },
+ {
+  "t": "m",
+  "m": "U=a\\left|q\\right|^n\\ \\Rightarrow\\ \\left\\langle U\\right\\rangle=\\frac{kT}{n},\\qquad E=pc\\ \\Rightarrow\\ \\left\\langle E\\right\\rangle=3kT"
+ },
+ {
+  "t": "h2",
+  "uz": "8. Ideal gazning statistik yig'indisi",
+  "ru": "8. Статистическая сумма идеального газа",
+  "en": "8. The partition function of an ideal gas"
+ },
+ {
+  "t": "li",
+  "uz": "**Bitta zarra.** $L^3$ qutidagi zarra sathlari zich, yig'indini integral bilan almashtiramiz: $Z_1=\\frac{V}{h^3}\\int e^{-\\frac{\\beta p^2}{2m}}d^3p=\\frac{V}{\\lambda_{th}^3}$, bunda $\\lambda_{th}$ — **issiqlik to'lqin uzunligi** (taxminan $kT$ energiyali zarraning de Broyl to'lqin uzunligi). $Z_1$ — qutiga «sig'adigan» $\\lambda_{th}^3$ kubchalar soni. Azot uchun $300\\ \\mathrm{K}$ da $\\lambda_{th}=0.019\\ \\mathrm{nm}$, normal sharoitda $n\\lambda_{th}^3\\approx2\\cdot10^{-7}\\ll1$ — gaz klassik (B3-L10 dagi aynish sharti $n\\lambda_{th}^3\\sim1$ dan juda uzoq).",
+  "ru": "**Одна частица.** Уровни частицы в ящике $L^3$ густые, заменяем сумму интегралом: $Z_1=\\frac{V}{h^3}\\int e^{-\\frac{\\beta p^2}{2m}}d^3p=\\frac{V}{\\lambda_{th}^3}$, где $\\lambda_{th}$ — **тепловая длина волны** (примерно длина волны де Бройля частицы с энергией $kT$). $Z_1$ — число кубиков $\\lambda_{th}^3$, «умещающихся» в ящике. Для азота при $300\\ \\mathrm{K}$ $\\lambda_{th}=0.019\\ \\mathrm{nm}$, при нормальных условиях $n\\lambda_{th}^3\\approx2\\cdot10^{-7}\\ll1$ — газ классический (очень далеко от условия вырождения $n\\lambda_{th}^3\\sim1$ из B3-L10).",
+  "en": "**One particle.** The levels of a particle in a box $L^3$ are dense, so replace the sum by an integral: $Z_1=\\frac{V}{h^3}\\int e^{-\\frac{\\beta p^2}{2m}}d^3p=\\frac{V}{\\lambda_{th}^3}$, where $\\lambda_{th}$ is the **thermal wavelength** (roughly the de Broglie wavelength of a particle with energy $kT$). $Z_1$ is the number of cubes $\\lambda_{th}^3$ that «fit» in the box. For nitrogen at $300\\ \\mathrm{K}$, $\\lambda_{th}=0.019\\ \\mathrm{nm}$; at normal conditions $n\\lambda_{th}^3\\approx2\\cdot10^{-7}\\ll1$ — the gas is classical (very far from the degeneracy condition $n\\lambda_{th}^3\\sim1$ of B3-L10)."
+ },
+ {
+  "t": "m",
+  "m": "Z_1=\\frac{V}{\\lambda_{th}^3},\\qquad \\lambda_{th}=\\frac{h}{\\sqrt{2\\pi mkT}},\\qquad Z_N=\\frac{Z_1^N}{N!}"
+ },
+ {
+  "t": "li",
+  "uz": "**Termodinamika.** $F=-kT\\ln Z_N=-NkT\\left[\\ln\\frac{V}{N\\lambda_{th}^3}+1\\right]$ (Stirling). Bundan $p=-\\frac{\\partial F}{\\partial V}=\\frac{NkT}{V}$ — holat tenglamasi; $U=\\frac{3}{2}NkT$; entropiya — **Saker–Tetrod formulasi** (pastda), u kvant doimiysi $h$ ni o'z ichiga oladi va absolyut entropiyani beradi (masalan, argon $298\\ \\mathrm{K}$, $1\\ \\mathrm{atm}$: $155\\ \\mathrm{J/\\left(mol\\cdot K\\right)}$, tajriba bilan mos). Kimyoviy potensial $\\mu=kT\\ln\\left(n\\lambda_{th}^3\\right)$ — klassik gazda katta manfiy son.",
+  "ru": "**Термодинамика.** $F=-kT\\ln Z_N=-NkT\\left[\\ln\\frac{V}{N\\lambda_{th}^3}+1\\right]$ (Стирлинг). Отсюда $p=-\\frac{\\partial F}{\\partial V}=\\frac{NkT}{V}$ — уравнение состояния; $U=\\frac{3}{2}NkT$; энтропия — **формула Саккура–Тетроде** (ниже), она содержит квантовую постоянную $h$ и даёт абсолютную энтропию (например, аргон при $298\\ \\mathrm{K}$, $1\\ \\mathrm{atm}$: $155\\ \\mathrm{J/\\left(mol\\cdot K\\right)}$, согласуется с опытом). Химический потенциал $\\mu=kT\\ln\\left(n\\lambda_{th}^3\\right)$ — в классическом газе большое отрицательное число.",
+  "en": "**Thermodynamics.** $F=-kT\\ln Z_N=-NkT\\left[\\ln\\frac{V}{N\\lambda_{th}^3}+1\\right]$ (Stirling). From it $p=-\\frac{\\partial F}{\\partial V}=\\frac{NkT}{V}$ — the equation of state; $U=\\frac{3}{2}NkT$; the entropy is the **Sackur–Tetrode formula** (below), which contains the quantum constant $h$ and gives the absolute entropy (for example argon at $298\\ \\mathrm{K}$, $1\\ \\mathrm{atm}$: $155\\ \\mathrm{J/\\left(mol\\cdot K\\right)}$, in agreement with experiment). The chemical potential $\\mu=kT\\ln\\left(n\\lambda_{th}^3\\right)$ is a large negative number in a classical gas."
+ },
+ {
+  "t": "m",
+  "m": "S=Nk\\left[\\ln\\frac{V}{N\\lambda_{th}^3}+\\frac{5}{2}\\right],\\qquad \\mu=kT\\ln\\left(n\\lambda_{th}^3\\right),\\qquad pV=NkT"
+ },
+ {
+  "t": "li",
+  "uz": "**Gibbs paradoksi.** $N!$ siz entropiya ekstensiv bo'lmaydi: bir xil gazli ikki idish orasidagi to'siq olinganda $S$ $2Nk\\ln2$ ga «o'sar» edi, holbuki hech narsa o'zgarmaydi. $N!$ — aynan bir xil zarralarni almashtirish yangi mikroholat bermasligining hisobi (B3-L10). Turli gazlar aralashganda esa aralashish entropiyasi haqiqiy: har bir gaz hajmi ikki marta oshadi, $\\Delta S=2Nk\\ln2$.",
+  "ru": "**Парадокс Гиббса.** Без $N!$ энтропия не экстенсивна: при удалении перегородки между двумя сосудами с одинаковым газом $S$ «выросла» бы на $2Nk\\ln2$, хотя ничего не меняется. $N!$ учитывает, что перестановка тождественных частиц не даёт нового микросостояния (B3-L10). При смешении разных газов энтропия смешения реальна: объём каждого газа удваивается, $\\Delta S=2Nk\\ln2$.",
+  "en": "**The Gibbs paradox.** Without the $N!$ the entropy is not extensive: removing the partition between two vessels of the same gas would «raise» $S$ by $2Nk\\ln2$, although nothing changes. The $N!$ accounts for the fact that permuting identical particles gives no new microstate (B3-L10). When different gases mix, the entropy of mixing is real: each gas doubles its volume, $\\Delta S=2Nk\\ln2$."
+ },
+ {
+  "t": "h2",
+  "uz": "9. Maksvell taqsimoti",
+  "ru": "9. Распределение Максвелла",
+  "en": "9. The Maxwell distribution"
+ },
+ {
+  "t": "li",
+  "uz": "**Boltsman omilidan.** Bir molekula tezligi $\\vec v$ bo'lish ehtimolligi $e^{-\\frac{mv^2}{2kT}}d^3v$ ga proporsional. Tezlik moduli bo'yicha taqsimot uchun $d^3v=4\\pi v^2dv$ (sferik qatlam hajmi): eksponenta katta tezliklarni, $v^2$ ko'paytuvchi esa kichik tezliklarni bostiradi — natijada maksimumli egri chiziq ([[F04]], B2-L31). Har bir tashkil etuvchi $v_x$ bo'yicha taqsimot esa oddiy Gauss: $\\left\\langle v_x\\right\\rangle=0$, $\\left\\langle v_x^2\\right\\rangle=\\frac{kT}{m}$.",
+  "ru": "**Из больцмановского множителя.** Вероятность того, что скорость молекулы равна $\\vec v$, пропорциональна $e^{-\\frac{mv^2}{2kT}}d^3v$. Для распределения по модулю скорости $d^3v=4\\pi v^2dv$ (объём сферического слоя): экспонента подавляет большие скорости, а множитель $v^2$ — малые, и получается кривая с максимумом ([[F04]], B2-L31). Распределение же по каждой компоненте $v_x$ — обычный гаусс: $\\left\\langle v_x\\right\\rangle=0$, $\\left\\langle v_x^2\\right\\rangle=\\frac{kT}{m}$.",
+  "en": "**From the Boltzmann factor.** The probability that a molecule has velocity $\\vec v$ is proportional to $e^{-\\frac{mv^2}{2kT}}d^3v$. For the distribution of the speed, $d^3v=4\\pi v^2dv$ (the volume of a spherical shell): the exponential suppresses large speeds and the factor $v^2$ suppresses small ones, giving a curve with a maximum ([[F04]], B2-L31). The distribution of each component $v_x$ is an ordinary Gaussian: $\\left\\langle v_x\\right\\rangle=0$, $\\left\\langle v_x^2\\right\\rangle=\\frac{kT}{m}$."
+ },
+ {
+  "t": "m",
+  "m": "f\\left(v\\right)=4\\pi\\left(\\frac{m}{2\\pi kT}\\right)^{3/2}v^2e^{-\\frac{mv^2}{2kT}},\\qquad \\int_0^\\infty f\\,dv=1"
+ },
+ {
+  "t": "li",
+  "uz": "**Uchta xarakterli tezlik.** Eng ehtimolli $v_p$ ($f$ ning maksimumi), o'rtacha $\\left\\langle v\\right\\rangle$ va o'rtacha kvadratik $v_{rms}$ (pastda); nisbatlari $1:1.128:1.225$, tartib doim $v_p<\\left\\langle v\\right\\rangle<v_{rms}$. Azot uchun $300\\ \\mathrm{K}$ da $422$, $476$, $517\\ \\mathrm{m/s}$. Hammasi $\\sqrt{\\frac{T}{m}}$ ga proporsional: vodorod molekulasi kisloroddan $4$ marta tez. Tovush tezligi ($\\sqrt{\\frac{\\gamma kT}{m}}$) ham shu tartibda — molekulalar tezligidan biroz kichik.",
+  "ru": "**Три характерные скорости.** Наиболее вероятная $v_p$ (максимум $f$), средняя $\\left\\langle v\\right\\rangle$ и среднеквадратичная $v_{rms}$ (ниже); их отношения $1:1.128:1.225$, порядок всегда $v_p<\\left\\langle v\\right\\rangle<v_{rms}$. Для азота при $300\\ \\mathrm{K}$: $422$, $476$, $517\\ \\mathrm{m/s}$. Все они пропорциональны $\\sqrt{\\frac{T}{m}}$: молекула водорода в $4$ раза быстрее кислородной. Скорость звука ($\\sqrt{\\frac{\\gamma kT}{m}}$) того же порядка — чуть меньше скорости молекул.",
+  "en": "**Three characteristic speeds.** The most probable $v_p$ (the maximum of $f$), the mean $\\left\\langle v\\right\\rangle$ and the root-mean-square $v_{rms}$ (below); their ratios are $1:1.128:1.225$, always in the order $v_p<\\left\\langle v\\right\\rangle<v_{rms}$. For nitrogen at $300\\ \\mathrm{K}$: $422$, $476$, $517\\ \\mathrm{m/s}$. All are proportional to $\\sqrt{\\frac{T}{m}}$: a hydrogen molecule is $4$ times faster than an oxygen one. The speed of sound ($\\sqrt{\\frac{\\gamma kT}{m}}$) is of the same order — slightly below the molecular speeds."
+ },
+ {
+  "t": "m",
+  "m": "v_p=\\sqrt{\\frac{2kT}{m}},\\qquad \\left\\langle v\\right\\rangle=\\sqrt{\\frac{8kT}{\\pi m}},\\qquad v_{rms}=\\sqrt{\\frac{3kT}{m}}"
+ },
+ {
+  "t": "li",
+  "uz": "**Energiya bo'yicha taqsimot va effuziya.** $E=\\frac{mv^2}{2}$ ga o'tsak, $f\\left(E\\right)\\propto\\sqrt Ee^{-\\frac{E}{kT}}$: eng ehtimolli energiya $\\frac{kT}{2}$ (eng ehtimolli tezlikka mos energiya $kT$ emas!), o'rtacha $\\frac{3}{2}kT$ — massaga bog'liq emas. Kichik teshikdan chiqayotgan oqim $\\frac{1}{4}n\\left\\langle v\\right\\rangle$ ga teng va tezroq molekulalar ko'proq chiqadi ($\\propto vf\\left(v\\right)$), shuning uchun chiqqan molekulalarning o'rtacha energiyasi $2kT$. Bu uran izotoplarini ajratish (gaz diffuziyasi) va molekulyar dastalar asosi.",
+  "ru": "**Распределение по энергии и эффузия.** Переходя к $E=\\frac{mv^2}{2}$, получаем $f\\left(E\\right)\\propto\\sqrt Ee^{-\\frac{E}{kT}}$: наиболее вероятная энергия $\\frac{kT}{2}$ (энергия, отвечающая наиболее вероятной скорости, равна $kT$ — не путать!), средняя $\\frac{3}{2}kT$ — не зависит от массы. Поток через малое отверстие равен $\\frac{1}{4}n\\left\\langle v\\right\\rangle$, причём быстрые молекулы вылетают чаще ($\\propto vf\\left(v\\right)$), поэтому средняя энергия вылетевших молекул $2kT$. На этом основаны разделение изотопов урана (газовая диффузия) и молекулярные пучки.",
+  "en": "**The energy distribution and effusion.** Changing to $E=\\frac{mv^2}{2}$ gives $f\\left(E\\right)\\propto\\sqrt Ee^{-\\frac{E}{kT}}$: the most probable energy is $\\frac{kT}{2}$ (the energy of the most probable speed is $kT$ — do not confuse them!), and the mean is $\\frac{3}{2}kT$ — independent of the mass. The flux through a small hole is $\\frac{1}{4}n\\left\\langle v\\right\\rangle$, and faster molecules escape more often ($\\propto vf\\left(v\\right)$), so the mean energy of the escaping molecules is $2kT$. This underlies uranium isotope separation (gaseous diffusion) and molecular beams."
+ },
+ {
+  "t": "m",
+  "m": "f\\left(E\\right)=\\frac{2}{\\sqrt\\pi}\\frac{\\sqrt E}{\\left(kT\\right)^{3/2}}e^{-\\frac{E}{kT}},\\qquad E_p=\\frac{kT}{2},\\qquad \\Phi=\\frac{1}{4}n\\left\\langle v\\right\\rangle"
+ },
+ {
+  "t": "fig",
+  "fig": "F04",
+  "src": {
+   "uz": "figures/B3-L16-F04.png",
+   "ru": "figures/B3-L16-F04-ru.png",
+   "en": "figures/B3-L16-F04-en.png"
+  },
+  "cap": {
+   "uz": "4-rasm",
+   "ru": "Рис. 4",
+   "en": "Fig. 4"
+  }
+ },
+ {
+  "t": "h2",
+  "uz": "10. Tashqi maydondagi Boltsman taqsimoti",
+  "ru": "10. Распределение Больцмана во внешнем поле",
+  "en": "10. The Boltzmann distribution in an external field"
+ },
+ {
+  "t": "li",
+  "uz": "**Barometrik formula.** Potensial energiyasi $U\\left(\\vec r\\right)$ bo'lgan zarralar konsentratsiyasi $n\\propto e^{-\\frac{U}{kT}}$. Bir jinsli og'irlik maydonida $U=mgh$ va izotermik atmosfera uchun pastdagi formula; $H=\\frac{kT}{mg}$ — **balandlik shkalasi**. Azot uchun $280\\ \\mathrm{K}$ da $H\\approx8.5\\ \\mathrm{km}$: Everest cho'qqisida bosim taxminan uch marta kam. Yengil gazlarning balandlik shkalasi katta — yuqori atmosferada geliy va vodorod ulushi ortadi ([[F05]]). Xuddi shu formulani gidrostatik muvozanat $dp=-\\rho g\\,dh$ va $p=nkT$ dan ham olish mumkin.",
+  "ru": "**Барометрическая формула.** Концентрация частиц с потенциальной энергией $U\\left(\\vec r\\right)$ равна $n\\propto e^{-\\frac{U}{kT}}$. В однородном поле тяжести $U=mgh$, и для изотермической атмосферы получается формула ниже; $H=\\frac{kT}{mg}$ — **шкала высот**. Для азота при $280\\ \\mathrm{K}$ $H\\approx8.5\\ \\mathrm{km}$: на вершине Эвереста давление примерно втрое меньше. У лёгких газов шкала высот больше — в верхней атмосфере доля гелия и водорода растёт ([[F05]]). Ту же формулу можно получить из гидростатического равновесия $dp=-\\rho g\\,dh$ и $p=nkT$.",
+  "en": "**The barometric formula.** The concentration of particles with potential energy $U\\left(\\vec r\\right)$ is $n\\propto e^{-\\frac{U}{kT}}$. In a uniform gravitational field $U=mgh$, and for an isothermal atmosphere this gives the formula below; $H=\\frac{kT}{mg}$ is the **scale height**. For nitrogen at $280\\ \\mathrm{K}$, $H\\approx8.5\\ \\mathrm{km}$: at the top of Everest the pressure is about three times lower. Light gases have larger scale heights — the fraction of helium and hydrogen grows in the upper atmosphere ([[F05]]). The same formula follows from hydrostatic equilibrium $dp=-\\rho g\\,dh$ and $p=nkT$."
+ },
+ {
+  "t": "m",
+  "m": "n\\left(h\\right)=n_0e^{-\\frac{mgh}{kT}}=n_0e^{-\\frac{h}{H}},\\qquad H=\\frac{kT}{mg}=\\frac{RT}{Mg}"
+ },
+ {
+  "t": "li",
+  "uz": "**Perren tajribasi.** 1908 yilda Perren suvdagi bir xil o'lchamli gummigut zarrachalarining balandlik bo'yicha taqsimotini mikroskopda sanadi. Zarracha uchun samarali massa $m^*=V\\left(\\rho-\\rho_0\\right)$ (Arximed kuchi hisobga olinadi), $\\frac{n_1}{n_2}=e^{\\frac{m^*g\\left(h_2-h_1\\right)}{kT}}$ dan $k$ va $N_A=\\frac{R}{k}$ topildi — atomlar mavjudligining hal qiluvchi isboti (1926 yil Nobel mukofoti). Zarracha massasi $\\sim10^{-17}\\ \\mathrm{kg}$ bo'lgani uchun balandlik shkalasi bor-yo'g'i $\\sim10\\ \\mu\\mathrm{m}$.",
+  "ru": "**Опыт Перрена.** В 1908 году Перрен подсчитал под микроскопом распределение по высоте одинаковых частиц гуммигута в воде. Для частицы эффективная масса $m^*=V\\left(\\rho-\\rho_0\\right)$ (учитывается сила Архимеда), из $\\frac{n_1}{n_2}=e^{\\frac{m^*g\\left(h_2-h_1\\right)}{kT}}$ нашли $k$ и $N_A=\\frac{R}{k}$ — решающее доказательство существования атомов (Нобелевская премия 1926 года). Поскольку масса частицы $\\sim10^{-17}\\ \\mathrm{kg}$, шкала высот лишь $\\sim10\\ \\mu\\mathrm{m}$.",
+  "en": "**Perrin's experiment.** In 1908 Perrin counted under a microscope the height distribution of identical gamboge particles in water. For a particle the effective mass is $m^*=V\\left(\\rho-\\rho_0\\right)$ (buoyancy included), and from $\\frac{n_1}{n_2}=e^{\\frac{m^*g\\left(h_2-h_1\\right)}{kT}}$ he found $k$ and $N_A=\\frac{R}{k}$ — the decisive proof of the existence of atoms (Nobel Prize 1926). Since the particle mass is $\\sim10^{-17}\\ \\mathrm{kg}$, the scale height is only $\\sim10\\ \\mu\\mathrm{m}$."
+ },
+ {
+  "t": "li",
+  "uz": "**Sentrifuga va boshqa maydonlar.** Aylanuvchi sistemada markazdan qochma potensial $U=-\\frac{m\\omega^2r^2}{2}$, shuning uchun $n\\left(r\\right)\\propto e^{\\frac{m\\omega^2r^2}{2kT}}$ — og'ir molekulalar chetga to'planadi (gaz sentrifugalarida $^{235}\\mathrm{U}$ va $^{238}\\mathrm{U}$ ajratiladi, ultrasentrifugada oqsillar massasi o'lchanadi). Elektr maydonida zaryadlar uchun $n\\propto e^{-\\frac{q\\varphi}{kT}}$ — Debay ekranlanishi va p–n o'tishdagi tashuvchilar taqsimoti (B3-L26) shundan kelib chiqadi.",
+  "ru": "**Центрифуга и другие поля.** Во вращающейся системе центробежный потенциал $U=-\\frac{m\\omega^2r^2}{2}$, поэтому $n\\left(r\\right)\\propto e^{\\frac{m\\omega^2r^2}{2kT}}$ — тяжёлые молекулы собираются у края (в газовых центрифугах разделяют $^{235}\\mathrm{U}$ и $^{238}\\mathrm{U}$, в ультрацентрифуге измеряют массу белков). Для зарядов в электрическом поле $n\\propto e^{-\\frac{q\\varphi}{kT}}$ — отсюда дебаевское экранирование и распределение носителей в p–n-переходе (B3-L26).",
+  "en": "**Centrifuges and other fields.** In a rotating frame the centrifugal potential is $U=-\\frac{m\\omega^2r^2}{2}$, so $n\\left(r\\right)\\propto e^{\\frac{m\\omega^2r^2}{2kT}}$ — heavy molecules gather at the rim (gas centrifuges separate $^{235}\\mathrm{U}$ and $^{238}\\mathrm{U}$, ultracentrifuges measure protein masses). For charges in an electric field $n\\propto e^{-\\frac{q\\varphi}{kT}}$ — this gives Debye screening and the carrier distribution in a p–n junction (B3-L26)."
+ },
+ {
+  "t": "m",
+  "m": "n\\propto e^{-\\frac{U}{kT}},\\qquad n\\left(r\\right)\\propto e^{\\frac{m\\omega^2r^2}{2kT}},\\qquad m^*=V\\left(\\rho-\\rho_0\\right)"
+ },
+ {
+  "t": "fig",
+  "fig": "F05",
+  "src": {
+   "uz": "figures/B3-L16-F05.png",
+   "ru": "figures/B3-L16-F05-ru.png",
+   "en": "figures/B3-L16-F05-en.png"
+  },
+  "cap": {
+   "uz": "5-rasm",
+   "ru": "Рис. 5",
+   "en": "Fig. 5"
+  }
+ },
+ {
+  "t": "h2",
+  "uz": "11. Ikki atomli gaz: aylanma va tebranma erkinlik darajalari",
+  "ru": "11. Двухатомный газ: вращательные и колебательные степени свободы",
+  "en": "11. Diatomic gases: rotational and vibrational degrees of freedom"
+ },
+ {
+  "t": "li",
+  "uz": "**Aylanish.** Qattiq rotator sathlari $E_J=\\frac{\\hbar^2}{2I}J\\left(J+1\\right)$, aynish $2J+1$; **aylanma temperatura** $\\theta_r=\\frac{\\hbar^2}{2Ik}$. $T\\gg\\theta_r$ da yig'indini integral bilan almashtirib, $Z_{rot}\\approx\\frac{T}{\\sigma\\theta_r}$ ($\\sigma=1$ turli atomli, $\\sigma=2$ bir xil atomli molekula uchun) va $U_{rot}=NkT$, ya'ni ikki kvadratik had. Sath bandligi $\\left(2J+1\\right)e^{-\\frac{J\\left(J+1\\right)\\theta_r}{T}}$ — avval aynish hisobiga o'sadi, keyin eksponenta bilan kamayadi; maksimum pastdagi $J_{max}$ da ([[F06]]). CO uchun $\\theta_r=2.77\\ \\mathrm{K}$, $300\\ \\mathrm{K}$ da $J_{max}=7$ — aylanma-tebranma spektr «shoxlari»dagi eng kuchli chiziqlar shu.",
+  "ru": "**Вращение.** Уровни жёсткого ротатора $E_J=\\frac{\\hbar^2}{2I}J\\left(J+1\\right)$, вырождение $2J+1$; **вращательная температура** $\\theta_r=\\frac{\\hbar^2}{2Ik}$. При $T\\gg\\theta_r$, заменяя сумму интегралом, получаем $Z_{rot}\\approx\\frac{T}{\\sigma\\theta_r}$ ($\\sigma=1$ для гетероядерной, $\\sigma=2$ для гомоядерной молекулы) и $U_{rot}=NkT$, то есть два квадратичных члена. Заселённость уровня $\\left(2J+1\\right)e^{-\\frac{J\\left(J+1\\right)\\theta_r}{T}}$ сначала растёт за счёт вырождения, затем падает экспоненциально; максимум при $J_{max}$ ниже ([[F06]]). Для CO $\\theta_r=2.77\\ \\mathrm{K}$, при $300\\ \\mathrm{K}$ $J_{max}=7$ — это самые сильные линии в «ветвях» колебательно-вращательного спектра.",
+  "en": "**Rotation.** The rigid-rotor levels are $E_J=\\frac{\\hbar^2}{2I}J\\left(J+1\\right)$ with degeneracy $2J+1$; the **rotational temperature** is $\\theta_r=\\frac{\\hbar^2}{2Ik}$. For $T\\gg\\theta_r$, replacing the sum by an integral gives $Z_{rot}\\approx\\frac{T}{\\sigma\\theta_r}$ ($\\sigma=1$ for a heteronuclear, $\\sigma=2$ for a homonuclear molecule) and $U_{rot}=NkT$, i.e. two quadratic terms. The level population $\\left(2J+1\\right)e^{-\\frac{J\\left(J+1\\right)\\theta_r}{T}}$ first grows because of the degeneracy and then falls exponentially; the maximum is at $J_{max}$ below ([[F06]]). For CO, $\\theta_r=2.77\\ \\mathrm{K}$, and at $300\\ \\mathrm{K}$ $J_{max}=7$ — these are the strongest lines in the «branches» of the rovibrational spectrum."
+ },
+ {
+  "t": "m",
+  "m": "\\theta_r=\\frac{\\hbar^2}{2Ik},\\qquad Z_{rot}\\approx\\frac{T}{\\sigma\\theta_r},\\qquad J_{max}\\approx\\sqrt{\\frac{T}{2\\theta_r}}-\\frac{1}{2},\\qquad \\theta_v=\\frac{\\hbar\\omega}{k}"
+ },
+ {
+  "t": "li",
+  "uz": "**Issiqlik sig'imining zinapoyasi.** Odatda $\\theta_r\\ll\\theta_v$, shuning uchun $C_V\\left(T\\right)$ zinapoyasimon ([[F06]]): $T\\ll\\theta_r$ — faqat ilgarilanma harakat, $\\frac{3}{2}R$; $\\theta_r\\ll T\\ll\\theta_v$ — aylanish qo'shiladi, $\\frac{5}{2}R$; $T\\gtrsim\\theta_v$ — tebranish ham, $\\frac{7}{2}R$ (undan oldin ko'pincha molekula dissotsiatsiyalanadi). Vodorod uchun $\\theta_r=87.6\\ \\mathrm{K}$, $\\theta_v=6330\\ \\mathrm{K}$; azot uchun $2.88\\ \\mathrm{K}$ va $3390\\ \\mathrm{K}$ — xona temperaturasida ikkalasida ham $\\frac{5}{2}R$, $\\gamma=1.4$. XIX asrda bu «muzlash» klassik fizikaning eng katta jumboqlaridan edi.",
+  "ru": "**Лестница теплоёмкости.** Обычно $\\theta_r\\ll\\theta_v$, поэтому $C_V\\left(T\\right)$ имеет вид лестницы ([[F06]]): $T\\ll\\theta_r$ — только поступательное движение, $\\frac{3}{2}R$; $\\theta_r\\ll T\\ll\\theta_v$ — добавляется вращение, $\\frac{5}{2}R$; $T\\gtrsim\\theta_v$ — и колебания, $\\frac{7}{2}R$ (раньше этого молекула часто диссоциирует). Для водорода $\\theta_r=87.6\\ \\mathrm{K}$, $\\theta_v=6330\\ \\mathrm{K}$; для азота $2.88\\ \\mathrm{K}$ и $3390\\ \\mathrm{K}$ — при комнатной температуре у обоих $\\frac{5}{2}R$, $\\gamma=1.4$. В XIX веке это «вымораживание» было одной из главных загадок классической физики.",
+  "en": "**The heat-capacity staircase.** Usually $\\theta_r\\ll\\theta_v$, so $C_V\\left(T\\right)$ looks like a staircase ([[F06]]): $T\\ll\\theta_r$ — translation only, $\\frac{3}{2}R$; $\\theta_r\\ll T\\ll\\theta_v$ — rotation is added, $\\frac{5}{2}R$; $T\\gtrsim\\theta_v$ — vibration too, $\\frac{7}{2}R$ (the molecule often dissociates before that). For hydrogen $\\theta_r=87.6\\ \\mathrm{K}$, $\\theta_v=6330\\ \\mathrm{K}$; for nitrogen $2.88\\ \\mathrm{K}$ and $3390\\ \\mathrm{K}$ — at room temperature both have $\\frac{5}{2}R$, $\\gamma=1.4$. In the 19th century this «freezing out» was one of the great puzzles of classical physics."
+ },
+ {
+  "t": "li",
+  "uz": "**Orto- va paravodorod.** H$_2$ dagi ikki proton fermion (B3-L10): yadro spinlari simmetrik ($I=1$, $3$ holat) bo'lsa, aylanma funksiya antisimmetrik — toq $J$ (**ortovodorod**); antisimmetrik ($I=0$, $1$ holat) bo'lsa, juft $J$ (**paravodorod**). Yuqori temperaturada orto:para $=3:1$; muvozanatda past temperaturada deyarli hammasi para ($J=0$). O'tish juda sekin (yadro spinini burish kerak), shuning uchun tez sovitilgan vodorod uzoq vaqt $3:1$ aralashma bo'lib qoladi — uning issiqlik sig'imi muvozanatdagi hisobdan farq qiladi; bu tarixan proton spinini aniqlashga yordam bergan.",
+  "ru": "**Орто- и параводород.** Два протона в H$_2$ — фермионы (B3-L10): при симметричных ядерных спинах ($I=1$, $3$ состояния) вращательная функция антисимметрична — нечётные $J$ (**ортоводород**); при антисимметричных ($I=0$, $1$ состояние) — чётные $J$ (**параводород**). При высокой температуре орто:пара $=3:1$; в равновесии при низкой температуре почти всё — пара ($J=0$). Переход очень медленный (нужно перевернуть ядерный спин), поэтому быстро охлаждённый водород долго остаётся смесью $3:1$ — его теплоёмкость отличается от равновесного расчёта; исторически это помогло определить спин протона.",
+  "en": "**Ortho- and parahydrogen.** The two protons in H$_2$ are fermions (B3-L10): if the nuclear spins are symmetric ($I=1$, $3$ states) the rotational function is antisymmetric — odd $J$ (**orthohydrogen**); if antisymmetric ($I=0$, $1$ state) — even $J$ (**parahydrogen**). At high temperature ortho:para $=3:1$; in equilibrium at low temperature almost all is para ($J=0$). The conversion is very slow (a nuclear spin must flip), so quickly cooled hydrogen stays a $3:1$ mixture for a long time — its heat capacity differs from the equilibrium calculation; historically this helped determine the proton spin."
+ },
+ {
+  "t": "fig",
+  "fig": "F06",
+  "src": {
+   "uz": "figures/B3-L16-F06.png",
+   "ru": "figures/B3-L16-F06-ru.png",
+   "en": "figures/B3-L16-F06-en.png"
+  },
+  "cap": {
+   "uz": "6-rasm",
+   "ru": "Рис. 6",
+   "en": "Fig. 6"
+  }
+ },
+ {
+  "t": "h2",
+  "uz": "12. Paramagnetizm va Kyuri qonuni",
+  "ru": "12. Парамагнетизм и закон Кюри",
+  "en": "12. Paramagnetism and Curie's law"
+ },
+ {
+  "t": "li",
+  "uz": "**Spin-$\\frac{1}{2}$ magnit maydonda.** Magnit momenti $\\mu$ ($\\approx\\mu_B$) bo'lgan atom $B$ maydonda ikki holatda: energiyasi $\\mp\\mu B$ (B3-L13). $x=\\frac{\\mu B}{kT}$ bilan $Z_1=2\\cosh x$, o'rtacha moment $\\left\\langle\\mu_z\\right\\rangle=\\mu\\tanh x$. Kuchsiz maydonda ($x\\ll1$) $\\tanh x\\approx x$ — magnitlanish $B$ ga proporsional va $T$ ga teskari proporsional: **Kyuri qonuni**. Kuchli maydon yoki past temperaturada ($x\\gg1$) to'yinish: $M\\to N\\mu$ ([[F07]]). $1\\ \\mathrm{T}$ va $300\\ \\mathrm{K}$ da elektron spini uchun $x=0.0022$ — chiziqli soha; to'yinish uchun $\\sim1\\ \\mathrm{K}$ va bir necha tesla kerak.",
+  "ru": "**Спин-$\\frac{1}{2}$ в магнитном поле.** Атом с магнитным моментом $\\mu$ ($\\approx\\mu_B$) в поле $B$ имеет два состояния с энергиями $\\mp\\mu B$ (B3-L13). При $x=\\frac{\\mu B}{kT}$ $Z_1=2\\cosh x$, средний момент $\\left\\langle\\mu_z\\right\\rangle=\\mu\\tanh x$. В слабом поле ($x\\ll1$) $\\tanh x\\approx x$ — намагниченность пропорциональна $B$ и обратно пропорциональна $T$: **закон Кюри**. В сильном поле или при низкой температуре ($x\\gg1$) — насыщение: $M\\to N\\mu$ ([[F07]]). При $1\\ \\mathrm{T}$ и $300\\ \\mathrm{K}$ для спина электрона $x=0.0022$ — линейная область; для насыщения нужны $\\sim1\\ \\mathrm{K}$ и несколько тесла.",
+  "en": "**Spin $\\frac{1}{2}$ in a magnetic field.** An atom with magnetic moment $\\mu$ ($\\approx\\mu_B$) in a field $B$ has two states with energies $\\mp\\mu B$ (B3-L13). With $x=\\frac{\\mu B}{kT}$, $Z_1=2\\cosh x$ and the mean moment is $\\left\\langle\\mu_z\\right\\rangle=\\mu\\tanh x$. In a weak field ($x\\ll1$), $\\tanh x\\approx x$ — the magnetization is proportional to $B$ and inversely proportional to $T$: **Curie's law**. In a strong field or at low temperature ($x\\gg1$) it saturates: $M\\to N\\mu$ ([[F07]]). At $1\\ \\mathrm{T}$ and $300\\ \\mathrm{K}$, $x=0.0022$ for an electron spin — the linear region; saturation needs $\\sim1\\ \\mathrm{K}$ and a few tesla."
+ },
+ {
+  "t": "m",
+  "m": "Z_1=2\\cosh\\frac{\\mu B}{kT},\\qquad M=N\\mu\\tanh\\frac{\\mu B}{kT}\\approx\\frac{N\\mu^2B}{kT},\\qquad \\chi=\\frac{\\mu_0M}{B}=\\frac{C}{T}"
+ },
+ {
+  "t": "li",
+  "uz": "**Klassik chegara va umumiy $J$.** Moment istalgan yo'nalishda bo'lishi mumkin bo'lsa (klassik dipol), o'rtacha $\\left\\langle\\cos\\vartheta\\right\\rangle=\\coth x-\\frac{1}{x}$ — **Lanjeven funksiyasi**, kuchsiz maydonda $\\frac{x}{3}$ (spin-$\\frac{1}{2}$ dagidan $3$ marta kichik, chunki moment maydonga faqat qisman yo'naladi). Umumiy $J$ uchun $2J+1$ ta sath, natija Brillyuen funksiyasi; Kyuri doimiysi $\\propto g_J^2J\\left(J+1\\right)\\mu_B^2$ — samarali moment $\\mu_{eff}=g_J\\sqrt{J\\left(J+1\\right)}\\mu_B$ (B3-L12) aynan shu yerdan o'lchanadi.",
+  "ru": "**Классический предел и общее $J$.** Если момент может иметь любое направление (классический диполь), то $\\left\\langle\\cos\\vartheta\\right\\rangle=\\coth x-\\frac{1}{x}$ — **функция Ланжевена**, в слабом поле $\\frac{x}{3}$ (в $3$ раза меньше, чем для спина-$\\frac{1}{2}$, так как момент выстраивается по полю лишь частично). Для общего $J$ — $2J+1$ уровней, результат — функция Бриллюэна; постоянная Кюри $\\propto g_J^2J\\left(J+1\\right)\\mu_B^2$ — именно отсюда измеряют эффективный момент $\\mu_{eff}=g_J\\sqrt{J\\left(J+1\\right)}\\mu_B$ (B3-L12).",
+  "en": "**The classical limit and general $J$.** If the moment can point in any direction (a classical dipole), $\\left\\langle\\cos\\vartheta\\right\\rangle=\\coth x-\\frac{1}{x}$ — the **Langevin function**, which is $\\frac{x}{3}$ in a weak field ($3$ times smaller than for spin $\\frac{1}{2}$, because the moment aligns with the field only partially). For general $J$ there are $2J+1$ levels and the result is the Brillouin function; the Curie constant is $\\propto g_J^2J\\left(J+1\\right)\\mu_B^2$ — this is exactly how the effective moment $\\mu_{eff}=g_J\\sqrt{J\\left(J+1\\right)}\\mu_B$ (B3-L12) is measured."
+ },
+ {
+  "t": "li",
+  "uz": "**Magnit entropiya va adiabatik magnitsizlantirish.** Mustaqil spinlar entropiyasi faqat $\\frac{B}{T}$ nisbatiga bog'liq ($x=\\frac{\\mu B}{kT}$). Paramagnit tuz kuchli maydonda geliy vannasida izotermik magnitlanadi (entropiya kamayadi, issiqlik vannaga ketadi), keyin issiqlikdan ajratilib maydon kamaytiriladi: $S=\\mathrm{const}$ bo'lsa, $\\frac{B}{T}$ o'zgarmaydi, ya'ni $T_f=T_i\\frac{B_f}{B_i}$. Ichki maydonlar ($\\sim10^{-2}\\ \\mathrm{T}$) chegarasigacha — mK; yadro spinlari bilan — $\\mu\\mathrm{K}$ gacha sovitish mumkin.",
+  "ru": "**Магнитная энтропия и адиабатическое размагничивание.** Энтропия независимых спинов зависит только от отношения $\\frac{B}{T}$ ($x=\\frac{\\mu B}{kT}$). Парамагнитную соль изотермически намагничивают в сильном поле в гелиевой ванне (энтропия уменьшается, тепло уходит в ванну), затем теплоизолируют и уменьшают поле: при $S=\\mathrm{const}$ сохраняется $\\frac{B}{T}$, то есть $T_f=T_i\\frac{B_f}{B_i}$. До предела внутренних полей ($\\sim10^{-2}\\ \\mathrm{T}$) — мК; с ядерными спинами — до $\\mu\\mathrm{K}$.",
+  "en": "**Magnetic entropy and adiabatic demagnetization.** The entropy of independent spins depends only on the ratio $\\frac{B}{T}$ ($x=\\frac{\\mu B}{kT}$). A paramagnetic salt is magnetized isothermally in a strong field in a helium bath (its entropy drops, heat goes to the bath), then thermally isolated and the field lowered: at $S=\\mathrm{const}$ the ratio $\\frac{B}{T}$ is preserved, so $T_f=T_i\\frac{B_f}{B_i}$. Down to the limit of internal fields ($\\sim10^{-2}\\ \\mathrm{T}$) this reaches mK; with nuclear spins, $\\mu\\mathrm{K}$."
+ },
+ {
+  "t": "m",
+  "m": "L\\left(x\\right)=\\coth x-\\frac{1}{x}\\approx\\frac{x}{3},\\qquad S=S\\left(\\frac{B}{T}\\right),\\qquad T_f=T_i\\frac{B_f}{B_i}"
+ },
+ {
+  "t": "fig",
+  "fig": "F07",
+  "src": {
+   "uz": "figures/B3-L16-F07.png",
+   "ru": "figures/B3-L16-F07-ru.png",
+   "en": "figures/B3-L16-F07-en.png"
+  },
+  "cap": {
+   "uz": "7-rasm",
+   "ru": "Рис. 7",
+   "en": "Fig. 7"
+  }
+ },
+ {
+  "t": "h2",
+  "uz": "13. Boltsman omili amalda: Arrenius, Saxa",
+  "ru": "13. Больцмановский множитель на практике: Аррениус, Саха",
+  "en": "13. The Boltzmann factor at work: Arrhenius and Saha"
+ },
+ {
+  "t": "li",
+  "uz": "**Aktivatsiya jarayonlari.** To'siqdan o'tish uchun $E_a$ energiya kerak bo'lsa, tezlik o'sha energiyaga ega zarralar ulushiga, ya'ni $e^{-\\frac{E_a}{kT}}$ ga proporsional — **Arrenius qonuni**. $\\ln k$ ning $\\frac{1}{T}$ ga bog'liqligi to'g'ri chiziq, qiyaligi $-\\frac{E_a}{k}$. Misollar: kimyoviy reaksiyalar («$10^\\circ$ ga isitganda tezlik ikki marta» qoidasi $E_a\\approx0.5\\ \\mathrm{eV}$ ga mos), metallardagi vakansiyalar ulushi $e^{-\\frac{E_v}{kT}}$, diffuziya, termoelektron emissiya ($\\propto T^2e^{-\\frac{\\varphi}{kT}}$), xususiy yarimo'tkazgichda tashuvchilar konsentratsiyasi $\\propto T^{3/2}e^{-\\frac{E_g}{2kT}}$ (ko'rsatkichda $2$ — elektron va kovak juft hosil bo'ladi, B3-L26).",
+  "ru": "**Активационные процессы.** Если для преодоления барьера нужна энергия $E_a$, скорость пропорциональна доле частиц с такой энергией, то есть $e^{-\\frac{E_a}{kT}}$ — **закон Аррениуса**. Зависимость $\\ln k$ от $\\frac{1}{T}$ — прямая с наклоном $-\\frac{E_a}{k}$. Примеры: химические реакции (правило «при нагреве на $10^\\circ$ скорость удваивается» отвечает $E_a\\approx0.5\\ \\mathrm{eV}$), доля вакансий в металлах $e^{-\\frac{E_v}{kT}}$, диффузия, термоэлектронная эмиссия ($\\propto T^2e^{-\\frac{\\varphi}{kT}}$), концентрация носителей в собственном полупроводнике $\\propto T^{3/2}e^{-\\frac{E_g}{2kT}}$ (в показателе $2$ — рождается пара электрон–дырка, B3-L26).",
+  "en": "**Activated processes.** If crossing a barrier requires energy $E_a$, the rate is proportional to the fraction of particles with that energy, i.e. $e^{-\\frac{E_a}{kT}}$ — the **Arrhenius law**. A plot of $\\ln k$ against $\\frac{1}{T}$ is a straight line of slope $-\\frac{E_a}{k}$. Examples: chemical reactions (the rule «heating by $10^\\circ$ doubles the rate» corresponds to $E_a\\approx0.5\\ \\mathrm{eV}$), the vacancy fraction in metals $e^{-\\frac{E_v}{kT}}$, diffusion, thermionic emission ($\\propto T^2e^{-\\frac{\\varphi}{kT}}$), and the carrier concentration in an intrinsic semiconductor $\\propto T^{3/2}e^{-\\frac{E_g}{2kT}}$ (the $2$ in the exponent appears because an electron–hole pair is created, B3-L26)."
+ },
+ {
+  "t": "m",
+  "m": "k_r=Ae^{-\\frac{E_a}{kT}},\\qquad \\ln\\frac{k_2}{k_1}=\\frac{E_a}{k}\\left(\\frac{1}{T_1}-\\frac{1}{T_2}\\right),\\qquad n_i\\propto T^{3/2}e^{-\\frac{E_g}{2kT}}"
+ },
+ {
+  "t": "li",
+  "uz": "**Kimyoviy potensial va katta kanonik ansambl.** Tizim rezervuar bilan zarralar ham almashsa, holat ehtimolligi **Gibbs omili** $e^{-\\beta\\left(E-\\mu N\\right)}$ ga proporsional; normallovchi yig'indi — katta statistik yig'indi $\\mathcal Z$. Bitta kvant holat uchun undan Fermi–Dirak va Boze–Eynshteyn taqsimotlari kelib chiqadi (B3-L17); $e^{\\beta\\left(E-\\mu\\right)}\\gg1$ da ikkalasi ham Boltsman taqsimotiga o'tadi — bu klassik gaz sharti $n\\lambda_{th}^3\\ll1$ ning o'zi.",
+  "ru": "**Химический потенциал и большой канонический ансамбль.** Если система обменивается с резервуаром и частицами, вероятность состояния пропорциональна **множителю Гиббса** $e^{-\\beta\\left(E-\\mu N\\right)}$; нормирующая сумма — большая статистическая сумма $\\mathcal Z$. Для одного квантового состояния из неё следуют распределения Ферми–Дирака и Бозе–Эйнштейна (B3-L17); при $e^{\\beta\\left(E-\\mu\\right)}\\gg1$ оба переходят в распределение Больцмана — это и есть условие классического газа $n\\lambda_{th}^3\\ll1$.",
+  "en": "**Chemical potential and the grand canonical ensemble.** If the system also exchanges particles with the reservoir, the probability of a state is proportional to the **Gibbs factor** $e^{-\\beta\\left(E-\\mu N\\right)}$; the normalizing sum is the grand partition function $\\mathcal Z$. For a single quantum state it gives the Fermi–Dirac and Bose–Einstein distributions (B3-L17); for $e^{\\beta\\left(E-\\mu\\right)}\\gg1$ both reduce to the Boltzmann distribution — which is exactly the classical-gas condition $n\\lambda_{th}^3\\ll1$."
+ },
+ {
+  "t": "li",
+  "uz": "**Saxa tenglamasi va yulduz spektrlari.** Ionlanish muvozanati $\\mathrm{A}\\rightleftarrows\\mathrm{A}^++e^-$ uchun ikkala tomonning statistik yig'indilarini tenglashtirib, pastdagi **Saxa tenglamasi** olinadi ($\\chi$ — ionlanish energiyasi, $g$ — asosiy holatlar aynishi). Elektronning ilgarilanma $Z$ si ($\\propto\\lambda_{th}^{-3}$) juda katta bo'lgani uchun vodorod $kT\\approx\\frac{\\chi}{15}$ dayoq sezilarli ionlanadi. Yulduz spektrlarida Balmer chiziqlari kuchi $n=2$ sath bandligi (Boltsman) va neytral atomlar ulushi (Saxa) ko'paytmasiga bog'liq: ular $\\approx10^4\\ \\mathrm{K}$ da eng kuchli (A sinf yulduzlari, [[F08]]); Quyoshda ($5800\\ \\mathrm{K}$) atomlar uyg'onmagan, issiqroq yulduzlarda esa vodorod ionlangan.",
+  "ru": "**Уравнение Саха и спектры звёзд.** Приравнивая статистические суммы обеих сторон ионизационного равновесия $\\mathrm{A}\\rightleftarrows\\mathrm{A}^++e^-$, получают **уравнение Саха** ниже ($\\chi$ — энергия ионизации, $g$ — вырождения основных состояний). Поскольку поступательная $Z$ электрона ($\\propto\\lambda_{th}^{-3}$) очень велика, водород заметно ионизуется уже при $kT\\approx\\frac{\\chi}{15}$. Сила линий Бальмера в спектрах звёзд зависит от произведения заселённости уровня $n=2$ (Больцман) и доли нейтральных атомов (Саха): они сильнее всего при $\\approx10^4\\ \\mathrm{K}$ (звёзды класса A, [[F08]]); на Солнце ($5800\\ \\mathrm{K}$) атомы не возбуждены, а в более горячих звёздах водород ионизован.",
+  "en": "**The Saha equation and stellar spectra.** Equating the partition functions of the two sides of the ionization equilibrium $\\mathrm{A}\\rightleftarrows\\mathrm{A}^++e^-$ gives the **Saha equation** below ($\\chi$ is the ionization energy, $g$ the ground-state degeneracies). Because the electron's translational $Z$ ($\\propto\\lambda_{th}^{-3}$) is huge, hydrogen ionizes appreciably already at $kT\\approx\\frac{\\chi}{15}$. The strength of the Balmer lines in stellar spectra depends on the product of the $n=2$ population (Boltzmann) and the neutral fraction (Saha): they are strongest at $\\approx10^4\\ \\mathrm{K}$ (A-type stars, [[F08]]); in the Sun ($5800\\ \\mathrm{K}$) the atoms are not excited, while in hotter stars hydrogen is ionized."
+ },
+ {
+  "t": "m",
+  "m": "\\frac{n_en_+}{n_0}=\\frac{2g_+}{g_0}\\,\\frac{1}{\\lambda_{th,e}^3}\\,e^{-\\frac{\\chi}{kT}},\\qquad \\lambda_{th,e}=\\frac{h}{\\sqrt{2\\pi m_ekT}}"
+ },
+ {
+  "t": "fig",
+  "fig": "F08",
+  "src": {
+   "uz": "figures/B3-L16-F08.png",
+   "ru": "figures/B3-L16-F08-ru.png",
+   "en": "figures/B3-L16-F08-en.png"
+  },
+  "cap": {
+   "uz": "8-rasm",
+   "ru": "Рис. 8",
+   "en": "Fig. 8"
+  }
+ },
+ {
+  "t": "h2",
+  "uz": "14. GRE tuzoqlari va tezkor usullar",
+  "ru": "14. Ловушки GRE и быстрые приёмы",
+  "en": "14. GRE traps and quick methods"
+ },
+ {
+  "t": "li",
+  "uz": "**Boltsman omili va $Z$.** 1) Sathlar nisbatida aynish: $\\frac{N_2}{N_1}=\\frac{g_2}{g_1}e^{-\\frac{\\Delta E}{kT}}$. 2) Holat ehtimolligi $\\frac{e^{-\\beta E}}{Z}$ — $Z$ ga bo'lishni unutmang; $Z$ dagi barcha hadlarni (aynish bilan) yozing. 3) $U=-\\frac{\\partial\\ln Z}{\\partial\\beta}$ — $\\ln Z$ dan, $Z$ dan emas; $F=-kT\\ln Z$. 4) Energiya nolini siljitish ehtimolliklarni o'zgartirmaydi. 5) Mustaqil qismlar: $Z=Z_aZ_b$, $\\ln Z$ va $U$, $C$ qo'shiladi. 6) $C=\\frac{\\left\\langle\\Delta E^2\\right\\rangle}{kT^2}\\geq0$.",
+  "ru": "**Больцмановский множитель и $Z$.** 1) В отношении уровней — вырождение: $\\frac{N_2}{N_1}=\\frac{g_2}{g_1}e^{-\\frac{\\Delta E}{kT}}$. 2) Вероятность состояния $\\frac{e^{-\\beta E}}{Z}$ — не забудьте делить на $Z$; выпишите все члены $Z$ (с вырождением). 3) $U=-\\frac{\\partial\\ln Z}{\\partial\\beta}$ — от $\\ln Z$, а не от $Z$; $F=-kT\\ln Z$. 4) Сдвиг нуля энергии не меняет вероятностей. 5) Независимые части: $Z=Z_aZ_b$, $\\ln Z$ и $U$, $C$ складываются. 6) $C=\\frac{\\left\\langle\\Delta E^2\\right\\rangle}{kT^2}\\geq0$.",
+  "en": "**The Boltzmann factor and $Z$.** 1) Degeneracy in level ratios: $\\frac{N_2}{N_1}=\\frac{g_2}{g_1}e^{-\\frac{\\Delta E}{kT}}$. 2) A state's probability is $\\frac{e^{-\\beta E}}{Z}$ — do not forget to divide by $Z$; write out all the terms of $Z$ (with degeneracy). 3) $U=-\\frac{\\partial\\ln Z}{\\partial\\beta}$ — from $\\ln Z$, not $Z$; $F=-kT\\ln Z$. 4) Shifting the energy zero does not change probabilities. 5) Independent parts: $Z=Z_aZ_b$, so $\\ln Z$, $U$ and $C$ add. 6) $C=\\frac{\\left\\langle\\Delta E^2\\right\\rangle}{kT^2}\\geq0$."
+ },
+ {
+  "t": "li",
+  "uz": "**Model tizimlar.** 7) Ikki sath: yuqori bandlik $\\leq\\frac{1}{2}$; Shottki cho'qqisi $kT\\approx0.42\\Delta$; $S\\to Nk\\ln2$. 8) Ossilyator: $U=\\hbar\\omega\\left(\\frac{1}{2}+\\bar n\\right)$; $kT\\gg\\hbar\\omega$ da $kT$, aks holda muzlaydi. 9) Teng taqsimlanish faqat kvadratik hadlar va $kT\\gg\\Delta E$ uchun; $\\left|q\\right|^n$ uchun $\\frac{kT}{n}$. 10) Ikki atomli gaz xona temperaturasida $\\frac{5}{2}R$ (tebranish muzlagan), $\\gamma=\\frac{7}{5}$. 11) $3R$ — qattiq jism (yuqori $T$). 12) Paramagnit: $\\tanh x$, kuchsiz maydonda $\\chi\\propto\\frac{1}{T}$; klassik dipolda $\\frac{x}{3}$.",
+  "ru": "**Модельные системы.** 7) Два уровня: заселённость верхнего $\\leq\\frac{1}{2}$; пик Шоттки при $kT\\approx0.42\\Delta$; $S\\to Nk\\ln2$. 8) Осциллятор: $U=\\hbar\\omega\\left(\\frac{1}{2}+\\bar n\\right)$; при $kT\\gg\\hbar\\omega$ — $kT$, иначе вымерзает. 9) Равнораспределение — только для квадратичных членов и при $kT\\gg\\Delta E$; для $\\left|q\\right|^n$ — $\\frac{kT}{n}$. 10) Двухатомный газ при комнатной температуре — $\\frac{5}{2}R$ (колебания заморожены), $\\gamma=\\frac{7}{5}$. 11) $3R$ — твёрдое тело (высокая $T$). 12) Парамагнетик: $\\tanh x$, в слабом поле $\\chi\\propto\\frac{1}{T}$; для классического диполя $\\frac{x}{3}$.",
+  "en": "**Model systems.** 7) Two levels: the upper population is $\\leq\\frac{1}{2}$; the Schottky peak is at $kT\\approx0.42\\Delta$; $S\\to Nk\\ln2$. 8) Oscillator: $U=\\hbar\\omega\\left(\\frac{1}{2}+\\bar n\\right)$; $kT$ for $kT\\gg\\hbar\\omega$, otherwise it freezes out. 9) Equipartition holds only for quadratic terms and $kT\\gg\\Delta E$; for $\\left|q\\right|^n$ it gives $\\frac{kT}{n}$. 10) A diatomic gas at room temperature has $\\frac{5}{2}R$ (vibration frozen), $\\gamma=\\frac{7}{5}$. 11) $3R$ — a solid (high $T$). 12) Paramagnet: $\\tanh x$; in a weak field $\\chi\\propto\\frac{1}{T}$; for a classical dipole $\\frac{x}{3}$."
+ },
+ {
+  "t": "li",
+  "uz": "**Gaz va maydonlar.** 13) $v_p<\\left\\langle v\\right\\rangle<v_{rms}$, nisbatlar $\\sqrt2:\\sqrt{\\frac{8}{\\pi}}:\\sqrt3$; hammasi $\\propto\\sqrt{\\frac{T}{m}}$. 14) Eng ehtimolli energiya $\\frac{kT}{2}$, o'rtacha $\\frac{3}{2}kT$, effuziyada $2kT$. 15) $\\lambda_{th}=\\frac{h}{\\sqrt{2\\pi mkT}}$, klassiklik $n\\lambda_{th}^3\\ll1$. 16) $N!$ — Gibbs paradoksi; turli gazlar aralashganda $\\Delta S=2Nk\\ln2$. 17) Barometrik: $H=\\frac{kT}{mg}$, og'ir gaz tezroq kamayadi; suyuqlikdagi zarralarda $m^*=V\\left(\\rho-\\rho_0\\right)$. 18) Arrenius: $\\ln k$ ga $\\frac{1}{T}$ — to'g'ri chiziq; yarimo'tkazgichda $\\frac{E_g}{2kT}$. 19) Adiabatik magnitsizlantirish: $\\frac{B}{T}=\\mathrm{const}$. 20) $T<0$ — «cheksizdan issiq», faqat chegaralangan spektrda.",
+  "ru": "**Газ и поля.** 13) $v_p<\\left\\langle v\\right\\rangle<v_{rms}$, отношения $\\sqrt2:\\sqrt{\\frac{8}{\\pi}}:\\sqrt3$; все $\\propto\\sqrt{\\frac{T}{m}}$. 14) Наиболее вероятная энергия $\\frac{kT}{2}$, средняя $\\frac{3}{2}kT$, при эффузии $2kT$. 15) $\\lambda_{th}=\\frac{h}{\\sqrt{2\\pi mkT}}$, классичность $n\\lambda_{th}^3\\ll1$. 16) $N!$ — парадокс Гиббса; при смешении разных газов $\\Delta S=2Nk\\ln2$. 17) Барометрическая: $H=\\frac{kT}{mg}$, тяжёлый газ убывает быстрее; для частиц в жидкости $m^*=V\\left(\\rho-\\rho_0\\right)$. 18) Аррениус: $\\ln k$ от $\\frac{1}{T}$ — прямая; в полупроводнике $\\frac{E_g}{2kT}$. 19) Адиабатическое размагничивание: $\\frac{B}{T}=\\mathrm{const}$. 20) $T<0$ — «горячее бесконечности», только при ограниченном спектре.",
+  "en": "**Gases and fields.** 13) $v_p<\\left\\langle v\\right\\rangle<v_{rms}$, ratios $\\sqrt2:\\sqrt{\\frac{8}{\\pi}}:\\sqrt3$; all $\\propto\\sqrt{\\frac{T}{m}}$. 14) The most probable energy is $\\frac{kT}{2}$, the mean $\\frac{3}{2}kT$, in effusion $2kT$. 15) $\\lambda_{th}=\\frac{h}{\\sqrt{2\\pi mkT}}$; classical if $n\\lambda_{th}^3\\ll1$. 16) $N!$ — the Gibbs paradox; mixing different gases gives $\\Delta S=2Nk\\ln2$. 17) Barometric: $H=\\frac{kT}{mg}$, a heavy gas falls off faster; for particles in a liquid $m^*=V\\left(\\rho-\\rho_0\\right)$. 18) Arrhenius: $\\ln k$ against $\\frac{1}{T}$ is a straight line; in a semiconductor $\\frac{E_g}{2kT}$. 19) Adiabatic demagnetization: $\\frac{B}{T}=\\mathrm{const}$. 20) $T<0$ is «hotter than infinity», only for a bounded spectrum."
+ },
+ {
+  "t": "li",
+  "uz": "**Tezkor usullar.** a) $kT\\left(300\\ \\mathrm{K}\\right)=\\frac{1}{40}\\ \\mathrm{eV}$, $k=8.62\\cdot10^{-5}\\ \\mathrm{eV/K}$; $1\\ \\mathrm{eV}\\leftrightarrow11600\\ \\mathrm{K}$. b) $e^{-x}$ ni baholash: $e^{-2.3}=0.1$, $e^{-4.6}=0.01$, $e^{-6.9}=10^{-3}$. c) Chegaralarni tekshiring: $T\\to0$ da faqat asosiy sath, $T\\to\\infty$ da hamma holat teng — ko'p variantlarni shu bilan tashlab yuborish mumkin. d) Teng taqsimlanishda kvadratik hadlarni sanang (kinetik ham, potensial ham). e) Javoblarda $\\frac{1}{2}$ (nol tebranish), $g$ (aynish), $\\sigma$ (simmetriya soni), $3$ (Lanjeven) omillariga e'tibor bering.",
+  "ru": "**Быстрые приёмы.** а) $kT\\left(300\\ \\mathrm{K}\\right)=\\frac{1}{40}\\ \\mathrm{eV}$, $k=8.62\\cdot10^{-5}\\ \\mathrm{eV/K}$; $1\\ \\mathrm{eV}\\leftrightarrow11600\\ \\mathrm{K}$. б) Оценка $e^{-x}$: $e^{-2.3}=0.1$, $e^{-4.6}=0.01$, $e^{-6.9}=10^{-3}$. в) Проверяйте пределы: при $T\\to0$ — только основной уровень, при $T\\to\\infty$ — все состояния равны; так отбрасывается много вариантов. г) В равнораспределении считайте квадратичные члены (и кинетические, и потенциальные). д) В ответах следите за множителями $\\frac{1}{2}$ (нулевые колебания), $g$ (вырождение), $\\sigma$ (число симметрии), $3$ (Ланжевен).",
+  "en": "**Quick methods.** a) $kT\\left(300\\ \\mathrm{K}\\right)=\\frac{1}{40}\\ \\mathrm{eV}$, $k=8.62\\cdot10^{-5}\\ \\mathrm{eV/K}$; $1\\ \\mathrm{eV}\\leftrightarrow11600\\ \\mathrm{K}$. b) Estimating $e^{-x}$: $e^{-2.3}=0.1$, $e^{-4.6}=0.01$, $e^{-6.9}=10^{-3}$. c) Check the limits: at $T\\to0$ only the ground level, at $T\\to\\infty$ all states equal — this eliminates many choices. d) For equipartition count the quadratic terms (kinetic and potential). e) In the answers watch the factors $\\frac{1}{2}$ (zero-point motion), $g$ (degeneracy), $\\sigma$ (symmetry number) and $3$ (Langevin)."
+ },
+ {
+  "t": "h2",
+  "uz": "Asosiy formulalar",
+  "ru": "Основные формулы",
+  "en": "Key formulas"
+ },
+ {
+  "t": "tbl",
+  "rows": [
+   {
+    "uz": "Boltsman formulasi",
+    "ru": "Формула Больцмана",
+    "en": "Boltzmann's formula",
+    "m": "S=k\\ln W"
+   },
+   {
+    "uz": "Temperatura ta'rifi",
+    "ru": "Определение температуры",
+    "en": "Definition of temperature",
+    "m": "\\frac{1}{T}=\\frac{\\partial S}{\\partial E}"
+   },
+   {
+    "uz": "Gibbs entropiyasi",
+    "ru": "Энтропия Гиббса",
+    "en": "Gibbs entropy",
+    "m": "S=-k\\sum P_i\\ln P_i"
+   },
+   {
+    "uz": "Boltsman omili",
+    "ru": "Больцмановский множитель",
+    "en": "Boltzmann factor",
+    "m": "P_i=\\frac{e^{-\\beta E_i}}{Z},\\ \\beta=\\frac{1}{kT}"
+   },
+   {
+    "uz": "Sathlar bandligi",
+    "ru": "Заселённости уровней",
+    "en": "Level populations",
+    "m": "\\frac{N_2}{N_1}=\\frac{g_2}{g_1}e^{-\\frac{\\Delta E}{kT}}"
+   },
+   {
+    "uz": "Statistik yig'indi",
+    "ru": "Статистическая сумма",
+    "en": "Partition function",
+    "m": "Z=\\sum_ig_ie^{-\\beta E_i}"
+   },
+   {
+    "uz": "O'rtacha energiya",
+    "ru": "Средняя энергия",
+    "en": "Mean energy",
+    "m": "U=-\\frac{\\partial\\ln Z}{\\partial\\beta}"
+   },
+   {
+    "uz": "Erkin energiya va entropiya",
+    "ru": "Свободная энергия и энтропия",
+    "en": "Free energy and entropy",
+    "m": "F=-kT\\ln Z,\\ S=\\frac{U-F}{T}"
+   },
+   {
+    "uz": "Energiya fluktuatsiyasi",
+    "ru": "Флуктуация энергии",
+    "en": "Energy fluctuation",
+    "m": "\\left\\langle\\Delta E^2\\right\\rangle=kT^2C_V"
+   },
+   {
+    "uz": "Ikki sathli tizim",
+    "ru": "Двухуровневая система",
+    "en": "Two-level system",
+    "m": "U=\\frac{N\\Delta}{e^{\\Delta/kT}+1}"
+   },
+   {
+    "uz": "Shottki cho'qqisi",
+    "ru": "Пик Шоттки",
+    "en": "Schottky peak",
+    "m": "kT\\approx0.42\\Delta,\\ C_{max}\\approx0.44Nk"
+   },
+   {
+    "uz": "Kvant ossilyatori",
+    "ru": "Квантовый осциллятор",
+    "en": "Quantum oscillator",
+    "m": "U=\\hbar\\omega\\left(\\frac{1}{2}+\\frac{1}{e^x-1}\\right)"
+   },
+   {
+    "uz": "Eynshteyn funksiyasi",
+    "ru": "Функция Эйнштейна",
+    "en": "Einstein function",
+    "m": "C=k\\frac{x^2e^x}{\\left(e^x-1\\right)^2}"
+   },
+   {
+    "uz": "Teng taqsimlanish",
+    "ru": "Равнораспределение",
+    "en": "Equipartition",
+    "m": "\\left\\langle aq^2\\right\\rangle=\\frac{kT}{2},\\ C_V=\\frac{f}{2}R"
+   },
+   {
+    "uz": "Issiqlik to'lqin uzunligi",
+    "ru": "Тепловая длина волны",
+    "en": "Thermal wavelength",
+    "m": "\\lambda_{th}=\\frac{h}{\\sqrt{2\\pi mkT}}"
+   },
+   {
+    "uz": "Ideal gaz",
+    "ru": "Идеальный газ",
+    "en": "Ideal gas",
+    "m": "Z_N=\\frac{1}{N!}\\left(\\frac{V}{\\lambda_{th}^3}\\right)^N"
+   },
+   {
+    "uz": "Saker–Tetrod formulasi",
+    "ru": "Формула Саккура–Тетроде",
+    "en": "Sackur–Tetrode formula",
+    "m": "S=Nk\\left[\\ln\\frac{V}{N\\lambda_{th}^3}+\\frac{5}{2}\\right]"
+   },
+   {
+    "uz": "Maksvell tezliklari",
+    "ru": "Скорости Максвелла",
+    "en": "Maxwell speeds",
+    "m": "v_p:\\left\\langle v\\right\\rangle:v_{rms}=\\sqrt2:\\sqrt{\\frac{8}{\\pi}}:\\sqrt3"
+   },
+   {
+    "uz": "Energiya taqsimoti",
+    "ru": "Распределение по энергии",
+    "en": "Energy distribution",
+    "m": "f\\left(E\\right)\\propto\\sqrt Ee^{-\\frac{E}{kT}}"
+   },
+   {
+    "uz": "Barometrik formula",
+    "ru": "Барометрическая формула",
+    "en": "Barometric formula",
+    "m": "n=n_0e^{-\\frac{mgh}{kT}},\\ H=\\frac{kT}{mg}"
+   },
+   {
+    "uz": "Aylanma sathlar",
+    "ru": "Вращательные уровни",
+    "en": "Rotational levels",
+    "m": "Z_{rot}\\approx\\frac{T}{\\sigma\\theta_r},\\ J_{max}\\approx\\sqrt{\\frac{T}{2\\theta_r}}"
+   },
+   {
+    "uz": "Paramagnetizm",
+    "ru": "Парамагнетизм",
+    "en": "Paramagnetism",
+    "m": "M=N\\mu\\tanh\\frac{\\mu B}{kT},\\ \\chi=\\frac{C}{T}"
+   },
+   {
+    "uz": "Arrenius qonuni",
+    "ru": "Закон Аррениуса",
+    "en": "Arrhenius law",
+    "m": "k_r=Ae^{-\\frac{E_a}{kT}}"
+   },
+   {
+    "uz": "Saxa tenglamasi",
+    "ru": "Уравнение Саха",
+    "en": "Saha equation",
+    "m": "\\frac{n_en_+}{n_0}=\\frac{2g_+}{g_0\\lambda_{th,e}^3}e^{-\\frac{\\chi}{kT}}"
+   }
+  ]
+ }
+]
