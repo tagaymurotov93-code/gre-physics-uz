@@ -1,0 +1,723 @@
+[
+ {
+  "t": "h1",
+  "uz": "Impuls momenti va spin (Angular momentum and spin)",
+  "ru": "Момент импульса и спин",
+  "en": "Angular momentum and spin"
+ },
+ {
+  "t": "p",
+  "uz": "**Maqsad.** Dars oxirida siz orbital impuls momenti operatorlarini va ularning kommutatorlarini bilasiz; narvon operatorlari yordamida $\\hat L^2$ va $\\hat L_z$ spektrini faqat algebra orqali keltirib chiqarasiz; $\\left|l,m\\right\\rangle$ holatlarda o'lchash ehtimolliklari va kutilgan qiymatlarni hisoblaysiz; sferik garmonikalarni taniysiz va to'lqin funksiyasini ular bo'yicha yoyasiz; vektor modelni va uning chegaralarini tushuntirasiz; qattiq rotator va ikki atomli molekulalarning aylanma spektrini tahlil qilasiz; spinni, Pauli matritsalarini va ixtiyoriy yo'nalishdagi spin holatini ishlatasiz; orbital va spin magnit momentlarini, Shtern–Gerlax tajribasini, Larmor pretsessiyasini va magnit rezonansni hisoblaysiz; ikki impuls momentini qo'shib, triplet va singlet holatlarni, $j=l\\pm\\frac{1}{2}$ holatlarni va Klebsh–Gordan koeffitsiyentlarini topasiz.",
+  "ru": "**Цель.** После урока вы будете знать операторы орбитального момента импульса и их коммутаторы; выводить спектр $\\hat L^2$ и $\\hat L_z$ чисто алгебраически с помощью лестничных операторов; вычислять вероятности результатов измерений и средние в состояниях $\\left|l,m\\right\\rangle$; узнавать сферические гармоники и раскладывать по ним волновую функцию; объяснять векторную модель и её границы; анализировать жёсткий ротатор и вращательный спектр двухатомных молекул; пользоваться спином, матрицами Паули и спиновым состоянием произвольного направления; вычислять орбитальный и спиновый магнитные моменты, опыт Штерна–Герлаха, ларморову прецессию и магнитный резонанс; складывать два момента импульса и находить триплетные и синглетное состояния, состояния $j=l\\pm\\frac{1}{2}$ и коэффициенты Клебша–Гордана.",
+  "en": "**Goal.** After this lesson you will know the orbital angular momentum operators and their commutators; derive the spectrum of $\\hat L^2$ and $\\hat L_z$ purely algebraically with ladder operators; compute measurement probabilities and expectation values in the states $\\left|l,m\\right\\rangle$; recognize spherical harmonics and expand a wave function in them; explain the vector model and its limits; analyse the rigid rotor and the rotational spectrum of diatomic molecules; use spin, the Pauli matrices and the spin state along an arbitrary direction; compute orbital and spin magnetic moments, the Stern–Gerlach experiment, Larmor precession and magnetic resonance; and add two angular momenta to find the triplet and singlet states, the states $j=l\\pm\\frac{1}{2}$ and the Clebsch–Gordan coefficients."
+ },
+ {
+  "t": "p",
+  "uz": "Klassik mexanikada impuls momenti $\\vec L=\\vec r\\times\\vec p$ markaziy kuchlarda saqlanadi va sayyoralar harakatini belgilaydi (B2-L06, B2-L08). Kvant mexanikasida u ikki muhim yangilik oladi: uning kattaligi va proyeksiyasi faqat diskret qiymatlarni qabul qiladi, uchala komponentasi esa bir vaqtda aniq bo'la olmaydi. Bundan tashqari, elementar zarralar klassik analogi yo'q bo'lgan ichki impuls momentiga — **spin**ga ega. Bu dars vodorod atomi (B3-L09), ko'p elektronli atomlar (B3-L12), Zeeman effekti va nozik struktura (B3-L13) uchun asos. GRE da har yili bir necha savol: $\\left|\\vec L\\right|$ va $L_z$ qiymatlari, burchaklar, narvon operatorlari, aylanma spektr, Shtern–Gerlax, Larmor chastotasi, spinlarni qo'shish. **Avval takrorlang:** B2-L06 (klassik impuls momenti), B3-L02 (Pauli matritsalari), B3-L07 (kommutatorlar, noaniqlik munosabati, ketma-ket o'lchashlar).",
+  "ru": "В классической механике момент импульса $\\vec L=\\vec r\\times\\vec p$ сохраняется в центральном поле и определяет движение планет (B2-L06, B2-L08). В квантовой механике у него две важные новости: его величина и проекция принимают лишь дискретные значения, а все три компоненты не могут быть одновременно определёнными. Кроме того, элементарные частицы обладают внутренним моментом импульса без классического аналога — **спином**. Этот урок — основа для атома водорода (B3-L09), многоэлектронных атомов (B3-L12), эффекта Зеемана и тонкой структуры (B3-L13). На GRE каждый год несколько вопросов: значения $\\left|\\vec L\\right|$ и $L_z$, углы, лестничные операторы, вращательный спектр, Штерн–Герлах, ларморова частота, сложение спинов. **Сначала повторите:** B2-L06 (классический момент импульса), B3-L02 (матрицы Паули), B3-L07 (коммутаторы, соотношение неопределённостей, последовательные измерения).",
+  "en": "In classical mechanics the angular momentum $\\vec L=\\vec r\\times\\vec p$ is conserved in a central field and determines planetary motion (B2-L06, B2-L08). In quantum mechanics it brings two important novelties: its magnitude and projection take only discrete values, and its three components cannot all be definite at the same time. Moreover, elementary particles possess an intrinsic angular momentum with no classical analogue — **spin**. This lesson is the foundation for the hydrogen atom (B3-L09), many-electron atoms (B3-L12), the Zeeman effect and fine structure (B3-L13). On the GRE there are several questions every year: the values of $\\left|\\vec L\\right|$ and $L_z$, angles, ladder operators, rotational spectra, Stern–Gerlach, the Larmor frequency, adding spins. **Review first:** B2-L06 (classical angular momentum), B3-L02 (the Pauli matrices), B3-L07 (commutators, the uncertainty relation, successive measurements)."
+ },
+ {
+  "t": "h2",
+  "uz": "1. Impuls momenti operatorlari",
+  "ru": "1. Операторы момента импульса",
+  "en": "1. Angular momentum operators"
+ },
+ {
+  "t": "li",
+  "uz": "**Ta'rif.** Klassik ifodadagi $\\vec r$ va $\\vec p$ ni operatorlarga almashtiramiz: $\\hat L_x=\\hat y\\hat p_z-\\hat z\\hat p_y$, $\\hat L_y=\\hat z\\hat p_x-\\hat x\\hat p_z$, $\\hat L_z=\\hat x\\hat p_y-\\hat y\\hat p_x$. Har bir hadda kommutatsiyalanuvchi operatorlar ko'paytiriladi ($\\hat y$ va $\\hat p_z$ — turli o'qlar), shuning uchun tartib muammosi yo'q va komponentalar Ermit. To'liq kvadrat $\\hat L^2=\\hat L_x^2+\\hat L_y^2+\\hat L_z^2$. Impuls momenti $\\hbar$ birliklarida o'lchanadi — Plank doimiysining o'lchami ham $\\mathrm{J\\cdot s}$, ya'ni aynan impuls momenti.",
+  "ru": "**Определение.** Заменим в классическом выражении $\\vec r$ и $\\vec p$ операторами: $\\hat L_x=\\hat y\\hat p_z-\\hat z\\hat p_y$, $\\hat L_y=\\hat z\\hat p_x-\\hat x\\hat p_z$, $\\hat L_z=\\hat x\\hat p_y-\\hat y\\hat p_x$. В каждом слагаемом перемножаются коммутирующие операторы ($\\hat y$ и $\\hat p_z$ — разные оси), поэтому проблемы порядка нет, и компоненты эрмитовы. Полный квадрат $\\hat L^2=\\hat L_x^2+\\hat L_y^2+\\hat L_z^2$. Момент импульса измеряется в единицах $\\hbar$ — размерность постоянной Планка тоже $\\mathrm{J\\cdot s}$, т. е. именно момента импульса.",
+  "en": "**Definition.** Replace $\\vec r$ and $\\vec p$ in the classical expression by operators: $\\hat L_x=\\hat y\\hat p_z-\\hat z\\hat p_y$, $\\hat L_y=\\hat z\\hat p_x-\\hat x\\hat p_z$, $\\hat L_z=\\hat x\\hat p_y-\\hat y\\hat p_x$. Each term multiplies commuting operators ($\\hat y$ and $\\hat p_z$ are different axes), so there is no ordering problem and the components are Hermitian. The total square is $\\hat L^2=\\hat L_x^2+\\hat L_y^2+\\hat L_z^2$. Angular momentum is measured in units of $\\hbar$ — Planck's constant also has dimensions of $\\mathrm{J\\cdot s}$, i.e. exactly those of angular momentum."
+ },
+ {
+  "t": "m",
+  "m": "\\hat{\\vec L}=\\hat{\\vec r}\\times\\hat{\\vec p},\\qquad \\hat L_z=\\hat x\\hat p_y-\\hat y\\hat p_x=-i\\hbar\\frac{\\partial}{\\partial\\varphi},\\qquad \\hat L^2=\\hat L_x^2+\\hat L_y^2+\\hat L_z^2"
+ },
+ {
+  "t": "li",
+  "uz": "**Sferik koordinatalar.** Impuls momenti burchaklar bilan bog'liq, shuning uchun sferik koordinatalarda $\\left(r,\\theta,\\varphi\\right)$ juda sodda ko'rinadi: $\\hat L_z=-i\\hbar\\frac{\\partial}{\\partial\\varphi}$ — $z$ o'qi atrofida burilish burchagi bo'yicha hosila, $\\hat L^2$ esa Laplas operatorining burchak qismiga teng (minus ishora va $\\hbar^2$ ko'paytuvchi bilan). Hech bir komponenta $r$ ga bog'liq emas. Shuning uchun kinetik energiya radial va burchak qismlarga ajraladi: $\\hat T=\\frac{\\hat p_r^2}{2m}+\\frac{\\hat L^2}{2mr^2}$ — ikkinchi had markazdan qochma to'siq (B3-L09).",
+  "ru": "**Сферические координаты.** Момент импульса связан с углами, поэтому в сферических координатах $\\left(r,\\theta,\\varphi\\right)$ он выглядит очень просто: $\\hat L_z=-i\\hbar\\frac{\\partial}{\\partial\\varphi}$ — производная по углу поворота вокруг оси $z$, а $\\hat L^2$ равен угловой части оператора Лапласа (со знаком минус и множителем $\\hbar^2$). Ни одна компонента не зависит от $r$. Поэтому кинетическая энергия разделяется на радиальную и угловую части: $\\hat T=\\frac{\\hat p_r^2}{2m}+\\frac{\\hat L^2}{2mr^2}$ — второе слагаемое — центробежный барьер (B3-L09).",
+  "en": "**Spherical coordinates.** Angular momentum is tied to angles, so in spherical coordinates $\\left(r,\\theta,\\varphi\\right)$ it looks very simple: $\\hat L_z=-i\\hbar\\frac{\\partial}{\\partial\\varphi}$ — the derivative with respect to the angle of rotation about the $z$ axis — and $\\hat L^2$ equals the angular part of the Laplacian (with a minus sign and a factor $\\hbar^2$). No component depends on $r$. Hence the kinetic energy separates into radial and angular parts: $\\hat T=\\frac{\\hat p_r^2}{2m}+\\frac{\\hat L^2}{2mr^2}$ — the second term is the centrifugal barrier (B3-L09)."
+ },
+ {
+  "t": "m",
+  "m": "\\hat L^2=-\\hbar^2\\left[\\frac{1}{\\sin\\theta}\\frac{\\partial}{\\partial\\theta}\\left(\\sin\\theta\\frac{\\partial}{\\partial\\theta}\\right)+\\frac{1}{\\sin^2\\theta}\\frac{\\partial^2}{\\partial\\varphi^2}\\right],\\qquad \\hat T=\\frac{\\hat p_r^2}{2m}+\\frac{\\hat L^2}{2mr^2}"
+ },
+ {
+  "t": "li",
+  "uz": "**Markaziy maydon va saqlanish.** $V$ faqat $r$ ga bog'liq bo'lsa, Gamiltonian burilishlarga nisbatan simmetrik va $\\left[\\hat H,\\hat L_i\\right]=0$, $\\left[\\hat H,\\hat L^2\\right]=0$ — impuls momenti saqlanadi (B3-L07, Noter teoremasi: burilish generatori — $\\hat L$). Shuning uchun markaziy potensialda statsionar holatlarni $\\hat H$, $\\hat L^2$, $\\hat L_z$ ning umumiy xos funksiyalari qilib tanlash mumkin — kvant sonlari $n$, $l$, $m$. Uchta komponentaning hammasi saqlansa ham, ularni bir vaqtda aniq qilib bo'lmaydi — bu esa $\\left(2l+1\\right)$ karrali aynishga olib keladi.",
+  "ru": "**Центральное поле и сохранение.** Если $V$ зависит только от $r$, гамильтониан симметричен относительно поворотов и $\\left[\\hat H,\\hat L_i\\right]=0$, $\\left[\\hat H,\\hat L^2\\right]=0$ — момент импульса сохраняется (B3-L07, теорема Нётер: генератор поворотов — $\\hat L$). Поэтому в центральном потенциале стационарные состояния можно выбрать общими собственными функциями $\\hat H$, $\\hat L^2$, $\\hat L_z$ — квантовые числа $n$, $l$, $m$. Хотя сохраняются все три компоненты, сделать их одновременно определёнными нельзя — это и приводит к $\\left(2l+1\\right)$-кратному вырождению.",
+  "en": "**A central field and conservation.** If $V$ depends only on $r$, the Hamiltonian is symmetric under rotations and $\\left[\\hat H,\\hat L_i\\right]=0$, $\\left[\\hat H,\\hat L^2\\right]=0$ — angular momentum is conserved (B3-L07, Noether's theorem: the generator of rotations is $\\hat L$). So in a central potential the stationary states can be chosen as common eigenfunctions of $\\hat H$, $\\hat L^2$, $\\hat L_z$ — quantum numbers $n$, $l$, $m$. Although all three components are conserved, they cannot be made definite simultaneously — and this is what leads to the $\\left(2l+1\\right)$-fold degeneracy."
+ },
+ {
+  "t": "h2",
+  "uz": "2. Kommutatsiya munosabatlari",
+  "ru": "2. Коммутационные соотношения",
+  "en": "2. Commutation relations"
+ },
+ {
+  "t": "li",
+  "uz": "**Asosiy algebra.** Kanonik kommutatorlar $\\left[\\hat x_j,\\hat p_k\\right]=i\\hbar\\delta_{jk}$ va Leybnits qoidasidan: $\\left[\\hat L_x,\\hat L_y\\right]=\\left[\\hat y\\hat p_z,\\hat z\\hat p_x\\right]+\\left[\\hat z\\hat p_y,\\hat x\\hat p_z\\right]=\\hat y\\left[\\hat p_z,\\hat z\\right]\\hat p_x+\\hat x\\left[\\hat z,\\hat p_z\\right]\\hat p_y=i\\hbar\\hat L_z$. Qolganlari indekslarni siklik almashtirish bilan olinadi ($x\\to y\\to z\\to x$). Ixcham yozuv: $\\left[\\hat L_i,\\hat L_j\\right]=i\\hbar\\varepsilon_{ijk}\\hat L_k$, bunda $\\varepsilon_{ijk}$ — Levi-Chivita simvoli. Bu munosabatlar impuls momentining **ta'rifi** sifatida qabul qilinadi: ularni qanoatlantiradigan har qanday Ermit vektor operator (spin ham) impuls momenti deyiladi.",
+  "ru": "**Основная алгебра.** Из канонических коммутаторов $\\left[\\hat x_j,\\hat p_k\\right]=i\\hbar\\delta_{jk}$ и правила Лейбница: $\\left[\\hat L_x,\\hat L_y\\right]=\\left[\\hat y\\hat p_z,\\hat z\\hat p_x\\right]+\\left[\\hat z\\hat p_y,\\hat x\\hat p_z\\right]=\\hat y\\left[\\hat p_z,\\hat z\\right]\\hat p_x+\\hat x\\left[\\hat z,\\hat p_z\\right]\\hat p_y=i\\hbar\\hat L_z$. Остальные получаются циклической перестановкой индексов ($x\\to y\\to z\\to x$). Компактная запись: $\\left[\\hat L_i,\\hat L_j\\right]=i\\hbar\\varepsilon_{ijk}\\hat L_k$, где $\\varepsilon_{ijk}$ — символ Леви-Чивиты. Эти соотношения принимаются за **определение** момента импульса: любой эрмитов векторный оператор, удовлетворяющий им (в том числе спин), называется моментом импульса.",
+  "en": "**The basic algebra.** From the canonical commutators $\\left[\\hat x_j,\\hat p_k\\right]=i\\hbar\\delta_{jk}$ and the Leibniz rule: $\\left[\\hat L_x,\\hat L_y\\right]=\\left[\\hat y\\hat p_z,\\hat z\\hat p_x\\right]+\\left[\\hat z\\hat p_y,\\hat x\\hat p_z\\right]=\\hat y\\left[\\hat p_z,\\hat z\\right]\\hat p_x+\\hat x\\left[\\hat z,\\hat p_z\\right]\\hat p_y=i\\hbar\\hat L_z$. The others follow by cyclic permutation of indices ($x\\to y\\to z\\to x$). In compact form: $\\left[\\hat L_i,\\hat L_j\\right]=i\\hbar\\varepsilon_{ijk}\\hat L_k$, where $\\varepsilon_{ijk}$ is the Levi-Civita symbol. These relations are taken as the **definition** of angular momentum: any Hermitian vector operator satisfying them (spin included) is called an angular momentum."
+ },
+ {
+  "t": "m",
+  "m": "\\left[\\hat L_x,\\hat L_y\\right]=i\\hbar\\hat L_z,\\quad \\left[\\hat L_y,\\hat L_z\\right]=i\\hbar\\hat L_x,\\quad \\left[\\hat L_z,\\hat L_x\\right]=i\\hbar\\hat L_y,\\qquad \\left[\\hat L^2,\\hat L_i\\right]=0"
+ },
+ {
+  "t": "li",
+  "uz": "**Kvadrat barcha komponentalar bilan kommutatsiyalanadi.** $\\left[\\hat L^2,\\hat L_z\\right]=\\left[\\hat L_x^2,\\hat L_z\\right]+\\left[\\hat L_y^2,\\hat L_z\\right]=-i\\hbar\\left(\\hat L_x\\hat L_y+\\hat L_y\\hat L_x\\right)+i\\hbar\\left(\\hat L_y\\hat L_x+\\hat L_x\\hat L_y\\right)=0$. Demak, **bir vaqtda faqat $\\hat L^2$ va bitta komponenta** aniq bo'lishi mumkin; an'anaviy ravishda $\\hat L_z$ tanlanadi. $z$ o'qi hech qanday alohida emas — bu shunchaki tanlov (masalan, magnit maydon yo'nalishi). Kommutatsiyalanmaslik natijasi: $\\sigma_{L_x}\\sigma_{L_y}\\geq\\frac{\\hbar}{2}\\left|\\left\\langle L_z\\right\\rangle\\right|$ (B3-L07).",
+  "ru": "**Квадрат коммутирует со всеми компонентами.** $\\left[\\hat L^2,\\hat L_z\\right]=\\left[\\hat L_x^2,\\hat L_z\\right]+\\left[\\hat L_y^2,\\hat L_z\\right]=-i\\hbar\\left(\\hat L_x\\hat L_y+\\hat L_y\\hat L_x\\right)+i\\hbar\\left(\\hat L_y\\hat L_x+\\hat L_x\\hat L_y\\right)=0$. Значит, **одновременно определёнными могут быть лишь $\\hat L^2$ и одна компонента**; традиционно выбирают $\\hat L_z$. Ось $z$ ничем не выделена — это просто выбор (например, направление магнитного поля). Следствие некоммутативности: $\\sigma_{L_x}\\sigma_{L_y}\\geq\\frac{\\hbar}{2}\\left|\\left\\langle L_z\\right\\rangle\\right|$ (B3-L07).",
+  "en": "**The square commutes with every component.** $\\left[\\hat L^2,\\hat L_z\\right]=\\left[\\hat L_x^2,\\hat L_z\\right]+\\left[\\hat L_y^2,\\hat L_z\\right]=-i\\hbar\\left(\\hat L_x\\hat L_y+\\hat L_y\\hat L_x\\right)+i\\hbar\\left(\\hat L_y\\hat L_x+\\hat L_x\\hat L_y\\right)=0$. Hence **only $\\hat L^2$ and one component** can be definite at the same time; traditionally $\\hat L_z$ is chosen. The $z$ axis is not special — it is just a choice (for example, the direction of a magnetic field). A consequence of non-commutativity: $\\sigma_{L_x}\\sigma_{L_y}\\geq\\frac{\\hbar}{2}\\left|\\left\\langle L_z\\right\\rangle\\right|$ (B3-L07)."
+ },
+ {
+  "t": "li",
+  "uz": "**Vektor operatorlar bilan kommutatorlar.** Koordinata va impuls ham burilishda vektor kabi o'zgaradi, shuning uchun $\\left[\\hat L_i,\\hat x_j\\right]=i\\hbar\\varepsilon_{ijk}\\hat x_k$ va $\\left[\\hat L_i,\\hat p_j\\right]=i\\hbar\\varepsilon_{ijk}\\hat p_k$; masalan, $\\left[\\hat L_z,\\hat x\\right]=i\\hbar\\hat y$, $\\left[\\hat L_z,\\hat y\\right]=-i\\hbar\\hat x$, $\\left[\\hat L_z,\\hat z\\right]=0$. Skalyarlar ($\\hat r^2$, $\\hat p^2$, $\\hat{\\vec r}\\cdot\\hat{\\vec p}$) esa barcha $\\hat L_i$ bilan kommutatsiyalanadi — shu sababli markaziy $\\hat H$ ham. Qulay natija: $\\left[\\hat L_z,\\hat x\\pm i\\hat y\\right]=\\pm\\hbar\\left(\\hat x\\pm i\\hat y\\right)$, ya'ni $x\\pm iy$ ko'paytuvchi $m$ ni $\\pm1$ ga o'zgartiradi — dipol o'tishlarida $\\Delta m=0,\\ \\pm1$ tanlash qoidasining manbai.",
+  "ru": "**Коммутаторы с векторными операторами.** Координата и импульс тоже преобразуются при поворотах как векторы, поэтому $\\left[\\hat L_i,\\hat x_j\\right]=i\\hbar\\varepsilon_{ijk}\\hat x_k$ и $\\left[\\hat L_i,\\hat p_j\\right]=i\\hbar\\varepsilon_{ijk}\\hat p_k$; например, $\\left[\\hat L_z,\\hat x\\right]=i\\hbar\\hat y$, $\\left[\\hat L_z,\\hat y\\right]=-i\\hbar\\hat x$, $\\left[\\hat L_z,\\hat z\\right]=0$. Скаляры ($\\hat r^2$, $\\hat p^2$, $\\hat{\\vec r}\\cdot\\hat{\\vec p}$) коммутируют со всеми $\\hat L_i$ — а потому и центральный $\\hat H$. Удобное следствие: $\\left[\\hat L_z,\\hat x\\pm i\\hat y\\right]=\\pm\\hbar\\left(\\hat x\\pm i\\hat y\\right)$, т. е. множитель $x\\pm iy$ меняет $m$ на $\\pm1$ — источник правила отбора $\\Delta m=0,\\ \\pm1$ для дипольных переходов.",
+  "en": "**Commutators with vector operators.** Position and momentum also transform as vectors under rotations, so $\\left[\\hat L_i,\\hat x_j\\right]=i\\hbar\\varepsilon_{ijk}\\hat x_k$ and $\\left[\\hat L_i,\\hat p_j\\right]=i\\hbar\\varepsilon_{ijk}\\hat p_k$; for example, $\\left[\\hat L_z,\\hat x\\right]=i\\hbar\\hat y$, $\\left[\\hat L_z,\\hat y\\right]=-i\\hbar\\hat x$, $\\left[\\hat L_z,\\hat z\\right]=0$. Scalars ($\\hat r^2$, $\\hat p^2$, $\\hat{\\vec r}\\cdot\\hat{\\vec p}$) commute with all $\\hat L_i$ — and therefore so does a central $\\hat H$. A handy consequence: $\\left[\\hat L_z,\\hat x\\pm i\\hat y\\right]=\\pm\\hbar\\left(\\hat x\\pm i\\hat y\\right)$, i.e. a factor $x\\pm iy$ changes $m$ by $\\pm1$ — the origin of the selection rule $\\Delta m=0,\\ \\pm1$ for dipole transitions."
+ },
+ {
+  "t": "m",
+  "m": "\\left[\\hat L_i,\\hat x_j\\right]=i\\hbar\\varepsilon_{ijk}\\hat x_k,\\qquad \\left[\\hat L_i,\\hat p_j\\right]=i\\hbar\\varepsilon_{ijk}\\hat p_k,\\qquad \\left[\\hat L_i,\\hat r^2\\right]=\\left[\\hat L_i,\\hat p^2\\right]=0"
+ },
+ {
+  "t": "h2",
+  "uz": "3. Narvon operatorlari va spektr",
+  "ru": "3. Лестничные операторы и спектр",
+  "en": "3. Ladder operators and the spectrum"
+ },
+ {
+  "t": "li",
+  "uz": "**Ta'rif va xossalar.** Ossilyatordagi kabi (B3-L06) narvon operatorlari kiritamiz: $\\hat L_{\\pm}=\\hat L_x\\pm i\\hat L_y$. Ular Ermit emas, $\\hat L_{\\pm}^\\dagger=\\hat L_{\\mp}$. Kommutatorlar: $\\left[\\hat L_z,\\hat L_{\\pm}\\right]=\\pm\\hbar\\hat L_{\\pm}$, $\\left[\\hat L_+,\\hat L_-\\right]=2\\hbar\\hat L_z$, $\\left[\\hat L^2,\\hat L_{\\pm}\\right]=0$. Birinchisidan: agar $\\hat L_z\\left|m\\right\\rangle=m\\hbar\\left|m\\right\\rangle$ bo'lsa, $\\hat L_z\\left(\\hat L_{\\pm}\\left|m\\right\\rangle\\right)=\\left(m\\pm1\\right)\\hbar\\,\\hat L_{\\pm}\\left|m\\right\\rangle$ — $\\hat L_+$ proyeksiyani bir $\\hbar$ ga oshiradi, $\\hat L_-$ kamaytiradi, $\\hat L^2$ esa o'zgarmaydi. Yana bir foydali ayniyat: $\\hat L^2=\\hat L_-\\hat L_++\\hat L_z^2+\\hbar\\hat L_z=\\hat L_+\\hat L_-+\\hat L_z^2-\\hbar\\hat L_z$.",
+  "ru": "**Определение и свойства.** Как для осциллятора (B3-L06), введём лестничные операторы: $\\hat L_{\\pm}=\\hat L_x\\pm i\\hat L_y$. Они не эрмитовы, $\\hat L_{\\pm}^\\dagger=\\hat L_{\\mp}$. Коммутаторы: $\\left[\\hat L_z,\\hat L_{\\pm}\\right]=\\pm\\hbar\\hat L_{\\pm}$, $\\left[\\hat L_+,\\hat L_-\\right]=2\\hbar\\hat L_z$, $\\left[\\hat L^2,\\hat L_{\\pm}\\right]=0$. Из первого: если $\\hat L_z\\left|m\\right\\rangle=m\\hbar\\left|m\\right\\rangle$, то $\\hat L_z\\left(\\hat L_{\\pm}\\left|m\\right\\rangle\\right)=\\left(m\\pm1\\right)\\hbar\\,\\hat L_{\\pm}\\left|m\\right\\rangle$ — $\\hat L_+$ увеличивает проекцию на один $\\hbar$, $\\hat L_-$ уменьшает, а $\\hat L^2$ не меняется. Ещё одно полезное тождество: $\\hat L^2=\\hat L_-\\hat L_++\\hat L_z^2+\\hbar\\hat L_z=\\hat L_+\\hat L_-+\\hat L_z^2-\\hbar\\hat L_z$.",
+  "en": "**Definition and properties.** As for the oscillator (B3-L06), introduce ladder operators: $\\hat L_{\\pm}=\\hat L_x\\pm i\\hat L_y$. They are not Hermitian, $\\hat L_{\\pm}^\\dagger=\\hat L_{\\mp}$. The commutators: $\\left[\\hat L_z,\\hat L_{\\pm}\\right]=\\pm\\hbar\\hat L_{\\pm}$, $\\left[\\hat L_+,\\hat L_-\\right]=2\\hbar\\hat L_z$, $\\left[\\hat L^2,\\hat L_{\\pm}\\right]=0$. From the first: if $\\hat L_z\\left|m\\right\\rangle=m\\hbar\\left|m\\right\\rangle$, then $\\hat L_z\\left(\\hat L_{\\pm}\\left|m\\right\\rangle\\right)=\\left(m\\pm1\\right)\\hbar\\,\\hat L_{\\pm}\\left|m\\right\\rangle$ — $\\hat L_+$ raises the projection by one $\\hbar$, $\\hat L_-$ lowers it, and $\\hat L^2$ is unchanged. One more useful identity: $\\hat L^2=\\hat L_-\\hat L_++\\hat L_z^2+\\hbar\\hat L_z=\\hat L_+\\hat L_-+\\hat L_z^2-\\hbar\\hat L_z$."
+ },
+ {
+  "t": "m",
+  "m": "\\hat L_{\\pm}=\\hat L_x\\pm i\\hat L_y,\\qquad \\left[\\hat L_z,\\hat L_{\\pm}\\right]=\\pm\\hbar\\hat L_{\\pm},\\qquad \\left[\\hat L_+,\\hat L_-\\right]=2\\hbar\\hat L_z,\\qquad \\hat L^2=\\hat L_-\\hat L_++\\hat L_z^2+\\hbar\\hat L_z"
+ },
+ {
+  "t": "li",
+  "uz": "**Spektrni algebraik keltirib chiqarish.** $\\hat L^2$ ning qiymati $\\lambda\\hbar^2$ bo'lgan holatlarda $\\left\\langle L_x^2+L_y^2\\right\\rangle\\geq0$, shuning uchun $m^2\\leq\\lambda$ — narvon cheksiz yuqoriga davom eta olmaydi. Demak eng yuqori pog'ona $m_{max}=l$ bor va $\\hat L_+\\left|l\\right\\rangle=0$. Ayniyatni shu holatga qo'llaymiz: $\\lambda\\hbar^2=0+l^2\\hbar^2+l\\hbar^2$, ya'ni $\\lambda=l\\left(l+1\\right)$. Xuddi shunday eng quyi pog'onada $\\hat L_-\\left|m_{min}\\right\\rangle=0$ dan $m_{min}=-l$. Yuqoridan pastga butun qadamlar bilan tushish kerak, demak $2l$ — butun son: **$l$ butun yoki yarim butun**, $m=-l,\\ -l+1,\\ \\ldots,\\ l$ — jami $2l+1$ qiymat. Bu natija faqat kommutatorlardan olindi — u spin uchun ham to'g'ri.",
+  "ru": "**Алгебраический вывод спектра.** В состояниях со значением $\\hat L^2$, равным $\\lambda\\hbar^2$, $\\left\\langle L_x^2+L_y^2\\right\\rangle\\geq0$, поэтому $m^2\\leq\\lambda$ — лестница не может продолжаться вверх бесконечно. Значит, есть верхняя ступень $m_{max}=l$, и $\\hat L_+\\left|l\\right\\rangle=0$. Применим тождество к этому состоянию: $\\lambda\\hbar^2=0+l^2\\hbar^2+l\\hbar^2$, т. е. $\\lambda=l\\left(l+1\\right)$. Аналогично на нижней ступени из $\\hat L_-\\left|m_{min}\\right\\rangle=0$ получаем $m_{min}=-l$. Сверху вниз нужно пройти целым числом шагов, значит $2l$ — целое: **$l$ целое или полуцелое**, $m=-l,\\ -l+1,\\ \\ldots,\\ l$ — всего $2l+1$ значений. Результат получен только из коммутаторов — он верен и для спина.",
+  "en": "**Deriving the spectrum algebraically.** In states where $\\hat L^2$ has the value $\\lambda\\hbar^2$, $\\left\\langle L_x^2+L_y^2\\right\\rangle\\geq0$, so $m^2\\leq\\lambda$ — the ladder cannot continue upward forever. Hence there is a top rung $m_{max}=l$ with $\\hat L_+\\left|l\\right\\rangle=0$. Apply the identity to this state: $\\lambda\\hbar^2=0+l^2\\hbar^2+l\\hbar^2$, i.e. $\\lambda=l\\left(l+1\\right)$. Likewise, on the bottom rung $\\hat L_-\\left|m_{min}\\right\\rangle=0$ gives $m_{min}=-l$. Going from top to bottom takes a whole number of steps, so $2l$ is an integer: **$l$ is an integer or a half-integer**, $m=-l,\\ -l+1,\\ \\ldots,\\ l$ — $2l+1$ values in all. The result came from the commutators alone — it holds for spin too."
+ },
+ {
+  "t": "li",
+  "uz": "**Narvon koeffitsiyentlari.** Normani hisoblaymiz (pastdagi birinchi formula). Fazani haqiqiy musbat deb tanlab (Kondon–Shortli shartnomasi), pastdagi oxirgi formulani olamiz. Chekka pog'onalarda koeffitsiyent nolga aylanadi: $\\hat L_+\\left|l,l\\right\\rangle=0$, $\\hat L_-\\left|l,-l\\right\\rangle=0$. O'rta pog'onalarda eng katta: masalan, $l=1$ uchun $\\hat L_+\\left|1,0\\right\\rangle=\\sqrt{2}\\hbar\\left|1,1\\right\\rangle$. Bu formula yordamida $\\hat L_x=\\frac{1}{2}\\left(\\hat L_++\\hat L_-\\right)$ va $\\hat L_y=\\frac{1}{2i}\\left(\\hat L_+-\\hat L_-\\right)$ ning matritsalarini istalgan $l$ uchun yozish mumkin ([[F02]]).",
+  "ru": "**Коэффициенты лестницы.** Вычислим норму (первая формула ниже). Выбирая фазу вещественной положительной (соглашение Кондона–Шортли), получаем последнюю формулу ниже. На крайних ступенях коэффициент обращается в ноль: $\\hat L_+\\left|l,l\\right\\rangle=0$, $\\hat L_-\\left|l,-l\\right\\rangle=0$. На средних — наибольший: например, для $l=1$ $\\hat L_+\\left|1,0\\right\\rangle=\\sqrt{2}\\hbar\\left|1,1\\right\\rangle$. С помощью этой формулы можно записать матрицы $\\hat L_x=\\frac{1}{2}\\left(\\hat L_++\\hat L_-\\right)$ и $\\hat L_y=\\frac{1}{2i}\\left(\\hat L_+-\\hat L_-\\right)$ для любого $l$ ([[F02]]).",
+  "en": "**Ladder coefficients.** Compute the norm (the first formula below). Choosing the phase real and positive (the Condon–Shortley convention) gives the last formula below. On the end rungs the coefficient vanishes: $\\hat L_+\\left|l,l\\right\\rangle=0$, $\\hat L_-\\left|l,-l\\right\\rangle=0$. On the middle rungs it is largest: for example, for $l=1$, $\\hat L_+\\left|1,0\\right\\rangle=\\sqrt{2}\\hbar\\left|1,1\\right\\rangle$. With this formula one can write the matrices of $\\hat L_x=\\frac{1}{2}\\left(\\hat L_++\\hat L_-\\right)$ and $\\hat L_y=\\frac{1}{2i}\\left(\\hat L_+-\\hat L_-\\right)$ for any $l$ ([[F02]])."
+ },
+ {
+  "t": "m",
+  "m": "\\left\\|\\hat L_+\\left|l,m\\right\\rangle\\right\\|^2=\\left\\langle l,m\\right|\\hat L_-\\hat L_+\\left|l,m\\right\\rangle=\\hbar^2\\left[l\\left(l+1\\right)-m\\left(m+1\\right)\\right]"
+ },
+ {
+  "t": "m",
+  "m": "\\hat L^2\\left|l,m\\right\\rangle=\\hbar^2l\\left(l+1\\right)\\left|l,m\\right\\rangle,\\quad \\hat L_z\\left|l,m\\right\\rangle=m\\hbar\\left|l,m\\right\\rangle"
+ },
+ {
+  "t": "m",
+  "m": "\\hat L_{\\pm}\\left|l,m\\right\\rangle=\\hbar\\sqrt{l\\left(l+1\\right)-m\\left(m\\pm1\\right)}\\left|l,m\\pm1\\right\\rangle"
+ },
+ {
+  "t": "fig",
+  "fig": "F01",
+  "src": {
+   "uz": "figures/B3-L08-F01.png",
+   "ru": "figures/B3-L08-F01-ru.png",
+   "en": "figures/B3-L08-F01-en.png"
+  },
+  "cap": {
+   "uz": "1-rasm",
+   "ru": "Рис. 1",
+   "en": "Fig. 1"
+  }
+ },
+ {
+  "t": "fig",
+  "fig": "F02",
+  "src": {
+   "uz": "figures/B3-L08-F02.png",
+   "ru": "figures/B3-L08-F02-ru.png",
+   "en": "figures/B3-L08-F02-en.png"
+  },
+  "cap": {
+   "uz": "2-rasm",
+   "ru": "Рис. 2",
+   "en": "Fig. 2"
+  }
+ },
+ {
+  "t": "h2",
+  "uz": "4. Orbital impuls momenti va sferik garmonikalar",
+  "ru": "4. Орбитальный момент и сферические гармоники",
+  "en": "4. Orbital angular momentum and spherical harmonics"
+ },
+ {
+  "t": "li",
+  "uz": "**Nima uchun orbital $l$ faqat butun.** $\\hat L_z=-i\\hbar\\frac{\\partial}{\\partial\\varphi}$ ning xos funksiyalari $e^{im\\varphi}$. To'lqin funksiyasi bir qiymatli bo'lishi kerak: $\\varphi$ va $\\varphi+2\\pi$ — bitta nuqta, shuning uchun $e^{2\\pi im}=1$, ya'ni $m$ butun. Demak orbital impuls momenti uchun $l=0,\\ 1,\\ 2,\\ \\ldots$ (spektroskopiyada $s,\\ p,\\ d,\\ f$). Yarim butun qiymatlar orbital harakatda emas, faqat ichki erkinlik darajasi — spinda paydo bo'ladi (8-bo'lim).",
+  "ru": "**Почему орбитальное $l$ только целое.** Собственные функции $\\hat L_z=-i\\hbar\\frac{\\partial}{\\partial\\varphi}$ — это $e^{im\\varphi}$. Волновая функция должна быть однозначной: $\\varphi$ и $\\varphi+2\\pi$ — одна точка, поэтому $e^{2\\pi im}=1$, т. е. $m$ целое. Значит, для орбитального момента $l=0,\\ 1,\\ 2,\\ \\ldots$ (в спектроскопии $s,\\ p,\\ d,\\ f$). Полуцелые значения возникают не в орбитальном движении, а только для внутренней степени свободы — спина (раздел 8).",
+  "en": "**Why orbital $l$ is only an integer.** The eigenfunctions of $\\hat L_z=-i\\hbar\\frac{\\partial}{\\partial\\varphi}$ are $e^{im\\varphi}$. The wave function must be single-valued: $\\varphi$ and $\\varphi+2\\pi$ are the same point, so $e^{2\\pi im}=1$, i.e. $m$ is an integer. Hence for orbital angular momentum $l=0,\\ 1,\\ 2,\\ \\ldots$ (in spectroscopy $s,\\ p,\\ d,\\ f$). Half-integer values arise not in orbital motion but only for an internal degree of freedom — spin (section 8)."
+ },
+ {
+  "t": "li",
+  "uz": "**Sferik garmonikalar.** $\\hat L^2$ va $\\hat L_z$ ning umumiy xos funksiyalari $Y_{lm}\\left(\\theta,\\varphi\\right)=N_{lm}P_l^m\\left(\\cos\\theta\\right)e^{im\\varphi}$ ($P_l^m$ — bog'langan Lejandr funksiyalari). Ular birlik sfera ustida ortonormal: $\\int Y_{l'm'}^*Y_{lm}d\\Omega=\\delta_{ll'}\\delta_{mm'}$, $d\\Omega=\\sin\\theta\\,d\\theta\\,d\\varphi$, va to'liq — burchaklarga bog'liq istalgan funksiyani ular bo'yicha yoyish mumkin. Eng kerakli ifodalar pastda. Ehtimollik zichligi $\\left|Y_{lm}\\right|^2$ $\\varphi$ ga bog'liq emas — $z$ o'qi atrofida simmetrik ([[F03]]). Juftlik: $Y_{lm}\\left(-\\hat r\\right)=\\left(-1\\right)^lY_{lm}\\left(\\hat r\\right)$ — juft $l$ juft, toq $l$ toq.",
+  "ru": "**Сферические гармоники.** Общие собственные функции $\\hat L^2$ и $\\hat L_z$ — $Y_{lm}\\left(\\theta,\\varphi\\right)=N_{lm}P_l^m\\left(\\cos\\theta\\right)e^{im\\varphi}$ ($P_l^m$ — присоединённые функции Лежандра). Они ортонормированы на единичной сфере: $\\int Y_{l'm'}^*Y_{lm}d\\Omega=\\delta_{ll'}\\delta_{mm'}$, $d\\Omega=\\sin\\theta\\,d\\theta\\,d\\varphi$, и полны — по ним можно разложить любую функцию углов. Самые нужные выражения ниже. Плотность вероятности $\\left|Y_{lm}\\right|^2$ не зависит от $\\varphi$ — симметрична относительно оси $z$ ([[F03]]). Чётность: $Y_{lm}\\left(-\\hat r\\right)=\\left(-1\\right)^lY_{lm}\\left(\\hat r\\right)$ — чётные $l$ чётны, нечётные $l$ — нечётны.",
+  "en": "**Spherical harmonics.** The common eigenfunctions of $\\hat L^2$ and $\\hat L_z$ are $Y_{lm}\\left(\\theta,\\varphi\\right)=N_{lm}P_l^m\\left(\\cos\\theta\\right)e^{im\\varphi}$ ($P_l^m$ are the associated Legendre functions). They are orthonormal on the unit sphere: $\\int Y_{l'm'}^*Y_{lm}d\\Omega=\\delta_{ll'}\\delta_{mm'}$, $d\\Omega=\\sin\\theta\\,d\\theta\\,d\\varphi$, and complete — any function of the angles can be expanded in them. The most needed expressions are below. The probability density $\\left|Y_{lm}\\right|^2$ does not depend on $\\varphi$ — it is symmetric about the $z$ axis ([[F03]]). Parity: $Y_{lm}\\left(-\\hat r\\right)=\\left(-1\\right)^lY_{lm}\\left(\\hat r\\right)$ — even $l$ are even, odd $l$ are odd."
+ },
+ {
+  "t": "m",
+  "m": "Y_{00}=\\frac{1}{\\sqrt{4\\pi}},\\quad Y_{10}=\\sqrt{\\frac{3}{4\\pi}}\\cos\\theta,\\quad Y_{1,\\pm1}=\\mp\\sqrt{\\frac{3}{8\\pi}}\\sin\\theta\\,e^{\\pm i\\varphi},\\quad Y_{20}=\\sqrt{\\frac{5}{16\\pi}}\\left(3\\cos^2\\theta-1\\right)"
+ },
+ {
+  "t": "li",
+  "uz": "**Haqiqiy orbitallar va yoyish.** Kimyoda $e^{\\pm i\\varphi}$ o'rniga haqiqiy kombinatsiyalar ishlatiladi: $p_z\\propto\\cos\\theta\\propto\\frac{z}{r}$, $p_x\\propto\\sin\\theta\\cos\\varphi\\propto\\frac{x}{r}$, $p_y\\propto\\frac{y}{r}$. Masalan, $p_x=\\frac{1}{\\sqrt{2}}\\left(Y_{1,-1}-Y_{1,1}\\right)$ — bu holatda $l=1$ aniq, lekin $L_z=\\pm\\hbar$ teng ehtimollik bilan, $\\left\\langle L_z\\right\\rangle=0$. Umumiy qoida: funksiyani $\\frac{x}{r},\\ \\frac{y}{r},\\ \\frac{z}{r}$ ning ko'phadi sifatida yozib, $Y_{lm}$ ga yoyamiz; $l$ ehtimolligi — mos koeffitsiyentlar kvadratlari yig'indisi (B3-L07, aynigan qiymat). $\\cos^2\\theta$ kabi funksiyada bir nechta $l$ aralashadi ($l=0$ va $l=2$).",
+  "ru": "**Вещественные орбитали и разложение.** В химии вместо $e^{\\pm i\\varphi}$ используют вещественные комбинации: $p_z\\propto\\cos\\theta\\propto\\frac{z}{r}$, $p_x\\propto\\sin\\theta\\cos\\varphi\\propto\\frac{x}{r}$, $p_y\\propto\\frac{y}{r}$. Например, $p_x=\\frac{1}{\\sqrt{2}}\\left(Y_{1,-1}-Y_{1,1}\\right)$ — в этом состоянии $l=1$ определено, но $L_z=\\pm\\hbar$ с равными вероятностями, $\\left\\langle L_z\\right\\rangle=0$. Общее правило: запишите функцию как многочлен от $\\frac{x}{r},\\ \\frac{y}{r},\\ \\frac{z}{r}$ и разложите по $Y_{lm}$; вероятность $l$ — сумма квадратов соответствующих коэффициентов (B3-L07, вырожденное значение). В функции вроде $\\cos^2\\theta$ смешаны несколько $l$ ($l=0$ и $l=2$).",
+  "en": "**Real orbitals and expansion.** In chemistry, real combinations are used instead of $e^{\\pm i\\varphi}$: $p_z\\propto\\cos\\theta\\propto\\frac{z}{r}$, $p_x\\propto\\sin\\theta\\cos\\varphi\\propto\\frac{x}{r}$, $p_y\\propto\\frac{y}{r}$. For example, $p_x=\\frac{1}{\\sqrt{2}}\\left(Y_{1,-1}-Y_{1,1}\\right)$ — in this state $l=1$ is definite, but $L_z=\\pm\\hbar$ with equal probabilities, $\\left\\langle L_z\\right\\rangle=0$. The general rule: write the function as a polynomial in $\\frac{x}{r},\\ \\frac{y}{r},\\ \\frac{z}{r}$ and expand in $Y_{lm}$; the probability of $l$ is the sum of the squares of the corresponding coefficients (B3-L07, a degenerate value). A function such as $\\cos^2\\theta$ mixes several $l$ ($l=0$ and $l=2$)."
+ },
+ {
+  "t": "fig",
+  "fig": "F03",
+  "src": {
+   "uz": "figures/B3-L08-F03.png",
+   "ru": "figures/B3-L08-F03-ru.png",
+   "en": "figures/B3-L08-F03-en.png"
+  },
+  "cap": {
+   "uz": "3-rasm",
+   "ru": "Рис. 3",
+   "en": "Fig. 3"
+  }
+ },
+ {
+  "t": "h2",
+  "uz": "5. Vektor model va noaniqlik",
+  "ru": "5. Векторная модель и неопределённость",
+  "en": "5. The vector model and uncertainty"
+ },
+ {
+  "t": "li",
+  "uz": "**Kattalik va burchak.** Impuls momenti vektorining kattaligi $\\left|\\vec L\\right|=\\hbar\\sqrt{l\\left(l+1\\right)}$ — $l\\hbar$ emas. Proyeksiya $L_z=m\\hbar$ ko'pi bilan $l\\hbar$, shuning uchun vektor hech qachon $z$ o'qi bo'ylab aniq yo'nalmaydi: $\\cos\\theta_m=\\frac{m}{\\sqrt{l\\left(l+1\\right)}}$. Vektor modelda $\\vec L$ $z$ o'qi atrofidagi konus sirtida «yotadi» ([[F01]]): uzunligi va $z$ proyeksiyasi aniq, $L_x$ va $L_y$ esa noaniq. Eng kichik burchak $\\cos\\theta_{min}=\\sqrt{\\frac{l}{l+1}}$; katta $l$ da $\\theta_{min}\\approx\\frac{1}{\\sqrt{l}}\\to0$ — klassik chegara.",
+  "ru": "**Величина и угол.** Модуль вектора момента импульса $\\left|\\vec L\\right|=\\hbar\\sqrt{l\\left(l+1\\right)}$ — а не $l\\hbar$. Проекция $L_z=m\\hbar$ не больше $l\\hbar$, поэтому вектор никогда не направлен точно вдоль оси $z$: $\\cos\\theta_m=\\frac{m}{\\sqrt{l\\left(l+1\\right)}}$. В векторной модели $\\vec L$ «лежит» на поверхности конуса вокруг оси $z$ ([[F01]]): длина и $z$-проекция определены, а $L_x$ и $L_y$ — нет. Наименьший угол $\\cos\\theta_{min}=\\sqrt{\\frac{l}{l+1}}$; при больших $l$ $\\theta_{min}\\approx\\frac{1}{\\sqrt{l}}\\to0$ — классический предел.",
+  "en": "**Magnitude and angle.** The magnitude of the angular momentum vector is $\\left|\\vec L\\right|=\\hbar\\sqrt{l\\left(l+1\\right)}$ — not $l\\hbar$. The projection $L_z=m\\hbar$ is at most $l\\hbar$, so the vector never points exactly along the $z$ axis: $\\cos\\theta_m=\\frac{m}{\\sqrt{l\\left(l+1\\right)}}$. In the vector model $\\vec L$ «lies» on the surface of a cone about the $z$ axis ([[F01]]): its length and $z$ projection are definite, while $L_x$ and $L_y$ are not. The smallest angle is $\\cos\\theta_{min}=\\sqrt{\\frac{l}{l+1}}$; for large $l$, $\\theta_{min}\\approx\\frac{1}{\\sqrt{l}}\\to0$ — the classical limit."
+ },
+ {
+  "t": "m",
+  "m": "\\left|\\vec L\\right|=\\hbar\\sqrt{l\\left(l+1\\right)},\\qquad L_z=m\\hbar,\\qquad \\cos\\theta_m=\\frac{m}{\\sqrt{l\\left(l+1\\right)}},\\qquad \\cos\\theta_{min}=\\sqrt{\\frac{l}{l+1}}"
+ },
+ {
+  "t": "li",
+  "uz": "**Ko'ndalang komponentalar.** $\\left|l,m\\right\\rangle$ holatda simmetriya bo'yicha $\\left\\langle L_x\\right\\rangle=\\left\\langle L_y\\right\\rangle=0$ (bu $\\hat L_{\\pm}$ holatni boshqa $m$ ga o'tkazishidan ham ko'rinadi), $\\left\\langle L_x^2\\right\\rangle=\\left\\langle L_y^2\\right\\rangle$, shuning uchun ularning har biri $\\frac{1}{2}\\left\\langle L^2-L_z^2\\right\\rangle$ ga teng. Bu noaniqliklar Robertson munosabatini qanoatlantiradi: $\\sigma_{L_x}\\sigma_{L_y}=\\frac{\\hbar^2}{2}\\left[l\\left(l+1\\right)-m^2\\right]\\geq\\frac{\\hbar^2}{2}\\left|m\\right|$. Tenglik faqat $\\left|m\\right|=l$ da — bu impuls momentining «eng klassik» holatlari. $l=0$ holatda barcha komponentalar aniq nol — yagona holat, unda $\\hat L_x$, $\\hat L_y$, $\\hat L_z$ ning umumiy xos vektori bor.",
+  "ru": "**Поперечные компоненты.** В состоянии $\\left|l,m\\right\\rangle$ по симметрии $\\left\\langle L_x\\right\\rangle=\\left\\langle L_y\\right\\rangle=0$ (это видно и из того, что $\\hat L_{\\pm}$ переводит состояние в другое $m$), $\\left\\langle L_x^2\\right\\rangle=\\left\\langle L_y^2\\right\\rangle$, поэтому каждое равно $\\frac{1}{2}\\left\\langle L^2-L_z^2\\right\\rangle$. Эти неопределённости удовлетворяют соотношению Робертсона: $\\sigma_{L_x}\\sigma_{L_y}=\\frac{\\hbar^2}{2}\\left[l\\left(l+1\\right)-m^2\\right]\\geq\\frac{\\hbar^2}{2}\\left|m\\right|$. Равенство лишь при $\\left|m\\right|=l$ — это «наиболее классические» состояния момента. В состоянии $l=0$ все компоненты точно равны нулю — единственное состояние, где у $\\hat L_x$, $\\hat L_y$, $\\hat L_z$ есть общий собственный вектор.",
+  "en": "**Transverse components.** In the state $\\left|l,m\\right\\rangle$, by symmetry $\\left\\langle L_x\\right\\rangle=\\left\\langle L_y\\right\\rangle=0$ (this also follows because $\\hat L_{\\pm}$ takes the state to a different $m$) and $\\left\\langle L_x^2\\right\\rangle=\\left\\langle L_y^2\\right\\rangle$, so each equals $\\frac{1}{2}\\left\\langle L^2-L_z^2\\right\\rangle$. These uncertainties satisfy the Robertson relation: $\\sigma_{L_x}\\sigma_{L_y}=\\frac{\\hbar^2}{2}\\left[l\\left(l+1\\right)-m^2\\right]\\geq\\frac{\\hbar^2}{2}\\left|m\\right|$. Equality holds only for $\\left|m\\right|=l$ — the «most classical» angular momentum states. In the $l=0$ state all components are exactly zero — the only state in which $\\hat L_x$, $\\hat L_y$, $\\hat L_z$ have a common eigenvector."
+ },
+ {
+  "t": "m",
+  "m": "\\left\\langle L_x\\right\\rangle=\\left\\langle L_y\\right\\rangle=0,\\qquad \\left\\langle L_x^2\\right\\rangle=\\left\\langle L_y^2\\right\\rangle=\\frac{\\hbar^2}{2}\\left[l\\left(l+1\\right)-m^2\\right]"
+ },
+ {
+  "t": "li",
+  "uz": "**Vektor model chegaralari.** Konus tasviri foydali, lekin tom ma'noda emas: vektor biror aniq nuqtada turmaydi va konus bo'ylab aylanmaydi — faqat o'lchash natijalari statistikasi shunday. Burchak $\\theta_m$ va $\\left|\\vec L\\right|=\\hbar\\sqrt{l\\left(l+1\\right)}$ — GRE ning sevimli savollari: masalan, $l=1$ uchun uchta yo'nalish, $\\left|\\vec L\\right|=\\sqrt{2}\\hbar$. Katta $l$ da $\\sqrt{l\\left(l+1\\right)}\\approx l+\\frac{1}{2}$ — yarim kvantli Bor–Zommerfeld qoidasi bilan bog'lanish (VKB yaqinlashuvi, B3-L05).",
+  "ru": "**Границы векторной модели.** Изображение конуса полезно, но не буквально: вектор не находится в какой-то определённой точке и не вращается по конусу — так устроена лишь статистика результатов измерений. Угол $\\theta_m$ и $\\left|\\vec L\\right|=\\hbar\\sqrt{l\\left(l+1\\right)}$ — любимые вопросы GRE: например, для $l=1$ три направления, $\\left|\\vec L\\right|=\\sqrt{2}\\hbar$. При больших $l$ $\\sqrt{l\\left(l+1\\right)}\\approx l+\\frac{1}{2}$ — связь с полуцелым правилом Бора–Зоммерфельда (приближение ВКБ, B3-L05).",
+  "en": "**Limits of the vector model.** The cone picture is useful but not literal: the vector does not sit at any definite point and does not rotate around the cone — this is only how the statistics of measurement results behave. The angle $\\theta_m$ and $\\left|\\vec L\\right|=\\hbar\\sqrt{l\\left(l+1\\right)}$ are favourite GRE questions: for example, for $l=1$ there are three directions and $\\left|\\vec L\\right|=\\sqrt{2}\\hbar$. For large $l$, $\\sqrt{l\\left(l+1\\right)}\\approx l+\\frac{1}{2}$ — the link with the half-integer Bohr–Sommerfeld rule (the WKB approximation, B3-L05)."
+ },
+ {
+  "t": "h2",
+  "uz": "6. Matritsa ko'rinishi",
+  "ru": "6. Матричное представление",
+  "en": "6. The matrix representation"
+ },
+ {
+  "t": "li",
+  "uz": "**Chekli o'lchovli matritsalar.** Berilgan $l$ uchun $\\left|l,m\\right\\rangle$ holatlar $\\left(2l+1\\right)$ o'lchovli fazo hosil qiladi va barcha komponentalar shu fazoda yopiq ($\\hat L_{\\pm}$ ham $l$ ni o'zgartirmaydi). Bazisni $m=l,\\ l-1,\\ \\ldots,\\ -l$ tartibida olsak, $\\hat L_z$ — diagonal, $\\hat L_+$ — faqat bosh diagonaldan yuqoridagi elementlari bor, $\\hat L_-=\\hat L_+^\\dagger$. $l=1$ uchun bu matritsalar pastda. Ular istalgan uch sathli tizim uchun (masalan, spin-$1$ zarra, deyton) xuddi shunday.",
+  "ru": "**Конечномерные матрицы.** При заданном $l$ состояния $\\left|l,m\\right\\rangle$ образуют $\\left(2l+1\\right)$-мерное пространство, и все компоненты в нём замкнуты ($\\hat L_{\\pm}$ тоже не меняет $l$). Если взять базис в порядке $m=l,\\ l-1,\\ \\ldots,\\ -l$, то $\\hat L_z$ диагонален, у $\\hat L_+$ есть лишь элементы над главной диагональю, $\\hat L_-=\\hat L_+^\\dagger$. Для $l=1$ эти матрицы ниже. Они такие же для любой трёхуровневой системы (например, частицы спина $1$, дейтрона).",
+  "en": "**Finite-dimensional matrices.** For a given $l$ the states $\\left|l,m\\right\\rangle$ span a $\\left(2l+1\\right)$-dimensional space, and all components act within it ($\\hat L_{\\pm}$ does not change $l$ either). Taking the basis in the order $m=l,\\ l-1,\\ \\ldots,\\ -l$, $\\hat L_z$ is diagonal, $\\hat L_+$ has elements only just above the main diagonal, and $\\hat L_-=\\hat L_+^\\dagger$. For $l=1$ these matrices are below. They are the same for any three-level system (for example, a spin-$1$ particle, the deuteron)."
+ },
+ {
+  "t": "m",
+  "m": "l=1:\\quad \\hat L_z=\\hbar\\begin{pmatrix}1&0&0\\\\0&0&0\\\\0&0&-1\\end{pmatrix},\\quad \\hat L_+=\\sqrt{2}\\hbar\\begin{pmatrix}0&1&0\\\\0&0&1\\\\0&0&0\\end{pmatrix},\\quad \\hat L_x=\\frac{\\hbar}{\\sqrt{2}}\\begin{pmatrix}0&1&0\\\\1&0&1\\\\0&1&0\\end{pmatrix}"
+ },
+ {
+  "t": "li",
+  "uz": "**Boshqa komponentani o'lchash.** Har qanday komponentaning ($\\hat L_x$, $\\hat L_y$ yoki ixtiyoriy $\\hat L_n=\\vec n\\cdot\\hat{\\vec L}$) xos qiymatlari ham $m\\hbar$, $m=-l,\\ \\ldots,\\ l$ — chunki $z$ o'qi hech narsasi bilan alohida emas. Biroq ularning xos vektorlari $\\left|l,m\\right\\rangle$ dan farq qiladi. Masalan, $\\left|1,1\\right\\rangle$ holatda $L_x$ o'lchansa, uchta natijaning har biri mumkin; ehtimolliklarni $\\hat L_x$ matritsasining xos vektorlari bilan skalyar ko'paytmalardan topamiz (B3-L07, Born qoidasi). Burilish operatori $e^{-i\\theta\\hat L_y/\\hbar}$ bilan ham shu natijaga kelinadi — $\\hat L_x$ ning xos holatlari $\\left|l,m\\right\\rangle$ ni $y$ atrofida $90^\\circ$ ga burishdan olinadi.",
+  "ru": "**Измерение другой компоненты.** Собственные значения любой компоненты ($\\hat L_x$, $\\hat L_y$ или произвольной $\\hat L_n=\\vec n\\cdot\\hat{\\vec L}$) тоже равны $m\\hbar$, $m=-l,\\ \\ldots,\\ l$ — ведь ось $z$ ничем не выделена. Однако их собственные векторы отличаются от $\\left|l,m\\right\\rangle$. Например, если в состоянии $\\left|1,1\\right\\rangle$ измерить $L_x$, возможен каждый из трёх результатов; вероятности находим из скалярных произведений с собственными векторами матрицы $\\hat L_x$ (B3-L07, правило Борна). К тому же приводит и оператор поворота $e^{-i\\theta\\hat L_y/\\hbar}$ — собственные состояния $\\hat L_x$ получаются поворотом $\\left|l,m\\right\\rangle$ на $90^\\circ$ вокруг $y$.",
+  "en": "**Measuring another component.** The eigenvalues of any component ($\\hat L_x$, $\\hat L_y$, or an arbitrary $\\hat L_n=\\vec n\\cdot\\hat{\\vec L}$) are also $m\\hbar$, $m=-l,\\ \\ldots,\\ l$ — because the $z$ axis is in no way special. Their eigenvectors, however, differ from $\\left|l,m\\right\\rangle$. For example, if $L_x$ is measured in the state $\\left|1,1\\right\\rangle$, each of the three results is possible; the probabilities follow from the inner products with the eigenvectors of the $\\hat L_x$ matrix (B3-L07, the Born rule). The rotation operator $e^{-i\\theta\\hat L_y/\\hbar}$ leads to the same result — the eigenstates of $\\hat L_x$ are obtained by rotating $\\left|l,m\\right\\rangle$ by $90^\\circ$ about $y$."
+ },
+ {
+  "t": "li",
+  "uz": "**Kutilgan qiymatlar narvon orqali.** Superpozitsiya $\\left|\\psi\\right\\rangle=\\sum c_m\\left|l,m\\right\\rangle$ da $\\left\\langle L_z\\right\\rangle=\\hbar\\sum m\\left|c_m\\right|^2$, ko'ndalang komponentalar uchun esa avval $\\left\\langle L_+\\right\\rangle$ ni hisoblash qulay: faqat qo'shni $m$ lar hissa qo'shadi. So'ng $\\left\\langle L_x\\right\\rangle=\\mathrm{Re}\\left\\langle L_+\\right\\rangle$, $\\left\\langle L_y\\right\\rangle=\\mathrm{Im}\\left\\langle L_+\\right\\rangle$. Demak ko'ndalang o'rtacha faqat qo'shni $m$ larning **kogerent** aralashmasida noldan farqli — bitta $m$ li holatda u har doim nol.",
+  "ru": "**Средние через лестницу.** В суперпозиции $\\left|\\psi\\right\\rangle=\\sum c_m\\left|l,m\\right\\rangle$ $\\left\\langle L_z\\right\\rangle=\\hbar\\sum m\\left|c_m\\right|^2$, а для поперечных компонент удобно сначала вычислить $\\left\\langle L_+\\right\\rangle$: вклад дают лишь соседние $m$. Затем $\\left\\langle L_x\\right\\rangle=\\mathrm{Re}\\left\\langle L_+\\right\\rangle$, $\\left\\langle L_y\\right\\rangle=\\mathrm{Im}\\left\\langle L_+\\right\\rangle$. Значит, поперечное среднее отлично от нуля лишь в **когерентной** смеси соседних $m$ — в состоянии с одним $m$ оно всегда ноль.",
+  "en": "**Expectation values via the ladder.** In a superposition $\\left|\\psi\\right\\rangle=\\sum c_m\\left|l,m\\right\\rangle$, $\\left\\langle L_z\\right\\rangle=\\hbar\\sum m\\left|c_m\\right|^2$, while for the transverse components it is convenient to compute $\\left\\langle L_+\\right\\rangle$ first: only neighbouring $m$ contribute. Then $\\left\\langle L_x\\right\\rangle=\\mathrm{Re}\\left\\langle L_+\\right\\rangle$, $\\left\\langle L_y\\right\\rangle=\\mathrm{Im}\\left\\langle L_+\\right\\rangle$. So the transverse average is nonzero only in a **coherent** mixture of neighbouring $m$ — in a state with a single $m$ it is always zero."
+ },
+ {
+  "t": "m",
+  "m": "\\left\\langle L_+\\right\\rangle=\\hbar\\sum_mc_{m+1}^*c_m\\sqrt{l\\left(l+1\\right)-m\\left(m+1\\right)},\\qquad \\left\\langle L_x\\right\\rangle=\\mathrm{Re}\\left\\langle L_+\\right\\rangle,\\qquad \\left\\langle L_y\\right\\rangle=\\mathrm{Im}\\left\\langle L_+\\right\\rangle"
+ },
+ {
+  "t": "h2",
+  "uz": "7. Qattiq rotator va molekulalar aylanishi",
+  "ru": "7. Жёсткий ротатор и вращение молекул",
+  "en": "7. The rigid rotor and molecular rotation"
+ },
+ {
+  "t": "li",
+  "uz": "**Sathlar.** Inersiya momenti $I$ bo'lgan erkin aylanuvchi jismning energiyasi klassikada $\\frac{L^2}{2I}$. Kvant mexanikasida $\\hat H=\\frac{\\hat L^2}{2I}$, va xos qiymatlar darhol ma'lum: $E_l=\\varepsilon l\\left(l+1\\right)$, $\\varepsilon=\\frac{\\hbar^2}{2I}$, aynish $2l+1$. Ikki atomli molekula uchun $I=\\mu r^2$, $\\mu=\\frac{m_1m_2}{m_1+m_2}$ — keltirilgan massa, $r$ — yadrolar orasidagi masofa. Sathlar orasidagi farq $E_{l+1}-E_l=2\\varepsilon\\left(l+1\\right)$ — $l$ bilan chiziqli o'sadi (ossilyatordagi teng oraliqli sathlardan farqli).",
+  "ru": "**Уровни.** Энергия свободно вращающегося тела с моментом инерции $I$ классически равна $\\frac{L^2}{2I}$. В квантовой механике $\\hat H=\\frac{\\hat L^2}{2I}$, и собственные значения известны сразу: $E_l=\\varepsilon l\\left(l+1\\right)$, $\\varepsilon=\\frac{\\hbar^2}{2I}$, вырождение $2l+1$. Для двухатомной молекулы $I=\\mu r^2$, $\\mu=\\frac{m_1m_2}{m_1+m_2}$ — приведённая масса, $r$ — расстояние между ядрами. Разность соседних уровней $E_{l+1}-E_l=2\\varepsilon\\left(l+1\\right)$ растёт линейно с $l$ (в отличие от эквидистантных уровней осциллятора).",
+  "en": "**Levels.** The energy of a freely rotating body with moment of inertia $I$ is classically $\\frac{L^2}{2I}$. In quantum mechanics $\\hat H=\\frac{\\hat L^2}{2I}$, and the eigenvalues are known at once: $E_l=\\varepsilon l\\left(l+1\\right)$, $\\varepsilon=\\frac{\\hbar^2}{2I}$, with degeneracy $2l+1$. For a diatomic molecule $I=\\mu r^2$, where $\\mu=\\frac{m_1m_2}{m_1+m_2}$ is the reduced mass and $r$ the internuclear distance. The spacing $E_{l+1}-E_l=2\\varepsilon\\left(l+1\\right)$ grows linearly with $l$ (unlike the equally spaced oscillator levels)."
+ },
+ {
+  "t": "m",
+  "m": "\\hat H=\\frac{\\hat L^2}{2I},\\qquad E_l=\\varepsilon l\\left(l+1\\right),\\quad \\varepsilon=\\frac{\\hbar^2}{2I},\\qquad I=\\mu r^2,\\quad \\mu=\\frac{m_1m_2}{m_1+m_2}"
+ },
+ {
+  "t": "li",
+  "uz": "**Aylanma spektr.** Qutbli molekula (doimiy dipol momentli, masalan HCl, CO) foton yutib yoki chiqarib faqat qo'shni sathlarga o'tadi: $\\Delta l=\\pm1$ (foton impuls momenti $\\hbar$ ni olib ketadi; juftlik ham o'zgarishi kerak). Shuning uchun yutilish chiziqlari $h\\nu=2\\varepsilon\\left(l+1\\right)$, $l=0,\\ 1,\\ 2,\\ \\ldots$ — **teng oraliqli**, oraliq $2\\varepsilon$ ([[F04]]). Spektroskopiyada aylanma doimiy to'lqin sonlarida beriladi: $\\tilde B=\\frac{\\varepsilon}{hc}$, odatda $1$–$60\\ \\mathrm{cm^{-1}}$, ya'ni chiziqlar mikroto'lqin va uzoq infraqizil sohada. Gomoyadroli molekulalar ($\\mathrm{H_2}$, $\\mathrm{N_2}$) dipol momentiga ega emas — ularning aylanma spektri yo'q (faqat kombinatsion sochilishda ko'rinadi).",
+  "ru": "**Вращательный спектр.** Полярная молекула (с постоянным дипольным моментом, например HCl, CO), поглощая или испуская фотон, переходит лишь на соседние уровни: $\\Delta l=\\pm1$ (фотон уносит момент $\\hbar$; чётность тоже должна меняться). Поэтому линии поглощения $h\\nu=2\\varepsilon\\left(l+1\\right)$, $l=0,\\ 1,\\ 2,\\ \\ldots$ — **эквидистантны** с шагом $2\\varepsilon$ ([[F04]]). В спектроскопии вращательную постоянную дают в волновых числах: $\\tilde B=\\frac{\\varepsilon}{hc}$, обычно $1$–$60\\ \\mathrm{cm^{-1}}$, т. е. линии лежат в микроволновой и дальней инфракрасной области. Гомоядерные молекулы ($\\mathrm{H_2}$, $\\mathrm{N_2}$) не имеют дипольного момента — вращательного спектра у них нет (он виден лишь в комбинационном рассеянии).",
+  "en": "**The rotational spectrum.** A polar molecule (with a permanent dipole moment, e.g. HCl, CO) absorbing or emitting a photon goes only to neighbouring levels: $\\Delta l=\\pm1$ (the photon carries away angular momentum $\\hbar$; the parity must change as well). So the absorption lines $h\\nu=2\\varepsilon\\left(l+1\\right)$, $l=0,\\ 1,\\ 2,\\ \\ldots$ are **equally spaced** with spacing $2\\varepsilon$ ([[F04]]). In spectroscopy the rotational constant is given in wavenumbers: $\\tilde B=\\frac{\\varepsilon}{hc}$, typically $1$–$60\\ \\mathrm{cm^{-1}}$, i.e. the lines lie in the microwave and far-infrared range. Homonuclear molecules ($\\mathrm{H_2}$, $\\mathrm{N_2}$) have no dipole moment — they have no rotational spectrum (it appears only in Raman scattering)."
+ },
+ {
+  "t": "m",
+  "m": "\\Delta l=\\pm1:\\quad h\\nu=E_{l+1}-E_l=2\\varepsilon\\left(l+1\\right),\\qquad \\tilde B=\\frac{\\varepsilon}{hc},\\qquad \\frac{N_l}{N_0}=\\left(2l+1\\right)e^{-\\varepsilon l\\left(l+1\\right)/kT}"
+ },
+ {
+  "t": "li",
+  "uz": "**Izotop effekti va populyatsiya.** $\\varepsilon\\propto\\frac{1}{\\mu}$, shuning uchun og'irroq izotop chiziqlarni zichlashtiradi: $\\mathrm{HCl}\\to\\mathrm{DCl}$ da $\\mu$ deyarli ikki marta ortadi — oraliq deyarli ikki marta kamayadi. Issiqlik muvozanatida sath populyatsiyasi aynish va Boltsman ko'paytuvchisi ko'paytmasiga proporsional; $\\left(2l+1\\right)$ o'sadi, eksponenta kamayadi, shuning uchun eng ko'p populyatsiyali sath $l\\approx\\sqrt{\\frac{kT}{2\\varepsilon}}-\\frac{1}{2}$ — xona haroratida ko'pincha $l\\sim3$–$10$, va spektral chiziqlar intensivligi avval o'sib, keyin kamayadi. Tebranish ($\\sim0.1$–$0.5\\ \\mathrm{eV}$, B3-L06) va aylanish ($\\sim10^{-4}$–$10^{-2}\\ \\mathrm{eV}$) birgalikda tebranma-aylanma polosalarni hosil qiladi.",
+  "ru": "**Изотопный эффект и заселённость.** $\\varepsilon\\propto\\frac{1}{\\mu}$, поэтому более тяжёлый изотоп сгущает линии: при $\\mathrm{HCl}\\to\\mathrm{DCl}$ $\\mu$ возрастает почти вдвое — шаг почти вдвое уменьшается. В тепловом равновесии заселённость уровня пропорциональна произведению вырождения и больцмановского множителя; $\\left(2l+1\\right)$ растёт, экспонента убывает, поэтому наиболее заселённый уровень $l\\approx\\sqrt{\\frac{kT}{2\\varepsilon}}-\\frac{1}{2}$ — при комнатной температуре часто $l\\sim3$–$10$, и интенсивность линий сначала растёт, потом падает. Колебания ($\\sim0.1$–$0.5\\ \\mathrm{eV}$, B3-L06) и вращение ($\\sim10^{-4}$–$10^{-2}\\ \\mathrm{eV}$) вместе дают колебательно-вращательные полосы.",
+  "en": "**The isotope effect and populations.** $\\varepsilon\\propto\\frac{1}{\\mu}$, so a heavier isotope crowds the lines together: for $\\mathrm{HCl}\\to\\mathrm{DCl}$, $\\mu$ nearly doubles — the spacing nearly halves. In thermal equilibrium the population of a level is proportional to the product of the degeneracy and the Boltzmann factor; $\\left(2l+1\\right)$ grows while the exponential falls, so the most populated level is $l\\approx\\sqrt{\\frac{kT}{2\\varepsilon}}-\\frac{1}{2}$ — at room temperature often $l\\sim3$–$10$, and the line intensities first rise and then fall. Vibration ($\\sim0.1$–$0.5\\ \\mathrm{eV}$, B3-L06) and rotation ($\\sim10^{-4}$–$10^{-2}\\ \\mathrm{eV}$) together form vibration–rotation bands."
+ },
+ {
+  "t": "li",
+  "uz": "**Tekislikdagi rotator.** Agar aylanish faqat bitta tekislikda bo'lsa (masalan, sirtdagi molekula yoki halqadagi zarra), $\\hat H=\\frac{\\hat L_z^2}{2I}$, xos funksiyalar $e^{im\\varphi}$, energiyalar $E_m=\\frac{\\hbar^2m^2}{2I}$, $m=0,\\ \\pm1,\\ \\pm2,\\ \\ldots$ — har bir $m\\neq0$ sathi ikki karrali aynigan (ikki aylanish yo'nalishi). Uch o'lchovli rotator bilan farqni eslab qoling: u yerda $l\\left(l+1\\right)$ va $2l+1$, bu yerda $m^2$ va $2$.",
+  "ru": "**Плоский ротатор.** Если вращение происходит лишь в одной плоскости (например, молекула на поверхности или частица на кольце), $\\hat H=\\frac{\\hat L_z^2}{2I}$, собственные функции $e^{im\\varphi}$, энергии $E_m=\\frac{\\hbar^2m^2}{2I}$, $m=0,\\ \\pm1,\\ \\pm2,\\ \\ldots$ — каждый уровень с $m\\neq0$ дважды вырожден (два направления вращения). Запомните отличие от трёхмерного ротатора: там $l\\left(l+1\\right)$ и $2l+1$, здесь $m^2$ и $2$.",
+  "en": "**The planar rotor.** If the rotation is confined to one plane (for example, a molecule on a surface or a particle on a ring), $\\hat H=\\frac{\\hat L_z^2}{2I}$, the eigenfunctions are $e^{im\\varphi}$ and the energies $E_m=\\frac{\\hbar^2m^2}{2I}$, $m=0,\\ \\pm1,\\ \\pm2,\\ \\ldots$ — every level with $m\\neq0$ is doubly degenerate (two senses of rotation). Remember the difference from the three-dimensional rotor: there $l\\left(l+1\\right)$ and $2l+1$, here $m^2$ and $2$."
+ },
+ {
+  "t": "fig",
+  "fig": "F04",
+  "src": {
+   "uz": "figures/B3-L08-F04.png",
+   "ru": "figures/B3-L08-F04-ru.png",
+   "en": "figures/B3-L08-F04-en.png"
+  },
+  "cap": {
+   "uz": "4-rasm",
+   "ru": "Рис. 4",
+   "en": "Fig. 4"
+  }
+ },
+ {
+  "t": "h2",
+  "uz": "8. Spin",
+  "ru": "8. Спин",
+  "en": "8. Spin"
+ },
+ {
+  "t": "li",
+  "uz": "**Tajribaviy asos.** 1922 yilda Shtern va Gerlax kumush atomlari dastasini bir jinsli bo'lmagan magnit maydondan o'tkazib, ekranda ikkita dog' kuzatishdi ([[F05]]). Kumushning tashqi elektroni $l=0$ holatda — orbital moment yo'q; agar u bo'lganda ham $2l+1$ toq son beradi. Ikki dog' — $2s+1=2$, ya'ni $s=\\frac{1}{2}$. 1925 yilda Ulenbek va Gaudsmit elektron o'zining ichki impuls momenti — **spin**ga ega degan g'oyani taklif qilishdi. Spin «aylanayotgan sharcha» emas: nuqtaviy zarra bunday tezlikda aylana olmaydi; bu — fazoviy koordinatalarga bog'liq bo'lmagan ichki erkinlik darajasi.",
+  "ru": "**Экспериментальная основа.** В 1922 году Штерн и Герлах пропустили пучок атомов серебра через неоднородное магнитное поле и увидели на экране два пятна ([[F05]]). Внешний электрон серебра в состоянии $l=0$ — орбитального момента нет; да и будь он, $2l+1$ дало бы нечётное число. Два пятна — это $2s+1=2$, т. е. $s=\\frac{1}{2}$. В 1925 году Уленбек и Гаудсмит предложили, что электрон обладает собственным моментом импульса — **спином**. Спин — не «вращающийся шарик»: точечная частица не может так вращаться; это внутренняя степень свободы, не зависящая от пространственных координат.",
+  "en": "**The experimental basis.** In 1922 Stern and Gerlach passed a beam of silver atoms through an inhomogeneous magnetic field and saw two spots on the screen ([[F05]]). The outer electron of silver is in an $l=0$ state — there is no orbital moment; and even if there were, $2l+1$ would give an odd number. Two spots mean $2s+1=2$, i.e. $s=\\frac{1}{2}$. In 1925 Uhlenbeck and Goudsmit proposed that the electron has an intrinsic angular momentum — **spin**. Spin is not a «spinning ball»: a point particle cannot rotate like that; it is an internal degree of freedom independent of the spatial coordinates."
+ },
+ {
+  "t": "li",
+  "uz": "**Spin-$\\frac{1}{2}$ algebrasi.** Spin impuls momenti algebrasiga bo'ysunadi, $\\left[\\hat S_x,\\hat S_y\\right]=i\\hbar\\hat S_z$, va 3-bo'limdagi yarim butun yechimga mos keladi: $\\hat S^2=\\frac{3}{4}\\hbar^2$, $S_z=\\pm\\frac{\\hbar}{2}$. Kattaligi $\\left|\\vec S\\right|=\\frac{\\sqrt{3}}{2}\\hbar$, $z$ o'qi bilan burchagi $\\cos\\theta=\\frac{1}{\\sqrt{3}}$, ya'ni $\\approx54.7^\\circ$. Ikki o'lchovli fazoda $\\hat{\\vec S}=\\frac{\\hbar}{2}\\vec\\sigma$, bunda $\\sigma_i$ — Pauli matritsalari (B3-L02). Ularning asosiy xossasi pastda: har biri kvadratga ko'tarilganda birlik, turli matritsalar antikommutatsiyalanadi. Bundan $\\left(\\vec a\\cdot\\vec\\sigma\\right)\\left(\\vec b\\cdot\\vec\\sigma\\right)=\\vec a\\cdot\\vec b+i\\vec\\sigma\\cdot\\left(\\vec a\\times\\vec b\\right)$.",
+  "ru": "**Алгебра спина $\\frac{1}{2}$.** Спин подчиняется алгебре момента импульса, $\\left[\\hat S_x,\\hat S_y\\right]=i\\hbar\\hat S_z$, и отвечает полуцелому решению раздела 3: $\\hat S^2=\\frac{3}{4}\\hbar^2$, $S_z=\\pm\\frac{\\hbar}{2}$. Модуль $\\left|\\vec S\\right|=\\frac{\\sqrt{3}}{2}\\hbar$, угол с осью $z$ $\\cos\\theta=\\frac{1}{\\sqrt{3}}$, т. е. $\\approx54.7^\\circ$. В двумерном пространстве $\\hat{\\vec S}=\\frac{\\hbar}{2}\\vec\\sigma$, где $\\sigma_i$ — матрицы Паули (B3-L02). Их основное свойство ниже: квадрат каждой — единица, разные матрицы антикоммутируют. Отсюда $\\left(\\vec a\\cdot\\vec\\sigma\\right)\\left(\\vec b\\cdot\\vec\\sigma\\right)=\\vec a\\cdot\\vec b+i\\vec\\sigma\\cdot\\left(\\vec a\\times\\vec b\\right)$.",
+  "en": "**Spin-$\\frac{1}{2}$ algebra.** Spin obeys the angular momentum algebra, $\\left[\\hat S_x,\\hat S_y\\right]=i\\hbar\\hat S_z$, and corresponds to the half-integer solution of section 3: $\\hat S^2=\\frac{3}{4}\\hbar^2$, $S_z=\\pm\\frac{\\hbar}{2}$. Its magnitude is $\\left|\\vec S\\right|=\\frac{\\sqrt{3}}{2}\\hbar$, its angle with the $z$ axis $\\cos\\theta=\\frac{1}{\\sqrt{3}}$, i.e. $\\approx54.7^\\circ$. In the two-dimensional space $\\hat{\\vec S}=\\frac{\\hbar}{2}\\vec\\sigma$, where $\\sigma_i$ are the Pauli matrices (B3-L02). Their key property is below: each squares to the identity and different matrices anticommute. Hence $\\left(\\vec a\\cdot\\vec\\sigma\\right)\\left(\\vec b\\cdot\\vec\\sigma\\right)=\\vec a\\cdot\\vec b+i\\vec\\sigma\\cdot\\left(\\vec a\\times\\vec b\\right)$."
+ },
+ {
+  "t": "m",
+  "m": "\\hat{\\vec S}=\\frac{\\hbar}{2}\\vec\\sigma,\\qquad \\sigma_i\\sigma_j=\\delta_{ij}+i\\varepsilon_{ijk}\\sigma_k,\\qquad \\hat S^2=\\frac{3}{4}\\hbar^2,\\qquad \\left|\\vec S\\right|=\\frac{\\sqrt{3}}{2}\\hbar"
+ },
+ {
+  "t": "li",
+  "uz": "**Zarralar spini.** Elektron, proton, neytron, kvarklar, neytrinolar — $s=\\frac{1}{2}$ (**fermionlar**); foton, $W$ va $Z$ bozonlar, gluonlar — $s=1$; pion va Xiggs bozoni — $s=0$ (**bozonlar**). Murakkab zarralar spini tarkibiy qismlar impuls momentlarini qo'shishdan olinadi (13-bo'lim): deyton $s=1$, $\\alpha$ zarra $s=0$, $^3\\mathrm{He}$ $s=\\frac{1}{2}$. Yarim butun spinli zarralar Pauli prinsipiga bo'ysunadi (B3-L10), butun spinlilar esa bir holatda istalgancha to'planishi mumkin (lazer, Boze–Eynshteyn kondensati). Spin va to'lqin funksiyasining to'liq yozuvi: $\\Psi=\\psi_{\\uparrow}\\left(\\vec r\\right)\\chi_{\\uparrow}+\\psi_{\\downarrow}\\left(\\vec r\\right)\\chi_{\\downarrow}$.",
+  "ru": "**Спины частиц.** Электрон, протон, нейтрон, кварки, нейтрино — $s=\\frac{1}{2}$ (**фермионы**); фотон, $W$- и $Z$-бозоны, глюоны — $s=1$; пион и бозон Хиггса — $s=0$ (**бозоны**). Спин составных частиц получается сложением моментов составляющих (раздел 13): дейтрон $s=1$, $\\alpha$-частица $s=0$, $^3\\mathrm{He}$ $s=\\frac{1}{2}$. Частицы с полуцелым спином подчиняются принципу Паули (B3-L10), а с целым могут скапливаться в одном состоянии сколько угодно (лазер, конденсат Бозе–Эйнштейна). Полная запись с учётом спина: $\\Psi=\\psi_{\\uparrow}\\left(\\vec r\\right)\\chi_{\\uparrow}+\\psi_{\\downarrow}\\left(\\vec r\\right)\\chi_{\\downarrow}$.",
+  "en": "**Particle spins.** The electron, proton, neutron, quarks and neutrinos have $s=\\frac{1}{2}$ (**fermions**); the photon, the $W$ and $Z$ bosons and gluons have $s=1$; the pion and the Higgs boson have $s=0$ (**bosons**). The spin of a composite particle comes from adding the angular momenta of its parts (section 13): the deuteron has $s=1$, the $\\alpha$ particle $s=0$, $^3\\mathrm{He}$ $s=\\frac{1}{2}$. Half-integer-spin particles obey the Pauli principle (B3-L10), while integer-spin particles can crowd into one state without limit (lasers, Bose–Einstein condensates). The full description including spin: $\\Psi=\\psi_{\\uparrow}\\left(\\vec r\\right)\\chi_{\\uparrow}+\\psi_{\\downarrow}\\left(\\vec r\\right)\\chi_{\\downarrow}$."
+ },
+ {
+  "t": "fig",
+  "fig": "F05",
+  "src": {
+   "uz": "figures/B3-L08-F05.png",
+   "ru": "figures/B3-L08-F05-ru.png",
+   "en": "figures/B3-L08-F05-en.png"
+  },
+  "cap": {
+   "uz": "5-rasm",
+   "ru": "Рис. 5",
+   "en": "Fig. 5"
+  }
+ },
+ {
+  "t": "h2",
+  "uz": "9. Ixtiyoriy yo'nalishdagi spin",
+  "ru": "9. Спин вдоль произвольного направления",
+  "en": "9. Spin along an arbitrary direction"
+ },
+ {
+  "t": "li",
+  "uz": "**Xos holatlar.** Birlik vektor $\\vec n=\\left(\\sin\\theta\\cos\\varphi,\\ \\sin\\theta\\sin\\varphi,\\ \\cos\\theta\\right)$ yo'nalishidagi spin proyeksiyasi $\\hat S_n=\\frac{\\hbar}{2}\\vec n\\cdot\\vec\\sigma$. Uning xos qiymatlari ham $\\pm\\frac{\\hbar}{2}$, chunki $\\left(\\vec n\\cdot\\vec\\sigma\\right)^2=1$. $+\\frac{\\hbar}{2}$ ga mos xos holat pastda — $\\theta$ ning yarmi qatnashadi. Bundan ehtimollik $\\left|\\left\\langle+z|+n\\right\\rangle\\right|^2=\\cos^2\\frac{\\theta}{2}$ (B3-L07). Muhim teskari xulosa: spin-$\\frac{1}{2}$ ning **istalgan** sof holati qaysidir yo'nalishda aniq «yuqoriga» — ikki kompleks son (normallash va umumiy faza hisobga olinsa) ikki burchak $\\theta$, $\\varphi$ ga mos keladi.",
+  "ru": "**Собственные состояния.** Проекция спина на направление единичного вектора $\\vec n=\\left(\\sin\\theta\\cos\\varphi,\\ \\sin\\theta\\sin\\varphi,\\ \\cos\\theta\\right)$ — $\\hat S_n=\\frac{\\hbar}{2}\\vec n\\cdot\\vec\\sigma$. Её собственные значения тоже $\\pm\\frac{\\hbar}{2}$, так как $\\left(\\vec n\\cdot\\vec\\sigma\\right)^2=1$. Собственное состояние для $+\\frac{\\hbar}{2}$ ниже — в нём участвует половина $\\theta$. Отсюда вероятность $\\left|\\left\\langle+z|+n\\right\\rangle\\right|^2=\\cos^2\\frac{\\theta}{2}$ (B3-L07). Важный обратный вывод: **любое** чистое состояние спина $\\frac{1}{2}$ — это точно «вверх» вдоль некоторого направления: два комплексных числа (с учётом нормировки и общей фазы) соответствуют двум углам $\\theta$, $\\varphi$.",
+  "en": "**Eigenstates.** The spin projection on the direction of the unit vector $\\vec n=\\left(\\sin\\theta\\cos\\varphi,\\ \\sin\\theta\\sin\\varphi,\\ \\cos\\theta\\right)$ is $\\hat S_n=\\frac{\\hbar}{2}\\vec n\\cdot\\vec\\sigma$. Its eigenvalues are also $\\pm\\frac{\\hbar}{2}$, since $\\left(\\vec n\\cdot\\vec\\sigma\\right)^2=1$. The eigenstate for $+\\frac{\\hbar}{2}$ is below — half of $\\theta$ appears in it. Hence the probability $\\left|\\left\\langle+z|+n\\right\\rangle\\right|^2=\\cos^2\\frac{\\theta}{2}$ (B3-L07). An important converse: **any** pure spin-$\\frac{1}{2}$ state is definitely «up» along some direction — two complex numbers (after normalization and an overall phase) correspond to two angles $\\theta$, $\\varphi$."
+ },
+ {
+  "t": "m",
+  "m": "\\hat S_n=\\frac{\\hbar}{2}\\vec n\\cdot\\vec\\sigma,\\qquad \\left|+n\\right\\rangle=\\begin{pmatrix}\\cos\\frac{\\theta}{2}\\\\e^{i\\varphi}\\sin\\frac{\\theta}{2}\\end{pmatrix},\\qquad \\left\\langle\\vec S\\right\\rangle=\\frac{\\hbar}{2}\\vec n"
+ },
+ {
+  "t": "li",
+  "uz": "**Blox sferasi.** Shuning uchun spin holatini birlik sfera nuqtasi — $\\vec n$ vektori bilan tasvirlash mumkin ([[F06]]). Shimoliy qutb — $\\left|\\uparrow\\right\\rangle$, janubiy — $\\left|\\downarrow\\right\\rangle$, ekvator — $S_z$ bo'yicha teng aralashmalar ($\\left|\\pm x\\right\\rangle$, $\\left|\\pm y\\right\\rangle$). O'rtacha spin vektori aynan $\\frac{\\hbar}{2}\\vec n$ — uzunligi har doim maksimal. Diametral qarama-qarshi nuqtalar **ortogonal** holatlarga mos keladi (sferada $180^\\circ$, Gilbert fazosida $90^\\circ$ — yana burchak yarmi). Kvant kompyuterlarida kubit holati aynan shu sfera bilan tasvirlanadi.",
+  "ru": "**Сфера Блоха.** Поэтому состояние спина можно изобразить точкой единичной сферы — вектором $\\vec n$ ([[F06]]). Северный полюс — $\\left|\\uparrow\\right\\rangle$, южный — $\\left|\\downarrow\\right\\rangle$, экватор — равные смеси по $S_z$ ($\\left|\\pm x\\right\\rangle$, $\\left|\\pm y\\right\\rangle$). Средний спин равен в точности $\\frac{\\hbar}{2}\\vec n$ — его длина всегда максимальна. Диаметрально противоположные точки соответствуют **ортогональным** состояниям ($180^\\circ$ на сфере, $90^\\circ$ в гильбертовом пространстве — снова половина угла). В квантовых компьютерах состояние кубита изображают именно этой сферой.",
+  "en": "**The Bloch sphere.** Therefore a spin state can be pictured as a point on the unit sphere — the vector $\\vec n$ ([[F06]]). The north pole is $\\left|\\uparrow\\right\\rangle$, the south pole $\\left|\\downarrow\\right\\rangle$, the equator holds equal mixtures in $S_z$ ($\\left|\\pm x\\right\\rangle$, $\\left|\\pm y\\right\\rangle$). The average spin is exactly $\\frac{\\hbar}{2}\\vec n$ — its length is always maximal. Diametrically opposite points correspond to **orthogonal** states ($180^\\circ$ on the sphere, $90^\\circ$ in Hilbert space — again half the angle). In quantum computers the state of a qubit is pictured by exactly this sphere."
+ },
+ {
+  "t": "fig",
+  "fig": "F06",
+  "src": {
+   "uz": "figures/B3-L08-F06.png",
+   "ru": "figures/B3-L08-F06-ru.png",
+   "en": "figures/B3-L08-F06-en.png"
+  },
+  "cap": {
+   "uz": "6-rasm",
+   "ru": "Рис. 6",
+   "en": "Fig. 6"
+  }
+ },
+ {
+  "t": "h2",
+  "uz": "10. Magnit momentlar va Shtern–Gerlax tajribasi",
+  "ru": "10. Магнитные моменты и опыт Штерна–Герлаха",
+  "en": "10. Magnetic moments and the Stern–Gerlach experiment"
+ },
+ {
+  "t": "li",
+  "uz": "**Orbital magnit moment.** Aylana bo'ylab harakatlanuvchi zaryad tok halqasi: $\\mu=IA=\\frac{e}{T}\\pi r^2=\\frac{evr}{2}=\\frac{e}{2m}L$. Elektron manfiy, shuning uchun $\\vec\\mu=-\\frac{e}{2m_e}\\vec L$ — magnit moment impuls momentiga qarama-qarshi. $L_z=m\\hbar$ dan $\\mu_z=-\\mu_Bm$, bunda **Bor magnetoni** $\\mu_B=\\frac{e\\hbar}{2m_e}\\approx5.79\\cdot10^{-5}\\ \\mathrm{eV/T}=9.27\\cdot10^{-24}\\ \\mathrm{J/T}$. Moment kattaligi $\\left|\\vec\\mu\\right|=\\mu_B\\sqrt{l\\left(l+1\\right)}$. Nisbat $\\gamma=\\frac{\\mu}{L}$ giromagnit nisbat deyiladi; orbital harakat uchun $g_l=1$.",
+  "ru": "**Орбитальный магнитный момент.** Заряд, движущийся по окружности, — это виток с током: $\\mu=IA=\\frac{e}{T}\\pi r^2=\\frac{evr}{2}=\\frac{e}{2m}L$. Электрон отрицателен, поэтому $\\vec\\mu=-\\frac{e}{2m_e}\\vec L$ — магнитный момент противоположен моменту импульса. Из $L_z=m\\hbar$ $\\mu_z=-\\mu_Bm$, где **магнетон Бора** $\\mu_B=\\frac{e\\hbar}{2m_e}\\approx5.79\\cdot10^{-5}\\ \\mathrm{eV/T}=9.27\\cdot10^{-24}\\ \\mathrm{J/T}$. Модуль момента $\\left|\\vec\\mu\\right|=\\mu_B\\sqrt{l\\left(l+1\\right)}$. Отношение $\\gamma=\\frac{\\mu}{L}$ называют гиромагнитным; для орбитального движения $g_l=1$.",
+  "en": "**The orbital magnetic moment.** A charge moving on a circle is a current loop: $\\mu=IA=\\frac{e}{T}\\pi r^2=\\frac{evr}{2}=\\frac{e}{2m}L$. The electron is negative, so $\\vec\\mu=-\\frac{e}{2m_e}\\vec L$ — the magnetic moment is opposite to the angular momentum. From $L_z=m\\hbar$ we get $\\mu_z=-\\mu_Bm$, where the **Bohr magneton** is $\\mu_B=\\frac{e\\hbar}{2m_e}\\approx5.79\\cdot10^{-5}\\ \\mathrm{eV/T}=9.27\\cdot10^{-24}\\ \\mathrm{J/T}$. The magnitude of the moment is $\\left|\\vec\\mu\\right|=\\mu_B\\sqrt{l\\left(l+1\\right)}$. The ratio $\\gamma=\\frac{\\mu}{L}$ is called the gyromagnetic ratio; for orbital motion $g_l=1$."
+ },
+ {
+  "t": "li",
+  "uz": "**Spin magnit momenti.** Spin uchun giromagnit nisbat ikki marta katta: $\\vec\\mu=-g_s\\frac{e}{2m_e}\\vec S$, $g_s\\approx2$ (Dirak tenglamasi aniq $2$ ni beradi, kvant elektrodinamikasi tuzatishi bilan $g_s=2.0023$). Demak $\\mu_z=\\mp\\mu_B$ — elektronning spin moment proyeksiyasi deyarli aniq bitta Bor magnetoni. Yadro zarralari uchun shkala **yadro magnetoni** $\\mu_N=\\frac{e\\hbar}{2m_p}=\\frac{\\mu_B}{1836}\\approx3.15\\cdot10^{-8}\\ \\mathrm{eV/T}$; proton $g_p\\approx5.59$, neytron (zaryadsiz!) $g_n\\approx-3.83$ — ular nuqtaviy emas, kvarklardan iborat ekanining belgisi.",
+  "ru": "**Спиновый магнитный момент.** Для спина гиромагнитное отношение вдвое больше: $\\vec\\mu=-g_s\\frac{e}{2m_e}\\vec S$, $g_s\\approx2$ (уравнение Дирака даёт ровно $2$, с поправкой квантовой электродинамики $g_s=2.0023$). Значит, $\\mu_z=\\mp\\mu_B$ — проекция спинового момента электрона почти точно один магнетон Бора. Для ядерных частиц масштаб — **ядерный магнетон** $\\mu_N=\\frac{e\\hbar}{2m_p}=\\frac{\\mu_B}{1836}\\approx3.15\\cdot10^{-8}\\ \\mathrm{eV/T}$; у протона $g_p\\approx5.59$, у нейтрона (незаряженного!) $g_n\\approx-3.83$ — признак того, что они не точечные, а состоят из кварков.",
+  "en": "**The spin magnetic moment.** For spin the gyromagnetic ratio is twice as large: $\\vec\\mu=-g_s\\frac{e}{2m_e}\\vec S$, $g_s\\approx2$ (the Dirac equation gives exactly $2$; with the quantum-electrodynamic correction $g_s=2.0023$). Hence $\\mu_z=\\mp\\mu_B$ — the projection of the electron's spin moment is almost exactly one Bohr magneton. For nuclear particles the scale is the **nuclear magneton** $\\mu_N=\\frac{e\\hbar}{2m_p}=\\frac{\\mu_B}{1836}\\approx3.15\\cdot10^{-8}\\ \\mathrm{eV/T}$; the proton has $g_p\\approx5.59$ and the neutron (uncharged!) $g_n\\approx-3.83$ — a sign that they are not point-like but made of quarks."
+ },
+ {
+  "t": "m",
+  "m": "\\vec\\mu_L=-\\frac{e}{2m_e}\\vec L,\\quad \\vec\\mu_S=-g_s\\frac{e}{2m_e}\\vec S,\\quad \\mu_B=\\frac{e\\hbar}{2m_e}\\approx5.79\\cdot10^{-5}\\ \\mathrm{eV/T},\\quad \\mu_N=\\frac{\\mu_B}{1836}"
+ },
+ {
+  "t": "li",
+  "uz": "**Energiya va kuch.** Maydondagi magnit momentning energiyasi $U=-\\vec\\mu\\cdot\\vec B$; bir jinsli maydonda kuch yo'q, faqat moment (pretsessiya, 11-bo'lim). Maydon bir jinsli bo'lmasa, $F_z=\\mu_z\\frac{\\partial B_z}{\\partial z}$ — kuch $\\mu_z$ ga proporsional, shuning uchun atomlar dastasi $\\mu_z$ ning diskret qiymatlari soniga qarab ajraladi: $2j+1$ ta dasta, $j$ — atomning umumiy impuls momenti ([[F05]]). Klassik kutilgan natija — uzluksiz chiziq — kuzatilmaydi. Tajriba o'lchash postulatining yorqin namoyishi: magnit har bir atomni $S_z$ ning xos holatlaridan biriga «majbur qiladi» (B3-L07).",
+  "ru": "**Энергия и сила.** Энергия магнитного момента в поле $U=-\\vec\\mu\\cdot\\vec B$; в однородном поле силы нет, только момент сил (прецессия, раздел 11). Если поле неоднородно, $F_z=\\mu_z\\frac{\\partial B_z}{\\partial z}$ — сила пропорциональна $\\mu_z$, поэтому пучок атомов расщепляется по числу дискретных значений $\\mu_z$: $2j+1$ пучков, $j$ — полный момент импульса атома ([[F05]]). Классически ожидаемая сплошная полоса не наблюдается. Опыт — яркая демонстрация постулата измерения: магнит «заставляет» каждый атом оказаться в одном из собственных состояний $S_z$ (B3-L07).",
+  "en": "**Energy and force.** The energy of a magnetic moment in a field is $U=-\\vec\\mu\\cdot\\vec B$; in a uniform field there is no force, only a torque (precession, section 11). If the field is inhomogeneous, $F_z=\\mu_z\\frac{\\partial B_z}{\\partial z}$ — the force is proportional to $\\mu_z$, so a beam of atoms splits according to the number of discrete values of $\\mu_z$: $2j+1$ beams, $j$ being the total angular momentum of the atom ([[F05]]). The classically expected continuous band is not observed. The experiment is a vivid demonstration of the measurement postulate: the magnet «forces» each atom into one of the eigenstates of $S_z$ (B3-L07)."
+ },
+ {
+  "t": "m",
+  "m": "U=-\\vec\\mu\\cdot\\vec B,\\qquad F_z=\\mu_z\\frac{\\partial B_z}{\\partial z},\\qquad N=2j+1"
+ },
+ {
+  "t": "h2",
+  "uz": "11. Larmor pretsessiyasi va magnit rezonans",
+  "ru": "11. Ларморова прецессия и магнитный резонанс",
+  "en": "11. Larmor precession and magnetic resonance"
+ },
+ {
+  "t": "li",
+  "uz": "**Gamiltonian va harakat tenglamasi.** $z$ o'qi bo'ylab maydon $B$ da elektron spini uchun $\\hat H=-\\vec\\mu\\cdot\\vec B=g_s\\frac{eB}{2m_e}\\hat S_z=\\omega\\hat S_z$, bunda $\\omega=\\frac{g_s\\mu_BB}{\\hbar}$. Geyzenberg tenglamasi (B3-L07) beradi: $\\frac{d\\left\\langle S_x\\right\\rangle}{dt}=-\\omega\\left\\langle S_y\\right\\rangle$, $\\frac{d\\left\\langle S_y\\right\\rangle}{dt}=\\omega\\left\\langle S_x\\right\\rangle$, $\\left\\langle S_z\\right\\rangle$ o'zgarmas. Demak o'rtacha spin vektori maydon atrofida $\\omega$ burchak tezlik bilan aylanadi — **Larmor pretsessiyasi** ([[F07]]), xuddi giroskop og'irlik kuchi momenti ta'sirida aylangani kabi. Pretsessiya chastotasi spin yo'nalishiga bog'liq emas va sath bo'linishiga teng: $\\hbar\\omega=E_{\\downarrow}-E_{\\uparrow}$ — energiya–vaqt munosabatining yana bir ko'rinishi.",
+  "ru": "**Гамильтониан и уравнение движения.** Для спина электрона в поле $B$ вдоль оси $z$ $\\hat H=-\\vec\\mu\\cdot\\vec B=g_s\\frac{eB}{2m_e}\\hat S_z=\\omega\\hat S_z$, где $\\omega=\\frac{g_s\\mu_BB}{\\hbar}$. Уравнение Гейзенберга (B3-L07) даёт: $\\frac{d\\left\\langle S_x\\right\\rangle}{dt}=-\\omega\\left\\langle S_y\\right\\rangle$, $\\frac{d\\left\\langle S_y\\right\\rangle}{dt}=\\omega\\left\\langle S_x\\right\\rangle$, $\\left\\langle S_z\\right\\rangle$ постоянно. Значит, средний вектор спина вращается вокруг поля с угловой скоростью $\\omega$ — **ларморова прецессия** ([[F07]]), как гироскоп под действием момента силы тяжести. Частота прецессии не зависит от направления спина и равна расщеплению уровней: $\\hbar\\omega=E_{\\downarrow}-E_{\\uparrow}$ — ещё одно проявление соотношения энергия–время.",
+  "en": "**The Hamiltonian and the equation of motion.** For an electron spin in a field $B$ along the $z$ axis, $\\hat H=-\\vec\\mu\\cdot\\vec B=g_s\\frac{eB}{2m_e}\\hat S_z=\\omega\\hat S_z$, where $\\omega=\\frac{g_s\\mu_BB}{\\hbar}$. The Heisenberg equation (B3-L07) gives: $\\frac{d\\left\\langle S_x\\right\\rangle}{dt}=-\\omega\\left\\langle S_y\\right\\rangle$, $\\frac{d\\left\\langle S_y\\right\\rangle}{dt}=\\omega\\left\\langle S_x\\right\\rangle$, with $\\left\\langle S_z\\right\\rangle$ constant. So the average spin vector rotates about the field with angular velocity $\\omega$ — **Larmor precession** ([[F07]]), just as a gyroscope precesses under the torque of gravity. The precession frequency does not depend on the spin direction and equals the level splitting: $\\hbar\\omega=E_{\\downarrow}-E_{\\uparrow}$ — another face of the energy–time relation."
+ },
+ {
+  "t": "m",
+  "m": "\\hat H=-\\vec\\mu\\cdot\\vec B=\\omega\\hat S_z,\\quad \\omega=\\frac{g_s\\mu_BB}{\\hbar},\\qquad \\left\\langle S_x\\right\\rangle+i\\left\\langle S_y\\right\\rangle=\\frac{\\hbar}{2}\\sin\\theta\\,e^{i\\left(\\varphi_0+\\omega t\\right)}"
+ },
+ {
+  "t": "li",
+  "uz": "**Chastotalar.** Elektron uchun ($g_s\\approx2$) $\\frac{\\omega}{2\\pi B}\\approx28\\ \\mathrm{GHz/T}$ — mikroto'lqin, **elektron paramagnit rezonans** (EPR). Proton uchun $\\frac{\\omega}{2\\pi B}=\\frac{g_p\\mu_N}{h}\\approx42.6\\ \\mathrm{MHz/T}$ — radioto'lqin, **yadro magnit rezonansi** (YaMR) va magnit-rezonans tomografiya (MRT). Nisbat $\\sim660$ — massalar nisbati va g-faktorlardan. Issiqlik muvozanatida sathlar populyatsiyasi farqi kichik: $\\frac{N_{\\uparrow}-N_{\\downarrow}}{N}\\approx\\frac{\\Delta E}{2kT}$ — protonlar uchun xona haroratida $\\sim10^{-5}$, shuning uchun MRT ga kuchli maydonlar kerak.",
+  "ru": "**Частоты.** Для электрона ($g_s\\approx2$) $\\frac{\\omega}{2\\pi B}\\approx28\\ \\mathrm{GHz/T}$ — микроволны, **электронный парамагнитный резонанс** (ЭПР). Для протона $\\frac{\\omega}{2\\pi B}=\\frac{g_p\\mu_N}{h}\\approx42.6\\ \\mathrm{MHz/T}$ — радиоволны, **ядерный магнитный резонанс** (ЯМР) и магнитно-резонансная томография (МРТ). Отношение $\\sim660$ — из отношения масс и g-факторов. В тепловом равновесии разность заселённостей мала: $\\frac{N_{\\uparrow}-N_{\\downarrow}}{N}\\approx\\frac{\\Delta E}{2kT}$ — для протонов при комнатной температуре $\\sim10^{-5}$, поэтому МРТ нужны сильные поля.",
+  "en": "**Frequencies.** For the electron ($g_s\\approx2$), $\\frac{\\omega}{2\\pi B}\\approx28\\ \\mathrm{GHz/T}$ — microwaves, **electron paramagnetic resonance** (EPR). For the proton, $\\frac{\\omega}{2\\pi B}=\\frac{g_p\\mu_N}{h}\\approx42.6\\ \\mathrm{MHz/T}$ — radio waves, **nuclear magnetic resonance** (NMR) and magnetic resonance imaging (MRI). The ratio $\\sim660$ comes from the mass ratio and the g-factors. In thermal equilibrium the population difference is small: $\\frac{N_{\\uparrow}-N_{\\downarrow}}{N}\\approx\\frac{\\Delta E}{2kT}$ — for protons at room temperature $\\sim10^{-5}$, which is why MRI needs strong fields."
+ },
+ {
+  "t": "li",
+  "uz": "**Rezonans.** Doimiy $B_0$ maydonga perpendikulyar, $\\omega_0$ ga yaqin chastotada aylanuvchi kichik $B_1$ maydon qo'shilsa, aylanuvchi sanoq sistemasida masala ikki sathli tizimga aylanadi (B3-L07): rezonansda ($\\omega=\\omega_0$) spin $\\Omega=\\gamma B_1$ chastota bilan to'liq ag'dariladi — **Rabi tebranishlari**, $\\Omega$ — Rabi chastotasi. Davomiyligi $\\frac{\\pi}{\\Omega}$ bo'lgan impuls spinni ag'daradi («$\\pi$-impuls»), $\\frac{\\pi}{2\\Omega}$ — ekvatorga buradi («$\\frac{\\pi}{2}$-impuls»). Rezonansdan chetlanish $\\Delta\\omega$ bo'lsa, ag'darilish ehtimolligi maksimumi $\\frac{\\Omega^2}{\\Omega^2+\\Delta\\omega^2}$ — rezonans egri chizig'i shu.",
+  "ru": "**Резонанс.** Если к постоянному полю $B_0$ добавить перпендикулярное ему малое поле $B_1$, вращающееся с частотой, близкой к $\\omega_0$, то во вращающейся системе отсчёта задача становится двухуровневой (B3-L07): в резонансе ($\\omega=\\omega_0$) спин полностью переворачивается с частотой $\\Omega=\\gamma B_1$ — **осцилляции Раби**, $\\Omega$ — частота Раби. Импульс длительностью $\\frac{\\pi}{\\Omega}$ переворачивает спин («$\\pi$-импульс»), $\\frac{\\pi}{2\\Omega}$ — поворачивает его на экватор («$\\frac{\\pi}{2}$-импульс»). При отстройке $\\Delta\\omega$ максимум вероятности переворота $\\frac{\\Omega^2}{\\Omega^2+\\Delta\\omega^2}$ — это и есть резонансная кривая.",
+  "en": "**Resonance.** If a small field $B_1$, perpendicular to the static field $B_0$ and rotating at a frequency close to $\\omega_0$, is added, then in the rotating frame the problem becomes a two-level one (B3-L07): at resonance ($\\omega=\\omega_0$) the spin flips completely at the frequency $\\Omega=\\gamma B_1$ — **Rabi oscillations**, $\\Omega$ being the Rabi frequency. A pulse of duration $\\frac{\\pi}{\\Omega}$ flips the spin (a «$\\pi$ pulse»), one of $\\frac{\\pi}{2\\Omega}$ turns it to the equator (a «$\\frac{\\pi}{2}$ pulse»). With a detuning $\\Delta\\omega$, the maximum flip probability is $\\frac{\\Omega^2}{\\Omega^2+\\Delta\\omega^2}$ — this is the resonance curve."
+ },
+ {
+  "t": "m",
+  "m": "\\frac{\\omega}{2\\pi B}\\approx28\\ \\mathrm{GHz/T}\\ \\left(e\\right),\\qquad 42.6\\ \\mathrm{MHz/T}\\ \\left(p\\right),\\qquad P_{max}=\\frac{\\Omega^2}{\\Omega^2+\\Delta\\omega^2},\\quad \\Omega=\\gamma B_1"
+ },
+ {
+  "t": "fig",
+  "fig": "F07",
+  "src": {
+   "uz": "figures/B3-L08-F07.png",
+   "ru": "figures/B3-L08-F07-ru.png",
+   "en": "figures/B3-L08-F07-en.png"
+  },
+  "cap": {
+   "uz": "7-rasm",
+   "ru": "Рис. 7",
+   "en": "Fig. 7"
+  }
+ },
+ {
+  "t": "h2",
+  "uz": "12. Burilishlar va spinorlar",
+  "ru": "12. Повороты и спиноры",
+  "en": "12. Rotations and spinors"
+ },
+ {
+  "t": "li",
+  "uz": "**Burilish operatori.** Impuls momenti — burilishlar generatori (B3-L07): $\\vec n$ o'qi atrofida $\\alpha$ burchakka burish $\\hat R=e^{-i\\alpha\\vec n\\cdot\\hat{\\vec J}/\\hbar}$. Spin-$\\frac{1}{2}$ uchun $\\left(\\vec n\\cdot\\vec\\sigma\\right)^2=1$ bo'lgani sababli eksponenta qatori kosinus va sinus qatorlariga ajraladi va yopiq formula olinadi (pastda). Masalan, $y$ atrofida $\\alpha$ ga burish $\\left|\\uparrow\\right\\rangle$ ni $\\left(\\cos\\frac{\\alpha}{2},\\ \\sin\\frac{\\alpha}{2}\\right)$ ga o'tkazadi — 9-bo'limdagi $\\left|+n\\right\\rangle$, $\\varphi=0$.",
+  "ru": "**Оператор поворота.** Момент импульса — генератор поворотов (B3-L07): поворот на угол $\\alpha$ вокруг оси $\\vec n$ — $\\hat R=e^{-i\\alpha\\vec n\\cdot\\hat{\\vec J}/\\hbar}$. Для спина $\\frac{1}{2}$ из-за $\\left(\\vec n\\cdot\\vec\\sigma\\right)^2=1$ ряд экспоненты распадается на ряды косинуса и синуса, и получается замкнутая формула (ниже). Например, поворот на $\\alpha$ вокруг $y$ переводит $\\left|\\uparrow\\right\\rangle$ в $\\left(\\cos\\frac{\\alpha}{2},\\ \\sin\\frac{\\alpha}{2}\\right)$ — это $\\left|+n\\right\\rangle$ из раздела 9 при $\\varphi=0$.",
+  "en": "**The rotation operator.** Angular momentum is the generator of rotations (B3-L07): a rotation by angle $\\alpha$ about the axis $\\vec n$ is $\\hat R=e^{-i\\alpha\\vec n\\cdot\\hat{\\vec J}/\\hbar}$. For spin $\\frac{1}{2}$, because $\\left(\\vec n\\cdot\\vec\\sigma\\right)^2=1$, the exponential series splits into the cosine and sine series and a closed formula results (below). For example, a rotation by $\\alpha$ about $y$ takes $\\left|\\uparrow\\right\\rangle$ to $\\left(\\cos\\frac{\\alpha}{2},\\ \\sin\\frac{\\alpha}{2}\\right)$ — the $\\left|+n\\right\\rangle$ of section 9 with $\\varphi=0$."
+ },
+ {
+  "t": "m",
+  "m": "\\hat R_{\\vec n}\\left(\\alpha\\right)=e^{-i\\alpha\\vec n\\cdot\\vec\\sigma/2}=\\cos\\frac{\\alpha}{2}-i\\left(\\vec n\\cdot\\vec\\sigma\\right)\\sin\\frac{\\alpha}{2},\\qquad \\hat R\\left(2\\pi\\right)=-1"
+ },
+ {
+  "t": "li",
+  "uz": "**$360^\\circ$ ga burish.** $\\alpha=2\\pi$ da $\\hat R=-1$: spin-$\\frac{1}{2}$ holati to'liq aylanishdan keyin ishorasini o'zgartiradi va boshlang'ich holatga faqat $4\\pi$ ga burilganda qaytadi. Bunday ob'ektlar **spinorlar** deyiladi. Umumiy faza o'lchanmaydi, lekin interferometrda nisbiy faza o'lchanadi: neytron dastasining yarmi magnit maydonda pretsessiya qilib, boshqa yarmi bilan qo'shilsa, interferensiya davri $4\\pi$ ekani 1975 yilda tajribada tasdiqlangan. Butun spinli tizimlar uchun $\\hat R\\left(2\\pi\\right)=+1$ — orbital holatlar bir qiymatli.",
+  "ru": "**Поворот на $360^\\circ$.** При $\\alpha=2\\pi$ $\\hat R=-1$: состояние спина $\\frac{1}{2}$ после полного оборота меняет знак и возвращается к исходному лишь при повороте на $4\\pi$. Такие объекты называют **спинорами**. Общая фаза не измерима, но в интерферометре измеряется относительная фаза: если половина пучка нейтронов прецессирует в магнитном поле и затем складывается с другой половиной, период интерференции равен $4\\pi$ — это подтверждено экспериментом в 1975 году. Для систем с целым спином $\\hat R\\left(2\\pi\\right)=+1$ — орбитальные состояния однозначны.",
+  "en": "**Rotation by $360^\\circ$.** For $\\alpha=2\\pi$, $\\hat R=-1$: a spin-$\\frac{1}{2}$ state changes sign after a full turn and returns to itself only after a rotation by $4\\pi$. Such objects are called **spinors**. An overall phase is unmeasurable, but an interferometer measures a relative phase: when half of a neutron beam precesses in a magnetic field and is then recombined with the other half, the interference period is $4\\pi$ — confirmed experimentally in 1975. For integer-spin systems $\\hat R\\left(2\\pi\\right)=+1$ — orbital states are single-valued."
+ },
+ {
+  "t": "h2",
+  "uz": "13. Impuls momentlarini qo'shish",
+  "ru": "13. Сложение моментов импульса",
+  "en": "13. Addition of angular momenta"
+ },
+ {
+  "t": "li",
+  "uz": "**Qoida.** Ikki mustaqil impuls momenti $\\hat{\\vec J}_1$ va $\\hat{\\vec J}_2$ (masalan, orbital va spin yoki ikki zarra spini) kommutatsiyalanadi, ularning yig'indisi $\\hat{\\vec J}=\\hat{\\vec J}_1+\\hat{\\vec J}_2$ ham impuls momenti algebrasiga bo'ysunadi. Natijaviy kvant soni $j$ «uchburchak qoidasi» bilan aniqlanadi, proyeksiyalar shunchaki qo'shiladi. Holatlar sonini tekshirish: $\\left(2j_1+1\\right)\\left(2j_2+1\\right)=\\sum_j\\left(2j+1\\right)$. Masalan, $1\\otimes\\frac{1}{2}$: $3\\cdot2=4+2$ ($j=\\frac{3}{2},\\ \\frac{1}{2}$); $1\\otimes1$: $9=5+3+1$ ($j=2,\\ 1,\\ 0$).",
+  "ru": "**Правило.** Два независимых момента $\\hat{\\vec J}_1$ и $\\hat{\\vec J}_2$ (например, орбитальный и спин или спины двух частиц) коммутируют, а их сумма $\\hat{\\vec J}=\\hat{\\vec J}_1+\\hat{\\vec J}_2$ тоже подчиняется алгебре момента импульса. Результирующее квантовое число $j$ определяется «правилом треугольника», проекции просто складываются. Проверка числа состояний: $\\left(2j_1+1\\right)\\left(2j_2+1\\right)=\\sum_j\\left(2j+1\\right)$. Например, $1\\otimes\\frac{1}{2}$: $3\\cdot2=4+2$ ($j=\\frac{3}{2},\\ \\frac{1}{2}$); $1\\otimes1$: $9=5+3+1$ ($j=2,\\ 1,\\ 0$).",
+  "en": "**The rule.** Two independent angular momenta $\\hat{\\vec J}_1$ and $\\hat{\\vec J}_2$ (for example, orbital and spin, or the spins of two particles) commute, and their sum $\\hat{\\vec J}=\\hat{\\vec J}_1+\\hat{\\vec J}_2$ also obeys the angular momentum algebra. The resulting quantum number $j$ is fixed by the «triangle rule», and the projections simply add. A check on the number of states: $\\left(2j_1+1\\right)\\left(2j_2+1\\right)=\\sum_j\\left(2j+1\\right)$. For example, $1\\otimes\\frac{1}{2}$: $3\\cdot2=4+2$ ($j=\\frac{3}{2},\\ \\frac{1}{2}$); $1\\otimes1$: $9=5+3+1$ ($j=2,\\ 1,\\ 0$)."
+ },
+ {
+  "t": "m",
+  "m": "j=\\left|j_1-j_2\\right|,\\ \\left|j_1-j_2\\right|+1,\\ \\ldots,\\ j_1+j_2,\\qquad m_j=m_1+m_2,\\qquad \\left(2j_1+1\\right)\\left(2j_2+1\\right)=\\sum_j\\left(2j+1\\right)"
+ },
+ {
+  "t": "li",
+  "uz": "**Ikki spin-$\\frac{1}{2}$: triplet va singlet.** To'rtta holat $\\left|\\uparrow\\uparrow\\right\\rangle$, $\\left|\\uparrow\\downarrow\\right\\rangle$, $\\left|\\downarrow\\uparrow\\right\\rangle$, $\\left|\\downarrow\\downarrow\\right\\rangle$ ikki guruhga ajraladi ([[F08]]). $S=1$ (**triplet**): $\\left|\\uparrow\\uparrow\\right\\rangle$ dan $\\hat S_-=\\hat S_{1-}+\\hat S_{2-}$ bilan tushib, $\\frac{1}{\\sqrt{2}}\\left(\\left|\\uparrow\\downarrow\\right\\rangle+\\left|\\downarrow\\uparrow\\right\\rangle\\right)$ va $\\left|\\downarrow\\downarrow\\right\\rangle$ olinadi — uchalasi almashtirishda simmetrik. $S=0$ (**singlet**): unga ortogonal $\\frac{1}{\\sqrt{2}}\\left(\\left|\\uparrow\\downarrow\\right\\rangle-\\left|\\downarrow\\uparrow\\right\\rangle\\right)$ — antisimmetrik. E'tibor bering: $\\left|\\uparrow\\downarrow\\right\\rangle$ ning o'zi $\\hat S^2$ ning xos holati emas — u triplet va singletning teng aralashmasi.",
+  "ru": "**Два спина $\\frac{1}{2}$: триплет и синглет.** Четыре состояния $\\left|\\uparrow\\uparrow\\right\\rangle$, $\\left|\\uparrow\\downarrow\\right\\rangle$, $\\left|\\downarrow\\uparrow\\right\\rangle$, $\\left|\\downarrow\\downarrow\\right\\rangle$ делятся на две группы ([[F08]]). $S=1$ (**триплет**): спускаясь от $\\left|\\uparrow\\uparrow\\right\\rangle$ оператором $\\hat S_-=\\hat S_{1-}+\\hat S_{2-}$, получаем $\\frac{1}{\\sqrt{2}}\\left(\\left|\\uparrow\\downarrow\\right\\rangle+\\left|\\downarrow\\uparrow\\right\\rangle\\right)$ и $\\left|\\downarrow\\downarrow\\right\\rangle$ — все три симметричны при перестановке. $S=0$ (**синглет**): ортогональное им $\\frac{1}{\\sqrt{2}}\\left(\\left|\\uparrow\\downarrow\\right\\rangle-\\left|\\downarrow\\uparrow\\right\\rangle\\right)$ — антисимметрично. Обратите внимание: само $\\left|\\uparrow\\downarrow\\right\\rangle$ не является собственным состоянием $\\hat S^2$ — это равная смесь триплета и синглета.",
+  "en": "**Two spin-$\\frac{1}{2}$: triplet and singlet.** The four states $\\left|\\uparrow\\uparrow\\right\\rangle$, $\\left|\\uparrow\\downarrow\\right\\rangle$, $\\left|\\downarrow\\uparrow\\right\\rangle$, $\\left|\\downarrow\\downarrow\\right\\rangle$ split into two groups ([[F08]]). $S=1$ (**triplet**): stepping down from $\\left|\\uparrow\\uparrow\\right\\rangle$ with $\\hat S_-=\\hat S_{1-}+\\hat S_{2-}$ gives $\\frac{1}{\\sqrt{2}}\\left(\\left|\\uparrow\\downarrow\\right\\rangle+\\left|\\downarrow\\uparrow\\right\\rangle\\right)$ and $\\left|\\downarrow\\downarrow\\right\\rangle$ — all three are symmetric under exchange. $S=0$ (**singlet**): the state orthogonal to these, $\\frac{1}{\\sqrt{2}}\\left(\\left|\\uparrow\\downarrow\\right\\rangle-\\left|\\downarrow\\uparrow\\right\\rangle\\right)$ — antisymmetric. Note that $\\left|\\uparrow\\downarrow\\right\\rangle$ itself is not an eigenstate of $\\hat S^2$ — it is an equal mixture of triplet and singlet."
+ },
+ {
+  "t": "m",
+  "m": "S=1:\\ \\left|\\uparrow\\uparrow\\right\\rangle,\\ \\frac{\\left|\\uparrow\\downarrow\\right\\rangle+\\left|\\downarrow\\uparrow\\right\\rangle}{\\sqrt{2}},\\ \\left|\\downarrow\\downarrow\\right\\rangle;\\qquad S=0:\\ \\frac{\\left|\\uparrow\\downarrow\\right\\rangle-\\left|\\downarrow\\uparrow\\right\\rangle}{\\sqrt{2}}"
+ },
+ {
+  "t": "li",
+  "uz": "**Skalyar ko'paytma.** $\\hat{\\vec J}^2=\\hat{\\vec J}_1^2+\\hat{\\vec J}_2^2+2\\hat{\\vec J}_1\\cdot\\hat{\\vec J}_2$ dan $\\hat{\\vec J}_1\\cdot\\hat{\\vec J}_2=\\frac{1}{2}\\left(\\hat J^2-\\hat J_1^2-\\hat J_2^2\\right)$ — ya'ni $\\left|j,m_j\\right\\rangle$ holatlarda u aniq qiymatga ega. Ikki spin uchun: $\\hat{\\vec S}_1\\cdot\\hat{\\vec S}_2=\\frac{\\hbar^2}{2}\\left[S\\left(S+1\\right)-\\frac{3}{2}\\right]$. Orbital va spin uchun $\\hat{\\vec L}\\cdot\\hat{\\vec S}$ — spin-orbital o'zaro ta'sir (nozik struktura, B3-L13): $j=l\\pm\\frac{1}{2}$ sathlar turlicha siljiydi. Atom holati **term belgisi** bilan yoziladi: $^{2S+1}L_J$, masalan $^2P_{3/2}$ — $S=\\frac{1}{2}$, $L=1$, $J=\\frac{3}{2}$.",
+  "ru": "**Скалярное произведение.** Из $\\hat{\\vec J}^2=\\hat{\\vec J}_1^2+\\hat{\\vec J}_2^2+2\\hat{\\vec J}_1\\cdot\\hat{\\vec J}_2$ следует $\\hat{\\vec J}_1\\cdot\\hat{\\vec J}_2=\\frac{1}{2}\\left(\\hat J^2-\\hat J_1^2-\\hat J_2^2\\right)$ — т. е. в состояниях $\\left|j,m_j\\right\\rangle$ оно имеет определённое значение. Для двух спинов: $\\hat{\\vec S}_1\\cdot\\hat{\\vec S}_2=\\frac{\\hbar^2}{2}\\left[S\\left(S+1\\right)-\\frac{3}{2}\\right]$. Для орбитального момента и спина $\\hat{\\vec L}\\cdot\\hat{\\vec S}$ — спин-орбитальное взаимодействие (тонкая структура, B3-L13): уровни $j=l\\pm\\frac{1}{2}$ сдвигаются по-разному. Состояние атома записывают **термом**: $^{2S+1}L_J$, например $^2P_{3/2}$ — $S=\\frac{1}{2}$, $L=1$, $J=\\frac{3}{2}$.",
+  "en": "**The scalar product.** From $\\hat{\\vec J}^2=\\hat{\\vec J}_1^2+\\hat{\\vec J}_2^2+2\\hat{\\vec J}_1\\cdot\\hat{\\vec J}_2$ it follows that $\\hat{\\vec J}_1\\cdot\\hat{\\vec J}_2=\\frac{1}{2}\\left(\\hat J^2-\\hat J_1^2-\\hat J_2^2\\right)$ — i.e. it has a definite value in the states $\\left|j,m_j\\right\\rangle$. For two spins: $\\hat{\\vec S}_1\\cdot\\hat{\\vec S}_2=\\frac{\\hbar^2}{2}\\left[S\\left(S+1\\right)-\\frac{3}{2}\\right]$. For orbital angular momentum and spin, $\\hat{\\vec L}\\cdot\\hat{\\vec S}$ is the spin–orbit interaction (fine structure, B3-L13): the levels $j=l\\pm\\frac{1}{2}$ shift differently. An atomic state is written with a **term symbol**: $^{2S+1}L_J$, for example $^2P_{3/2}$ — $S=\\frac{1}{2}$, $L=1$, $J=\\frac{3}{2}$."
+ },
+ {
+  "t": "m",
+  "m": "\\hat{\\vec J}_1\\cdot\\hat{\\vec J}_2=\\frac{\\hbar^2}{2}\\left[j\\left(j+1\\right)-j_1\\left(j_1+1\\right)-j_2\\left(j_2+1\\right)\\right],\\qquad ^{2S+1}L_J"
+ },
+ {
+  "t": "li",
+  "uz": "**Klebsh–Gordan koeffitsiyentlari.** Yangi bazis $\\left|j,m_j\\right\\rangle$ eski bazis $\\left|m_1,m_2\\right\\rangle$ orqali yoyiladi: $\\left|j,m_j\\right\\rangle=\\sum C_{m_1m_2}\\left|m_1,m_2\\right\\rangle$, faqat $m_1+m_2=m_j$ hadlar bilan. Topish usuli: eng yuqori holat $\\left|j_1+j_2,\\ j_1+j_2\\right\\rangle=\\left|j_1,j_2\\right\\rangle$ — yagona; undan $\\hat J_-=\\hat J_{1-}+\\hat J_{2-}$ bilan pastga tushiladi; keyingi $j$ ning eng yuqori holati — oldingi holatga ortogonal kombinatsiya. Koeffitsiyent kvadrati — o'lchash ehtimolligi: masalan, $\\left|j,m_j\\right\\rangle$ holatda $S_z$ ni o'lchaganda $+\\frac{\\hbar}{2}$ ehtimolligi mos hadlar kvadratlari yig'indisi.",
+  "ru": "**Коэффициенты Клебша–Гордана.** Новый базис $\\left|j,m_j\\right\\rangle$ раскладывается по старому $\\left|m_1,m_2\\right\\rangle$: $\\left|j,m_j\\right\\rangle=\\sum C_{m_1m_2}\\left|m_1,m_2\\right\\rangle$, только со слагаемыми $m_1+m_2=m_j$. Способ нахождения: верхнее состояние $\\left|j_1+j_2,\\ j_1+j_2\\right\\rangle=\\left|j_1,j_2\\right\\rangle$ — единственное; от него спускаемся оператором $\\hat J_-=\\hat J_{1-}+\\hat J_{2-}$; верхнее состояние следующего $j$ — комбинация, ортогональная предыдущему состоянию. Квадрат коэффициента — вероятность измерения: например, вероятность $+\\frac{\\hbar}{2}$ при измерении $S_z$ в состоянии $\\left|j,m_j\\right\\rangle$ — сумма квадратов соответствующих слагаемых.",
+  "en": "**Clebsch–Gordan coefficients.** The new basis $\\left|j,m_j\\right\\rangle$ is expanded in the old one $\\left|m_1,m_2\\right\\rangle$: $\\left|j,m_j\\right\\rangle=\\sum C_{m_1m_2}\\left|m_1,m_2\\right\\rangle$, with only terms $m_1+m_2=m_j$. The method: the top state $\\left|j_1+j_2,\\ j_1+j_2\\right\\rangle=\\left|j_1,j_2\\right\\rangle$ is unique; step down from it with $\\hat J_-=\\hat J_{1-}+\\hat J_{2-}$; the top state of the next $j$ is the combination orthogonal to the previous state. The square of a coefficient is a measurement probability: for example, the probability of $+\\frac{\\hbar}{2}$ when $S_z$ is measured in a state $\\left|j,m_j\\right\\rangle$ is the sum of the squares of the corresponding terms."
+ },
+ {
+  "t": "fig",
+  "fig": "F08",
+  "src": {
+   "uz": "figures/B3-L08-F08.png",
+   "ru": "figures/B3-L08-F08-ru.png",
+   "en": "figures/B3-L08-F08-en.png"
+  },
+  "cap": {
+   "uz": "8-rasm",
+   "ru": "Рис. 8",
+   "en": "Fig. 8"
+  }
+ },
+ {
+  "t": "h2",
+  "uz": "14. GRE tuzoqlari va tezkor usullar",
+  "ru": "14. Ловушки GRE и быстрые приёмы",
+  "en": "14. GRE traps and quick methods"
+ },
+ {
+  "t": "li",
+  "uz": "**Kvant sonlari.** 1) $\\left|\\vec L\\right|=\\hbar\\sqrt{l\\left(l+1\\right)}$, $l\\hbar$ emas; $L_z^{max}=l\\hbar<\\left|\\vec L\\right|$. 2) Berilgan $l$ uchun $2l+1$ qiymat; berilgan $n$ uchun $l=0,\\ \\ldots,\\ n-1$ (B3-L09). 3) Bir vaqtda faqat $\\hat L^2$ va bitta komponenta aniq; $\\left|l,m\\right\\rangle$ da $\\left\\langle L_x\\right\\rangle=0$, lekin $\\left\\langle L_x^2\\right\\rangle\\neq0$. 4) Orbital $l$ — faqat butun; yarim butun — faqat spin. 5) $\\hat L_{\\pm}$ koeffitsiyenti $\\hbar\\sqrt{l\\left(l+1\\right)-m\\left(m\\pm1\\right)}$ — chekkada nol. 6) Juftlik $\\left(-1\\right)^l$; dipol o'tishi $\\Delta l=\\pm1$, $\\Delta m=0,\\ \\pm1$. 7) $\\left[\\hat L_z,\\hat x\\right]=i\\hbar\\hat y$ — ishorani siklik tartibdan tekshiring.",
+  "ru": "**Квантовые числа.** 1) $\\left|\\vec L\\right|=\\hbar\\sqrt{l\\left(l+1\\right)}$, а не $l\\hbar$; $L_z^{max}=l\\hbar<\\left|\\vec L\\right|$. 2) При данном $l$ — $2l+1$ значений; при данном $n$ $l=0,\\ \\ldots,\\ n-1$ (B3-L09). 3) Одновременно определены лишь $\\hat L^2$ и одна компонента; в $\\left|l,m\\right\\rangle$ $\\left\\langle L_x\\right\\rangle=0$, но $\\left\\langle L_x^2\\right\\rangle\\neq0$. 4) Орбитальное $l$ — только целое; полуцелое — только спин. 5) Коэффициент $\\hat L_{\\pm}$ равен $\\hbar\\sqrt{l\\left(l+1\\right)-m\\left(m\\pm1\\right)}$ — на краю ноль. 6) Чётность $\\left(-1\\right)^l$; дипольный переход $\\Delta l=\\pm1$, $\\Delta m=0,\\ \\pm1$. 7) $\\left[\\hat L_z,\\hat x\\right]=i\\hbar\\hat y$ — знак проверяйте по циклическому порядку.",
+  "en": "**Quantum numbers.** 1) $\\left|\\vec L\\right|=\\hbar\\sqrt{l\\left(l+1\\right)}$, not $l\\hbar$; $L_z^{max}=l\\hbar<\\left|\\vec L\\right|$. 2) For a given $l$ there are $2l+1$ values; for a given $n$, $l=0,\\ \\ldots,\\ n-1$ (B3-L09). 3) Only $\\hat L^2$ and one component are definite together; in $\\left|l,m\\right\\rangle$, $\\left\\langle L_x\\right\\rangle=0$ but $\\left\\langle L_x^2\\right\\rangle\\neq0$. 4) Orbital $l$ is only an integer; half-integers are only spin. 5) The $\\hat L_{\\pm}$ coefficient is $\\hbar\\sqrt{l\\left(l+1\\right)-m\\left(m\\pm1\\right)}$ — zero at the end. 6) Parity $\\left(-1\\right)^l$; a dipole transition has $\\Delta l=\\pm1$, $\\Delta m=0,\\ \\pm1$. 7) $\\left[\\hat L_z,\\hat x\\right]=i\\hbar\\hat y$ — check the sign from the cyclic order."
+ },
+ {
+  "t": "li",
+  "uz": "**Rotator va spin.** 8) Rotator: $E_l=\\varepsilon l\\left(l+1\\right)$, chiziqlar oralig'i $2\\varepsilon$, $l\\to l+1$ o'tish energiyasi $2\\varepsilon\\left(l+1\\right)$ — $\\varepsilon l$ emas. 9) $\\varepsilon\\propto\\frac{1}{\\mu r^2}$ — keltirilgan massa, umumiy massa emas. 10) Tekislikdagi rotator: $m^2$, aynish $2$. 11) Spin-$\\frac{1}{2}$: $\\left|\\vec S\\right|=\\frac{\\sqrt{3}}{2}\\hbar$, $54.7^\\circ$. 12) $g_s\\approx2$: spin moment proyeksiyasi $\\approx\\mu_B$, orbital esa $m\\mu_B$. 13) Shtern–Gerlax: dastalar soni $2j+1$; bir jinsli maydonda og'ish yo'q. 14) Spinor $360^\\circ$ da $-1$ ga ko'payadi.",
+  "ru": "**Ротатор и спин.** 8) Ротатор: $E_l=\\varepsilon l\\left(l+1\\right)$, шаг линий $2\\varepsilon$, энергия перехода $l\\to l+1$ равна $2\\varepsilon\\left(l+1\\right)$, а не $\\varepsilon l$. 9) $\\varepsilon\\propto\\frac{1}{\\mu r^2}$ — приведённая масса, а не полная. 10) Плоский ротатор: $m^2$, вырождение $2$. 11) Спин $\\frac{1}{2}$: $\\left|\\vec S\\right|=\\frac{\\sqrt{3}}{2}\\hbar$, $54.7^\\circ$. 12) $g_s\\approx2$: проекция спинового момента $\\approx\\mu_B$, а орбитального $m\\mu_B$. 13) Штерн–Герлах: число пучков $2j+1$; в однородном поле отклонения нет. 14) Спинор при $360^\\circ$ умножается на $-1$.",
+  "en": "**Rotor and spin.** 8) Rotor: $E_l=\\varepsilon l\\left(l+1\\right)$, line spacing $2\\varepsilon$, the $l\\to l+1$ transition energy is $2\\varepsilon\\left(l+1\\right)$, not $\\varepsilon l$. 9) $\\varepsilon\\propto\\frac{1}{\\mu r^2}$ — the reduced mass, not the total mass. 10) Planar rotor: $m^2$, degeneracy $2$. 11) Spin $\\frac{1}{2}$: $\\left|\\vec S\\right|=\\frac{\\sqrt{3}}{2}\\hbar$, $54.7^\\circ$. 12) $g_s\\approx2$: the spin moment projection is $\\approx\\mu_B$, the orbital one $m\\mu_B$. 13) Stern–Gerlach: the number of beams is $2j+1$; in a uniform field there is no deflection. 14) A spinor is multiplied by $-1$ under $360^\\circ$."
+ },
+ {
+  "t": "li",
+  "uz": "**Magnit rezonans va qo'shish.** 15) Pretsessiya chastotasi $\\omega=\\gamma B$ burchakka bog'liq emas; elektron $28\\ \\mathrm{GHz/T}$, proton $42.6\\ \\mathrm{MHz/T}$ — $\\omega$ va $f$ ni adashtirmang ($2\\pi$). 16) $\\mu_N=\\frac{\\mu_B}{1836}$ — yadro effektlari $\\sim2000$ marta kuchsiz. 17) $j$ qiymatlari $\\left|j_1-j_2\\right|$ dan $j_1+j_2$ gacha birlik qadam bilan; holatlar sonini tekshiring. 18) Triplet simmetrik, singlet antisimmetrik; $\\left|\\uparrow\\downarrow\\right\\rangle$ — aralashma. 19) $\\hat{\\vec S}_1\\cdot\\hat{\\vec S}_2$: triplet $\\frac{\\hbar^2}{4}$, singlet $-\\frac{3\\hbar^2}{4}$. 20) $j=l\\pm\\frac{1}{2}$; $\\hat{\\vec L}\\cdot\\hat{\\vec S}$ — $j$, $l$, $s$ orqali. 21) Term $^{2S+1}L_J$ da yuqori indeks — multipletlik, $J$ emas.",
+  "ru": "**Магнитный резонанс и сложение.** 15) Частота прецессии $\\omega=\\gamma B$ не зависит от угла; электрон $28\\ \\mathrm{GHz/T}$, протон $42.6\\ \\mathrm{MHz/T}$ — не путайте $\\omega$ и $f$ ($2\\pi$). 16) $\\mu_N=\\frac{\\mu_B}{1836}$ — ядерные эффекты в $\\sim2000$ раз слабее. 17) Значения $j$ — от $\\left|j_1-j_2\\right|$ до $j_1+j_2$ с шагом единица; проверяйте число состояний. 18) Триплет симметричен, синглет антисимметричен; $\\left|\\uparrow\\downarrow\\right\\rangle$ — смесь. 19) $\\hat{\\vec S}_1\\cdot\\hat{\\vec S}_2$: триплет $\\frac{\\hbar^2}{4}$, синглет $-\\frac{3\\hbar^2}{4}$. 20) $j=l\\pm\\frac{1}{2}$; $\\hat{\\vec L}\\cdot\\hat{\\vec S}$ — через $j$, $l$, $s$. 21) В терме $^{2S+1}L_J$ верхний индекс — мультиплетность, а не $J$.",
+  "en": "**Magnetic resonance and addition.** 15) The precession frequency $\\omega=\\gamma B$ does not depend on the angle; electron $28\\ \\mathrm{GHz/T}$, proton $42.6\\ \\mathrm{MHz/T}$ — do not confuse $\\omega$ and $f$ ($2\\pi$). 16) $\\mu_N=\\frac{\\mu_B}{1836}$ — nuclear effects are $\\sim2000$ times weaker. 17) The values of $j$ run from $\\left|j_1-j_2\\right|$ to $j_1+j_2$ in unit steps; check the number of states. 18) The triplet is symmetric, the singlet antisymmetric; $\\left|\\uparrow\\downarrow\\right\\rangle$ is a mixture. 19) $\\hat{\\vec S}_1\\cdot\\hat{\\vec S}_2$: triplet $\\frac{\\hbar^2}{4}$, singlet $-\\frac{3\\hbar^2}{4}$. 20) $j=l\\pm\\frac{1}{2}$; $\\hat{\\vec L}\\cdot\\hat{\\vec S}$ via $j$, $l$, $s$. 21) In the term $^{2S+1}L_J$ the upper index is the multiplicity, not $J$."
+ },
+ {
+  "t": "h2",
+  "uz": "Asosiy formulalar",
+  "ru": "Основные формулы",
+  "en": "Key formulas"
+ },
+ {
+  "t": "tbl",
+  "rows": [
+   {
+    "uz": "Kommutatorlar",
+    "ru": "Коммутаторы",
+    "en": "Commutators",
+    "m": "\\left[\\hat L_x,\\hat L_y\\right]=i\\hbar\\hat L_z,\\quad \\left[\\hat L^2,\\hat L_i\\right]=0"
+   },
+   {
+    "uz": "Koordinata bilan",
+    "ru": "С координатой",
+    "en": "With position",
+    "m": "\\left[\\hat L_i,\\hat x_j\\right]=i\\hbar\\varepsilon_{ijk}\\hat x_k"
+   },
+   {
+    "uz": "Narvon operatorlari",
+    "ru": "Лестничные операторы",
+    "en": "Ladder operators",
+    "m": "\\hat L_{\\pm}=\\hat L_x\\pm i\\hat L_y,\\quad \\left[\\hat L_z,\\hat L_{\\pm}\\right]=\\pm\\hbar\\hat L_{\\pm}"
+   },
+   {
+    "uz": "Spektr",
+    "ru": "Спектр",
+    "en": "Spectrum",
+    "m": "\\hbar^2l\\left(l+1\\right),\\quad m\\hbar,\\quad m=-l,\\ldots,l"
+   },
+   {
+    "uz": "Narvon koeffitsiyenti",
+    "ru": "Коэффициент лестницы",
+    "en": "Ladder coefficient",
+    "m": "\\hbar\\sqrt{l\\left(l+1\\right)-m\\left(m\\pm1\\right)}"
+   },
+   {
+    "uz": "Hosila ko'rinishi",
+    "ru": "Дифференциальный вид",
+    "en": "Differential form",
+    "m": "\\hat L_z=-i\\hbar\\frac{\\partial}{\\partial\\varphi}"
+   },
+   {
+    "uz": "Sferik garmonikalar",
+    "ru": "Сферические гармоники",
+    "en": "Spherical harmonics",
+    "m": "Y_{lm}\\propto P_l^m\\left(\\cos\\theta\\right)e^{im\\varphi}"
+   },
+   {
+    "uz": "Juftlik",
+    "ru": "Чётность",
+    "en": "Parity",
+    "m": "Y_{lm}\\left(-\\hat r\\right)=\\left(-1\\right)^lY_{lm}"
+   },
+   {
+    "uz": "Vektor model",
+    "ru": "Векторная модель",
+    "en": "Vector model",
+    "m": "\\cos\\theta_m=\\frac{m}{\\sqrt{l\\left(l+1\\right)}}"
+   },
+   {
+    "uz": "Ko'ndalang dispersiya",
+    "ru": "Поперечная дисперсия",
+    "en": "Transverse variance",
+    "m": "\\left\\langle L_x^2\\right\\rangle=\\frac{\\hbar^2}{2}\\left[l\\left(l+1\\right)-m^2\\right]"
+   },
+   {
+    "uz": "Qattiq rotator",
+    "ru": "Жёсткий ротатор",
+    "en": "Rigid rotor",
+    "m": "E_l=\\frac{\\hbar^2}{2I}l\\left(l+1\\right),\\quad I=\\mu r^2"
+   },
+   {
+    "uz": "Aylanma chiziqlar",
+    "ru": "Вращательные линии",
+    "en": "Rotational lines",
+    "m": "h\\nu=2\\varepsilon\\left(l+1\\right),\\quad \\Delta l=\\pm1"
+   },
+   {
+    "uz": "Tekislikdagi rotator",
+    "ru": "Плоский ротатор",
+    "en": "Planar rotor",
+    "m": "E_m=\\frac{\\hbar^2m^2}{2I}"
+   },
+   {
+    "uz": "Spin-1/2",
+    "ru": "Спин 1/2",
+    "en": "Spin 1/2",
+    "m": "\\hat{\\vec S}=\\frac{\\hbar}{2}\\vec\\sigma,\\quad \\left|\\vec S\\right|=\\frac{\\sqrt{3}}{2}\\hbar"
+   },
+   {
+    "uz": "Pauli matritsalari",
+    "ru": "Матрицы Паули",
+    "en": "Pauli matrices",
+    "m": "\\sigma_i\\sigma_j=\\delta_{ij}+i\\varepsilon_{ijk}\\sigma_k"
+   },
+   {
+    "uz": "Ixtiyoriy yo'nalish",
+    "ru": "Произвольное направление",
+    "en": "Arbitrary direction",
+    "m": "\\left|+n\\right\\rangle=\\left(\\cos\\frac{\\theta}{2},\\ e^{i\\varphi}\\sin\\frac{\\theta}{2}\\right)"
+   },
+   {
+    "uz": "Bor magnetoni",
+    "ru": "Магнетон Бора",
+    "en": "Bohr magneton",
+    "m": "\\mu_B=\\frac{e\\hbar}{2m_e}\\approx5.79\\cdot10^{-5}\\ \\mathrm{eV/T}"
+   },
+   {
+    "uz": "Magnit momentlar",
+    "ru": "Магнитные моменты",
+    "en": "Magnetic moments",
+    "m": "\\mu_z=-m\\mu_B,\\quad \\mu_z=\\mp\\frac{g_s}{2}\\mu_B"
+   },
+   {
+    "uz": "Shtern–Gerlax kuchi",
+    "ru": "Сила Штерна–Герлаха",
+    "en": "Stern–Gerlach force",
+    "m": "F_z=\\mu_z\\frac{\\partial B_z}{\\partial z},\\quad N=2j+1"
+   },
+   {
+    "uz": "Larmor chastotasi",
+    "ru": "Ларморова частота",
+    "en": "Larmor frequency",
+    "m": "\\omega=\\gamma B=\\frac{g_s\\mu_BB}{\\hbar}"
+   },
+   {
+    "uz": "Spinor burilishi",
+    "ru": "Поворот спинора",
+    "en": "Spinor rotation",
+    "m": "e^{-i\\alpha\\vec n\\cdot\\vec\\sigma/2}=\\cos\\frac{\\alpha}{2}-i\\vec n\\cdot\\vec\\sigma\\sin\\frac{\\alpha}{2}"
+   },
+   {
+    "uz": "Qo'shish",
+    "ru": "Сложение",
+    "en": "Addition",
+    "m": "j=\\left|j_1-j_2\\right|,\\ldots,j_1+j_2,\\quad m_j=m_1+m_2"
+   },
+   {
+    "uz": "Ikki spin",
+    "ru": "Два спина",
+    "en": "Two spins",
+    "m": "\\hat{\\vec S}_1\\cdot\\hat{\\vec S}_2=\\frac{\\hbar^2}{2}\\left[S\\left(S+1\\right)-\\frac{3}{2}\\right]"
+   },
+   {
+    "uz": "Spin-orbital ko'paytma",
+    "ru": "Спин-орбитальное произведение",
+    "en": "Spin–orbit product",
+    "m": "\\hat{\\vec L}\\cdot\\hat{\\vec S}=\\frac{\\hbar^2}{2}\\left[j\\left(j+1\\right)-l\\left(l+1\\right)-\\frac{3}{4}\\right]"
+   }
+  ]
+ }
+]
