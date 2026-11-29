@@ -1,0 +1,793 @@
+[
+ {
+  "t": "h1",
+  "uz": "Operatorlar, kommutatorlar, noaniqlik munosabati (Operators, commutators, the uncertainty principle)",
+  "ru": "Операторы, коммутаторы, соотношение неопределённостей",
+  "en": "Operators, commutators, the uncertainty principle"
+ },
+ {
+  "t": "p",
+  "uz": "**Maqsad.** Dars oxirida siz kvant mexanikasi postulatlarini (holat, kuzatiluvchi, o'lchash, evolyutsiya) aniq bilasiz; o'lchash ehtimolliklari, kutilgan qiymat va dispersiyani hisoblaysiz, aynigan xos qiymat va ketma-ket o'lchashlarda holat qanday o'zgarishini tushuntirasiz; kommutatorlarni Leybnits qoidasi, $\\left[\\hat x,f\\left(\\hat p\\right)\\right]$ formulasi va operator eksponentasi yordamida tez hisoblaysiz; kommutatsiyalanuvchi kuzatiluvchilar va kvant sonlarining to'liq to'plamini taniysiz; Robertson noaniqlik munosabatini isbotlab, uni spin, impuls momenti va ossilyatorga qo'llaysiz; minimal noaniqlik paketini topasiz; noaniqlik munosabatidan atom, yadro va kvant nuqta energiyalarini baholaysiz; energiya–vaqt munosabatini (chiziq kengligi, rezonanslar, tashuvchi zarra massasi) to'g'ri talqin qilasiz; Geyzenberg tasvirida operatorlar evolyutsiyasini, virial teoremasini, simmetriya va saqlanish qonunlari bog'lanishini va ikki sathli tizim tebranishlarini tahlil qilasiz.",
+  "ru": "**Цель.** После урока вы будете точно знать постулаты квантовой механики (состояние, наблюдаемая, измерение, эволюция); вычислять вероятности результатов измерения, среднее значение и дисперсию, объяснять, как меняется состояние при вырожденном собственном значении и при последовательных измерениях; быстро вычислять коммутаторы с помощью правила Лейбница, формулы $\\left[\\hat x,f\\left(\\hat p\\right)\\right]$ и операторной экспоненты; узнавать коммутирующие наблюдаемые и полный набор квантовых чисел; доказывать соотношение неопределённостей Робертсона и применять его к спину, моменту импульса и осциллятору; находить пакет с минимальной неопределённостью; оценивать с помощью соотношения неопределённостей энергии атома, ядра и квантовой точки; правильно толковать соотношение энергия–время (ширина линии, резонансы, масса частицы-переносчика); анализировать эволюцию операторов в картине Гейзенберга, теорему вириала, связь симметрий и законов сохранения и осцилляции двухуровневой системы.",
+  "en": "**Goal.** After this lesson you will know the postulates of quantum mechanics precisely (state, observable, measurement, evolution); compute the probabilities of measurement outcomes, the expectation value and the variance, and explain how the state changes for a degenerate eigenvalue and in successive measurements; compute commutators quickly with the Leibniz rule, the formula $\\left[\\hat x,f\\left(\\hat p\\right)\\right]$ and the operator exponential; recognize commuting observables and a complete set of quantum numbers; prove the Robertson uncertainty relation and apply it to spin, angular momentum and the oscillator; find the minimum-uncertainty packet; estimate the energies of an atom, a nucleus and a quantum dot from the uncertainty relation; interpret the energy–time relation correctly (line width, resonances, the mass of a carrier particle); and analyse the evolution of operators in the Heisenberg picture, the virial theorem, the link between symmetries and conservation laws, and the oscillations of a two-level system."
+ },
+ {
+  "t": "p",
+  "uz": "Avvalgi darslarda biz aniq masalalarni yechdik: o'ra, to'siq, ossilyator. Endi kvant mexanikasining «grammatikasi»ga qaytamiz — bu masalalarning barchasi bir xil umumiy qoidalarga bo'ysunadi. Asosiy g'oya: fizik kattalik — operator, uning mumkin bo'lgan qiymatlari — xos qiymatlar, ikki kattalikni bir vaqtda aniq bilish mumkinmi yoki yo'qmi — ularning kommutatoriga bog'liq. Shu bitta g'oyadan noaniqlik munosabati, kvant sonlari, tanlash qoidalari, saqlanish qonunlari va spektral chiziq kengligi kelib chiqadi. GRE da bu mavzu har yili bir necha savolda uchraydi: kommutatorni hisoblash, o'lchash ehtimolligi, kutilgan qiymat, noaniqlikdan baho, chiziq kengligi, qaysi kattaliklar bir vaqtda o'lchanadi. **Avval takrorlang:** B3-L02 (5–7-bo'limlar: Ermit operatorlar, kommutatorlar, xos qiymat masalasi), B3-L03 (Shredinger tenglamasi, Erenfest teoremasi), B3-L06 (narvon operatorlari, kogerent holat).",
+  "ru": "На предыдущих уроках мы решали конкретные задачи: яма, барьер, осциллятор. Теперь вернёмся к «грамматике» квантовой механики — все эти задачи подчиняются одним и тем же общим правилам. Главная идея: физическая величина — оператор, её возможные значения — собственные значения, а можно ли одновременно точно знать две величины — зависит от их коммутатора. Из этой одной идеи следуют соотношение неопределённостей, квантовые числа, правила отбора, законы сохранения и ширина спектральной линии. На GRE эта тема каждый год встречается в нескольких вопросах: вычислить коммутатор, вероятность результата измерения, среднее значение, оценку из неопределённости, ширину линии, какие величины измеряются одновременно. **Сначала повторите:** B3-L02 (разделы 5–7: эрмитовы операторы, коммутаторы, задача на собственные значения), B3-L03 (уравнение Шрёдингера, теорема Эренфеста), B3-L06 (лестничные операторы, когерентное состояние).",
+  "en": "In the previous lessons we solved concrete problems: the well, the barrier, the oscillator. Now we return to the «grammar» of quantum mechanics — all these problems obey the same general rules. The main idea: a physical quantity is an operator, its possible values are its eigenvalues, and whether two quantities can be known precisely at the same time depends on their commutator. From this single idea follow the uncertainty relation, quantum numbers, selection rules, conservation laws and the width of spectral lines. On the GRE this topic appears every year in several questions: computing a commutator, the probability of a measurement outcome, an expectation value, an estimate from the uncertainty relation, a line width, which quantities can be measured simultaneously. **Review first:** B3-L02 (sections 5–7: Hermitian operators, commutators, the eigenvalue problem), B3-L03 (the Schrödinger equation, Ehrenfest's theorem), B3-L06 (ladder operators, the coherent state)."
+ },
+ {
+  "t": "h2",
+  "uz": "1. Kvant mexanikasining postulatlari",
+  "ru": "1. Постулаты квантовой механики",
+  "en": "1. The postulates of quantum mechanics"
+ },
+ {
+  "t": "li",
+  "uz": "**Holat.** Tizimning holati normallangan vektor $\\left|\\psi\\right\\rangle$ bilan to'liq beriladi: $\\left\\langle\\psi|\\psi\\right\\rangle=1$. Koordinata tasvirida bu to'lqin funksiyasi $\\psi\\left(x\\right)=\\left\\langle x|\\psi\\right\\rangle$. Vektorni umumiy faza ko'paytuvchisiga ko'paytirish ($\\left|\\psi\\right\\rangle\\to e^{i\\alpha}\\left|\\psi\\right\\rangle$) hech qanday o'lchanadigan narsani o'zgartirmaydi, lekin superpozitsiyadagi hadlar orasidagi **nisbiy faza** interferensiyani belgilaydi va fizik jihatdan muhim. Superpozitsiya prinsipi: ikki mumkin bo'lgan holatning istalgan chiziqli kombinatsiyasi ham mumkin bo'lgan holat.",
+  "ru": "**Состояние.** Состояние системы полностью задаётся нормированным вектором $\\left|\\psi\\right\\rangle$: $\\left\\langle\\psi|\\psi\\right\\rangle=1$. В координатном представлении это волновая функция $\\psi\\left(x\\right)=\\left\\langle x|\\psi\\right\\rangle$. Умножение вектора на общий фазовый множитель ($\\left|\\psi\\right\\rangle\\to e^{i\\alpha}\\left|\\psi\\right\\rangle$) не меняет ничего измеримого, но **относительная фаза** между слагаемыми суперпозиции определяет интерференцию и физически важна. Принцип суперпозиции: любая линейная комбинация двух возможных состояний — тоже возможное состояние.",
+  "en": "**State.** The state of a system is completely specified by a normalized vector $\\left|\\psi\\right\\rangle$: $\\left\\langle\\psi|\\psi\\right\\rangle=1$. In the position representation this is the wave function $\\psi\\left(x\\right)=\\left\\langle x|\\psi\\right\\rangle$. Multiplying the vector by an overall phase factor ($\\left|\\psi\\right\\rangle\\to e^{i\\alpha}\\left|\\psi\\right\\rangle$) changes nothing measurable, but the **relative phase** between the terms of a superposition determines interference and is physically important. The superposition principle: any linear combination of two possible states is also a possible state."
+ },
+ {
+  "t": "li",
+  "uz": "**Kuzatiluvchilar.** Har bir o'lchanadigan kattalikka (kuzatiluvchiga) Ermit operator $\\hat A=\\hat A^\\dagger$ mos keladi. O'lchash natijasi faqat $\\hat A$ ning xos qiymatlaridan biri bo'lishi mumkin: $\\hat A\\left|n\\right\\rangle=a_n\\left|n\\right\\rangle$. Ermitlik tufayli xos qiymatlar haqiqiy, turli xos qiymatlarga mos xos vektorlar ortogonal va xos vektorlar to'liq bazis hosil qiladi (B3-L02). Spektr diskret (bog'langan holatlar energiyasi, spin) yoki uzluksiz (koordinata, erkin zarra impulsi) bo'lishi mumkin; ba'zan ikkalasi birga (chekli o'ra: diskret sathlar va $E>0$ da uzluksiz spektr).",
+  "ru": "**Наблюдаемые.** Каждой измеримой величине (наблюдаемой) соответствует эрмитов оператор $\\hat A=\\hat A^\\dagger$. Результатом измерения может быть только одно из собственных значений $\\hat A$: $\\hat A\\left|n\\right\\rangle=a_n\\left|n\\right\\rangle$. Благодаря эрмитовости собственные значения вещественны, собственные векторы с разными собственными значениями ортогональны, а собственные векторы образуют полный базис (B3-L02). Спектр может быть дискретным (энергия связанных состояний, спин) или непрерывным (координата, импульс свободной частицы); иногда и тем и другим (конечная яма: дискретные уровни и непрерывный спектр при $E>0$).",
+  "en": "**Observables.** Every measurable quantity (observable) corresponds to a Hermitian operator $\\hat A=\\hat A^\\dagger$. The result of a measurement can only be one of the eigenvalues of $\\hat A$: $\\hat A\\left|n\\right\\rangle=a_n\\left|n\\right\\rangle$. Because of Hermiticity the eigenvalues are real, eigenvectors with different eigenvalues are orthogonal, and the eigenvectors form a complete basis (B3-L02). The spectrum may be discrete (energies of bound states, spin) or continuous (position, the momentum of a free particle); sometimes both (the finite well: discrete levels and a continuous spectrum for $E>0$)."
+ },
+ {
+  "t": "li",
+  "uz": "**Born qoidasi va to'liqlik.** Holatni xos bazis bo'yicha yoyamiz: $\\left|\\psi\\right\\rangle=\\sum c_n\\left|n\\right\\rangle$, $c_n=\\left\\langle n|\\psi\\right\\rangle$. $a_n$ natijaning ehtimolligi $P_n=\\left|c_n\\right|^2$, va $\\sum P_n=1$. Bu geometrik jihatdan proyeksiya: $P_n$ — holat vektorining $\\left|n\\right\\rangle$ o'qiga proyeksiyasi kvadrati ([[F01]]). To'liqlik munosabati $\\sum\\left|n\\right\\rangle\\left\\langle n\\right|=\\hat 1$ — «birlikni yoyish» — ko'p hisoblarning kaliti: uni istalgan joyga qo'yish mumkin. $\\hat P_n=\\left|n\\right\\rangle\\left\\langle n\\right|$ — proyektor, $\\hat P_n^2=\\hat P_n$. Uzluksiz spektrda yig'indi integralga, Kroneker belgisi delta funksiyaga aylanadi: $\\left|\\psi\\left(x\\right)\\right|^2dx$ — zarrani $dx$ oraliqda topish ehtimolligi.",
+  "ru": "**Правило Борна и полнота.** Разложим состояние по собственному базису: $\\left|\\psi\\right\\rangle=\\sum c_n\\left|n\\right\\rangle$, $c_n=\\left\\langle n|\\psi\\right\\rangle$. Вероятность результата $a_n$ равна $P_n=\\left|c_n\\right|^2$, причём $\\sum P_n=1$. Геометрически это проекция: $P_n$ — квадрат проекции вектора состояния на ось $\\left|n\\right\\rangle$ ([[F01]]). Соотношение полноты $\\sum\\left|n\\right\\rangle\\left\\langle n\\right|=\\hat 1$ — «разложение единицы» — ключ ко многим вычислениям: его можно вставить в любое место. $\\hat P_n=\\left|n\\right\\rangle\\left\\langle n\\right|$ — проектор, $\\hat P_n^2=\\hat P_n$. В непрерывном спектре сумма переходит в интеграл, символ Кронекера — в дельта-функцию: $\\left|\\psi\\left(x\\right)\\right|^2dx$ — вероятность найти частицу в интервале $dx$.",
+  "en": "**The Born rule and completeness.** Expand the state in the eigenbasis: $\\left|\\psi\\right\\rangle=\\sum c_n\\left|n\\right\\rangle$, $c_n=\\left\\langle n|\\psi\\right\\rangle$. The probability of the result $a_n$ is $P_n=\\left|c_n\\right|^2$, and $\\sum P_n=1$. Geometrically this is a projection: $P_n$ is the square of the projection of the state vector onto the $\\left|n\\right\\rangle$ axis ([[F01]]). The completeness relation $\\sum\\left|n\\right\\rangle\\left\\langle n\\right|=\\hat 1$ — the «resolution of the identity» — is the key to many calculations: it can be inserted anywhere. $\\hat P_n=\\left|n\\right\\rangle\\left\\langle n\\right|$ is a projector, $\\hat P_n^2=\\hat P_n$. In a continuous spectrum the sum becomes an integral and the Kronecker symbol a delta function: $\\left|\\psi\\left(x\\right)\\right|^2dx$ is the probability of finding the particle in the interval $dx$."
+ },
+ {
+  "t": "m",
+  "m": "\\left|\\psi\\right\\rangle=\\sum_nc_n\\left|n\\right\\rangle,\\qquad c_n=\\left\\langle n|\\psi\\right\\rangle,\\qquad P_n=\\left|c_n\\right|^2,\\qquad \\sum_n\\left|n\\right\\rangle\\left\\langle n\\right|=\\hat 1"
+ },
+ {
+  "t": "li",
+  "uz": "**Kutilgan qiymat va evolyutsiya.** Bir xil tayyorlangan ko'plab tizimlarda o'lchash natijalarining o'rtachasi $\\left\\langle A\\right\\rangle=\\sum P_na_n=\\left\\langle\\psi\\right|\\hat A\\left|\\psi\\right\\rangle$ — ikki usul bir xil natija beradi, ikkinchisi yoyishsiz ishlaydi. O'lchashlar orasida holat Shredinger tenglamasi bo'yicha uzluksiz va deterministik o'zgaradi: $i\\hbar\\frac{d}{dt}\\left|\\psi\\right\\rangle=\\hat H\\left|\\psi\\right\\rangle$, ya'ni $\\left|\\psi\\left(t\\right)\\right\\rangle=\\hat U\\left(t\\right)\\left|\\psi\\left(0\\right)\\right\\rangle$, $\\hat U=e^{-i\\hat Ht/\\hbar}$ — unitar operator. Energiya bazisida bu oddiy: har bir koeffitsiyent o'z fazasini oladi, $c_n\\left(t\\right)=c_ne^{-iE_nt/\\hbar}$, shuning uchun energiya ehtimolliklari vaqt o'tishi bilan o'zgarmaydi.",
+  "ru": "**Среднее значение и эволюция.** Среднее результатов измерений на множестве одинаково приготовленных систем $\\left\\langle A\\right\\rangle=\\sum P_na_n=\\left\\langle\\psi\\right|\\hat A\\left|\\psi\\right\\rangle$ — оба способа дают один результат, второй работает без разложения. Между измерениями состояние меняется непрерывно и детерминированно по уравнению Шрёдингера: $i\\hbar\\frac{d}{dt}\\left|\\psi\\right\\rangle=\\hat H\\left|\\psi\\right\\rangle$, т. е. $\\left|\\psi\\left(t\\right)\\right\\rangle=\\hat U\\left(t\\right)\\left|\\psi\\left(0\\right)\\right\\rangle$, $\\hat U=e^{-i\\hat Ht/\\hbar}$ — унитарный оператор. В энергетическом базисе это просто: каждый коэффициент приобретает свою фазу, $c_n\\left(t\\right)=c_ne^{-iE_nt/\\hbar}$, поэтому вероятности энергий со временем не меняются.",
+  "en": "**Expectation value and evolution.** The average of measurement results over many identically prepared systems is $\\left\\langle A\\right\\rangle=\\sum P_na_n=\\left\\langle\\psi\\right|\\hat A\\left|\\psi\\right\\rangle$ — both methods give the same result, and the second works without expanding. Between measurements the state changes continuously and deterministically according to the Schrödinger equation: $i\\hbar\\frac{d}{dt}\\left|\\psi\\right\\rangle=\\hat H\\left|\\psi\\right\\rangle$, i.e. $\\left|\\psi\\left(t\\right)\\right\\rangle=\\hat U\\left(t\\right)\\left|\\psi\\left(0\\right)\\right\\rangle$, where $\\hat U=e^{-i\\hat Ht/\\hbar}$ is a unitary operator. In the energy basis this is simple: each coefficient acquires its own phase, $c_n\\left(t\\right)=c_ne^{-iE_nt/\\hbar}$, so the energy probabilities do not change in time."
+ },
+ {
+  "t": "m",
+  "m": "\\left\\langle A\\right\\rangle=\\sum_nP_na_n=\\left\\langle\\psi\\right|\\hat A\\left|\\psi\\right\\rangle,\\qquad i\\hbar\\frac{d}{dt}\\left|\\psi\\right\\rangle=\\hat H\\left|\\psi\\right\\rangle,\\qquad c_n\\left(t\\right)=c_ne^{-iE_nt/\\hbar}"
+ },
+ {
+  "t": "fig",
+  "fig": "F01",
+  "src": {
+   "uz": "figures/B3-L07-F01.png",
+   "ru": "figures/B3-L07-F01-ru.png",
+   "en": "figures/B3-L07-F01-en.png"
+  },
+  "cap": {
+   "uz": "1-rasm",
+   "ru": "Рис. 1",
+   "en": "Fig. 1"
+  }
+ },
+ {
+  "t": "h2",
+  "uz": "2. O'lchash: kollaps, aynish, ketma-ket o'lchashlar",
+  "ru": "2. Измерение: коллапс, вырождение, последовательные измерения",
+  "en": "2. Measurement: collapse, degeneracy, successive measurements"
+ },
+ {
+  "t": "li",
+  "uz": "**Kollaps (reduksiya).** Agar o'lchash $a_n$ natijani bergan bo'lsa, o'lchashdan so'ng darhol tizim xos holat $\\left|n\\right\\rangle$ da bo'ladi. Shuning uchun xuddi shu kattalikni darhol qayta o'lchash yana $a_n$ ni beradi — ehtimollik $1$ bilan. «Darhol» so'zi muhim: agar $\\left|n\\right\\rangle$ Gamiltonianning xos holati bo'lmasa, vaqt o'tishi bilan holat yana boshqa xos holatlarga «tarqaladi». Masalan, zarraning koordinatasi aniq o'lchansa, holat juda tor paket bo'ladi; u erkin evolyutsiyada tez yoyiladi (10-bo'lim), va bir ozdan keyin takroriy o'lchash boshqa natija berishi mumkin.",
+  "ru": "**Коллапс (редукция).** Если измерение дало результат $a_n$, то сразу после измерения система находится в собственном состоянии $\\left|n\\right\\rangle$. Поэтому немедленное повторное измерение той же величины снова даёт $a_n$ — с вероятностью $1$. Слово «немедленное» важно: если $\\left|n\\right\\rangle$ не является собственным состоянием гамильтониана, со временем состояние снова «расплывается» по другим собственным состояниям. Например, если точно измерить координату частицы, состояние станет очень узким пакетом; при свободной эволюции он быстро расплывается (раздел 10), и спустя некоторое время повторное измерение может дать другой результат.",
+  "en": "**Collapse (reduction).** If a measurement gave the result $a_n$, then immediately after the measurement the system is in the eigenstate $\\left|n\\right\\rangle$. Therefore an immediate repeated measurement of the same quantity again gives $a_n$ — with probability $1$. The word «immediate» matters: if $\\left|n\\right\\rangle$ is not an eigenstate of the Hamiltonian, the state «spreads» over other eigenstates again as time passes. For example, if the position of a particle is measured precisely, the state becomes a very narrow packet; under free evolution it spreads quickly (section 10), and a little later a repeated measurement may give a different result."
+ },
+ {
+  "t": "li",
+  "uz": "**Aynigan xos qiymat.** Agar $a$ qiymatga bir nechta ortonormal xos vektor mos kelsa ($\\left|a,1\\right\\rangle$, $\\left|a,2\\right\\rangle$, …), $a$ natijaning ehtimolligi barcha mos koeffitsiyentlar modullari kvadratlari yig'indisi: $P\\left(a\\right)=\\sum_k\\left|\\left\\langle a,k|\\psi\\right\\rangle\\right|^2=\\left\\langle\\psi\\right|\\hat P_a\\left|\\psi\\right\\rangle$, bunda $\\hat P_a=\\sum_k\\left|a,k\\right\\rangle\\left\\langle a,k\\right|$ — shu qism fazoga proyektor. O'lchashdan keyin holat shu qism fazoga proyeksiyalanadi va qayta normallanadi (Lyuders qoidasi). Muhim: holat qism fazo ichidagi koeffitsiyentlar nisbatini saqlaydi — o'lchash keraksiz ma'lumotni «buzmaydi».",
+  "ru": "**Вырожденное собственное значение.** Если значению $a$ соответствует несколько ортонормированных собственных векторов ($\\left|a,1\\right\\rangle$, $\\left|a,2\\right\\rangle$, …), вероятность результата $a$ равна сумме квадратов модулей всех соответствующих коэффициентов: $P\\left(a\\right)=\\sum_k\\left|\\left\\langle a,k|\\psi\\right\\rangle\\right|^2=\\left\\langle\\psi\\right|\\hat P_a\\left|\\psi\\right\\rangle$, где $\\hat P_a=\\sum_k\\left|a,k\\right\\rangle\\left\\langle a,k\\right|$ — проектор на это подпространство. После измерения состояние проектируется на это подпространство и перенормируется (правило Людерса). Важно: состояние сохраняет отношение коэффициентов внутри подпространства — измерение не «портит» лишнюю информацию.",
+  "en": "**A degenerate eigenvalue.** If several orthonormal eigenvectors correspond to the value $a$ ($\\left|a,1\\right\\rangle$, $\\left|a,2\\right\\rangle$, …), the probability of the result $a$ is the sum of the squared moduli of all the corresponding coefficients: $P\\left(a\\right)=\\sum_k\\left|\\left\\langle a,k|\\psi\\right\\rangle\\right|^2=\\left\\langle\\psi\\right|\\hat P_a\\left|\\psi\\right\\rangle$, where $\\hat P_a=\\sum_k\\left|a,k\\right\\rangle\\left\\langle a,k\\right|$ is the projector onto this subspace. After the measurement the state is projected onto this subspace and renormalized (the Lüders rule). Importantly, the state keeps the ratio of the coefficients within the subspace — the measurement does not «spoil» unneeded information."
+ },
+ {
+  "t": "m",
+  "m": "P\\left(a\\right)=\\left\\langle\\psi\\right|\\hat P_a\\left|\\psi\\right\\rangle,\\qquad \\left|\\psi\\right\\rangle\\ \\to\\ \\frac{\\hat P_a\\left|\\psi\\right\\rangle}{\\sqrt{\\left\\langle\\psi\\right|\\hat P_a\\left|\\psi\\right\\rangle}}"
+ },
+ {
+  "t": "li",
+  "uz": "**Ketma-ket o'lchashlar.** Avval $\\hat A$ o'lchanib $a$ olindi, keyin $\\hat B$ o'lchanib $b$ olindi; natijalar ketma-ketligining ehtimolligi $P=\\left|\\left\\langle a|\\psi\\right\\rangle\\right|^2\\left|\\left\\langle b|a\\right\\rangle\\right|^2$. Agar $\\hat A$ va $\\hat B$ kommutatsiyalanmasa, $\\hat B$ ni o'lchash $\\hat A$ haqidagi ma'lumotni yo'qotadi: uchinchi o'lchash ($\\hat A$ yana) endi $a$ ni kafolatlamaydi. Klassik misol — Shtern–Gerlax tajribasi ([[F02]]): $S_z=+\\frac{\\hbar}{2}$ dastasi $x$ o'qi bo'yicha filtrdan o'tkazilsa, yarmi qoladi, so'ngra $z$ bo'yicha filtrda yana yarmi $S_z=-\\frac{\\hbar}{2}$ bo'lib chiqadi — dastlab umuman bo'lmagan natija! Spin uchun foydali formula: $\\vec n$ yo'nalish $z$ o'qi bilan $\\theta$ burchak tashkil etsa, $\\left|\\left\\langle+n|+z\\right\\rangle\\right|^2=\\cos^2\\frac{\\theta}{2}$.",
+  "ru": "**Последовательные измерения.** Сначала измерили $\\hat A$ и получили $a$, затем измерили $\\hat B$ и получили $b$; вероятность такой последовательности результатов $P=\\left|\\left\\langle a|\\psi\\right\\rangle\\right|^2\\left|\\left\\langle b|a\\right\\rangle\\right|^2$. Если $\\hat A$ и $\\hat B$ не коммутируют, измерение $\\hat B$ уничтожает информацию об $\\hat A$: третье измерение ($\\hat A$ снова) уже не гарантирует $a$. Классический пример — опыт Штерна–Герлаха ([[F02]]): если пучок с $S_z=+\\frac{\\hbar}{2}$ пропустить через фильтр по оси $x$, остаётся половина, а затем в фильтре по $z$ снова половина выходит с $S_z=-\\frac{\\hbar}{2}$ — результат, которого вначале не было вовсе! Полезная формула для спина: если направление $\\vec n$ составляет угол $\\theta$ с осью $z$, то $\\left|\\left\\langle+n|+z\\right\\rangle\\right|^2=\\cos^2\\frac{\\theta}{2}$.",
+  "en": "**Successive measurements.** First $\\hat A$ is measured with the result $a$, then $\\hat B$ is measured with the result $b$; the probability of this sequence of results is $P=\\left|\\left\\langle a|\\psi\\right\\rangle\\right|^2\\left|\\left\\langle b|a\\right\\rangle\\right|^2$. If $\\hat A$ and $\\hat B$ do not commute, measuring $\\hat B$ destroys the information about $\\hat A$: a third measurement ($\\hat A$ again) no longer guarantees $a$. The classic example is the Stern–Gerlach experiment ([[F02]]): if a beam with $S_z=+\\frac{\\hbar}{2}$ passes a filter along the $x$ axis, half remains, and then in a filter along $z$ half again comes out with $S_z=-\\frac{\\hbar}{2}$ — a result that was not there at all initially! A useful formula for spin: if the direction $\\vec n$ makes an angle $\\theta$ with the $z$ axis, then $\\left|\\left\\langle+n|+z\\right\\rangle\\right|^2=\\cos^2\\frac{\\theta}{2}$."
+ },
+ {
+  "t": "m",
+  "m": "P\\left(a\\to b\\right)=\\left|\\left\\langle b|a\\right\\rangle\\right|^2,\\qquad \\left|\\left\\langle+n|+z\\right\\rangle\\right|^2=\\cos^2\\frac{\\theta}{2},\\qquad \\left|\\left\\langle-n|+z\\right\\rangle\\right|^2=\\sin^2\\frac{\\theta}{2}"
+ },
+ {
+  "t": "li",
+  "uz": "**Amplitudalar yoki ehtimolliklar.** Oraliq o'lchash bajarilmasa (filtr yo'q yoki natija hech qayerda qayd etilmagan), oraliq holatlar bo'yicha **amplitudalar** qo'shiladi: $\\left\\langle b|\\psi\\right\\rangle=\\sum_a\\left\\langle b|a\\right\\rangle\\left\\langle a|\\psi\\right\\rangle$ — bu shunchaki to'liqlik munosabati. Agar oraliq o'lchash bajarilgan bo'lsa (natijani bilish hech bo'lmaganda printsipda mumkin), **ehtimolliklar** qo'shiladi: $P\\left(b\\right)=\\sum_aP\\left(a\\right)P\\left(a\\to b\\right)$. Ikki ifoda orasidagi farq — interferensiya hadlari. Ikki tirqishli tajribada ham xuddi shunday: zarra qaysi tirqishdan o'tgani aniqlansa, interferensiya manzarasi yo'qoladi.",
+  "ru": "**Амплитуды или вероятности.** Если промежуточное измерение не выполняется (фильтра нет или результат нигде не зафиксирован), по промежуточным состояниям складываются **амплитуды**: $\\left\\langle b|\\psi\\right\\rangle=\\sum_a\\left\\langle b|a\\right\\rangle\\left\\langle a|\\psi\\right\\rangle$ — это просто соотношение полноты. Если же промежуточное измерение выполнено (узнать результат хотя бы в принципе возможно), складываются **вероятности**: $P\\left(b\\right)=\\sum_aP\\left(a\\right)P\\left(a\\to b\\right)$. Разница между двумя выражениями — интерференционные слагаемые. Так же и в опыте с двумя щелями: если определить, через какую щель прошла частица, интерференционная картина исчезает.",
+  "en": "**Amplitudes or probabilities.** If the intermediate measurement is not performed (there is no filter or the result is not recorded anywhere), the **amplitudes** over the intermediate states add: $\\left\\langle b|\\psi\\right\\rangle=\\sum_a\\left\\langle b|a\\right\\rangle\\left\\langle a|\\psi\\right\\rangle$ — this is just the completeness relation. If the intermediate measurement is performed (the result can be known at least in principle), the **probabilities** add: $P\\left(b\\right)=\\sum_aP\\left(a\\right)P\\left(a\\to b\\right)$. The difference between the two expressions is the interference terms. The same holds in the double-slit experiment: if one determines which slit the particle went through, the interference pattern disappears."
+ },
+ {
+  "t": "fig",
+  "fig": "F02",
+  "src": {
+   "uz": "figures/B3-L07-F02.png",
+   "ru": "figures/B3-L07-F02-ru.png",
+   "en": "figures/B3-L07-F02-en.png"
+  },
+  "cap": {
+   "uz": "2-rasm",
+   "ru": "Рис. 2",
+   "en": "Fig. 2"
+  }
+ },
+ {
+  "t": "h2",
+  "uz": "3. Kommutator algebrasi",
+  "ru": "3. Алгебра коммутаторов",
+  "en": "3. Commutator algebra"
+ },
+ {
+  "t": "li",
+  "uz": "**Hisoblash qoidalari.** Kommutator $\\left[\\hat A,\\hat B\\right]=\\hat A\\hat B-\\hat B\\hat A$ quyidagi qoidalarga bo'ysunadi: antisimmetriya $\\left[\\hat A,\\hat B\\right]=-\\left[\\hat B,\\hat A\\right]$; har ikki argument bo'yicha chiziqlilik; ikki tomonlama **Leybnits qoidasi** $\\left[\\hat A,\\hat B\\hat C\\right]=\\left[\\hat A,\\hat B\\right]\\hat C+\\hat B\\left[\\hat A,\\hat C\\right]$ va $\\left[\\hat A\\hat B,\\hat C\\right]=\\hat A\\left[\\hat B,\\hat C\\right]+\\left[\\hat A,\\hat C\\right]\\hat B$ (tartibni saqlang — operatorlar o'rnini almashtirib bo'lmaydi); **Yakobi ayniyati** $\\left[\\hat A,\\left[\\hat B,\\hat C\\right]\\right]+\\left[\\hat B,\\left[\\hat C,\\hat A\\right]\\right]+\\left[\\hat C,\\left[\\hat A,\\hat B\\right]\\right]=0$. Har qanday operator o'zi va o'z funksiyalari bilan kommutatsiyalanadi: $\\left[\\hat A,f\\left(\\hat A\\right)\\right]=0$.",
+  "ru": "**Правила вычисления.** Коммутатор $\\left[\\hat A,\\hat B\\right]=\\hat A\\hat B-\\hat B\\hat A$ подчиняется правилам: антисимметрия $\\left[\\hat A,\\hat B\\right]=-\\left[\\hat B,\\hat A\\right]$; линейность по обоим аргументам; двустороннее **правило Лейбница** $\\left[\\hat A,\\hat B\\hat C\\right]=\\left[\\hat A,\\hat B\\right]\\hat C+\\hat B\\left[\\hat A,\\hat C\\right]$ и $\\left[\\hat A\\hat B,\\hat C\\right]=\\hat A\\left[\\hat B,\\hat C\\right]+\\left[\\hat A,\\hat C\\right]\\hat B$ (сохраняйте порядок — операторы нельзя переставлять); **тождество Якоби** $\\left[\\hat A,\\left[\\hat B,\\hat C\\right]\\right]+\\left[\\hat B,\\left[\\hat C,\\hat A\\right]\\right]+\\left[\\hat C,\\left[\\hat A,\\hat B\\right]\\right]=0$. Любой оператор коммутирует с собой и со своими функциями: $\\left[\\hat A,f\\left(\\hat A\\right)\\right]=0$.",
+  "en": "**Rules of calculation.** The commutator $\\left[\\hat A,\\hat B\\right]=\\hat A\\hat B-\\hat B\\hat A$ obeys the following rules: antisymmetry $\\left[\\hat A,\\hat B\\right]=-\\left[\\hat B,\\hat A\\right]$; linearity in both arguments; the two-sided **Leibniz rule** $\\left[\\hat A,\\hat B\\hat C\\right]=\\left[\\hat A,\\hat B\\right]\\hat C+\\hat B\\left[\\hat A,\\hat C\\right]$ and $\\left[\\hat A\\hat B,\\hat C\\right]=\\hat A\\left[\\hat B,\\hat C\\right]+\\left[\\hat A,\\hat C\\right]\\hat B$ (keep the order — operators cannot be swapped); the **Jacobi identity** $\\left[\\hat A,\\left[\\hat B,\\hat C\\right]\\right]+\\left[\\hat B,\\left[\\hat C,\\hat A\\right]\\right]+\\left[\\hat C,\\left[\\hat A,\\hat B\\right]\\right]=0$. Every operator commutes with itself and with its own functions: $\\left[\\hat A,f\\left(\\hat A\\right)\\right]=0$."
+ },
+ {
+  "t": "li",
+  "uz": "**Kanonik kommutatorlar va ulardan kelib chiqadiganlar.** Uch o'lchovda $\\left[\\hat x_j,\\hat p_k\\right]=i\\hbar\\delta_{jk}$, koordinatalar o'zaro va impulslar o'zaro kommutatsiyalanadi. Demak $\\hat x$ va $\\hat p_y$ kommutatsiyalanadi — turli o'qlar mustaqil. Leybnits qoidasini takrorlab, ikkita umumiy formula olinadi: $\\left[\\hat x,f\\left(\\hat p\\right)\\right]=i\\hbar f'\\left(\\hat p\\right)$ va $\\left[\\hat p,f\\left(\\hat x\\right)\\right]=-i\\hbar f'\\left(\\hat x\\right)$ — kommutator «hosila oladi». Gamiltonian $\\hat H=\\frac{\\hat p^2}{2m}+V\\left(\\hat x\\right)$ uchun bundan darhol $\\left[\\hat x,\\hat H\\right]=\\frac{i\\hbar\\hat p}{m}$ va $\\left[\\hat p,\\hat H\\right]=-i\\hbar V'\\left(\\hat x\\right)$ — bu formulalar 8-bo'limda Erenfest teoremasini beradi.",
+  "ru": "**Канонические коммутаторы и следствия.** В трёх измерениях $\\left[\\hat x_j,\\hat p_k\\right]=i\\hbar\\delta_{jk}$, координаты коммутируют между собой и импульсы — между собой. Значит, $\\hat x$ и $\\hat p_y$ коммутируют — разные оси независимы. Повторяя правило Лейбница, получаем две общие формулы: $\\left[\\hat x,f\\left(\\hat p\\right)\\right]=i\\hbar f'\\left(\\hat p\\right)$ и $\\left[\\hat p,f\\left(\\hat x\\right)\\right]=-i\\hbar f'\\left(\\hat x\\right)$ — коммутатор «берёт производную». Для гамильтониана $\\hat H=\\frac{\\hat p^2}{2m}+V\\left(\\hat x\\right)$ отсюда сразу $\\left[\\hat x,\\hat H\\right]=\\frac{i\\hbar\\hat p}{m}$ и $\\left[\\hat p,\\hat H\\right]=-i\\hbar V'\\left(\\hat x\\right)$ — эти формулы в разделе 8 дадут теорему Эренфеста.",
+  "en": "**Canonical commutators and their consequences.** In three dimensions $\\left[\\hat x_j,\\hat p_k\\right]=i\\hbar\\delta_{jk}$, the coordinates commute with each other and the momenta with each other. So $\\hat x$ and $\\hat p_y$ commute — different axes are independent. Repeating the Leibniz rule gives two general formulas: $\\left[\\hat x,f\\left(\\hat p\\right)\\right]=i\\hbar f'\\left(\\hat p\\right)$ and $\\left[\\hat p,f\\left(\\hat x\\right)\\right]=-i\\hbar f'\\left(\\hat x\\right)$ — the commutator «takes a derivative». For the Hamiltonian $\\hat H=\\frac{\\hat p^2}{2m}+V\\left(\\hat x\\right)$ this immediately gives $\\left[\\hat x,\\hat H\\right]=\\frac{i\\hbar\\hat p}{m}$ and $\\left[\\hat p,\\hat H\\right]=-i\\hbar V'\\left(\\hat x\\right)$ — in section 8 these formulas will give Ehrenfest's theorem."
+ },
+ {
+  "t": "m",
+  "m": "\\left[\\hat x_j,\\hat p_k\\right]=i\\hbar\\delta_{jk},\\qquad \\left[\\hat x,f\\left(\\hat p\\right)\\right]=i\\hbar f'\\left(\\hat p\\right),\\qquad \\left[\\hat p,f\\left(\\hat x\\right)\\right]=-i\\hbar f'\\left(\\hat x\\right)"
+ },
+ {
+  "t": "li",
+  "uz": "**Kommutatorning Ermit xossalari.** Ikki Ermit operatorning kommutatori **anti-Ermit**: $\\left[\\hat A,\\hat B\\right]^\\dagger=\\left[\\hat B,\\hat A\\right]=-\\left[\\hat A,\\hat B\\right]$. Shuning uchun uni $\\left[\\hat A,\\hat B\\right]=i\\hat C$ ko'rinishda yozish mumkin, bunda $\\hat C$ — Ermit, va $\\left\\langle\\left[\\hat A,\\hat B\\right]\\right\\rangle$ har doim sof mavhum son. Aksincha, antikommutator $\\left\\{\\hat A,\\hat B\\right\\}=\\hat A\\hat B+\\hat B\\hat A$ Ermit. Shundan muhim natija: $\\hat A\\hat B$ ko'paytma faqat $\\left[\\hat A,\\hat B\\right]=0$ bo'lganda Ermit; umumiy holda kuzatiluvchi sifatida simmetriklangan $\\frac{1}{2}\\left\\{\\hat A,\\hat B\\right\\}$ olinadi (masalan, $\\frac{1}{2}\\left(\\hat x\\hat p+\\hat p\\hat x\\right)$).",
+  "ru": "**Эрмитовы свойства коммутатора.** Коммутатор двух эрмитовых операторов **антиэрмитов**: $\\left[\\hat A,\\hat B\\right]^\\dagger=\\left[\\hat B,\\hat A\\right]=-\\left[\\hat A,\\hat B\\right]$. Поэтому его можно записать как $\\left[\\hat A,\\hat B\\right]=i\\hat C$, где $\\hat C$ — эрмитов, а $\\left\\langle\\left[\\hat A,\\hat B\\right]\\right\\rangle$ — всегда чисто мнимое число. Наоборот, антикоммутатор $\\left\\{\\hat A,\\hat B\\right\\}=\\hat A\\hat B+\\hat B\\hat A$ эрмитов. Отсюда важное следствие: произведение $\\hat A\\hat B$ эрмитово только при $\\left[\\hat A,\\hat B\\right]=0$; в общем случае в качестве наблюдаемой берут симметризованное $\\frac{1}{2}\\left\\{\\hat A,\\hat B\\right\\}$ (например, $\\frac{1}{2}\\left(\\hat x\\hat p+\\hat p\\hat x\\right)$).",
+  "en": "**Hermitian properties of the commutator.** The commutator of two Hermitian operators is **anti-Hermitian**: $\\left[\\hat A,\\hat B\\right]^\\dagger=\\left[\\hat B,\\hat A\\right]=-\\left[\\hat A,\\hat B\\right]$. So it can be written as $\\left[\\hat A,\\hat B\\right]=i\\hat C$, where $\\hat C$ is Hermitian, and $\\left\\langle\\left[\\hat A,\\hat B\\right]\\right\\rangle$ is always a purely imaginary number. Conversely, the anticommutator $\\left\\{\\hat A,\\hat B\\right\\}=\\hat A\\hat B+\\hat B\\hat A$ is Hermitian. An important consequence: the product $\\hat A\\hat B$ is Hermitian only when $\\left[\\hat A,\\hat B\\right]=0$; in general the symmetrized $\\frac{1}{2}\\left\\{\\hat A,\\hat B\\right\\}$ is taken as the observable (for example, $\\frac{1}{2}\\left(\\hat x\\hat p+\\hat p\\hat x\\right)$)."
+ },
+ {
+  "t": "li",
+  "uz": "**Operator eksponentasi.** Funksiya darajali qator orqali aniqlanadi: $e^{\\hat A}=\\sum\\frac{\\hat A^n}{n!}$. Asosiy formula (Hadamard lemmasi): $e^{\\hat A}\\hat Be^{-\\hat A}=\\hat B+\\left[\\hat A,\\hat B\\right]+\\frac{1}{2!}\\left[\\hat A,\\left[\\hat A,\\hat B\\right]\\right]+\\ldots$. Agar $\\left[\\hat A,\\hat B\\right]$ son bo'lsa, qator ikkinchi hadda uziladi va **Beyker–Kempbell–Xausdorf** formulasi sodda bo'ladi: $e^{\\hat A+\\hat B}=e^{\\hat A}e^{\\hat B}e^{-\\left[\\hat A,\\hat B\\right]/2}$. Ehtiyot bo'ling: $e^{\\hat A}e^{\\hat B}=e^{\\hat A+\\hat B}$ faqat kommutatsiyalanuvchi operatorlar uchun to'g'ri. Misol: $\\hat T\\left(a\\right)=e^{-ia\\hat p/\\hbar}$ uchun $\\hat T^\\dagger\\hat x\\hat T=\\hat x+a$ — bu translyatsiya operatori (11-bo'lim).",
+  "ru": "**Операторная экспонента.** Функция определяется степенным рядом: $e^{\\hat A}=\\sum\\frac{\\hat A^n}{n!}$. Основная формула (лемма Адамара): $e^{\\hat A}\\hat Be^{-\\hat A}=\\hat B+\\left[\\hat A,\\hat B\\right]+\\frac{1}{2!}\\left[\\hat A,\\left[\\hat A,\\hat B\\right]\\right]+\\ldots$. Если $\\left[\\hat A,\\hat B\\right]$ — число, ряд обрывается на втором члене, и формула **Бейкера–Кэмпбелла–Хаусдорфа** становится простой: $e^{\\hat A+\\hat B}=e^{\\hat A}e^{\\hat B}e^{-\\left[\\hat A,\\hat B\\right]/2}$. Осторожно: $e^{\\hat A}e^{\\hat B}=e^{\\hat A+\\hat B}$ верно только для коммутирующих операторов. Пример: для $\\hat T\\left(a\\right)=e^{-ia\\hat p/\\hbar}$ получаем $\\hat T^\\dagger\\hat x\\hat T=\\hat x+a$ — это оператор трансляции (раздел 11).",
+  "en": "**The operator exponential.** A function is defined by a power series: $e^{\\hat A}=\\sum\\frac{\\hat A^n}{n!}$. The key formula (Hadamard's lemma): $e^{\\hat A}\\hat Be^{-\\hat A}=\\hat B+\\left[\\hat A,\\hat B\\right]+\\frac{1}{2!}\\left[\\hat A,\\left[\\hat A,\\hat B\\right]\\right]+\\ldots$. If $\\left[\\hat A,\\hat B\\right]$ is a number, the series terminates after the second term and the **Baker–Campbell–Hausdorff** formula becomes simple: $e^{\\hat A+\\hat B}=e^{\\hat A}e^{\\hat B}e^{-\\left[\\hat A,\\hat B\\right]/2}$. Careful: $e^{\\hat A}e^{\\hat B}=e^{\\hat A+\\hat B}$ holds only for commuting operators. Example: for $\\hat T\\left(a\\right)=e^{-ia\\hat p/\\hbar}$ we get $\\hat T^\\dagger\\hat x\\hat T=\\hat x+a$ — this is the translation operator (section 11)."
+ },
+ {
+  "t": "m",
+  "m": "e^{\\hat A}\\hat Be^{-\\hat A}=\\hat B+\\left[\\hat A,\\hat B\\right]+\\frac{1}{2!}\\left[\\hat A,\\left[\\hat A,\\hat B\\right]\\right]+\\ldots,\\qquad e^{\\hat A+\\hat B}=e^{\\hat A}e^{\\hat B}e^{-\\left[\\hat A,\\hat B\\right]/2}"
+ },
+ {
+  "t": "h2",
+  "uz": "4. Kommutatsiyalanuvchi kuzatiluvchilar",
+  "ru": "4. Коммутирующие наблюдаемые",
+  "en": "4. Commuting observables"
+ },
+ {
+  "t": "li",
+  "uz": "**Asosiy teorema.** Ikki Ermit operator kommutatsiyalanadi, $\\left[\\hat A,\\hat B\\right]=0$, faqat va faqat ularning **umumiy xos bazisi** mavjud bo'lsa. Isbot g'oyasi: $\\hat A\\left|a\\right\\rangle=a\\left|a\\right\\rangle$ bo'lsin. U holda $\\hat A\\left(\\hat B\\left|a\\right\\rangle\\right)=\\hat B\\hat A\\left|a\\right\\rangle=a\\left(\\hat B\\left|a\\right\\rangle\\right)$, ya'ni $\\hat B\\left|a\\right\\rangle$ ham $a$ xos qiymatga mos xos vektor. Agar $a$ aynimagan bo'lsa, $\\hat B\\left|a\\right\\rangle\\propto\\left|a\\right\\rangle$ — demak $\\left|a\\right\\rangle$ $\\hat B$ ning ham xos vektori. Agar $a$ aynigan bo'lsa, $\\hat B$ shu qism fazoni o'ziga o'tkazadi va uni qism fazo ichida diagonallashtirib, umumiy bazis olinadi.",
+  "ru": "**Основная теорема.** Два эрмитовых оператора коммутируют, $\\left[\\hat A,\\hat B\\right]=0$, тогда и только тогда, когда у них существует **общий собственный базис**. Идея доказательства: пусть $\\hat A\\left|a\\right\\rangle=a\\left|a\\right\\rangle$. Тогда $\\hat A\\left(\\hat B\\left|a\\right\\rangle\\right)=\\hat B\\hat A\\left|a\\right\\rangle=a\\left(\\hat B\\left|a\\right\\rangle\\right)$, т. е. $\\hat B\\left|a\\right\\rangle$ — тоже собственный вектор с собственным значением $a$. Если $a$ невырождено, $\\hat B\\left|a\\right\\rangle\\propto\\left|a\\right\\rangle$ — значит, $\\left|a\\right\\rangle$ — собственный вектор и $\\hat B$. Если $a$ вырождено, $\\hat B$ переводит это подпространство в себя, и, диагонализуя его внутри подпространства, получаем общий базис.",
+  "en": "**The main theorem.** Two Hermitian operators commute, $\\left[\\hat A,\\hat B\\right]=0$, if and only if they have a **common eigenbasis**. Idea of the proof: let $\\hat A\\left|a\\right\\rangle=a\\left|a\\right\\rangle$. Then $\\hat A\\left(\\hat B\\left|a\\right\\rangle\\right)=\\hat B\\hat A\\left|a\\right\\rangle=a\\left(\\hat B\\left|a\\right\\rangle\\right)$, i.e. $\\hat B\\left|a\\right\\rangle$ is also an eigenvector with eigenvalue $a$. If $a$ is non-degenerate, $\\hat B\\left|a\\right\\rangle\\propto\\left|a\\right\\rangle$ — so $\\left|a\\right\\rangle$ is an eigenvector of $\\hat B$ as well. If $a$ is degenerate, $\\hat B$ maps this subspace into itself, and diagonalizing it within the subspace gives a common basis."
+ },
+ {
+  "t": "li",
+  "uz": "**Mos keluvchi va mos kelmaydigan kuzatiluvchilar.** Kommutatsiyalanuvchi kattaliklar **mos keluvchi** (compatible) deyiladi: tizim ikkalasi uchun ham aniq qiymatli holatda bo'lishi mumkin, ularni o'lchash tartibi natijalarga ta'sir qilmaydi va bir o'lchash ikkinchisining natijasini buzmaydi. Mos kelmaydigan juftlar: $\\hat x$ va $\\hat p_x$; impuls momentining turli komponentalari $\\hat L_x$ va $\\hat L_y$; spin komponentalari $\\hat S_x$ va $\\hat S_z$; zarra koordinatasi va energiyasi (Gamiltonianda $\\hat p^2$ bor). Mos keluvchi juftlar: $\\hat x$ va $\\hat p_y$; $\\hat L^2$ va $\\hat L_z$; markaziy potensialda $\\hat H$, $\\hat L^2$ va $\\hat L_z$; erkin zarrada $\\hat H$ va $\\hat p$.",
+  "ru": "**Совместимые и несовместимые наблюдаемые.** Коммутирующие величины называются **совместимыми** (compatible): система может находиться в состоянии с определёнными значениями обеих, порядок их измерения не влияет на результаты, и одно измерение не портит результат другого. Несовместимые пары: $\\hat x$ и $\\hat p_x$; разные компоненты момента импульса $\\hat L_x$ и $\\hat L_y$; компоненты спина $\\hat S_x$ и $\\hat S_z$; координата частицы и её энергия (в гамильтониане есть $\\hat p^2$). Совместимые пары: $\\hat x$ и $\\hat p_y$; $\\hat L^2$ и $\\hat L_z$; в центральном потенциале $\\hat H$, $\\hat L^2$ и $\\hat L_z$; у свободной частицы $\\hat H$ и $\\hat p$.",
+  "en": "**Compatible and incompatible observables.** Commuting quantities are called **compatible**: the system can be in a state with definite values of both, the order of their measurement does not affect the results, and one measurement does not spoil the result of the other. Incompatible pairs: $\\hat x$ and $\\hat p_x$; different components of angular momentum $\\hat L_x$ and $\\hat L_y$; spin components $\\hat S_x$ and $\\hat S_z$; the position of a particle and its energy (the Hamiltonian contains $\\hat p^2$). Compatible pairs: $\\hat x$ and $\\hat p_y$; $\\hat L^2$ and $\\hat L_z$; in a central potential $\\hat H$, $\\hat L^2$ and $\\hat L_z$; for a free particle $\\hat H$ and $\\hat p$."
+ },
+ {
+  "t": "li",
+  "uz": "**Kvant sonlarining to'liq to'plami.** Bir nechta o'zaro kommutatsiyalanuvchi kuzatiluvchilar to'plami, agar ularning xos qiymatlari birgalikda bazis vektorini bir qiymatli belgilasa, **to'liq to'plam** (CSCO) deyiladi. Kvant sonlari — aynan shu xos qiymatlar. Misollar: bir o'lchovli erkin zarra uchun $\\hat H$ yetarli emas ($\\pm p$ bir xil energiyali), $\\hat p$ esa to'liq; vodorod atomida (spinsiz) $\\hat H$, $\\hat L^2$, $\\hat L_z$ — kvant sonlari $n$, $l$, $m$; spin bilan $\\hat S_z$ ham qo'shiladi ($m_s$). Agar yangi kommutatsiyalanuvchi operator qo'shilsa ham holat bo'linmasa, to'plam allaqachon to'liq.",
+  "ru": "**Полный набор квантовых чисел.** Набор нескольких попарно коммутирующих наблюдаемых называется **полным набором** (ПНКН), если их собственные значения вместе однозначно определяют базисный вектор. Квантовые числа — это и есть эти собственные значения. Примеры: для одномерной свободной частицы $\\hat H$ недостаточно ($\\pm p$ с одинаковой энергией), а $\\hat p$ — полный; в атоме водорода (без спина) $\\hat H$, $\\hat L^2$, $\\hat L_z$ — квантовые числа $n$, $l$, $m$; со спином добавляется $\\hat S_z$ ($m_s$). Если добавление нового коммутирующего оператора не расщепляет состояния, набор уже полный.",
+  "en": "**A complete set of quantum numbers.** A set of several mutually commuting observables is called a **complete set** (CSCO) if their eigenvalues together specify a basis vector uniquely. Quantum numbers are exactly these eigenvalues. Examples: for a one-dimensional free particle $\\hat H$ is not enough ($\\pm p$ have the same energy), whereas $\\hat p$ is complete; in the hydrogen atom (without spin) $\\hat H$, $\\hat L^2$, $\\hat L_z$ — quantum numbers $n$, $l$, $m$; with spin, $\\hat S_z$ is added ($m_s$). If adding a new commuting operator does not split the states, the set is already complete."
+ },
+ {
+  "t": "m",
+  "m": "\\left[\\hat A,\\hat B\\right]=0\\ \\Leftrightarrow\\ \\hat A\\left|a,b\\right\\rangle=a\\left|a,b\\right\\rangle,\\quad \\hat B\\left|a,b\\right\\rangle=b\\left|a,b\\right\\rangle;\\qquad \\left[\\hat H,\\hat L^2\\right]=\\left[\\hat H,\\hat L_z\\right]=\\left[\\hat L^2,\\hat L_z\\right]=0"
+ },
+ {
+  "t": "li",
+  "uz": "**Aynish qayerdan keladi.** Agar ikkita operator $\\hat F$ va $\\hat G$ har biri $\\hat H$ bilan kommutatsiyalansa-yu, o'zaro kommutatsiyalanmasa, $\\hat H$ ning hech bo'lmaganda ba'zi sathlari albatta aynigan. Haqiqatan ham, agar sath aynimagan bo'lsa, uning yagona holati ham $\\hat F$ ning, ham $\\hat G$ ning xos holati bo'lar edi. Markaziy potensialda $\\hat L_x$, $\\hat L_y$, $\\hat L_z$ har biri $\\hat H$ bilan kommutatsiyalanadi, lekin o'zaro yo'q — shuning uchun $l$ sathi $\\left(2l+1\\right)$ karrali aynigan. GRE uchun qoida: aynish — simmetriya belgisi; simmetriya buzilsa (masalan, magnit maydon), aynish yo'qoladi va sath bo'linadi (Zeeman, B3-L13).",
+  "ru": "**Откуда берётся вырождение.** Если два оператора $\\hat F$ и $\\hat G$ каждый коммутирует с $\\hat H$, но не коммутируют между собой, то хотя бы некоторые уровни $\\hat H$ обязательно вырождены. Действительно, если бы уровень был невырожден, его единственное состояние было бы собственным и для $\\hat F$, и для $\\hat G$. В центральном потенциале $\\hat L_x$, $\\hat L_y$, $\\hat L_z$ каждый коммутирует с $\\hat H$, но не между собой — поэтому уровень $l$ вырожден $\\left(2l+1\\right)$-кратно. Правило для GRE: вырождение — признак симметрии; при нарушении симметрии (например, магнитным полем) вырождение снимается и уровень расщепляется (Зееман, B3-L13).",
+  "en": "**Where degeneracy comes from.** If two operators $\\hat F$ and $\\hat G$ each commute with $\\hat H$ but not with each other, then at least some levels of $\\hat H$ are necessarily degenerate. Indeed, if a level were non-degenerate, its single state would be an eigenstate of both $\\hat F$ and $\\hat G$. In a central potential $\\hat L_x$, $\\hat L_y$, $\\hat L_z$ each commute with $\\hat H$ but not with each other — so the level $l$ is $\\left(2l+1\\right)$-fold degenerate. A GRE rule: degeneracy is a sign of symmetry; when the symmetry is broken (for example, by a magnetic field), the degeneracy is lifted and the level splits (Zeeman, B3-L13)."
+ },
+ {
+  "t": "h2",
+  "uz": "5. Dispersiya va Robertson noaniqlik munosabati",
+  "ru": "5. Дисперсия и соотношение неопределённостей Робертсона",
+  "en": "5. Variance and the Robertson uncertainty relation"
+ },
+ {
+  "t": "li",
+  "uz": "**Dispersiya.** O'lchash natijalarining tarqoqligi standart chetlanish bilan o'lchanadi: $\\sigma_A^2=\\left\\langle\\left(\\hat A-\\left\\langle A\\right\\rangle\\right)^2\\right\\rangle=\\left\\langle A^2\\right\\rangle-\\left\\langle A\\right\\rangle^2$. Ermitlikdan $\\sigma_A^2=\\left\\|\\left(\\hat A-\\left\\langle A\\right\\rangle\\right)\\psi\\right\\|^2\\geq0$, va tenglik faqat $\\hat A\\psi=\\left\\langle A\\right\\rangle\\psi$ bo'lganda, ya'ni $\\psi$ xos holat bo'lganda. Demak: **dispersiya nol $\\Leftrightarrow$ holat — xos holat**. Statsionar holatda energiya noaniqligi $\\sigma_E=0$; xuddi shuning uchun statsionar holat «vaqtni sezmaydi».",
+  "ru": "**Дисперсия.** Разброс результатов измерений характеризуется стандартным отклонением: $\\sigma_A^2=\\left\\langle\\left(\\hat A-\\left\\langle A\\right\\rangle\\right)^2\\right\\rangle=\\left\\langle A^2\\right\\rangle-\\left\\langle A\\right\\rangle^2$. Из эрмитовости $\\sigma_A^2=\\left\\|\\left(\\hat A-\\left\\langle A\\right\\rangle\\right)\\psi\\right\\|^2\\geq0$, причём равенство только при $\\hat A\\psi=\\left\\langle A\\right\\rangle\\psi$, т. е. если $\\psi$ — собственное состояние. Итак: **дисперсия ноль $\\Leftrightarrow$ состояние собственное**. В стационарном состоянии неопределённость энергии $\\sigma_E=0$; именно поэтому стационарное состояние «не чувствует времени».",
+  "en": "**Variance.** The spread of measurement results is characterized by the standard deviation: $\\sigma_A^2=\\left\\langle\\left(\\hat A-\\left\\langle A\\right\\rangle\\right)^2\\right\\rangle=\\left\\langle A^2\\right\\rangle-\\left\\langle A\\right\\rangle^2$. From Hermiticity $\\sigma_A^2=\\left\\|\\left(\\hat A-\\left\\langle A\\right\\rangle\\right)\\psi\\right\\|^2\\geq0$, with equality only when $\\hat A\\psi=\\left\\langle A\\right\\rangle\\psi$, i.e. when $\\psi$ is an eigenstate. So: **zero variance $\\Leftrightarrow$ the state is an eigenstate**. In a stationary state the energy uncertainty is $\\sigma_E=0$; this is precisely why a stationary state «does not feel time»."
+ },
+ {
+  "t": "li",
+  "uz": "**Robertson munosabatining isboti.** $f=\\left(\\hat A-\\left\\langle A\\right\\rangle\\right)\\psi$ va $g=\\left(\\hat B-\\left\\langle B\\right\\rangle\\right)\\psi$ belgilaymiz; $\\sigma_A^2=\\left\\langle f|f\\right\\rangle$, $\\sigma_B^2=\\left\\langle g|g\\right\\rangle$. Koshi–Shvars tengsizligi: $\\sigma_A^2\\sigma_B^2\\geq\\left|\\left\\langle f|g\\right\\rangle\\right|^2$. Istalgan kompleks son uchun $\\left|z\\right|^2\\geq\\left(\\mathrm{Im}\\,z\\right)^2$, va $\\left\\langle f|g\\right\\rangle-\\left\\langle g|f\\right\\rangle=\\left\\langle\\left[\\hat A,\\hat B\\right]\\right\\rangle$, demak $\\mathrm{Im}\\left\\langle f|g\\right\\rangle=\\frac{1}{2i}\\left\\langle\\left[\\hat A,\\hat B\\right]\\right\\rangle$. Natijada **umumiy noaniqlik munosabati** olinadi. U ikki Ermit operator va istalgan holat uchun to'g'ri; o'ng tomon holatga bog'liq bo'lishi mumkin.",
+  "ru": "**Доказательство соотношения Робертсона.** Обозначим $f=\\left(\\hat A-\\left\\langle A\\right\\rangle\\right)\\psi$ и $g=\\left(\\hat B-\\left\\langle B\\right\\rangle\\right)\\psi$; $\\sigma_A^2=\\left\\langle f|f\\right\\rangle$, $\\sigma_B^2=\\left\\langle g|g\\right\\rangle$. Неравенство Коши–Шварца: $\\sigma_A^2\\sigma_B^2\\geq\\left|\\left\\langle f|g\\right\\rangle\\right|^2$. Для любого комплексного числа $\\left|z\\right|^2\\geq\\left(\\mathrm{Im}\\,z\\right)^2$, а $\\left\\langle f|g\\right\\rangle-\\left\\langle g|f\\right\\rangle=\\left\\langle\\left[\\hat A,\\hat B\\right]\\right\\rangle$, значит $\\mathrm{Im}\\left\\langle f|g\\right\\rangle=\\frac{1}{2i}\\left\\langle\\left[\\hat A,\\hat B\\right]\\right\\rangle$. В результате получаем **общее соотношение неопределённостей**. Оно верно для любых двух эрмитовых операторов и любого состояния; правая часть может зависеть от состояния.",
+  "en": "**Proof of the Robertson relation.** Let $f=\\left(\\hat A-\\left\\langle A\\right\\rangle\\right)\\psi$ and $g=\\left(\\hat B-\\left\\langle B\\right\\rangle\\right)\\psi$; $\\sigma_A^2=\\left\\langle f|f\\right\\rangle$, $\\sigma_B^2=\\left\\langle g|g\\right\\rangle$. The Cauchy–Schwarz inequality: $\\sigma_A^2\\sigma_B^2\\geq\\left|\\left\\langle f|g\\right\\rangle\\right|^2$. For any complex number $\\left|z\\right|^2\\geq\\left(\\mathrm{Im}\\,z\\right)^2$, and $\\left\\langle f|g\\right\\rangle-\\left\\langle g|f\\right\\rangle=\\left\\langle\\left[\\hat A,\\hat B\\right]\\right\\rangle$, so $\\mathrm{Im}\\left\\langle f|g\\right\\rangle=\\frac{1}{2i}\\left\\langle\\left[\\hat A,\\hat B\\right]\\right\\rangle$. The result is the **general uncertainty relation**. It holds for any two Hermitian operators and any state; the right-hand side may depend on the state."
+ },
+ {
+  "t": "m",
+  "m": "\\sigma_A^2=\\left\\langle A^2\\right\\rangle-\\left\\langle A\\right\\rangle^2,\\qquad \\sigma_A\\sigma_B\\geq\\frac{1}{2}\\left|\\left\\langle\\left[\\hat A,\\hat B\\right]\\right\\rangle\\right|,\\qquad \\sigma_x\\sigma_p\\geq\\frac{\\hbar}{2}"
+ },
+ {
+  "t": "li",
+  "uz": "**Xususiy hollar.** 1) $\\hat A=\\hat x$, $\\hat B=\\hat p$: $\\left[\\hat x,\\hat p\\right]=i\\hbar$ son, o'ng tomon holatga bog'liq emas — Geyzenberg munosabati $\\sigma_x\\sigma_p\\geq\\frac{\\hbar}{2}$. Turli o'qlar uchun ($\\hat x$ va $\\hat p_y$) cheklov yo'q. 2) Spin: $\\left[\\hat S_x,\\hat S_y\\right]=i\\hbar\\hat S_z$, shuning uchun $\\sigma_{S_x}\\sigma_{S_y}\\geq\\frac{\\hbar}{2}\\left|\\left\\langle S_z\\right\\rangle\\right|$ — o'ng tomon holatga bog'liq. Masalan, $S_z=+\\frac{\\hbar}{2}$ holatda $\\sigma_{S_x}=\\sigma_{S_y}=\\frac{\\hbar}{2}$ va tenglik bajariladi. 3) Holat $\\hat A$ ning xos holati bo'lsa, $\\sigma_A=0$ — u holda $\\left\\langle\\left[\\hat A,\\hat B\\right]\\right\\rangle=0$ bo'lishi shart (masalan, $L_z$ xos holatida $\\left\\langle L_x\\right\\rangle=\\left\\langle L_y\\right\\rangle=0$). [[F03]] da turli holatlar uchun $\\sigma_x\\sigma_p$ ko'paytmasi ko'rsatilgan: chegara $\\frac{\\hbar}{2}$ ga faqat Gauss holatlar yetadi.",
+  "ru": "**Частные случаи.** 1) $\\hat A=\\hat x$, $\\hat B=\\hat p$: $\\left[\\hat x,\\hat p\\right]=i\\hbar$ — число, правая часть от состояния не зависит — соотношение Гейзенберга $\\sigma_x\\sigma_p\\geq\\frac{\\hbar}{2}$. Для разных осей ($\\hat x$ и $\\hat p_y$) ограничения нет. 2) Спин: $\\left[\\hat S_x,\\hat S_y\\right]=i\\hbar\\hat S_z$, поэтому $\\sigma_{S_x}\\sigma_{S_y}\\geq\\frac{\\hbar}{2}\\left|\\left\\langle S_z\\right\\rangle\\right|$ — правая часть зависит от состояния. Например, в состоянии $S_z=+\\frac{\\hbar}{2}$ $\\sigma_{S_x}=\\sigma_{S_y}=\\frac{\\hbar}{2}$, и выполняется равенство. 3) Если состояние собственное для $\\hat A$, то $\\sigma_A=0$ — тогда обязательно $\\left\\langle\\left[\\hat A,\\hat B\\right]\\right\\rangle=0$ (например, в собственном состоянии $L_z$ $\\left\\langle L_x\\right\\rangle=\\left\\langle L_y\\right\\rangle=0$). На [[F03]] показано произведение $\\sigma_x\\sigma_p$ для разных состояний: границы $\\frac{\\hbar}{2}$ достигают только гауссовы состояния.",
+  "en": "**Special cases.** 1) $\\hat A=\\hat x$, $\\hat B=\\hat p$: $\\left[\\hat x,\\hat p\\right]=i\\hbar$ is a number, so the right-hand side is state-independent — the Heisenberg relation $\\sigma_x\\sigma_p\\geq\\frac{\\hbar}{2}$. For different axes ($\\hat x$ and $\\hat p_y$) there is no restriction. 2) Spin: $\\left[\\hat S_x,\\hat S_y\\right]=i\\hbar\\hat S_z$, so $\\sigma_{S_x}\\sigma_{S_y}\\geq\\frac{\\hbar}{2}\\left|\\left\\langle S_z\\right\\rangle\\right|$ — the right-hand side depends on the state. For example, in the state $S_z=+\\frac{\\hbar}{2}$, $\\sigma_{S_x}=\\sigma_{S_y}=\\frac{\\hbar}{2}$ and equality holds. 3) If the state is an eigenstate of $\\hat A$, then $\\sigma_A=0$ — so necessarily $\\left\\langle\\left[\\hat A,\\hat B\\right]\\right\\rangle=0$ (for example, in an eigenstate of $L_z$, $\\left\\langle L_x\\right\\rangle=\\left\\langle L_y\\right\\rangle=0$). [[F03]] shows the product $\\sigma_x\\sigma_p$ for various states: only Gaussian states reach the bound $\\frac{\\hbar}{2}$."
+ },
+ {
+  "t": "li",
+  "uz": "**Shredinger kuchaytmasi va ma'nosi.** Isbotda $\\left|z\\right|^2$ ning faqat mavhum qismini qoldirdik; haqiqiy qismini ham hisobga olsak, kuchliroq **Robertson–Shredinger tengsizligi** chiqadi. Qo'shimcha had — $\\hat A$ va $\\hat B$ orasidagi korrelyatsiya (kovariatsiya); u «chirp»li paketlarda noldan farqli (6-bo'lim). Noaniqlik munosabati o'lchash asbobining nomukammalligi haqida emas: u bir xil tayyorlangan ansamblda ikki kattalik natijalarining statistik tarqoqligi haqida. Hech qanday tayyorlash usuli bilan $\\sigma_x$ va $\\sigma_p$ ni bir vaqtda istalgancha kichik qilib bo'lmaydi.",
+  "ru": "**Усиление Шрёдингера и смысл.** В доказательстве мы оставили только мнимую часть $\\left|z\\right|^2$; учитывая и вещественную, получаем более сильное **неравенство Робертсона–Шрёдингера**. Дополнительное слагаемое — корреляция (ковариация) между $\\hat A$ и $\\hat B$; оно отлично от нуля у пакетов с «чирпом» (раздел 6). Соотношение неопределённостей не о несовершенстве измерительного прибора: оно о статистическом разбросе результатов двух величин в ансамбле одинаково приготовленных систем. Никаким способом приготовления нельзя одновременно сделать $\\sigma_x$ и $\\sigma_p$ сколь угодно малыми.",
+  "en": "**The Schrödinger strengthening and the meaning.** In the proof we kept only the imaginary part of $\\left|z\\right|^2$; including the real part as well gives the stronger **Robertson–Schrödinger inequality**. The extra term is the correlation (covariance) between $\\hat A$ and $\\hat B$; it is nonzero for «chirped» packets (section 6). The uncertainty relation is not about the imperfection of a measuring device: it is about the statistical spread of the results for two quantities in an ensemble of identically prepared systems. No method of preparation can make $\\sigma_x$ and $\\sigma_p$ arbitrarily small at the same time."
+ },
+ {
+  "t": "m",
+  "m": "\\sigma_A^2\\sigma_B^2\\geq\\left(\\frac{1}{2}\\left\\langle\\left\\{\\hat A,\\hat B\\right\\}\\right\\rangle-\\left\\langle A\\right\\rangle\\left\\langle B\\right\\rangle\\right)^2+\\left(\\frac{1}{2i}\\left\\langle\\left[\\hat A,\\hat B\\right]\\right\\rangle\\right)^2"
+ },
+ {
+  "t": "fig",
+  "fig": "F03",
+  "src": {
+   "uz": "figures/B3-L07-F03.png",
+   "ru": "figures/B3-L07-F03-ru.png",
+   "en": "figures/B3-L07-F03-en.png"
+  },
+  "cap": {
+   "uz": "3-rasm",
+   "ru": "Рис. 3",
+   "en": "Fig. 3"
+  }
+ },
+ {
+  "t": "h2",
+  "uz": "6. Minimal noaniqlik paketi",
+  "ru": "6. Пакет с минимальной неопределённостью",
+  "en": "6. The minimum-uncertainty packet"
+ },
+ {
+  "t": "li",
+  "uz": "**Tenglik sharti.** Robertson isbotida ikki tengsizlik ishlatildi; $\\sigma_x\\sigma_p=\\frac{\\hbar}{2}$ bo'lishi uchun ikkalasi ham tenglikka aylanishi kerak. Koshi–Shvars tenglik beradi, agar $g$ vektori $f$ ga parallel bo'lsa: $g=cf$; $\\left|z\\right|^2=\\left(\\mathrm{Im}\\,z\\right)^2$ esa $\\left\\langle f|g\\right\\rangle$ sof mavhum bo'lganda, ya'ni $c=i\\lambda$, $\\lambda$ — haqiqiy. Koordinata va impuls uchun bu differensial tenglama: $\\left(\\hat p-p_0\\right)\\psi=i\\lambda\\left(\\hat x-x_0\\right)\\psi$, bunda $x_0=\\left\\langle x\\right\\rangle$, $p_0=\\left\\langle p\\right\\rangle$. Uni yechib, $\\psi$ ning Gauss funksiyasi ekanini olamiz; normallanuvchanlik $\\lambda>0$ ni talab qiladi, kenglik $\\sigma_x^2=\\frac{\\hbar}{2\\lambda}$.",
+  "ru": "**Условие равенства.** В доказательстве Робертсона использовались два неравенства; чтобы было $\\sigma_x\\sigma_p=\\frac{\\hbar}{2}$, оба должны обратиться в равенства. Коши–Шварц даёт равенство, если вектор $g$ параллелен $f$: $g=cf$; а $\\left|z\\right|^2=\\left(\\mathrm{Im}\\,z\\right)^2$ — когда $\\left\\langle f|g\\right\\rangle$ чисто мнимое, т. е. $c=i\\lambda$, $\\lambda$ — вещественное. Для координаты и импульса это дифференциальное уравнение: $\\left(\\hat p-p_0\\right)\\psi=i\\lambda\\left(\\hat x-x_0\\right)\\psi$, где $x_0=\\left\\langle x\\right\\rangle$, $p_0=\\left\\langle p\\right\\rangle$. Решив его, получаем, что $\\psi$ — гауссова функция; нормируемость требует $\\lambda>0$, ширина $\\sigma_x^2=\\frac{\\hbar}{2\\lambda}$.",
+  "en": "**The condition for equality.** Two inequalities were used in Robertson's proof; for $\\sigma_x\\sigma_p=\\frac{\\hbar}{2}$ both must become equalities. Cauchy–Schwarz gives equality if the vector $g$ is parallel to $f$: $g=cf$; and $\\left|z\\right|^2=\\left(\\mathrm{Im}\\,z\\right)^2$ holds when $\\left\\langle f|g\\right\\rangle$ is purely imaginary, i.e. $c=i\\lambda$ with $\\lambda$ real. For position and momentum this is a differential equation: $\\left(\\hat p-p_0\\right)\\psi=i\\lambda\\left(\\hat x-x_0\\right)\\psi$, where $x_0=\\left\\langle x\\right\\rangle$, $p_0=\\left\\langle p\\right\\rangle$. Solving it shows that $\\psi$ is a Gaussian; normalizability requires $\\lambda>0$, and the width is $\\sigma_x^2=\\frac{\\hbar}{2\\lambda}$."
+ },
+ {
+  "t": "m",
+  "m": "\\psi\\left(x\\right)=\\left(2\\pi\\sigma^2\\right)^{-1/4}\\exp\\left[-\\frac{\\left(x-x_0\\right)^2}{4\\sigma^2}+\\frac{ip_0x}{\\hbar}\\right],\\qquad \\sigma_x=\\sigma,\\qquad \\sigma_p=\\frac{\\hbar}{2\\sigma}"
+ },
+ {
+  "t": "li",
+  "uz": "**Gauss paketining Furye juftligi.** Gauss funksiyasining Furye almashtirishi ham Gauss: koordinata bo'yicha tor paket impuls bo'yicha keng va aksincha ([[F04]]). Ossilyatorning asosiy holati va barcha kogerent holatlar (B3-L06) — minimal noaniqlik paketlari, ular uchun $\\sigma_x\\sigma_p=\\frac{\\hbar}{2}$ har doim. Ossilyatorning uyg'ongan holatlarida $\\sigma_x\\sigma_p=\\left(n+\\frac{1}{2}\\right)\\hbar$, cheksiz o'ra holatlarida ham ko'paytma $\\frac{\\hbar}{2}$ dan sezilarli katta ([[F03]]). Gauss shaklidan har qanday chetlanish — tugunlar, keskin chegaralar, «dum»lar — ko'paytmani oshiradi.",
+  "ru": "**Фурье-пара гауссова пакета.** Фурье-образ гауссовой функции — тоже гауссиана: пакет, узкий по координате, широк по импульсу, и наоборот ([[F04]]). Основное состояние осциллятора и все когерентные состояния (B3-L06) — пакеты с минимальной неопределённостью, для них всегда $\\sigma_x\\sigma_p=\\frac{\\hbar}{2}$. В возбуждённых состояниях осциллятора $\\sigma_x\\sigma_p=\\left(n+\\frac{1}{2}\\right)\\hbar$, в состояниях бесконечной ямы произведение тоже заметно больше $\\frac{\\hbar}{2}$ ([[F03]]). Любое отклонение от гауссовой формы — узлы, резкие границы, «хвосты» — увеличивает произведение.",
+  "en": "**The Fourier pair of a Gaussian packet.** The Fourier transform of a Gaussian is also a Gaussian: a packet narrow in position is broad in momentum and vice versa ([[F04]]). The oscillator ground state and all coherent states (B3-L06) are minimum-uncertainty packets, for which always $\\sigma_x\\sigma_p=\\frac{\\hbar}{2}$. In the excited oscillator states $\\sigma_x\\sigma_p=\\left(n+\\frac{1}{2}\\right)\\hbar$, and in the states of the infinite well the product is also noticeably larger than $\\frac{\\hbar}{2}$ ([[F03]]). Any deviation from the Gaussian shape — nodes, sharp edges, «tails» — increases the product."
+ },
+ {
+  "t": "li",
+  "uz": "**«Chirp»li paket.** Agar Gauss paketiga kvadratik faza qo'shilsa (pastdagi formula), koordinata taqsimoti o'zgarmaydi ($\\sigma_x=\\sigma$), lekin impuls tarqoqligi ortadi: $\\sigma_p=\\frac{\\hbar}{2\\sigma}\\sqrt{1+\\beta^2}$. Bunday paketda $x$ va $p$ korrelyatsiyalangan — chap qismida impuls bir tomonga, o'ng qismida boshqa tomonga. Geyzenberg tengligi bajarilmaydi, lekin Robertson–Shredinger tengsizligi tenglikka aylanadi: kovariatsiya hadi $\\frac{1}{2}\\left\\langle\\left\\{\\hat x,\\hat p\\right\\}\\right\\rangle=\\frac{\\hbar\\beta}{2}$. Erkin zarra paketi vaqt o'tishi bilan aynan shunday chirp oladi (10-bo'lim).",
+  "ru": "**Пакет с «чирпом».** Если добавить к гауссову пакету квадратичную фазу (формула ниже), распределение по координате не меняется ($\\sigma_x=\\sigma$), но разброс импульса растёт: $\\sigma_p=\\frac{\\hbar}{2\\sigma}\\sqrt{1+\\beta^2}$. В таком пакете $x$ и $p$ скоррелированы — в левой части импульс направлен в одну сторону, в правой — в другую. Равенство Гейзенберга не выполняется, но неравенство Робертсона–Шрёдингера обращается в равенство: ковариационное слагаемое $\\frac{1}{2}\\left\\langle\\left\\{\\hat x,\\hat p\\right\\}\\right\\rangle=\\frac{\\hbar\\beta}{2}$. Пакет свободной частицы со временем приобретает именно такой чирп (раздел 10).",
+  "en": "**A «chirped» packet.** If a quadratic phase is added to a Gaussian packet (the formula below), the position distribution does not change ($\\sigma_x=\\sigma$), but the momentum spread grows: $\\sigma_p=\\frac{\\hbar}{2\\sigma}\\sqrt{1+\\beta^2}$. In such a packet $x$ and $p$ are correlated — in its left part the momentum points one way, in the right part the other way. The Heisenberg equality fails, but the Robertson–Schrödinger inequality becomes an equality: the covariance term is $\\frac{1}{2}\\left\\langle\\left\\{\\hat x,\\hat p\\right\\}\\right\\rangle=\\frac{\\hbar\\beta}{2}$. A free-particle packet acquires exactly such a chirp over time (section 10)."
+ },
+ {
+  "t": "m",
+  "m": "\\psi\\propto e^{-\\left(1-i\\beta\\right)x^2/4\\sigma^2},\\qquad \\sigma_p=\\frac{\\hbar}{2\\sigma}\\sqrt{1+\\beta^2},\\qquad \\frac{1}{2}\\left\\langle\\left\\{\\hat x,\\hat p\\right\\}\\right\\rangle=\\frac{\\hbar\\beta}{2}"
+ },
+ {
+  "t": "li",
+  "uz": "**Siqilgan holatlar.** Minimal paketda $\\sigma_x$ va $\\sigma_p$ alohida ixtiyoriy bo'lishi mumkin — faqat ko'paytmasi $\\frac{\\hbar}{2}$. Ossilyatorda $\\sigma_x<\\frac{x_0}{\\sqrt{2}}$ bo'lgan minimal holat **siqilgan** deyiladi: bir kvadraturaning shovqini kamayadi, ikkinchisiniki ortadi. Yorug'likda kvadraturalar — maydonning ikki fazasi; siqilgan yorug'lik gravitatsion to'lqin detektorlarida (LIGO) kvant shovqinini kamaytirish uchun ishlatiladi. Noaniqlik munosabati buzilmaydi — shovqin bir kattalikdan boshqasiga «o'tkaziladi».",
+  "ru": "**Сжатые состояния.** В минимальном пакете $\\sigma_x$ и $\\sigma_p$ по отдельности могут быть любыми — фиксировано лишь произведение $\\frac{\\hbar}{2}$. Минимальное состояние осциллятора с $\\sigma_x<\\frac{x_0}{\\sqrt{2}}$ называется **сжатым**: шум одной квадратуры уменьшается, другой — растёт. Для света квадратуры — две фазы поля; сжатый свет используется в детекторах гравитационных волн (LIGO) для снижения квантового шума. Соотношение неопределённостей не нарушается — шум «перекачивается» из одной величины в другую.",
+  "en": "**Squeezed states.** In a minimum packet $\\sigma_x$ and $\\sigma_p$ can separately be anything — only the product $\\frac{\\hbar}{2}$ is fixed. A minimum state of the oscillator with $\\sigma_x<\\frac{x_0}{\\sqrt{2}}$ is called **squeezed**: the noise of one quadrature decreases and that of the other grows. For light the quadratures are the two phases of the field; squeezed light is used in gravitational-wave detectors (LIGO) to reduce quantum noise. The uncertainty relation is not violated — the noise is «transferred» from one quantity to the other."
+ },
+ {
+  "t": "fig",
+  "fig": "F04",
+  "src": {
+   "uz": "figures/B3-L07-F04.png",
+   "ru": "figures/B3-L07-F04-ru.png",
+   "en": "figures/B3-L07-F04-en.png"
+  },
+  "cap": {
+   "uz": "4-rasm",
+   "ru": "Рис. 4",
+   "en": "Fig. 4"
+  }
+ },
+ {
+  "t": "h2",
+  "uz": "7. Noaniqlik munosabatidan baholash",
+  "ru": "7. Оценки из соотношения неопределённостей",
+  "en": "7. Estimates from the uncertainty relation"
+ },
+ {
+  "t": "li",
+  "uz": "**Usul.** Zarra o'lchami $r$ bo'lgan sohada bo'lsa, $p\\sim\\frac{\\hbar}{r}$ (aniqroq $\\sigma_p\\geq\\frac{\\hbar}{2\\sigma_x}$). To'liq energiyani $r$ funksiyasi sifatida yozamiz: $E\\left(r\\right)\\approx\\frac{\\hbar^2}{2mr^2}+V\\left(r\\right)$ va minimumini topamiz. Kinetik had zarrani «siqish»ga qarshilik qiladi, potensial had uni markazga tortadi; muvozanat — asosiy holat o'lchami va energiyasi. Son koeffitsiyentlari ($\\hbar$ yoki $\\frac{\\hbar}{2}$, $r$ yoki $2r$) faqat tartibni beradi: GRE da javob variantlari odatda $10$ marta farq qiladi, shuning uchun baho yetarli. Relyativistik zarra uchun $E\\approx pc\\sim\\frac{\\hbar c}{r}$.",
+  "ru": "**Метод.** Если частица находится в области размера $r$, то $p\\sim\\frac{\\hbar}{r}$ (точнее $\\sigma_p\\geq\\frac{\\hbar}{2\\sigma_x}$). Запишем полную энергию как функцию $r$: $E\\left(r\\right)\\approx\\frac{\\hbar^2}{2mr^2}+V\\left(r\\right)$ и найдём минимум. Кинетический член сопротивляется «сжатию» частицы, потенциальный притягивает её к центру; равновесие даёт размер и энергию основного состояния. Числовые коэффициенты ($\\hbar$ или $\\frac{\\hbar}{2}$, $r$ или $2r$) дают лишь порядок: на GRE варианты ответа обычно отличаются в $10$ раз, поэтому оценки достаточно. Для релятивистской частицы $E\\approx pc\\sim\\frac{\\hbar c}{r}$.",
+  "en": "**The method.** If a particle is confined to a region of size $r$, then $p\\sim\\frac{\\hbar}{r}$ (more precisely $\\sigma_p\\geq\\frac{\\hbar}{2\\sigma_x}$). Write the total energy as a function of $r$: $E\\left(r\\right)\\approx\\frac{\\hbar^2}{2mr^2}+V\\left(r\\right)$ and find its minimum. The kinetic term resists «squeezing» the particle, the potential term pulls it to the centre; the balance gives the size and energy of the ground state. Numerical factors ($\\hbar$ or $\\frac{\\hbar}{2}$, $r$ or $2r$) give only the order of magnitude: on the GRE the answer choices usually differ by a factor of $10$, so an estimate suffices. For a relativistic particle $E\\approx pc\\sim\\frac{\\hbar c}{r}$."
+ },
+ {
+  "t": "li",
+  "uz": "**Vodorod atomi.** $V=-\\frac{ke^2}{r}$ bilan $E\\left(r\\right)=\\frac{\\hbar^2}{2mr^2}-\\frac{ke^2}{r}$. Hosilani nolga tenglab, $r=\\frac{\\hbar^2}{mke^2}$ — bu aynan Bor radiusi $a_0\\approx0.0529\\ \\mathrm{nm}$, va $E_{min}=-\\frac{m\\left(ke^2\\right)^2}{2\\hbar^2}\\approx-13.6\\ \\mathrm{eV}$ — aniq natija bilan mos (bu omad: koeffitsiyentlar «yaxshi» tanlangan). Muhim fizik xulosa ([[F05]]): klassik fizikada elektron yadroga qulab tushishi kerak edi, kvant mexanikasida esa uni yadroga yaqinlashtirish kinetik energiyani $\\frac{1}{r^2}$ kabi oshiradi — atom shuning uchun barqaror. Qulay ko'rinish: $a_0=\\frac{\\left(\\hbar c\\right)^2}{mc^2\\cdot ke^2}$, $ke^2=1.44\\ \\mathrm{eV\\cdot nm}$.",
+  "ru": "**Атом водорода.** С $V=-\\frac{ke^2}{r}$ получаем $E\\left(r\\right)=\\frac{\\hbar^2}{2mr^2}-\\frac{ke^2}{r}$. Приравняв производную нулю, $r=\\frac{\\hbar^2}{mke^2}$ — это в точности боровский радиус $a_0\\approx0.0529\\ \\mathrm{nm}$, а $E_{min}=-\\frac{m\\left(ke^2\\right)^2}{2\\hbar^2}\\approx-13.6\\ \\mathrm{eV}$ — совпадает с точным результатом (это удача: коэффициенты выбраны «удачно»). Важный физический вывод ([[F05]]): в классической физике электрон должен был бы упасть на ядро, а в квантовой механике его приближение к ядру увеличивает кинетическую энергию как $\\frac{1}{r^2}$ — поэтому атом устойчив. Удобный вид: $a_0=\\frac{\\left(\\hbar c\\right)^2}{mc^2\\cdot ke^2}$, $ke^2=1.44\\ \\mathrm{eV\\cdot nm}$.",
+  "en": "**The hydrogen atom.** With $V=-\\frac{ke^2}{r}$ we get $E\\left(r\\right)=\\frac{\\hbar^2}{2mr^2}-\\frac{ke^2}{r}$. Setting the derivative to zero gives $r=\\frac{\\hbar^2}{mke^2}$ — exactly the Bohr radius $a_0\\approx0.0529\\ \\mathrm{nm}$, and $E_{min}=-\\frac{m\\left(ke^2\\right)^2}{2\\hbar^2}\\approx-13.6\\ \\mathrm{eV}$ — in agreement with the exact result (this is luck: the factors happen to be «right»). An important physical conclusion ([[F05]]): in classical physics the electron should fall onto the nucleus, whereas in quantum mechanics bringing it closer to the nucleus raises the kinetic energy as $\\frac{1}{r^2}$ — this is why the atom is stable. A convenient form: $a_0=\\frac{\\left(\\hbar c\\right)^2}{mc^2\\cdot ke^2}$, $ke^2=1.44\\ \\mathrm{eV\\cdot nm}$."
+ },
+ {
+  "t": "m",
+  "m": "E\\left(r\\right)\\approx\\frac{\\hbar^2}{2mr^2}-\\frac{ke^2}{r}\\ \\Rightarrow\\ r=a_0=\\frac{\\hbar^2}{mke^2},\\qquad E_{min}=-\\frac{m\\left(ke^2\\right)^2}{2\\hbar^2}\\approx-13.6\\ \\mathrm{eV}"
+ },
+ {
+  "t": "li",
+  "uz": "**Yadro va zarralar shkalasi.** Nuklon yadroda, $r\\sim1$–$10\\ \\mathrm{fm}$: $\\frac{\\left(\\hbar c\\right)^2}{2mc^2r^2}$ kinetik energiya MeV tartibida — yadro energiyalari kimyoviy (eV) energiyalardan million marta katta bo'lishining sababi shu. Agar elektron yadroda bo'lganida, uning impulsi $pc\\sim\\frac{\\hbar c}{r}$ — o'nlab MeV, bu nuklonning bog'lanish energiyasidan ($\\sim8\\ \\mathrm{MeV}$) ancha katta: elektron yadroda ushlanib tura olmaydi. Beta-yemirilishdagi elektron yadroda «yashamaydi» — u yemirilish paytida tug'iladi. Qulay son: $\\hbar c=197.3\\ \\mathrm{MeV\\cdot fm}$.",
+  "ru": "**Масштаб ядра и частиц.** Нуклон в ядре, $r\\sim1$–$10\\ \\mathrm{fm}$: кинетическая энергия $\\frac{\\left(\\hbar c\\right)^2}{2mc^2r^2}$ порядка МэВ — вот почему ядерные энергии в миллион раз больше химических (эВ). Если бы электрон находился в ядре, его импульс $pc\\sim\\frac{\\hbar c}{r}$ составил бы десятки МэВ, что намного больше энергии связи нуклона ($\\sim8\\ \\mathrm{MeV}$): электрон не может удерживаться в ядре. Электрон бета-распада «не живёт» в ядре — он рождается в момент распада. Удобное число: $\\hbar c=197.3\\ \\mathrm{MeV\\cdot fm}$.",
+  "en": "**The scale of nuclei and particles.** A nucleon in a nucleus, $r\\sim1$–$10\\ \\mathrm{fm}$: the kinetic energy $\\frac{\\left(\\hbar c\\right)^2}{2mc^2r^2}$ is of the order of MeV — this is why nuclear energies are a million times larger than chemical ones (eV). If an electron were in a nucleus, its momentum $pc\\sim\\frac{\\hbar c}{r}$ would be tens of MeV, far more than the binding energy of a nucleon ($\\sim8\\ \\mathrm{MeV}$): the electron cannot be held in the nucleus. The beta-decay electron does not «live» in the nucleus — it is created at the moment of decay. A convenient number: $\\hbar c=197.3\\ \\mathrm{MeV\\cdot fm}$."
+ },
+ {
+  "t": "li",
+  "uz": "**Nolinchi energiya.** Har qanday bog'langan holatda $\\left\\langle p^2\\right\\rangle\\geq\\frac{\\hbar^2}{4\\sigma_x^2}>0$, shuning uchun energiya hech qachon potensial minimumiga teng bo'lmaydi. Ossilyatorda baho aniq $\\frac{\\hbar\\omega}{2}$ ni beradi (B3-L06), kenglik $L$ bo'lgan cheksiz o'rada $\\sigma_x\\leq\\frac{L}{2}$ dan $E\\geq\\frac{\\hbar^2}{2mL^2}$ — aniq qiymatdan $\\pi^2$ marta kichik, demak baho faqat pastki chegara va tartib. Nolinchi energiyaning makroskopik oqibati: geliy atmosfera bosimida absolyut nolgacha suyuq qoladi — yengil atomlarning nolinchi tebranishlari panjarani buzadi.",
+  "ru": "**Нулевая энергия.** В любом связанном состоянии $\\left\\langle p^2\\right\\rangle\\geq\\frac{\\hbar^2}{4\\sigma_x^2}>0$, поэтому энергия никогда не равна минимуму потенциала. Для осциллятора оценка даёт точно $\\frac{\\hbar\\omega}{2}$ (B3-L06), для бесконечной ямы ширины $L$ из $\\sigma_x\\leq\\frac{L}{2}$ следует $E\\geq\\frac{\\hbar^2}{2mL^2}$ — в $\\pi^2$ раз меньше точного значения, т. е. оценка даёт лишь нижнюю границу и порядок. Макроскопическое следствие нулевой энергии: гелий при атмосферном давлении остаётся жидким до абсолютного нуля — нулевые колебания лёгких атомов разрушают решётку.",
+  "en": "**Zero-point energy.** In any bound state $\\left\\langle p^2\\right\\rangle\\geq\\frac{\\hbar^2}{4\\sigma_x^2}>0$, so the energy is never equal to the minimum of the potential. For the oscillator the estimate gives exactly $\\frac{\\hbar\\omega}{2}$ (B3-L06); for an infinite well of width $L$, $\\sigma_x\\leq\\frac{L}{2}$ gives $E\\geq\\frac{\\hbar^2}{2mL^2}$ — $\\pi^2$ times smaller than the exact value, so the estimate is only a lower bound and an order of magnitude. A macroscopic consequence of zero-point energy: at atmospheric pressure helium stays liquid down to absolute zero — the zero-point vibrations of the light atoms destroy the lattice."
+ },
+ {
+  "t": "fig",
+  "fig": "F05",
+  "src": {
+   "uz": "figures/B3-L07-F05.png",
+   "ru": "figures/B3-L07-F05-ru.png",
+   "en": "figures/B3-L07-F05-en.png"
+  },
+  "cap": {
+   "uz": "5-rasm",
+   "ru": "Рис. 5",
+   "en": "Fig. 5"
+  }
+ },
+ {
+  "t": "h2",
+  "uz": "8. Kutilgan qiymatlar evolyutsiyasi, virial teoremasi",
+  "ru": "8. Эволюция средних, теорема вириала",
+  "en": "8. Evolution of expectation values, the virial theorem"
+ },
+ {
+  "t": "li",
+  "uz": "**Umumiy tenglama.** $\\left\\langle A\\right\\rangle=\\left\\langle\\psi\\right|\\hat A\\left|\\psi\\right\\rangle$ ni vaqt bo'yicha differensiallab, Shredinger tenglamasi va $\\hat H$ ning Ermitligidan foydalansak, kvant mexanikasining eng foydali formulalaridan biri olinadi: kutilgan qiymatning o'zgarish tezligi Gamiltonian bilan kommutatorga teng (agar operator vaqtga oshkor bog'liq bo'lmasa). Bu formula Shredinger tenglamasini yechmasdan o'rtachalar haqida ko'p narsa aytadi.",
+  "ru": "**Общее уравнение.** Дифференцируя $\\left\\langle A\\right\\rangle=\\left\\langle\\psi\\right|\\hat A\\left|\\psi\\right\\rangle$ по времени и используя уравнение Шрёдингера и эрмитовость $\\hat H$, получаем одну из самых полезных формул квантовой механики: скорость изменения среднего значения определяется коммутатором с гамильтонианом (если оператор явно не зависит от времени). Эта формула многое говорит о средних, не решая уравнения Шрёдингера.",
+  "en": "**The general equation.** Differentiating $\\left\\langle A\\right\\rangle=\\left\\langle\\psi\\right|\\hat A\\left|\\psi\\right\\rangle$ with respect to time and using the Schrödinger equation and the Hermiticity of $\\hat H$, we obtain one of the most useful formulas of quantum mechanics: the rate of change of an expectation value is given by the commutator with the Hamiltonian (if the operator has no explicit time dependence). This formula says a lot about averages without solving the Schrödinger equation."
+ },
+ {
+  "t": "m",
+  "m": "\\frac{d\\left\\langle A\\right\\rangle}{dt}=\\frac{i}{\\hbar}\\left\\langle\\left[\\hat H,\\hat A\\right]\\right\\rangle+\\left\\langle\\frac{\\partial\\hat A}{\\partial t}\\right\\rangle"
+ },
+ {
+  "t": "li",
+  "uz": "**Saqlanish qonunlari.** Agar $\\left[\\hat H,\\hat A\\right]=0$ va $\\hat A$ vaqtga oshkor bog'liq bo'lmasa, $\\left\\langle A\\right\\rangle$ istalgan holatda o'zgarmaydi — bundan tashqari, $\\hat A$ ning har bir qiymati ehtimolligi ham o'zgarmaydi. Bunday kattalik **harakat integrali** deyiladi. Misollar: $\\hat H$ ning o'zi (vaqtga bog'liq bo'lmagan tizimda energiya saqlanadi), erkin zarra impulsi, markaziy potensialda impuls momenti, juft potensialda juftlik. Statsionar holatda esa vaqtga bog'liq bo'lmagan **har qanday** operatorning kutilgan qiymati o'zgarmaydi: $\\left\\langle n\\right|\\left[\\hat H,\\hat A\\right]\\left|n\\right\\rangle=\\left(E_n-E_n\\right)\\left\\langle n\\right|\\hat A\\left|n\\right\\rangle=0$.",
+  "ru": "**Законы сохранения.** Если $\\left[\\hat H,\\hat A\\right]=0$ и $\\hat A$ явно не зависит от времени, то $\\left\\langle A\\right\\rangle$ не меняется в любом состоянии — более того, не меняется и вероятность каждого значения $\\hat A$. Такая величина называется **интегралом движения**. Примеры: сам $\\hat H$ (в системе, не зависящей от времени, энергия сохраняется), импульс свободной частицы, момент импульса в центральном потенциале, чётность в чётном потенциале. А в стационарном состоянии не меняется среднее **любого** оператора, не зависящего от времени: $\\left\\langle n\\right|\\left[\\hat H,\\hat A\\right]\\left|n\\right\\rangle=\\left(E_n-E_n\\right)\\left\\langle n\\right|\\hat A\\left|n\\right\\rangle=0$.",
+  "en": "**Conservation laws.** If $\\left[\\hat H,\\hat A\\right]=0$ and $\\hat A$ has no explicit time dependence, then $\\left\\langle A\\right\\rangle$ does not change in any state — moreover, the probability of each value of $\\hat A$ does not change either. Such a quantity is called a **constant of motion**. Examples: $\\hat H$ itself (energy is conserved in a time-independent system), the momentum of a free particle, angular momentum in a central potential, parity in an even potential. And in a stationary state the expectation value of **any** time-independent operator is constant: $\\left\\langle n\\right|\\left[\\hat H,\\hat A\\right]\\left|n\\right\\rangle=\\left(E_n-E_n\\right)\\left\\langle n\\right|\\hat A\\left|n\\right\\rangle=0$."
+ },
+ {
+  "t": "li",
+  "uz": "**Erenfest teoremasi.** $\\hat A=\\hat x$ va $\\hat A=\\hat p$ uchun 3-bo'limdagi kommutatorlardan Nyuton tenglamalariga o'xshash munosabatlar chiqadi. Ular o'rtachalar uchun klassik mexanikani beradi, lekin faqat $\\left\\langle V'\\left(x\\right)\\right\\rangle\\approx V'\\left(\\left\\langle x\\right\\rangle\\right)$ bo'lganda: bu bir jinsli maydon va ossilyator uchun aniq, boshqa potensiallarda paket kuch sezilarli o'zgaradigan masofadan tor bo'lishi kerak. Masalan, bir jinsli og'irlik maydonida $\\frac{d\\left\\langle p\\right\\rangle}{dt}=-mg$ — paket klassik jism kabi tushadi, garchi o'zi yoyilsa ham.",
+  "ru": "**Теорема Эренфеста.** Для $\\hat A=\\hat x$ и $\\hat A=\\hat p$ из коммутаторов раздела 3 получаются соотношения, похожие на уравнения Ньютона. Они дают классическую механику для средних, но лишь при $\\left\\langle V'\\left(x\\right)\\right\\rangle\\approx V'\\left(\\left\\langle x\\right\\rangle\\right)$: это точно для однородного поля и осциллятора, в других потенциалах пакет должен быть уже масштаба, на котором заметно меняется сила. Например, в однородном поле тяжести $\\frac{d\\left\\langle p\\right\\rangle}{dt}=-mg$ — пакет падает как классическое тело, хотя сам расплывается.",
+  "en": "**Ehrenfest's theorem.** For $\\hat A=\\hat x$ and $\\hat A=\\hat p$ the commutators of section 3 give relations resembling Newton's equations. They give classical mechanics for the averages, but only when $\\left\\langle V'\\left(x\\right)\\right\\rangle\\approx V'\\left(\\left\\langle x\\right\\rangle\\right)$: this is exact for a uniform field and the oscillator; in other potentials the packet must be narrower than the scale over which the force changes noticeably. For example, in a uniform gravitational field $\\frac{d\\left\\langle p\\right\\rangle}{dt}=-mg$ — the packet falls like a classical body, although it spreads itself."
+ },
+ {
+  "t": "m",
+  "m": "\\frac{d\\left\\langle x\\right\\rangle}{dt}=\\frac{\\left\\langle p\\right\\rangle}{m},\\qquad \\frac{d\\left\\langle p\\right\\rangle}{dt}=-\\left\\langle V'\\left(x\\right)\\right\\rangle"
+ },
+ {
+  "t": "li",
+  "uz": "**Virial teoremasi.** $\\hat A=\\hat x\\hat p$ ni olamiz: $\\frac{d\\left\\langle xp\\right\\rangle}{dt}=2\\left\\langle T\\right\\rangle-\\left\\langle xV'\\right\\rangle$. Statsionar holatda chap tomon nol, demak $2\\left\\langle T\\right\\rangle=\\left\\langle x\\frac{dV}{dx}\\right\\rangle$ (uch o'lchovda $\\left\\langle\\vec r\\cdot\\nabla V\\right\\rangle$). Darajali potensial $V\\propto\\left|x\\right|^s$ (yoki $r^s$) uchun $x V'=sV$, shuning uchun $2\\left\\langle T\\right\\rangle=s\\left\\langle V\\right\\rangle$ va $E=\\left\\langle T\\right\\rangle+\\left\\langle V\\right\\rangle$ dan ikkala o'rtacha ham $E$ orqali topiladi. Ossilyator ($s=2$): $\\left\\langle T\\right\\rangle=\\left\\langle V\\right\\rangle=\\frac{E}{2}$. Kulon ($s=-1$): $\\left\\langle T\\right\\rangle=-E$, $\\left\\langle V\\right\\rangle=2E$ — bog'langan holatda $E<0$, kinetik energiya musbat.",
+  "ru": "**Теорема вириала.** Возьмём $\\hat A=\\hat x\\hat p$: $\\frac{d\\left\\langle xp\\right\\rangle}{dt}=2\\left\\langle T\\right\\rangle-\\left\\langle xV'\\right\\rangle$. В стационарном состоянии левая часть равна нулю, значит $2\\left\\langle T\\right\\rangle=\\left\\langle x\\frac{dV}{dx}\\right\\rangle$ (в трёх измерениях $\\left\\langle\\vec r\\cdot\\nabla V\\right\\rangle$). Для степенного потенциала $V\\propto\\left|x\\right|^s$ (или $r^s$) $x V'=sV$, поэтому $2\\left\\langle T\\right\\rangle=s\\left\\langle V\\right\\rangle$, и из $E=\\left\\langle T\\right\\rangle+\\left\\langle V\\right\\rangle$ оба средних выражаются через $E$. Осциллятор ($s=2$): $\\left\\langle T\\right\\rangle=\\left\\langle V\\right\\rangle=\\frac{E}{2}$. Кулон ($s=-1$): $\\left\\langle T\\right\\rangle=-E$, $\\left\\langle V\\right\\rangle=2E$ — в связанном состоянии $E<0$, кинетическая энергия положительна.",
+  "en": "**The virial theorem.** Take $\\hat A=\\hat x\\hat p$: $\\frac{d\\left\\langle xp\\right\\rangle}{dt}=2\\left\\langle T\\right\\rangle-\\left\\langle xV'\\right\\rangle$. In a stationary state the left-hand side is zero, so $2\\left\\langle T\\right\\rangle=\\left\\langle x\\frac{dV}{dx}\\right\\rangle$ (in three dimensions $\\left\\langle\\vec r\\cdot\\nabla V\\right\\rangle$). For a power-law potential $V\\propto\\left|x\\right|^s$ (or $r^s$), $x V'=sV$, so $2\\left\\langle T\\right\\rangle=s\\left\\langle V\\right\\rangle$, and from $E=\\left\\langle T\\right\\rangle+\\left\\langle V\\right\\rangle$ both averages are expressed through $E$. Oscillator ($s=2$): $\\left\\langle T\\right\\rangle=\\left\\langle V\\right\\rangle=\\frac{E}{2}$. Coulomb ($s=-1$): $\\left\\langle T\\right\\rangle=-E$, $\\left\\langle V\\right\\rangle=2E$ — in a bound state $E<0$ and the kinetic energy is positive."
+ },
+ {
+  "t": "m",
+  "m": "2\\left\\langle T\\right\\rangle=\\left\\langle x\\frac{dV}{dx}\\right\\rangle;\\qquad V\\propto\\left|x\\right|^s:\\ \\left\\langle T\\right\\rangle=\\frac{s}{s+2}E,\\quad \\left\\langle V\\right\\rangle=\\frac{2}{s+2}E"
+ },
+ {
+  "t": "h2",
+  "uz": "9. Energiya–vaqt munosabati",
+  "ru": "9. Соотношение энергия–время",
+  "en": "9. The energy–time relation"
+ },
+ {
+  "t": "li",
+  "uz": "**Nima uchun u boshqacha.** Kvant mexanikasida vaqt — operator emas, parametr; shuning uchun $\\Delta E\\,\\Delta t\\gtrsim\\frac{\\hbar}{2}$ Robertson munosabatining to'g'ridan-to'g'ri xususiy holi emas. Uning aniq ma'nosini **Mandelstam–Tamm** munosabati beradi: istalgan kuzatiluvchi $\\hat Q$ uchun Robertsonni $\\hat H$ va $\\hat Q$ ga qo'llab, 8-bo'lim formulasidan foydalanamiz. $\\Delta t_Q=\\frac{\\sigma_Q}{\\left|d\\left\\langle Q\\right\\rangle/dt\\right|}$ — $\\left\\langle Q\\right\\rangle$ bir standart chetlanishga o'zgarishi uchun kerak vaqt. Demak $\\Delta t$ — tizim sezilarli o'zgaradigan xarakterli vaqt, va energiyasi aniq holat ($\\sigma_E=0$) umuman o'zgarmaydi.",
+  "ru": "**Почему оно другое.** В квантовой механике время — не оператор, а параметр; поэтому $\\Delta E\\,\\Delta t\\gtrsim\\frac{\\hbar}{2}$ не является прямым частным случаем соотношения Робертсона. Его точный смысл даёт соотношение **Мандельштама–Тамма**: для любой наблюдаемой $\\hat Q$ применяем Робертсона к $\\hat H$ и $\\hat Q$ и используем формулу раздела 8. $\\Delta t_Q=\\frac{\\sigma_Q}{\\left|d\\left\\langle Q\\right\\rangle/dt\\right|}$ — время, за которое $\\left\\langle Q\\right\\rangle$ меняется на одно стандартное отклонение. Значит, $\\Delta t$ — характерное время заметного изменения системы, а состояние с точной энергией ($\\sigma_E=0$) вообще не меняется.",
+  "en": "**Why it is different.** In quantum mechanics time is not an operator but a parameter; so $\\Delta E\\,\\Delta t\\gtrsim\\frac{\\hbar}{2}$ is not a direct special case of the Robertson relation. Its precise meaning is given by the **Mandelstam–Tamm** relation: for any observable $\\hat Q$ apply Robertson to $\\hat H$ and $\\hat Q$ and use the formula of section 8. $\\Delta t_Q=\\frac{\\sigma_Q}{\\left|d\\left\\langle Q\\right\\rangle/dt\\right|}$ is the time for $\\left\\langle Q\\right\\rangle$ to change by one standard deviation. So $\\Delta t$ is the characteristic time over which the system changes noticeably, and a state of definite energy ($\\sigma_E=0$) does not change at all."
+ },
+ {
+  "t": "m",
+  "m": "\\sigma_E\\sigma_Q\\geq\\frac{\\hbar}{2}\\left|\\frac{d\\left\\langle Q\\right\\rangle}{dt}\\right|\\ \\Rightarrow\\ \\sigma_E\\,\\Delta t_Q\\geq\\frac{\\hbar}{2},\\qquad \\Delta t_Q=\\frac{\\sigma_Q}{\\left|d\\left\\langle Q\\right\\rangle/dt\\right|}"
+ },
+ {
+  "t": "li",
+  "uz": "**Ikki sath superpozitsiyasi.** $\\left|\\Psi\\right\\rangle=\\frac{1}{\\sqrt{2}}\\left(\\left|1\\right\\rangle+\\left|2\\right\\rangle\\right)$ holatda $\\sigma_E=\\frac{E_2-E_1}{2}$, ehtimollik zichligi esa $\\left|\\Psi\\right|^2$ davri $T=\\frac{2\\pi\\hbar}{E_2-E_1}$ bilan tebranadi (kvant urishlari). Holat o'zining boshlang'ich holatiga ortogonal bo'lishi uchun eng qisqa vaqt $t_{\\perp}=\\frac{\\pi\\hbar}{E_2-E_1}$, ya'ni $\\sigma_Et_{\\perp}=\\frac{\\pi\\hbar}{2}$ — energiya tarqoqligi qancha katta bo'lsa, holat shuncha tez o'zgaradi. Bu kvant kompyuterlardagi amallar tezligining fundamental chegarasi.",
+  "ru": "**Суперпозиция двух уровней.** В состоянии $\\left|\\Psi\\right\\rangle=\\frac{1}{\\sqrt{2}}\\left(\\left|1\\right\\rangle+\\left|2\\right\\rangle\\right)$ $\\sigma_E=\\frac{E_2-E_1}{2}$, а плотность вероятности $\\left|\\Psi\\right|^2$ колеблется с периодом $T=\\frac{2\\pi\\hbar}{E_2-E_1}$ (квантовые биения). Кратчайшее время, за которое состояние становится ортогональным исходному, $t_{\\perp}=\\frac{\\pi\\hbar}{E_2-E_1}$, т. е. $\\sigma_Et_{\\perp}=\\frac{\\pi\\hbar}{2}$ — чем больше разброс энергии, тем быстрее меняется состояние. Это фундаментальный предел скорости операций в квантовых компьютерах.",
+  "en": "**A superposition of two levels.** In the state $\\left|\\Psi\\right\\rangle=\\frac{1}{\\sqrt{2}}\\left(\\left|1\\right\\rangle+\\left|2\\right\\rangle\\right)$, $\\sigma_E=\\frac{E_2-E_1}{2}$, and the probability density $\\left|\\Psi\\right|^2$ oscillates with period $T=\\frac{2\\pi\\hbar}{E_2-E_1}$ (quantum beats). The shortest time for the state to become orthogonal to the initial one is $t_{\\perp}=\\frac{\\pi\\hbar}{E_2-E_1}$, i.e. $\\sigma_Et_{\\perp}=\\frac{\\pi\\hbar}{2}$ — the larger the energy spread, the faster the state changes. This is a fundamental limit on the speed of operations in quantum computers."
+ },
+ {
+  "t": "li",
+  "uz": "**Tabiiy chiziq kengligi.** Uyg'ongan atom holati o'rtacha $\\tau$ vaqt yashaydi, keyin foton chiqarib asosiy holatga o'tadi. Bunday holatning energiyasi aniq emas: amplituda $e^{-t/2\\tau}$ kabi so'nadi, uning Furye spektri — **Lorens** (Breyt–Vigner) egri chizig'i, yarim balandlikdagi to'liq kengligi $\\Gamma=\\frac{\\hbar}{\\tau}$ ([[F06]]). Chastota birliklarida $\\Delta\\nu=\\frac{1}{2\\pi\\tau}$. Optik o'tishlarda $\\tau\\sim1$–$100\\ \\mathrm{ns}$, demak $\\Gamma\\sim10^{-8}$–$10^{-6}\\ \\mathrm{eV}$ — foton energiyasining juda kichik qismi; amalda chiziqlar Dopler va to'qnashuvlar tufayli ancha kengroq. Ikkala sath ham beqaror bo'lsa, kengliklar qo'shiladi: $\\Gamma=\\Gamma_1+\\Gamma_2$.",
+  "ru": "**Естественная ширина линии.** Возбуждённое состояние атома живёт в среднем время $\\tau$, затем испускает фотон и переходит в основное. Энергия такого состояния не точна: амплитуда затухает как $e^{-t/2\\tau}$, её фурье-спектр — кривая **Лоренца** (Брейта–Вигнера) с полной шириной на половине высоты $\\Gamma=\\frac{\\hbar}{\\tau}$ ([[F06]]). В единицах частоты $\\Delta\\nu=\\frac{1}{2\\pi\\tau}$. Для оптических переходов $\\tau\\sim1$–$100\\ \\mathrm{ns}$, значит $\\Gamma\\sim10^{-8}$–$10^{-6}\\ \\mathrm{eV}$ — ничтожная доля энергии фотона; на практике линии намного шире из-за Доплера и столкновений. Если нестабильны оба уровня, ширины складываются: $\\Gamma=\\Gamma_1+\\Gamma_2$.",
+  "en": "**Natural line width.** An excited atomic state lives on average a time $\\tau$, then emits a photon and goes to the ground state. The energy of such a state is not sharp: the amplitude decays as $e^{-t/2\\tau}$, and its Fourier spectrum is a **Lorentzian** (Breit–Wigner) curve with full width at half maximum $\\Gamma=\\frac{\\hbar}{\\tau}$ ([[F06]]). In frequency units $\\Delta\\nu=\\frac{1}{2\\pi\\tau}$. For optical transitions $\\tau\\sim1$–$100\\ \\mathrm{ns}$, so $\\Gamma\\sim10^{-8}$–$10^{-6}\\ \\mathrm{eV}$ — a tiny fraction of the photon energy; in practice lines are much broader because of Doppler and collision broadening. If both levels are unstable, the widths add: $\\Gamma=\\Gamma_1+\\Gamma_2$."
+ },
+ {
+  "t": "m",
+  "m": "\\Gamma=\\frac{\\hbar}{\\tau},\\qquad \\Delta\\nu=\\frac{1}{2\\pi\\tau},\\qquad I\\left(E\\right)\\propto\\frac{\\left(\\Gamma/2\\right)^2}{\\left(E-E_0\\right)^2+\\left(\\Gamma/2\\right)^2}"
+ },
+ {
+  "t": "li",
+  "uz": "**Rezonanslar va tashuvchi zarralar.** Zarralar fizikasida juda qisqa yashovchi zarralar to'g'ridan-to'g'ri ko'rinmaydi — ularning massasi taqsimoti kengligi $\\Gamma$ o'lchanadi va $\\tau=\\frac{\\hbar}{\\Gamma}$. Masalan, $\\rho$ mezon uchun $\\Gamma\\approx150\\ \\mathrm{MeV}$, ya'ni $\\tau\\approx4.4\\cdot10^{-24}\\ \\mathrm{s}$ — yorug'lik bu vaqtda bir necha femtometr o'tadi. Kuchlarni tashuvchi **virtual zarra** energiyani $\\Delta E=mc^2$ ga «qarzga» olib, $\\Delta t\\sim\\frac{\\hbar}{mc^2}$ vaqt yashaydi va $R\\sim c\\Delta t=\\frac{\\hbar}{mc}$ masofaga yetadi (Yukava g'oyasi). Yadro kuchlari radiusi $\\sim1.4\\ \\mathrm{fm}$ dan Yukava 1935 yilda $\\sim140\\ \\mathrm{MeV}$ massali zarrani — pionni — bashorat qildi. Massasiz foton — cheksiz radiusli Kulon kuchi.",
+  "ru": "**Резонансы и частицы-переносчики.** В физике частиц очень короткоживущие частицы непосредственно не видны — измеряется ширина $\\Gamma$ их распределения по массе, и $\\tau=\\frac{\\hbar}{\\Gamma}$. Например, для $\\rho$-мезона $\\Gamma\\approx150\\ \\mathrm{MeV}$, т. е. $\\tau\\approx4.4\\cdot10^{-24}\\ \\mathrm{s}$ — свет проходит за это время несколько фемтометров. **Виртуальная частица**, переносящая взаимодействие, «занимает» энергию $\\Delta E=mc^2$, живёт время $\\Delta t\\sim\\frac{\\hbar}{mc^2}$ и достигает расстояния $R\\sim c\\Delta t=\\frac{\\hbar}{mc}$ (идея Юкавы). По радиусу ядерных сил $\\sim1.4\\ \\mathrm{fm}$ Юкава в 1935 году предсказал частицу массы $\\sim140\\ \\mathrm{MeV}$ — пион. Безмассовый фотон — кулоновская сила с бесконечным радиусом.",
+  "en": "**Resonances and carrier particles.** In particle physics very short-lived particles are not seen directly — the width $\\Gamma$ of their mass distribution is measured, and $\\tau=\\frac{\\hbar}{\\Gamma}$. For example, for the $\\rho$ meson $\\Gamma\\approx150\\ \\mathrm{MeV}$, i.e. $\\tau\\approx4.4\\cdot10^{-24}\\ \\mathrm{s}$ — light travels a few femtometres in this time. A **virtual particle** carrying a force «borrows» the energy $\\Delta E=mc^2$, lives a time $\\Delta t\\sim\\frac{\\hbar}{mc^2}$ and reaches a distance $R\\sim c\\Delta t=\\frac{\\hbar}{mc}$ (Yukawa's idea). From the range of nuclear forces $\\sim1.4\\ \\mathrm{fm}$, Yukawa in 1935 predicted a particle of mass $\\sim140\\ \\mathrm{MeV}$ — the pion. The massless photon gives the Coulomb force of infinite range."
+ },
+ {
+  "t": "m",
+  "m": "\\tau=\\frac{\\hbar}{\\Gamma},\\qquad R\\sim\\frac{\\hbar}{mc}\\ \\Leftrightarrow\\ mc^2\\sim\\frac{\\hbar c}{R}=\\frac{197.3\\ \\mathrm{MeV\\cdot fm}}{R}"
+ },
+ {
+  "t": "fig",
+  "fig": "F06",
+  "src": {
+   "uz": "figures/B3-L07-F06.png",
+   "ru": "figures/B3-L07-F06-ru.png",
+   "en": "figures/B3-L07-F06-en.png"
+  },
+  "cap": {
+   "uz": "6-rasm",
+   "ru": "Рис. 6",
+   "en": "Fig. 6"
+  }
+ },
+ {
+  "t": "h2",
+  "uz": "10. Shredinger va Geyzenberg tasvirlari",
+  "ru": "10. Картины Шрёдингера и Гейзенберга",
+  "en": "10. The Schrödinger and Heisenberg pictures"
+ },
+ {
+  "t": "li",
+  "uz": "**Ikki ekvivalent tasvir.** Kutilgan qiymatni (pastdagi formula) ikki usulda o'qish mumkin. **Shredinger tasviri**: holat vaqt bo'yicha o'zgaradi, operatorlar o'zgarmas. **Geyzenberg tasviri**: holat o'zgarmas, operatorlar o'zgaradi: $\\hat A_H\\left(t\\right)=\\hat U^\\dagger\\hat A\\hat U$. Barcha o'lchanadigan natijalar bir xil — bu faqat hisoblash qulayligi masalasi. Geyzenberg tasviri klassik mexanikaga eng yaqin: operatorlar klassik o'zgaruvchilar kabi harakat tenglamalariga bo'ysunadi.",
+  "ru": "**Две эквивалентные картины.** Среднее (формула ниже) можно читать двояко. **Картина Шрёдингера**: состояние меняется во времени, операторы постоянны. **Картина Гейзенберга**: состояние постоянно, меняются операторы: $\\hat A_H\\left(t\\right)=\\hat U^\\dagger\\hat A\\hat U$. Все измеримые результаты одинаковы — это лишь вопрос удобства вычислений. Картина Гейзенберга ближе всего к классической механике: операторы подчиняются уравнениям движения, как классические переменные.",
+  "en": "**Two equivalent pictures.** The expectation value (the formula below) can be read in two ways. **The Schrödinger picture**: the state changes in time, the operators are constant. **The Heisenberg picture**: the state is constant and the operators change: $\\hat A_H\\left(t\\right)=\\hat U^\\dagger\\hat A\\hat U$. All measurable results are the same — it is only a matter of computational convenience. The Heisenberg picture is the closest to classical mechanics: operators obey equations of motion like classical variables."
+ },
+ {
+  "t": "m",
+  "m": "\\left\\langle\\psi\\left(t\\right)\\right|\\hat A\\left|\\psi\\left(t\\right)\\right\\rangle=\\left\\langle\\psi\\left(0\\right)\\right|\\hat U^\\dagger\\hat A\\hat U\\left|\\psi\\left(0\\right)\\right\\rangle"
+ },
+ {
+  "t": "li",
+  "uz": "**Geyzenberg tenglamasi.** $\\hat A_H\\left(t\\right)$ ni differensiallab, 8-bo'lim formulasining operator ko'rinishini olamiz. Klassik mexanikadagi Gamilton tenglamalarining Puasson qavslari bilan yozilishi bilan solishtiring (B2-L10): $\\frac{1}{i\\hbar}\\left[\\ ,\\ \\right]$ kvant kommutatori klassik Puasson qavsi o'rnini egallaydi — **Dirak moslik qoidasi**. Shuning uchun kvant harakat tenglamalari ko'pincha klassik tenglamalar bilan aynan bir xil, faqat endi ular operatorlar uchun.",
+  "ru": "**Уравнение Гейзенберга.** Дифференцируя $\\hat A_H\\left(t\\right)$, получаем операторную форму формулы раздела 8. Сравните с записью уравнений Гамильтона через скобки Пуассона в классической механике (B2-L10): квантовый коммутатор $\\frac{1}{i\\hbar}\\left[\\ ,\\ \\right]$ занимает место классической скобки Пуассона — **правило соответствия Дирака**. Поэтому квантовые уравнения движения часто дословно совпадают с классическими, только теперь они для операторов.",
+  "en": "**The Heisenberg equation.** Differentiating $\\hat A_H\\left(t\\right)$ gives the operator form of the formula of section 8. Compare this with Hamilton's equations written with Poisson brackets in classical mechanics (B2-L10): the quantum commutator $\\frac{1}{i\\hbar}\\left[\\ ,\\ \\right]$ takes the place of the classical Poisson bracket — **Dirac's correspondence rule**. This is why the quantum equations of motion are often literally the same as the classical ones, except that they are now for operators."
+ },
+ {
+  "t": "m",
+  "m": "\\hat A_H\\left(t\\right)=e^{i\\hat Ht/\\hbar}\\hat Ae^{-i\\hat Ht/\\hbar},\\qquad \\frac{d\\hat A_H}{dt}=\\frac{i}{\\hbar}\\left[\\hat H,\\hat A_H\\right],\\qquad \\frac{1}{i\\hbar}\\left[\\hat A,\\hat B\\right]\\ \\leftrightarrow\\ \\left\\{A,B\\right\\}"
+ },
+ {
+  "t": "li",
+  "uz": "**Erkin zarra va paket yoyilishi.** $\\hat H=\\frac{\\hat p^2}{2m}$ uchun $\\hat p_H=\\hat p$ o'zgarmas va $\\hat x_H\\left(t\\right)=\\hat x+\\frac{\\hat pt}{m}$ — klassik tekis harakat. Bundan dispersiya: $\\sigma_x^2\\left(t\\right)=\\sigma_x^2\\left(0\\right)+\\frac{t}{m}\\left(\\left\\langle\\left\\{\\hat x,\\hat p\\right\\}\\right\\rangle-2\\left\\langle x\\right\\rangle\\left\\langle p\\right\\rangle\\right)+\\frac{\\sigma_p^2t^2}{m^2}$. Boshlang'ich minimal Gauss paketi uchun o'rta had nol va $\\sigma_x\\left(t\\right)=\\sigma_0\\sqrt{1+\\frac{t^2}{\\tau^2}}$, $\\tau=\\frac{2m\\sigma_0^2}{\\hbar}$. Paradoks: **tor paket tezroq yoyiladi** — chunki uning impuls tarqoqligi katta ([[F07]]). Kommutator $\\left[\\hat x_H\\left(t\\right),\\hat x_H\\left(0\\right)\\right]=-\\frac{i\\hbar t}{m}$: turli paytlardagi koordinatalar mos kelmaydigan kuzatiluvchilar.",
+  "ru": "**Свободная частица и расплывание пакета.** Для $\\hat H=\\frac{\\hat p^2}{2m}$ $\\hat p_H=\\hat p$ постоянен, а $\\hat x_H\\left(t\\right)=\\hat x+\\frac{\\hat pt}{m}$ — классическое равномерное движение. Отсюда дисперсия: $\\sigma_x^2\\left(t\\right)=\\sigma_x^2\\left(0\\right)+\\frac{t}{m}\\left(\\left\\langle\\left\\{\\hat x,\\hat p\\right\\}\\right\\rangle-2\\left\\langle x\\right\\rangle\\left\\langle p\\right\\rangle\\right)+\\frac{\\sigma_p^2t^2}{m^2}$. Для начального минимального гауссова пакета средний член равен нулю и $\\sigma_x\\left(t\\right)=\\sigma_0\\sqrt{1+\\frac{t^2}{\\tau^2}}$, $\\tau=\\frac{2m\\sigma_0^2}{\\hbar}$. Парадокс: **узкий пакет расплывается быстрее** — потому что у него большой разброс импульса ([[F07]]). Коммутатор $\\left[\\hat x_H\\left(t\\right),\\hat x_H\\left(0\\right)\\right]=-\\frac{i\\hbar t}{m}$: координаты в разные моменты — несовместимые наблюдаемые.",
+  "en": "**The free particle and packet spreading.** For $\\hat H=\\frac{\\hat p^2}{2m}$, $\\hat p_H=\\hat p$ is constant and $\\hat x_H\\left(t\\right)=\\hat x+\\frac{\\hat pt}{m}$ — classical uniform motion. Hence the variance: $\\sigma_x^2\\left(t\\right)=\\sigma_x^2\\left(0\\right)+\\frac{t}{m}\\left(\\left\\langle\\left\\{\\hat x,\\hat p\\right\\}\\right\\rangle-2\\left\\langle x\\right\\rangle\\left\\langle p\\right\\rangle\\right)+\\frac{\\sigma_p^2t^2}{m^2}$. For an initially minimal Gaussian packet the middle term is zero and $\\sigma_x\\left(t\\right)=\\sigma_0\\sqrt{1+\\frac{t^2}{\\tau^2}}$, $\\tau=\\frac{2m\\sigma_0^2}{\\hbar}$. The paradox: **a narrow packet spreads faster** — because its momentum spread is large ([[F07]]). The commutator $\\left[\\hat x_H\\left(t\\right),\\hat x_H\\left(0\\right)\\right]=-\\frac{i\\hbar t}{m}$: positions at different times are incompatible observables."
+ },
+ {
+  "t": "m",
+  "m": "\\hat x_H\\left(t\\right)=\\hat x+\\frac{\\hat pt}{m},\\qquad \\sigma_x\\left(t\\right)=\\sigma_0\\sqrt{1+\\frac{t^2}{\\tau^2}},\\qquad \\tau=\\frac{2m\\sigma_0^2}{\\hbar}"
+ },
+ {
+  "t": "li",
+  "uz": "**Ossilyator Geyzenberg tasvirida.** $\\hat H=\\frac{\\hat p^2}{2m}+\\frac{1}{2}m\\omega^2\\hat x^2$ uchun Geyzenberg tenglamalari klassik tenglamalar bilan bir xil: $\\dot{\\hat x}=\\frac{\\hat p}{m}$, $\\dot{\\hat p}=-m\\omega^2\\hat x$. Yechim — klassik trayektoriya: $\\hat x_H\\left(t\\right)=\\hat x\\cos\\omega t+\\frac{\\hat p}{m\\omega}\\sin\\omega t$, narvon operatori esa shunchaki fazani oladi: $a_H\\left(t\\right)=ae^{-i\\omega t}$. Shuning uchun **istalgan** holatda $\\left\\langle x\\right\\rangle$ aynan klassik ossilyator kabi tebranadi, $\\sigma_x\\left(t\\right)$ esa $\\frac{T}{2}$ davr bilan davriy o'zgaradi («nafas oluvchi» siqilgan holat). Statsionar holatda $\\left\\langle x\\right\\rangle=\\left\\langle p\\right\\rangle=0$ bo'lgani uchun bu tebranish ko'rinmaydi.",
+  "ru": "**Осциллятор в картине Гейзенберга.** Для $\\hat H=\\frac{\\hat p^2}{2m}+\\frac{1}{2}m\\omega^2\\hat x^2$ уравнения Гейзенберга совпадают с классическими: $\\dot{\\hat x}=\\frac{\\hat p}{m}$, $\\dot{\\hat p}=-m\\omega^2\\hat x$. Решение — классическая траектория: $\\hat x_H\\left(t\\right)=\\hat x\\cos\\omega t+\\frac{\\hat p}{m\\omega}\\sin\\omega t$, а лестничный оператор просто приобретает фазу: $a_H\\left(t\\right)=ae^{-i\\omega t}$. Поэтому в **любом** состоянии $\\left\\langle x\\right\\rangle$ колеблется в точности как классический осциллятор, а $\\sigma_x\\left(t\\right)$ меняется периодически с периодом $\\frac{T}{2}$ («дышащее» сжатое состояние). В стационарном состоянии $\\left\\langle x\\right\\rangle=\\left\\langle p\\right\\rangle=0$, поэтому эти колебания не видны.",
+  "en": "**The oscillator in the Heisenberg picture.** For $\\hat H=\\frac{\\hat p^2}{2m}+\\frac{1}{2}m\\omega^2\\hat x^2$ the Heisenberg equations coincide with the classical ones: $\\dot{\\hat x}=\\frac{\\hat p}{m}$, $\\dot{\\hat p}=-m\\omega^2\\hat x$. The solution is the classical trajectory: $\\hat x_H\\left(t\\right)=\\hat x\\cos\\omega t+\\frac{\\hat p}{m\\omega}\\sin\\omega t$, and the ladder operator simply acquires a phase: $a_H\\left(t\\right)=ae^{-i\\omega t}$. So in **any** state $\\left\\langle x\\right\\rangle$ oscillates exactly like a classical oscillator, while $\\sigma_x\\left(t\\right)$ changes periodically with period $\\frac{T}{2}$ (a «breathing» squeezed state). In a stationary state $\\left\\langle x\\right\\rangle=\\left\\langle p\\right\\rangle=0$, so these oscillations are not visible."
+ },
+ {
+  "t": "fig",
+  "fig": "F07",
+  "src": {
+   "uz": "figures/B3-L07-F07.png",
+   "ru": "figures/B3-L07-F07-ru.png",
+   "en": "figures/B3-L07-F07-en.png"
+  },
+  "cap": {
+   "uz": "7-rasm",
+   "ru": "Рис. 7",
+   "en": "Fig. 7"
+  }
+ },
+ {
+  "t": "h2",
+  "uz": "11. Simmetriya va saqlanish qonunlari",
+  "ru": "11. Симметрии и законы сохранения",
+  "en": "11. Symmetries and conservation laws"
+ },
+ {
+  "t": "li",
+  "uz": "**Generatorlar.** Uzluksiz simmetriya almashtirishi unitar operator bilan beriladi: $\\hat U\\left(\\varepsilon\\right)=e^{-i\\varepsilon\\hat G/\\hbar}$, bunda Ermit operator $\\hat G$ — **generator**. Siljish (translyatsiya) generatori — impuls: $\\hat T\\left(a\\right)=e^{-ia\\hat p/\\hbar}$. Teylor qatori bilan tekshirish oson: $e^{-a\\frac{d}{dx}}\\psi\\left(x\\right)=\\psi-a\\psi'+\\frac{a^2}{2}\\psi''-\\ldots=\\psi\\left(x-a\\right)$ — funksiya $a$ ga o'ngga siljiydi. Xuddi shunday, $z$ o'qi atrofida burish generatori $\\hat L_z$, vaqt bo'yicha siljitish generatori $\\hat H$ (evolyutsiya operatori $e^{-i\\hat Ht/\\hbar}$).",
+  "ru": "**Генераторы.** Непрерывное преобразование симметрии задаётся унитарным оператором $\\hat U\\left(\\varepsilon\\right)=e^{-i\\varepsilon\\hat G/\\hbar}$, где эрмитов оператор $\\hat G$ — **генератор**. Генератор сдвига (трансляции) — импульс: $\\hat T\\left(a\\right)=e^{-ia\\hat p/\\hbar}$. Проверить легко рядом Тейлора: $e^{-a\\frac{d}{dx}}\\psi\\left(x\\right)=\\psi-a\\psi'+\\frac{a^2}{2}\\psi''-\\ldots=\\psi\\left(x-a\\right)$ — функция сдвигается вправо на $a$. Аналогично генератор поворота вокруг оси $z$ — $\\hat L_z$, генератор сдвига во времени — $\\hat H$ (оператор эволюции $e^{-i\\hat Ht/\\hbar}$).",
+  "en": "**Generators.** A continuous symmetry transformation is given by a unitary operator $\\hat U\\left(\\varepsilon\\right)=e^{-i\\varepsilon\\hat G/\\hbar}$, where the Hermitian operator $\\hat G$ is the **generator**. The generator of displacements (translations) is momentum: $\\hat T\\left(a\\right)=e^{-ia\\hat p/\\hbar}$. This is easy to check with a Taylor series: $e^{-a\\frac{d}{dx}}\\psi\\left(x\\right)=\\psi-a\\psi'+\\frac{a^2}{2}\\psi''-\\ldots=\\psi\\left(x-a\\right)$ — the function shifts to the right by $a$. Similarly, the generator of rotations about the $z$ axis is $\\hat L_z$, and the generator of time displacements is $\\hat H$ (the evolution operator $e^{-i\\hat Ht/\\hbar}$)."
+ },
+ {
+  "t": "m",
+  "m": "\\hat T\\left(a\\right)=e^{-ia\\hat p/\\hbar}:\\quad \\hat T\\left(a\\right)\\psi\\left(x\\right)=\\psi\\left(x-a\\right),\\qquad \\hat T^\\dagger\\hat x\\hat T=\\hat x+a,\\qquad \\hat R_z\\left(\\varphi\\right)=e^{-i\\varphi\\hat L_z/\\hbar}"
+ },
+ {
+  "t": "li",
+  "uz": "**Simmetriya $\\Rightarrow$ saqlanish.** Agar Gamiltonian almashtirishga nisbatan o'zgarmas bo'lsa, $\\left[\\hat H,\\hat U\\right]=0$, unda generator ham $\\hat H$ bilan kommutatsiyalanadi va 8-bo'limga ko'ra saqlanadi (Noter teoremasining kvant shakli). Fazoning bir jinsliligi $\\Rightarrow$ impuls saqlanishi; izotropiya $\\Rightarrow$ impuls momenti saqlanishi; vaqtning bir jinsliligi $\\Rightarrow$ energiya saqlanishi. Diskret simmetriya ham ishlaydi: davriy potensial $V\\left(x+a\\right)=V\\left(x\\right)$ da $\\hat H$ faqat $\\hat T\\left(a\\right)$ bilan kommutatsiyalanadi (istalgan siljish bilan emas), shuning uchun impuls saqlanmaydi, lekin statsionar holatlarni $\\hat T\\left(a\\right)$ ning xos funksiyalari qilib tanlash mumkin: $\\psi\\left(x+a\\right)=e^{ika}\\psi\\left(x\\right)$ — **Blox teoremasi**, $\\hbar k$ — kvaziimpuls (B3-L26).",
+  "ru": "**Симметрия $\\Rightarrow$ сохранение.** Если гамильтониан инвариантен относительно преобразования, $\\left[\\hat H,\\hat U\\right]=0$, то и генератор коммутирует с $\\hat H$ и, согласно разделу 8, сохраняется (квантовая форма теоремы Нётер). Однородность пространства $\\Rightarrow$ сохранение импульса; изотропия $\\Rightarrow$ сохранение момента импульса; однородность времени $\\Rightarrow$ сохранение энергии. Работает и дискретная симметрия: в периодическом потенциале $V\\left(x+a\\right)=V\\left(x\\right)$ $\\hat H$ коммутирует только с $\\hat T\\left(a\\right)$ (а не с любым сдвигом), поэтому импульс не сохраняется, но стационарные состояния можно выбрать собственными функциями $\\hat T\\left(a\\right)$: $\\psi\\left(x+a\\right)=e^{ika}\\psi\\left(x\\right)$ — **теорема Блоха**, $\\hbar k$ — квазиимпульс (B3-L26).",
+  "en": "**Symmetry $\\Rightarrow$ conservation.** If the Hamiltonian is invariant under a transformation, $\\left[\\hat H,\\hat U\\right]=0$, then the generator also commutes with $\\hat H$ and, by section 8, is conserved (the quantum form of Noether's theorem). Homogeneity of space $\\Rightarrow$ conservation of momentum; isotropy $\\Rightarrow$ conservation of angular momentum; homogeneity of time $\\Rightarrow$ conservation of energy. A discrete symmetry works too: in a periodic potential $V\\left(x+a\\right)=V\\left(x\\right)$, $\\hat H$ commutes only with $\\hat T\\left(a\\right)$ (not with every displacement), so momentum is not conserved, but the stationary states can be chosen as eigenfunctions of $\\hat T\\left(a\\right)$: $\\psi\\left(x+a\\right)=e^{ika}\\psi\\left(x\\right)$ — **Bloch's theorem**, with $\\hbar k$ the crystal momentum (B3-L26)."
+ },
+ {
+  "t": "li",
+  "uz": "**Juftlik operatori.** $\\hat\\Pi\\psi\\left(x\\right)=\\psi\\left(-x\\right)$ — fazoviy aks ettirish. $\\hat\\Pi^2=\\hat 1$, shuning uchun xos qiymatlar faqat $\\pm1$: juft va toq funksiyalar. Koordinata va impuls ishorasini almashtiradi: $\\hat\\Pi\\hat x\\hat\\Pi=-\\hat x$, $\\hat\\Pi\\hat p\\hat\\Pi=-\\hat p$. Juft potensialda $V\\left(-x\\right)=V\\left(x\\right)$ $\\left[\\hat H,\\hat\\Pi\\right]=0$, va bir o'lchovli bog'langan holatlar aynimagan bo'lgani uchun har biri aniq juftlikka ega: asosiy holat juft, keyin navbatma-navbat toq va juft (B3-L04, B3-L06). Juftlik — diskret simmetriya, unga uzluksiz generator mos kelmaydi, lekin u ham saqlanadi.",
+  "ru": "**Оператор чётности.** $\\hat\\Pi\\psi\\left(x\\right)=\\psi\\left(-x\\right)$ — пространственное отражение. $\\hat\\Pi^2=\\hat 1$, поэтому собственные значения только $\\pm1$: чётные и нечётные функции. Он меняет знак координаты и импульса: $\\hat\\Pi\\hat x\\hat\\Pi=-\\hat x$, $\\hat\\Pi\\hat p\\hat\\Pi=-\\hat p$. В чётном потенциале $V\\left(-x\\right)=V\\left(x\\right)$ $\\left[\\hat H,\\hat\\Pi\\right]=0$, а поскольку одномерные связанные состояния невырождены, каждое имеет определённую чётность: основное состояние чётное, далее поочерёдно нечётное и чётное (B3-L04, B3-L06). Чётность — дискретная симметрия, ей не соответствует непрерывный генератор, но она тоже сохраняется.",
+  "en": "**The parity operator.** $\\hat\\Pi\\psi\\left(x\\right)=\\psi\\left(-x\\right)$ — spatial reflection. $\\hat\\Pi^2=\\hat 1$, so the eigenvalues are only $\\pm1$: even and odd functions. It reverses the sign of position and momentum: $\\hat\\Pi\\hat x\\hat\\Pi=-\\hat x$, $\\hat\\Pi\\hat p\\hat\\Pi=-\\hat p$. In an even potential $V\\left(-x\\right)=V\\left(x\\right)$, $\\left[\\hat H,\\hat\\Pi\\right]=0$, and since one-dimensional bound states are non-degenerate, each has a definite parity: the ground state is even, then alternately odd and even (B3-L04, B3-L06). Parity is a discrete symmetry with no continuous generator, but it is also conserved."
+ },
+ {
+  "t": "m",
+  "m": "\\hat\\Pi\\psi\\left(x\\right)=\\psi\\left(-x\\right),\\qquad \\hat\\Pi^2=\\hat 1,\\qquad \\hat\\Pi\\hat x\\hat\\Pi=-\\hat x,\\qquad \\hat\\Pi\\hat p\\hat\\Pi=-\\hat p,\\qquad \\left[\\hat H,\\hat\\Pi\\right]=0"
+ },
+ {
+  "t": "li",
+  "uz": "**Juftlik bo'yicha tanlash qoidalari.** Toq operator ($\\hat x$, $\\hat p$, $\\hat x^3$) ning bir xil juftlikli holatlar orasidagi matritsa elementi nol: integral ostidagi funksiya toq. Juft operator ($\\hat x^2$, $\\hat p^2$, $\\hat H$) esa faqat bir xil juftlikli holatlarni bog'laydi. Elektr dipol o'tishi ($\\hat x$ ning matritsa elementi) **juftlikni o'zgartiradi** — atomlardagi Laport qoidasi. Masalan, simmetrik o'rada $\\left\\langle1\\right|\\hat x\\left|3\\right\\rangle=0$, $\\left\\langle1\\right|\\hat x\\left|2\\right\\rangle\\neq0$. Bu qoida ko'p integrallarni hisoblamasdan nolga tenglashtiradi — GRE da vaqt tejaydi.",
+  "ru": "**Правила отбора по чётности.** Матричный элемент нечётного оператора ($\\hat x$, $\\hat p$, $\\hat x^3$) между состояниями одинаковой чётности равен нулю: подынтегральная функция нечётна. Чётный оператор ($\\hat x^2$, $\\hat p^2$, $\\hat H$) связывает только состояния одинаковой чётности. Электрический дипольный переход (матричный элемент $\\hat x$) **меняет чётность** — правило Лапорта в атомах. Например, в симметричной яме $\\left\\langle1\\right|\\hat x\\left|3\\right\\rangle=0$, $\\left\\langle1\\right|\\hat x\\left|2\\right\\rangle\\neq0$. Это правило обнуляет многие интегралы без вычислений — на GRE экономит время.",
+  "en": "**Parity selection rules.** The matrix element of an odd operator ($\\hat x$, $\\hat p$, $\\hat x^3$) between states of the same parity is zero: the integrand is odd. An even operator ($\\hat x^2$, $\\hat p^2$, $\\hat H$) connects only states of the same parity. An electric dipole transition (the matrix element of $\\hat x$) **changes parity** — the Laporte rule in atoms. For example, in a symmetric well $\\left\\langle1\\right|\\hat x\\left|3\\right\\rangle=0$, $\\left\\langle1\\right|\\hat x\\left|2\\right\\rangle\\neq0$. This rule sets many integrals to zero without computing them — on the GRE it saves time."
+ },
+ {
+  "t": "h2",
+  "uz": "12. Impuls tasviri",
+  "ru": "12. Импульсное представление",
+  "en": "12. The momentum representation"
+ },
+ {
+  "t": "li",
+  "uz": "**To'lqin funksiyasi impuls bo'yicha.** Bir holatni koordinata bazisida $\\psi\\left(x\\right)=\\left\\langle x|\\psi\\right\\rangle$ yoki impuls bazisida $\\phi\\left(p\\right)=\\left\\langle p|\\psi\\right\\rangle$ bilan berish mumkin; ular Furye almashtirishi bilan bog'langan. Impuls xos funksiyalari — yassi to'lqinlar $\\left\\langle x|p\\right\\rangle=\\frac{e^{ipx/\\hbar}}{\\sqrt{2\\pi\\hbar}}$. Parseval tengligi normallashni saqlaydi, $\\left|\\phi\\left(p\\right)\\right|^2dp$ — impulsni $dp$ oraliqda topish ehtimolligi. Impuls tasvirida $\\hat p$ — songa ko'paytirish, $\\hat x=i\\hbar\\frac{d}{dp}$; kanonik kommutator $\\left[\\hat x,\\hat p\\right]=i\\hbar$ saqlanadi.",
+  "ru": "**Волновая функция в импульсах.** Одно и то же состояние можно задать в координатном базисе $\\psi\\left(x\\right)=\\left\\langle x|\\psi\\right\\rangle$ или в импульсном $\\phi\\left(p\\right)=\\left\\langle p|\\psi\\right\\rangle$; они связаны преобразованием Фурье. Собственные функции импульса — плоские волны $\\left\\langle x|p\\right\\rangle=\\frac{e^{ipx/\\hbar}}{\\sqrt{2\\pi\\hbar}}$. Равенство Парсеваля сохраняет нормировку, $\\left|\\phi\\left(p\\right)\\right|^2dp$ — вероятность найти импульс в интервале $dp$. В импульсном представлении $\\hat p$ — умножение на число, $\\hat x=i\\hbar\\frac{d}{dp}$; канонический коммутатор $\\left[\\hat x,\\hat p\\right]=i\\hbar$ сохраняется.",
+  "en": "**The wave function in momentum.** The same state can be given in the position basis, $\\psi\\left(x\\right)=\\left\\langle x|\\psi\\right\\rangle$, or in the momentum basis, $\\phi\\left(p\\right)=\\left\\langle p|\\psi\\right\\rangle$; they are related by a Fourier transform. The momentum eigenfunctions are plane waves $\\left\\langle x|p\\right\\rangle=\\frac{e^{ipx/\\hbar}}{\\sqrt{2\\pi\\hbar}}$. Parseval's equality preserves the normalization, and $\\left|\\phi\\left(p\\right)\\right|^2dp$ is the probability of finding the momentum in the interval $dp$. In the momentum representation $\\hat p$ is multiplication by a number and $\\hat x=i\\hbar\\frac{d}{dp}$; the canonical commutator $\\left[\\hat x,\\hat p\\right]=i\\hbar$ is preserved."
+ },
+ {
+  "t": "m",
+  "m": "\\phi\\left(p\\right)=\\frac{1}{\\sqrt{2\\pi\\hbar}}\\int\\psi\\left(x\\right)e^{-ipx/\\hbar}dx,\\qquad \\int\\left|\\phi\\right|^2dp=\\int\\left|\\psi\\right|^2dx,\\qquad \\hat x=i\\hbar\\frac{d}{dp}"
+ },
+ {
+  "t": "li",
+  "uz": "**Foydali xossalar.** 1) Haqiqiy $\\psi\\left(x\\right)$ uchun $\\left|\\phi\\left(p\\right)\\right|^2$ juft, demak $\\left\\langle p\\right\\rangle=0$ — bog'langan statsionar holatlar o'rtacha harakatsiz. 2) $e^{ip_0x/\\hbar}$ ga ko'paytirish impuls taqsimotini $p_0$ ga siljitadi: $\\phi\\left(p\\right)\\to\\phi\\left(p-p_0\\right)$. 3) Keng $\\psi$ — tor $\\phi$ va aksincha ([[F04]]). 4) $\\psi$ ning sakrashi (uzilishi) bo'lsa, $\\phi\\left(p\\right)$ sekin, $\\frac{1}{p}$ kabi kamayadi va $\\left\\langle p^2\\right\\rangle$ — demak kinetik energiya — cheksiz; shuning uchun fizik to'lqin funksiyasi uzluksiz bo'lishi shart. Burchakli (siniq) $\\psi$ uchun $\\left\\langle p^2\\right\\rangle$ chekli, lekin $\\left\\langle p^4\\right\\rangle$ cheksiz bo'lishi mumkin.",
+  "ru": "**Полезные свойства.** 1) Для вещественной $\\psi\\left(x\\right)$ $\\left|\\phi\\left(p\\right)\\right|^2$ чётна, значит $\\left\\langle p\\right\\rangle=0$ — связанные стационарные состояния в среднем неподвижны. 2) Умножение на $e^{ip_0x/\\hbar}$ сдвигает распределение импульса на $p_0$: $\\phi\\left(p\\right)\\to\\phi\\left(p-p_0\\right)$. 3) Широкая $\\psi$ — узкая $\\phi$, и наоборот ([[F04]]). 4) Если у $\\psi$ есть скачок (разрыв), $\\phi\\left(p\\right)$ убывает медленно, как $\\frac{1}{p}$, и $\\left\\langle p^2\\right\\rangle$ — а значит, кинетическая энергия — бесконечно; поэтому физическая волновая функция должна быть непрерывной. Для $\\psi$ с изломом $\\left\\langle p^2\\right\\rangle$ конечно, но $\\left\\langle p^4\\right\\rangle$ может быть бесконечным.",
+  "en": "**Useful properties.** 1) For a real $\\psi\\left(x\\right)$, $\\left|\\phi\\left(p\\right)\\right|^2$ is even, so $\\left\\langle p\\right\\rangle=0$ — bound stationary states are motionless on average. 2) Multiplying by $e^{ip_0x/\\hbar}$ shifts the momentum distribution by $p_0$: $\\phi\\left(p\\right)\\to\\phi\\left(p-p_0\\right)$. 3) A broad $\\psi$ means a narrow $\\phi$ and vice versa ([[F04]]). 4) If $\\psi$ has a jump (discontinuity), $\\phi\\left(p\\right)$ decreases slowly, like $\\frac{1}{p}$, and $\\left\\langle p^2\\right\\rangle$ — hence the kinetic energy — is infinite; this is why a physical wave function must be continuous. For a $\\psi$ with a kink, $\\left\\langle p^2\\right\\rangle$ is finite, but $\\left\\langle p^4\\right\\rangle$ can be infinite."
+ },
+ {
+  "t": "li",
+  "uz": "**Misollar.** Ossilyatorning Gamiltonianida $\\hat x$ va $\\hat p$ simmetrik qatnashadi, shuning uchun uning impuls bo'yicha funksiyalari koordinata bo'yicha funksiyalar bilan bir xil shaklda (asosiy holat — Gauss). Eksponensial funksiya $\\psi\\propto e^{-\\left|x\\right|/b}$ ning Furye tasviri — Lorens shaklidagi $\\phi\\propto\\frac{1}{1+\\left(pb/\\hbar\\right)^2}$: koordinatada «uchli», impulsda «dumli». Vodorod atomining asosiy holati uchun ham impuls taqsimoti xuddi shunday sekin kamayadi — bu Kompton sochilishida elektron impulslarini o'lchash (Kompton profili) orqali tasdiqlangan.",
+  "ru": "**Примеры.** В гамильтониан осциллятора $\\hat x$ и $\\hat p$ входят симметрично, поэтому его функции в импульсах имеют ту же форму, что и в координатах (основное состояние — гауссиана). Фурье-образ экспоненциальной функции $\\psi\\propto e^{-\\left|x\\right|/b}$ — лоренцева $\\phi\\propto\\frac{1}{1+\\left(pb/\\hbar\\right)^2}$: «острая» в координатах и с «хвостами» в импульсах. Для основного состояния атома водорода импульсное распределение тоже медленно убывает — это подтверждено измерением импульсов электронов при комптоновском рассеянии (комптоновский профиль).",
+  "en": "**Examples.** In the oscillator Hamiltonian $\\hat x$ and $\\hat p$ enter symmetrically, so its momentum-space functions have the same shape as its position-space functions (the ground state is a Gaussian). The Fourier transform of the exponential function $\\psi\\propto e^{-\\left|x\\right|/b}$ is a Lorentzian $\\phi\\propto\\frac{1}{1+\\left(pb/\\hbar\\right)^2}$: «sharp» in position and with «tails» in momentum. For the hydrogen ground state the momentum distribution also decreases slowly — this has been confirmed by measuring electron momenta in Compton scattering (the Compton profile)."
+ },
+ {
+  "t": "h2",
+  "uz": "13. Ikki sathli tizim",
+  "ru": "13. Двухуровневая система",
+  "en": "13. The two-level system"
+ },
+ {
+  "t": "li",
+  "uz": "**Model.** Ko'p fizik tizimlarni faqat ikkita bazis holat bilan tavsiflash mumkin: ammiak molekulasida azot atomi vodorodlar tekisligidan yuqorida ($\\left|1\\right\\rangle$) yoki pastda ($\\left|2\\right\\rangle$); magnit maydondagi spin; ikki chuqurchali potensialdagi zarra. Simmetriya tufayli diagonal elementlar teng ($E_0$), tunnel o'tish esa ularni bog'laydi ($-A$, $A>0$). Gamiltonian $2\\times2$ matritsa; uning xos holatlari simmetrik va antisimmetrik kombinatsiyalar, energiyalari $E_0\\mp A$ — sath $2A$ ga bo'linadi. Muhim: «lokallashgan» holatlar $\\left|1\\right\\rangle$, $\\left|2\\right\\rangle$ statsionar emas, chunki ular $\\hat H$ ning xos vektorlari emas.",
+  "ru": "**Модель.** Многие физические системы можно описать всего двумя базисными состояниями: в молекуле аммиака атом азота выше ($\\left|1\\right\\rangle$) или ниже ($\\left|2\\right\\rangle$) плоскости водородов; спин в магнитном поле; частица в двухъямном потенциале. По симметрии диагональные элементы равны ($E_0$), а туннельный переход их связывает ($-A$, $A>0$). Гамильтониан — матрица $2\\times2$; её собственные состояния — симметричная и антисимметричная комбинации с энергиями $E_0\\mp A$ — уровень расщепляется на $2A$. Важно: «локализованные» состояния $\\left|1\\right\\rangle$, $\\left|2\\right\\rangle$ не стационарны, так как не являются собственными векторами $\\hat H$.",
+  "en": "**The model.** Many physical systems can be described by just two basis states: in the ammonia molecule the nitrogen atom is above ($\\left|1\\right\\rangle$) or below ($\\left|2\\right\\rangle$) the plane of the hydrogens; a spin in a magnetic field; a particle in a double-well potential. By symmetry the diagonal elements are equal ($E_0$), and tunnelling couples them ($-A$, $A>0$). The Hamiltonian is a $2\\times2$ matrix; its eigenstates are the symmetric and antisymmetric combinations with energies $E_0\\mp A$ — the level splits by $2A$. Importantly, the «localized» states $\\left|1\\right\\rangle$, $\\left|2\\right\\rangle$ are not stationary, because they are not eigenvectors of $\\hat H$."
+ },
+ {
+  "t": "m",
+  "m": "\\hat H=\\begin{pmatrix}E_0&-A\\\\-A&E_0\\end{pmatrix},\\qquad \\left|\\pm\\right\\rangle=\\frac{\\left|1\\right\\rangle\\pm\\left|2\\right\\rangle}{\\sqrt{2}},\\qquad E_{\\pm}=E_0\\mp A"
+ },
+ {
+  "t": "li",
+  "uz": "**Tebranishlar.** Tizim $t=0$ da $\\left|1\\right\\rangle$ holatda bo'lsin: $\\left|1\\right\\rangle=\\frac{1}{\\sqrt{2}}\\left(\\left|+\\right\\rangle+\\left|-\\right\\rangle\\right)$. Har bir statsionar had o'z fazasini oladi va $\\left|2\\right\\rangle$ da topish ehtimolligi $P_2\\left(t\\right)=\\sin^2\\frac{At}{\\hbar}$ — tizim ikki holat orasida davriy «sakraydi» ([[F08]]). To'liq o'tish vaqti $\\frac{\\pi\\hbar}{2A}$, tebranish chastotasi sath bo'linishiga mos: $\\nu=\\frac{2A}{h}$. Bu — energiya–vaqt munosabatining yorqin misoli: sath bo'linishi qancha kichik bo'lsa, tunnel o'tish shuncha sekin. Ammiakda bu chastota mikroto'lqin sohasida — birinchi mazer va atom soatlari shu o'tishga asoslangan.",
+  "ru": "**Осцилляции.** Пусть при $t=0$ система в состоянии $\\left|1\\right\\rangle$: $\\left|1\\right\\rangle=\\frac{1}{\\sqrt{2}}\\left(\\left|+\\right\\rangle+\\left|-\\right\\rangle\\right)$. Каждое стационарное слагаемое приобретает свою фазу, и вероятность найти систему в $\\left|2\\right\\rangle$ равна $P_2\\left(t\\right)=\\sin^2\\frac{At}{\\hbar}$ — система периодически «перескакивает» между двумя состояниями ([[F08]]). Время полного перехода $\\frac{\\pi\\hbar}{2A}$, частота осцилляций соответствует расщеплению: $\\nu=\\frac{2A}{h}$. Это яркий пример соотношения энергия–время: чем меньше расщепление, тем медленнее туннелирование. У аммиака эта частота в микроволновой области — на этом переходе основаны первый мазер и атомные часы.",
+  "en": "**Oscillations.** Let the system be in the state $\\left|1\\right\\rangle$ at $t=0$: $\\left|1\\right\\rangle=\\frac{1}{\\sqrt{2}}\\left(\\left|+\\right\\rangle+\\left|-\\right\\rangle\\right)$. Each stationary term acquires its own phase, and the probability of finding the system in $\\left|2\\right\\rangle$ is $P_2\\left(t\\right)=\\sin^2\\frac{At}{\\hbar}$ — the system periodically «hops» between the two states ([[F08]]). The time for a complete transfer is $\\frac{\\pi\\hbar}{2A}$, and the oscillation frequency matches the splitting: $\\nu=\\frac{2A}{h}$. This is a vivid example of the energy–time relation: the smaller the splitting, the slower the tunnelling. In ammonia this frequency lies in the microwave range — the first maser and atomic clocks were based on this transition."
+ },
+ {
+  "t": "li",
+  "uz": "**Umumiy holat: Rabi formulasi.** Diagonal elementlar har xil bo'lsa ($E_1\\neq E_2$, farqi $\\delta=E_1-E_2$) va bog'lanish $V$ bo'lsa, $\\left|1\\right\\rangle\\to\\left|2\\right\\rangle$ o'tish ehtimolligi to'liq bo'lmaydi: maksimal qiymati $\\frac{4\\left|V\\right|^2}{\\delta^2+4\\left|V\\right|^2}$, tebranish chastotasi esa sath bo'linishi $\\hbar\\Omega=\\sqrt{\\delta^2+4\\left|V\\right|^2}$ bilan aniqlanadi. Rezonansda ($\\delta=0$) o'tish to'liq; $\\delta\\gg\\left|V\\right|$ da tizim deyarli boshlang'ich holatda qoladi. Bu formula magnit rezonans (MRT, EPR), lazer bilan atomlarni boshqarish, neytrino tebranishlari va kubitlar uchun asosiy.",
+  "ru": "**Общий случай: формула Раби.** Если диагональные элементы различны ($E_1\\neq E_2$, разность $\\delta=E_1-E_2$), а связь равна $V$, вероятность перехода $\\left|1\\right\\rangle\\to\\left|2\\right\\rangle$ не бывает полной: её максимум $\\frac{4\\left|V\\right|^2}{\\delta^2+4\\left|V\\right|^2}$, а частота осцилляций определяется расщеплением $\\hbar\\Omega=\\sqrt{\\delta^2+4\\left|V\\right|^2}$. В резонансе ($\\delta=0$) переход полный; при $\\delta\\gg\\left|V\\right|$ система почти остаётся в начальном состоянии. Эта формула — основа магнитного резонанса (МРТ, ЭПР), управления атомами лазером, нейтринных осцилляций и кубитов.",
+  "en": "**The general case: the Rabi formula.** If the diagonal elements differ ($E_1\\neq E_2$, difference $\\delta=E_1-E_2$) and the coupling is $V$, the transition probability $\\left|1\\right\\rangle\\to\\left|2\\right\\rangle$ is never complete: its maximum is $\\frac{4\\left|V\\right|^2}{\\delta^2+4\\left|V\\right|^2}$, and the oscillation frequency is set by the splitting $\\hbar\\Omega=\\sqrt{\\delta^2+4\\left|V\\right|^2}$. At resonance ($\\delta=0$) the transfer is complete; for $\\delta\\gg\\left|V\\right|$ the system stays almost in its initial state. This formula underlies magnetic resonance (MRI, EPR), laser control of atoms, neutrino oscillations and qubits."
+ },
+ {
+  "t": "m",
+  "m": "P_{1\\to2}\\left(t\\right)=\\frac{4\\left|V\\right|^2}{\\delta^2+4\\left|V\\right|^2}\\sin^2\\frac{\\Omega t}{2},\\qquad \\hbar\\Omega=\\sqrt{\\delta^2+4\\left|V\\right|^2},\\qquad \\delta=E_1-E_2"
+ },
+ {
+  "t": "fig",
+  "fig": "F08",
+  "src": {
+   "uz": "figures/B3-L07-F08.png",
+   "ru": "figures/B3-L07-F08-ru.png",
+   "en": "figures/B3-L07-F08-en.png"
+  },
+  "cap": {
+   "uz": "8-rasm",
+   "ru": "Рис. 8",
+   "en": "Fig. 8"
+  }
+ },
+ {
+  "t": "h2",
+  "uz": "14. GRE tuzoqlari va tezkor usullar",
+  "ru": "14. Ловушки GRE и быстрые приёмы",
+  "en": "14. GRE traps and quick methods"
+ },
+ {
+  "t": "li",
+  "uz": "**O'lchash.** 1) O'lchash natijasi — faqat xos qiymat; $\\left\\langle A\\right\\rangle$ esa umuman mumkin bo'lmagan qiymat bo'lishi mumkin (spin uchun $\\left\\langle S_z\\right\\rangle=0$, lekin natija faqat $\\pm\\frac{\\hbar}{2}$). 2) Ehtimollik — $\\left|c_n\\right|^2$, $c_n$ emas; avval holatni normallang. 3) Umumiy faza ahamiyatsiz, nisbiy faza esa interferensiya va evolyutsiyani belgilaydi. 4) Darhol takroriy o'lchash — o'sha natija, ehtimollik $1$. 5) Aynigan qiymat — ehtimolliklar yig'indisi. 6) Spin filtrlari: $\\cos^2\\frac{\\theta}{2}$, Malyus qonunidagi $\\cos^2\\theta$ emas; $90^\\circ$ dagi filtr — yarmi. 7) Statsionar holatda istalgan $\\left\\langle A\\right\\rangle$ o'zgarmas; vaqtga bog'liqlik faqat turli energiyali holatlar superpozitsiyasida.",
+  "ru": "**Измерение.** 1) Результат измерения — только собственное значение; а $\\left\\langle A\\right\\rangle$ может быть вообще невозможным значением (для спина $\\left\\langle S_z\\right\\rangle=0$, но результат только $\\pm\\frac{\\hbar}{2}$). 2) Вероятность — $\\left|c_n\\right|^2$, а не $c_n$; сначала нормируйте состояние. 3) Общая фаза не важна, а относительная определяет интерференцию и эволюцию. 4) Немедленное повторное измерение — тот же результат, вероятность $1$. 5) Вырожденное значение — сумма вероятностей. 6) Спиновые фильтры: $\\cos^2\\frac{\\theta}{2}$, а не $\\cos^2\\theta$ из закона Малюса; фильтр под $90^\\circ$ — половина. 7) В стационарном состоянии любое $\\left\\langle A\\right\\rangle$ постоянно; зависимость от времени — только у суперпозиции состояний с разной энергией.",
+  "en": "**Measurement.** 1) The result of a measurement is only an eigenvalue; whereas $\\left\\langle A\\right\\rangle$ may be an impossible value (for spin $\\left\\langle S_z\\right\\rangle=0$, but the result is only $\\pm\\frac{\\hbar}{2}$). 2) The probability is $\\left|c_n\\right|^2$, not $c_n$; normalize the state first. 3) An overall phase does not matter, while a relative phase determines interference and evolution. 4) An immediate repeated measurement gives the same result with probability $1$. 5) A degenerate value — sum the probabilities. 6) Spin filters: $\\cos^2\\frac{\\theta}{2}$, not the $\\cos^2\\theta$ of Malus's law; a filter at $90^\\circ$ passes half. 7) In a stationary state every $\\left\\langle A\\right\\rangle$ is constant; time dependence appears only for a superposition of states with different energies."
+ },
+ {
+  "t": "li",
+  "uz": "**Kommutatorlar.** 8) $\\left[\\hat x,\\hat p\\right]=i\\hbar$, lekin $\\left[\\hat p,\\hat x\\right]=-i\\hbar$ — ishorani kuzating. 9) $\\left[\\hat x,\\hat p_y\\right]=0$ — turli o'qlar. 10) $\\left[\\hat x,\\hat p^2\\right]=2i\\hbar\\hat p$; umuman $\\left[\\hat x,f\\left(\\hat p\\right)\\right]=i\\hbar f'$ — «hosila». 11) $\\left\\langle\\left[\\hat A,\\hat B\\right]\\right\\rangle$ sof mavhum; $i\\left[\\hat A,\\hat B\\right]$ Ermit; $\\hat A\\hat B$ Ermit faqat kommutatsiya bo'lsa. 12) $e^{\\hat A}e^{\\hat B}\\neq e^{\\hat A+\\hat B}$, agar kommutatsiya bo'lmasa. 13) $\\left[\\hat H,\\hat A\\right]=0$ — $\\hat A$ saqlanadi va umumiy xos bazis bor; lekin aynish bo'lsa, $\\hat A$ ning har bir xos vektori $\\hat B$ ning xos vektori bo'lishi shart emas.",
+  "ru": "**Коммутаторы.** 8) $\\left[\\hat x,\\hat p\\right]=i\\hbar$, но $\\left[\\hat p,\\hat x\\right]=-i\\hbar$ — следите за знаком. 9) $\\left[\\hat x,\\hat p_y\\right]=0$ — разные оси. 10) $\\left[\\hat x,\\hat p^2\\right]=2i\\hbar\\hat p$; вообще $\\left[\\hat x,f\\left(\\hat p\\right)\\right]=i\\hbar f'$ — «производная». 11) $\\left\\langle\\left[\\hat A,\\hat B\\right]\\right\\rangle$ чисто мнимое; $i\\left[\\hat A,\\hat B\\right]$ эрмитов; $\\hat A\\hat B$ эрмитов только при коммутации. 12) $e^{\\hat A}e^{\\hat B}\\neq e^{\\hat A+\\hat B}$, если нет коммутации. 13) $\\left[\\hat H,\\hat A\\right]=0$ — $\\hat A$ сохраняется и есть общий собственный базис; но при вырождении не каждый собственный вектор $\\hat A$ обязан быть собственным для $\\hat B$.",
+  "en": "**Commutators.** 8) $\\left[\\hat x,\\hat p\\right]=i\\hbar$, but $\\left[\\hat p,\\hat x\\right]=-i\\hbar$ — watch the sign. 9) $\\left[\\hat x,\\hat p_y\\right]=0$ — different axes. 10) $\\left[\\hat x,\\hat p^2\\right]=2i\\hbar\\hat p$; in general $\\left[\\hat x,f\\left(\\hat p\\right)\\right]=i\\hbar f'$ — a «derivative». 11) $\\left\\langle\\left[\\hat A,\\hat B\\right]\\right\\rangle$ is purely imaginary; $i\\left[\\hat A,\\hat B\\right]$ is Hermitian; $\\hat A\\hat B$ is Hermitian only if they commute. 12) $e^{\\hat A}e^{\\hat B}\\neq e^{\\hat A+\\hat B}$ unless they commute. 13) $\\left[\\hat H,\\hat A\\right]=0$ — $\\hat A$ is conserved and there is a common eigenbasis; but with degeneracy not every eigenvector of $\\hat A$ has to be an eigenvector of $\\hat B$."
+ },
+ {
+  "t": "li",
+  "uz": "**Noaniqlik va vaqt.** 14) $\\sigma_x\\sigma_p\\geq\\frac{\\hbar}{2}$ — aniq tengsizlik; baholarda $p\\sim\\frac{\\hbar}{r}$ — faqat tartib. 15) $\\sigma$ — ansambldagi standart chetlanish, asbob xatosi emas. 16) Spin va impuls momenti uchun o'ng tomon holatga bog'liq: $\\frac{\\hbar}{2}\\left|\\left\\langle S_z\\right\\rangle\\right|$. 17) $\\Gamma=\\frac{\\hbar}{\\tau}$, chastotada $\\Delta\\nu=\\frac{1}{2\\pi\\tau}$ — $2\\pi$ ni yo'qotmang. 18) Tashuvchi zarra: $mc^2\\approx\\frac{197\\ \\mathrm{MeV\\cdot fm}}{R}$. 19) Tor paket tezroq yoyiladi, yoyilish vaqti $\\tau\\propto m\\sigma_0^2$. 20) Virial: ossilyator $\\left\\langle T\\right\\rangle=\\left\\langle V\\right\\rangle$, Kulon $\\left\\langle T\\right\\rangle=-E$. 21) Ikki sathli tizim: to'liq o'tish faqat rezonansda; $P_2=\\sin^2\\frac{At}{\\hbar}$ — davr $\\frac{\\pi\\hbar}{A}$, $\\frac{2\\pi\\hbar}{A}$ emas.",
+  "ru": "**Неопределённость и время.** 14) $\\sigma_x\\sigma_p\\geq\\frac{\\hbar}{2}$ — точное неравенство; в оценках $p\\sim\\frac{\\hbar}{r}$ — лишь порядок. 15) $\\sigma$ — стандартное отклонение в ансамбле, а не погрешность прибора. 16) Для спина и момента импульса правая часть зависит от состояния: $\\frac{\\hbar}{2}\\left|\\left\\langle S_z\\right\\rangle\\right|$. 17) $\\Gamma=\\frac{\\hbar}{\\tau}$, в частоте $\\Delta\\nu=\\frac{1}{2\\pi\\tau}$ — не теряйте $2\\pi$. 18) Частица-переносчик: $mc^2\\approx\\frac{197\\ \\mathrm{MeV\\cdot fm}}{R}$. 19) Узкий пакет расплывается быстрее, время расплывания $\\tau\\propto m\\sigma_0^2$. 20) Вириал: осциллятор $\\left\\langle T\\right\\rangle=\\left\\langle V\\right\\rangle$, Кулон $\\left\\langle T\\right\\rangle=-E$. 21) Двухуровневая система: полный переход только в резонансе; $P_2=\\sin^2\\frac{At}{\\hbar}$ — период $\\frac{\\pi\\hbar}{A}$, а не $\\frac{2\\pi\\hbar}{A}$.",
+  "en": "**Uncertainty and time.** 14) $\\sigma_x\\sigma_p\\geq\\frac{\\hbar}{2}$ is an exact inequality; in estimates $p\\sim\\frac{\\hbar}{r}$ gives only the order. 15) $\\sigma$ is the standard deviation over an ensemble, not an instrument error. 16) For spin and angular momentum the right-hand side depends on the state: $\\frac{\\hbar}{2}\\left|\\left\\langle S_z\\right\\rangle\\right|$. 17) $\\Gamma=\\frac{\\hbar}{\\tau}$, in frequency $\\Delta\\nu=\\frac{1}{2\\pi\\tau}$ — do not lose the $2\\pi$. 18) Carrier particle: $mc^2\\approx\\frac{197\\ \\mathrm{MeV\\cdot fm}}{R}$. 19) A narrow packet spreads faster; the spreading time is $\\tau\\propto m\\sigma_0^2$. 20) Virial: oscillator $\\left\\langle T\\right\\rangle=\\left\\langle V\\right\\rangle$, Coulomb $\\left\\langle T\\right\\rangle=-E$. 21) Two-level system: complete transfer only at resonance; $P_2=\\sin^2\\frac{At}{\\hbar}$ — the period is $\\frac{\\pi\\hbar}{A}$, not $\\frac{2\\pi\\hbar}{A}$."
+ },
+ {
+  "t": "h2",
+  "uz": "Asosiy formulalar",
+  "ru": "Основные формулы",
+  "en": "Key formulas"
+ },
+ {
+  "t": "tbl",
+  "rows": [
+   {
+    "uz": "Born qoidasi",
+    "ru": "Правило Борна",
+    "en": "Born rule",
+    "m": "P_n=\\left|\\left\\langle n|\\psi\\right\\rangle\\right|^2"
+   },
+   {
+    "uz": "Kutilgan qiymat",
+    "ru": "Среднее значение",
+    "en": "Expectation value",
+    "m": "\\left\\langle A\\right\\rangle=\\sum P_na_n=\\left\\langle\\psi\\right|\\hat A\\left|\\psi\\right\\rangle"
+   },
+   {
+    "uz": "To'liqlik",
+    "ru": "Полнота",
+    "en": "Completeness",
+    "m": "\\sum_n\\left|n\\right\\rangle\\left\\langle n\\right|=\\hat 1"
+   },
+   {
+    "uz": "Aynigan qiymat",
+    "ru": "Вырожденное значение",
+    "en": "Degenerate value",
+    "m": "P\\left(a\\right)=\\left\\langle\\psi\\right|\\hat P_a\\left|\\psi\\right\\rangle"
+   },
+   {
+    "uz": "Spin filtri",
+    "ru": "Спиновый фильтр",
+    "en": "Spin filter",
+    "m": "\\left|\\left\\langle+n|+z\\right\\rangle\\right|^2=\\cos^2\\frac{\\theta}{2}"
+   },
+   {
+    "uz": "Leybnits qoidasi",
+    "ru": "Правило Лейбница",
+    "en": "Leibniz rule",
+    "m": "\\left[\\hat A,\\hat B\\hat C\\right]=\\left[\\hat A,\\hat B\\right]\\hat C+\\hat B\\left[\\hat A,\\hat C\\right]"
+   },
+   {
+    "uz": "Kanonik kommutator",
+    "ru": "Канонический коммутатор",
+    "en": "Canonical commutator",
+    "m": "\\left[\\hat x_j,\\hat p_k\\right]=i\\hbar\\delta_{jk}"
+   },
+   {
+    "uz": "Funksiya bilan kommutator",
+    "ru": "Коммутатор с функцией",
+    "en": "Commutator with a function",
+    "m": "\\left[\\hat x,f\\left(\\hat p\\right)\\right]=i\\hbar f'\\left(\\hat p\\right)"
+   },
+   {
+    "uz": "Hadamard lemmasi",
+    "ru": "Лемма Адамара",
+    "en": "Hadamard's lemma",
+    "m": "e^{\\hat A}\\hat Be^{-\\hat A}=\\hat B+\\left[\\hat A,\\hat B\\right]+\\ldots"
+   },
+   {
+    "uz": "Dispersiya",
+    "ru": "Дисперсия",
+    "en": "Variance",
+    "m": "\\sigma_A^2=\\left\\langle A^2\\right\\rangle-\\left\\langle A\\right\\rangle^2"
+   },
+   {
+    "uz": "Robertson munosabati",
+    "ru": "Соотношение Робертсона",
+    "en": "Robertson relation",
+    "m": "\\sigma_A\\sigma_B\\geq\\frac{1}{2}\\left|\\left\\langle\\left[\\hat A,\\hat B\\right]\\right\\rangle\\right|"
+   },
+   {
+    "uz": "Geyzenberg munosabati",
+    "ru": "Соотношение Гейзенберга",
+    "en": "Heisenberg relation",
+    "m": "\\sigma_x\\sigma_p\\geq\\frac{\\hbar}{2}"
+   },
+   {
+    "uz": "Minimal paket",
+    "ru": "Минимальный пакет",
+    "en": "Minimum packet",
+    "m": "\\psi\\propto e^{-\\left(x-x_0\\right)^2/4\\sigma^2+ip_0x/\\hbar}"
+   },
+   {
+    "uz": "Vodorod bahosi",
+    "ru": "Оценка для водорода",
+    "en": "Hydrogen estimate",
+    "m": "a_0=\\frac{\\hbar^2}{mke^2},\\quad E=-\\frac{m\\left(ke^2\\right)^2}{2\\hbar^2}"
+   },
+   {
+    "uz": "O'rtacha evolyutsiyasi",
+    "ru": "Эволюция среднего",
+    "en": "Evolution of averages",
+    "m": "\\frac{d\\left\\langle A\\right\\rangle}{dt}=\\frac{i}{\\hbar}\\left\\langle\\left[\\hat H,\\hat A\\right]\\right\\rangle"
+   },
+   {
+    "uz": "Virial teoremasi",
+    "ru": "Теорема вириала",
+    "en": "Virial theorem",
+    "m": "2\\left\\langle T\\right\\rangle=\\left\\langle x\\frac{dV}{dx}\\right\\rangle"
+   },
+   {
+    "uz": "Mandelstam–Tamm",
+    "ru": "Мандельштам–Тамм",
+    "en": "Mandelstam–Tamm",
+    "m": "\\sigma_E\\,\\Delta t_Q\\geq\\frac{\\hbar}{2}"
+   },
+   {
+    "uz": "Tabiiy kenglik",
+    "ru": "Естественная ширина",
+    "en": "Natural width",
+    "m": "\\Gamma=\\frac{\\hbar}{\\tau},\\quad \\Delta\\nu=\\frac{1}{2\\pi\\tau}"
+   },
+   {
+    "uz": "Yukava radiusi",
+    "ru": "Радиус Юкавы",
+    "en": "Yukawa range",
+    "m": "R\\sim\\frac{\\hbar}{mc}"
+   },
+   {
+    "uz": "Geyzenberg tenglamasi",
+    "ru": "Уравнение Гейзенберга",
+    "en": "Heisenberg equation",
+    "m": "\\frac{d\\hat A_H}{dt}=\\frac{i}{\\hbar}\\left[\\hat H,\\hat A_H\\right]"
+   },
+   {
+    "uz": "Paket yoyilishi",
+    "ru": "Расплывание пакета",
+    "en": "Packet spreading",
+    "m": "\\sigma_x\\left(t\\right)=\\sigma_0\\sqrt{1+\\frac{t^2}{\\tau^2}},\\quad \\tau=\\frac{2m\\sigma_0^2}{\\hbar}"
+   },
+   {
+    "uz": "Translyatsiya",
+    "ru": "Трансляция",
+    "en": "Translation",
+    "m": "e^{-ia\\hat p/\\hbar}\\psi\\left(x\\right)=\\psi\\left(x-a\\right)"
+   },
+   {
+    "uz": "Impuls tasviri",
+    "ru": "Импульсное представление",
+    "en": "Momentum representation",
+    "m": "\\hat x=i\\hbar\\frac{d}{dp}"
+   },
+   {
+    "uz": "Rabi formulasi",
+    "ru": "Формула Раби",
+    "en": "Rabi formula",
+    "m": "P_{1\\to2}=\\frac{4\\left|V\\right|^2}{\\delta^2+4\\left|V\\right|^2}\\sin^2\\frac{\\Omega t}{2}"
+   }
+  ]
+ }
+]
