@@ -1,0 +1,843 @@
+[
+ {
+  "t": "h1",
+  "uz": "G'alayonlar nazariyasi (Perturbation theory)",
+  "ru": "Теория возмущений",
+  "en": "Perturbation theory"
+ },
+ {
+  "t": "p",
+  "uz": "**Maqsad.** Dars oxirida siz aniq yechiladigan masalaga kichik qo'shimcha kiritilganda energiya va to'lqin funksiyasi qanday o'zgarishini hisoblaysiz; birinchi va ikkinchi tartibli tuzatishlarni topasiz va ularning qo'llanish shartini tekshirasiz; juftlik va narvon operatorlari yordamida matritsa elementlarining nolga tengligini tez aniqlaysiz; aynigan sathlar uchun sekulyar tenglamani yechasiz va «to'g'ri» holatlarni topasiz; vodorodning chiziqli va kvadratik Shtark effektini, spin–orbita ajralishini tushuntirasiz; variatsion usul bilan asosiy holat energiyasining yuqori chegarasini baholaysiz; vaqtga bog'liq g'alayon ta'sirida o'tish ehtimolligini, Fermi oltin qoidasini, keskin va adiabatik yaqinlashuvlarni qo'llaysiz; Eynshteyn koeffitsiyentlari, spontan nurlanish tezligi va tabiiy chiziq kengligini hisoblaysiz.",
+  "ru": "**Цель.** После урока вы будете вычислять, как меняются энергия и волновая функция, когда к точно решаемой задаче добавлена малая поправка; находить поправки первого и второго порядка и проверять условие их применимости; с помощью чётности и лестничных операторов быстро устанавливать, какие матричные элементы равны нулю; решать секулярное уравнение для вырожденных уровней и находить «правильные» состояния; объяснять линейный и квадратичный эффект Штарка в водороде и спин-орбитальное расщепление; оценивать вариационным методом верхнюю границу энергии основного состояния; применять для зависящего от времени возмущения вероятность перехода, золотое правило Ферми, внезапное и адиабатическое приближения; вычислять коэффициенты Эйнштейна, скорость спонтанного излучения и естественную ширину линии.",
+  "en": "**Goal.** After this lesson you will compute how the energy and the wave function change when a small addition is made to an exactly solvable problem; find the first- and second-order corrections and check the condition for their validity; use parity and ladder operators to see quickly which matrix elements vanish; solve the secular equation for degenerate levels and find the «right» states; explain the linear and quadratic Stark effect in hydrogen and the spin–orbit splitting; use the variational method to bound the ground-state energy from above; apply, for a time-dependent perturbation, the transition probability, Fermi's golden rule and the sudden and adiabatic approximations; and compute the Einstein coefficients, the spontaneous emission rate and the natural line width."
+ },
+ {
+  "t": "p",
+  "uz": "Kvant mexanikasida aniq yechiladigan masalalar juda kam: cheksiz o'ra, garmonik ossillyator, vodorod atomi va yana bir nechtasi. Real tizimlar esa deyarli har doim ulardan ozgina farq qiladi: atom tashqi elektr yoki magnit maydonda turadi, elektronning tezligi relyativistik tuzatish beradi, spin orbita bilan bog'lanadi, ossillyator potensiali parabola emas, yorug'lik to'lqini atomni vaqt bo'yicha «silkitadi». G'alayonlar nazariyasi shunday kichik qo'shimchalarni qator ko'rinishida hisoblash usulidir. GRE da bu mavzudan har yili savol tushadi: birinchi tartibli tuzatish — bu g'alayonning o'rtachasi, ikkinchi tartibli tuzatish asosiy holatni doim pasaytiradi, aynigan sathlar uchun matritsani diagonallashtirish kerak, o'tish tezligi matritsa elementining kvadratiga proporsional. Dars ko'p elektronli atomlar (B3-L12), Zeeman effekti va nozik struktura (B3-L13), lazerlar (B3-L14) uchun asos. **Avval takrorlang:** B3-L06 (ossillyator, narvon operatorlari), B3-L07 (operatorlar, kommutatorlar), B3-L09 (vodorod atomi), B3-L10 (geliy, variatsion prinsip).",
+  "ru": "Точно решаемых задач в квантовой механике очень мало: бесконечная яма, гармонический осциллятор, атом водорода и ещё несколько. Реальные же системы почти всегда немного от них отличаются: атом находится во внешнем электрическом или магнитном поле, скорость электрона даёт релятивистскую поправку, спин связан с орбитой, потенциал осциллятора — не парабола, световая волна «раскачивает» атом во времени. Теория возмущений — способ вычислять такие малые добавки в виде ряда. На GRE по этой теме вопросы бывают каждый год: поправка первого порядка — среднее значение возмущения, поправка второго порядка всегда понижает основное состояние, для вырожденных уровней надо диагонализировать матрицу, скорость перехода пропорциональна квадрату матричного элемента. Урок — основа для многоэлектронных атомов (B3-L12), эффекта Зеемана и тонкой структуры (B3-L13), лазеров (B3-L14). **Сначала повторите:** B3-L06 (осциллятор, лестничные операторы), B3-L07 (операторы, коммутаторы), B3-L09 (атом водорода), B3-L10 (гелий, вариационный принцип).",
+  "en": "Exactly solvable problems in quantum mechanics are very few: the infinite well, the harmonic oscillator, the hydrogen atom and a handful of others. Real systems almost always differ from them slightly: the atom sits in an external electric or magnetic field, the electron's speed gives a relativistic correction, the spin is coupled to the orbit, the oscillator potential is not a parabola, a light wave «shakes» the atom in time. Perturbation theory is the method for computing such small additions as a series. The GRE has questions on this topic every year: the first-order correction is the average of the perturbation, the second-order correction always lowers the ground state, degenerate levels require diagonalizing a matrix, a transition rate is proportional to the square of a matrix element. The lesson is the basis for many-electron atoms (B3-L12), the Zeeman effect and fine structure (B3-L13) and lasers (B3-L14). **Review first:** B3-L06 (oscillator, ladder operators), B3-L07 (operators, commutators), B3-L09 (the hydrogen atom), B3-L10 (helium, the variational principle)."
+ },
+ {
+  "t": "h2",
+  "uz": "1. G'alayon masalasining qo'yilishi",
+  "ru": "1. Постановка задачи теории возмущений",
+  "en": "1. Setting up the perturbation problem"
+ },
+ {
+  "t": "li",
+  "uz": "**Gamiltonianni ajratish.** To'liq Gamiltonianni ikki qismga ajratamiz: $\\hat H=\\hat H_0+\\lambda\\hat H'$. Bunda $\\hat H_0$ ning xos holatlari va sathlari ma'lum: $\\hat H_0|n\\rangle=E_n^{(0)}|n\\rangle$, holatlar ortonormal $\\langle m|n\\rangle=\\delta_{mn}$ va to'liq bazis hosil qiladi. $\\hat H'$ — kichik qo'shimcha (g'alayon), $\\lambda$ — «hisob parametri»: u qaysi hadning qaysi tartibga tegishli ekanini kuzatish uchun kiritiladi, oxirida $\\lambda=1$ qo'yiladi.",
+  "ru": "**Разбиение гамильтониана.** Полный гамильтониан разбиваем на две части: $\\hat H=\\hat H_0+\\lambda\\hat H'$. Собственные состояния и уровни $\\hat H_0$ известны: $\\hat H_0|n\\rangle=E_n^{(0)}|n\\rangle$, состояния ортонормированы $\\langle m|n\\rangle=\\delta_{mn}$ и образуют полный базис. $\\hat H'$ — малая добавка (возмущение), $\\lambda$ — «счётный параметр»: его вводят, чтобы следить, к какому порядку относится каждый член, а в конце полагают $\\lambda=1$.",
+  "en": "**Splitting the Hamiltonian.** We split the full Hamiltonian into two parts: $\\hat H=\\hat H_0+\\lambda\\hat H'$. The eigenstates and levels of $\\hat H_0$ are known: $\\hat H_0|n\\rangle=E_n^{(0)}|n\\rangle$, the states are orthonormal $\\langle m|n\\rangle=\\delta_{mn}$ and form a complete basis. $\\hat H'$ is a small addition (the perturbation), and $\\lambda$ is a «bookkeeping parameter»: it is introduced to track which term belongs to which order, and at the end one sets $\\lambda=1$."
+ },
+ {
+  "t": "li",
+  "uz": "**Qatorlar.** Aniq sath va holatni $\\lambda$ bo'yicha darajali qator ko'rinishida izlaymiz (pastdagi formula). Qatorlarni $\\hat H\\psi_n=E_n\\psi_n$ ga qo'yib, $\\lambda$ ning bir xil darajalari oldidagi koeffitsiyentlarni tenglashtiramiz. Nolinchi tartib g'alayonsiz masalani beradi, birinchi tartib — $\\psi_n^{(1)}$ va $E_n^{(1)}$ uchun tenglamani, ikkinchi tartib — $E_n^{(2)}$ ni va hokazo. Bu usul Reley–Shredinger g'alayonlar nazariyasi deyiladi.",
+  "ru": "**Ряды.** Точные уровень и состояние ищем в виде степенного ряда по $\\lambda$ (формула ниже). Подставляя ряды в $\\hat H\\psi_n=E_n\\psi_n$, приравниваем коэффициенты при одинаковых степенях $\\lambda$. Нулевой порядок даёт невозмущённую задачу, первый — уравнение для $\\psi_n^{(1)}$ и $E_n^{(1)}$, второй — $E_n^{(2)}$ и так далее. Этот подход называется теорией возмущений Рэлея–Шрёдингера.",
+  "en": "**The series.** We look for the exact level and state as power series in $\\lambda$ (the formula below). Substituting the series into $\\hat H\\psi_n=E_n\\psi_n$, we equate the coefficients of equal powers of $\\lambda$. Zeroth order gives the unperturbed problem, first order the equation for $\\psi_n^{(1)}$ and $E_n^{(1)}$, second order $E_n^{(2)}$ and so on. This approach is called Rayleigh–Schrödinger perturbation theory."
+ },
+ {
+  "t": "m",
+  "m": "E_n=E_n^{(0)}+\\lambda E_n^{(1)}+\\lambda^2E_n^{(2)}+\\ldots,\\qquad \\psi_n=|n\\rangle+\\lambda\\psi_n^{(1)}+\\lambda^2\\psi_n^{(2)}+\\ldots"
+ },
+ {
+  "t": "m",
+  "m": "\\lambda^1:\\quad \\left(\\hat H_0-E_n^{(0)}\\right)\\psi_n^{(1)}=\\left(E_n^{(1)}-\\hat H'\\right)|n\\rangle"
+ },
+ {
+  "t": "li",
+  "uz": "**Kichiklik sharti.** «G'alayon kichik» degani $\\hat H'$ ning o'zi kichik son ekanini emas, balki uning holatlarni aralashtiruvchi matritsa elementlari sathlar orasidagi masofadan ancha kichikligini bildiradi: $\\left|H'_{mn}\\right|\\ll\\left|E_n^{(0)}-E_m^{(0)}\\right|$, bunda $H'_{mn}=\\langle m|\\hat H'|n\\rangle$. Doimiy qo'shimcha $\\hat H'=V_0$ har qancha katta bo'lsa ham hech qanday holatni aralashtirmaydi — u barcha sathlarni aniq $V_0$ ga suradi. Aksincha, sathlar yaqin joylashgan bo'lsa (masalan, aynish), juda kuchsiz maydon ham holatlarni tubdan o'zgartiradi.",
+  "ru": "**Условие малости.** «Возмущение мало» означает не то, что само $\\hat H'$ — малое число, а то, что его матричные элементы, перемешивающие состояния, много меньше расстояния между уровнями: $\\left|H'_{mn}\\right|\\ll\\left|E_n^{(0)}-E_m^{(0)}\\right|$, где $H'_{mn}=\\langle m|\\hat H'|n\\rangle$. Постоянная добавка $\\hat H'=V_0$, какой бы большой она ни была, не перемешивает никаких состояний — она сдвигает все уровни ровно на $V_0$. Наоборот, если уровни близки (например, при вырождении), даже очень слабое поле радикально меняет состояния.",
+  "en": "**The smallness condition.** «The perturbation is small» does not mean that $\\hat H'$ itself is a small number, but that its matrix elements, which mix the states, are much smaller than the spacing between levels: $\\left|H'_{mn}\\right|\\ll\\left|E_n^{(0)}-E_m^{(0)}\\right|$, where $H'_{mn}=\\langle m|\\hat H'|n\\rangle$. A constant addition $\\hat H'=V_0$, however large, mixes no states at all — it shifts every level by exactly $V_0$. Conversely, if levels are close together (degeneracy, for example), even a very weak field changes the states radically."
+ },
+ {
+  "t": "li",
+  "uz": "**Usullar xaritasi.** 1) Statsionar g'alayon, sath aynimagan — 2–6-bo'limlar. 2) Statsionar g'alayon, sath aynigan — 7–9-bo'limlar. 3) Asosiy holat uchun kichik parametr bo'lmasa ham ishlaydigan variatsion usul — 10-bo'lim. 4) Vaqtga bog'liq g'alayon: o'tish ehtimolligi, Fermi oltin qoidasi, nurlanish — 11–13-bo'limlar. Har bir holatda birinchi qadam bir xil: g'alayonsiz bazisda kerakli matritsa elementlarini topish.",
+  "ru": "**Карта методов.** 1) Стационарное возмущение, невырожденный уровень — разделы 2–6. 2) Стационарное возмущение, вырожденный уровень — разделы 7–9. 3) Вариационный метод для основного состояния, работающий и без малого параметра, — раздел 10. 4) Зависящее от времени возмущение: вероятность перехода, золотое правило Ферми, излучение — разделы 11–13. В каждом случае первый шаг одинаков: найти нужные матричные элементы в невозмущённом базисе.",
+  "en": "**A map of the methods.** 1) A stationary perturbation of a non-degenerate level — sections 2–6. 2) A stationary perturbation of a degenerate level — sections 7–9. 3) The variational method for the ground state, which works even without a small parameter — section 10. 4) A time-dependent perturbation: transition probability, Fermi's golden rule, radiation — sections 11–13. In every case the first step is the same: find the required matrix elements in the unperturbed basis."
+ },
+ {
+  "t": "h2",
+  "uz": "2. Birinchi tartibli energiya tuzatishi",
+  "ru": "2. Поправка первого порядка к энергии",
+  "en": "2. The first-order energy correction"
+ },
+ {
+  "t": "li",
+  "uz": "**Keltirib chiqarish.** Birinchi tartib tenglamasini chapdan $\\langle n|$ ga ko'paytiramiz. $\\hat H_0$ ermit bo'lgani uchun $\\langle n|\\left(\\hat H_0-E_n^{(0)}\\right)\\psi_n^{(1)}\\rangle=0$, va $\\psi_n^{(1)}$ noma'lum bo'lsa ham tenglamadan tushib qoladi. Natija — darsning eng muhim formulasi (pastda): birinchi tartibli tuzatish g'alayonning g'alayonsiz holatdagi o'rtacha qiymatiga teng. Fizik ma'nosi oddiy: zarra hali eski holatda turibdi deb, unga qo'shilgan potensial energiyani shu holat bo'yicha o'rtachalaymiz.",
+  "ru": "**Вывод.** Умножаем уравнение первого порядка слева на $\\langle n|$. Так как $\\hat H_0$ эрмитов, $\\langle n|\\left(\\hat H_0-E_n^{(0)}\\right)\\psi_n^{(1)}\\rangle=0$, и $\\psi_n^{(1)}$, хотя и неизвестна, выпадает из уравнения. Результат — важнейшая формула урока (ниже): поправка первого порядка равна среднему значению возмущения в невозмущённом состоянии. Физический смысл прост: считая, что частица ещё в старом состоянии, усредняем добавленную потенциальную энергию по этому состоянию.",
+  "en": "**Derivation.** Multiply the first-order equation from the left by $\\langle n|$. Since $\\hat H_0$ is Hermitian, $\\langle n|\\left(\\hat H_0-E_n^{(0)}\\right)\\psi_n^{(1)}\\rangle=0$, and $\\psi_n^{(1)}$, although unknown, drops out of the equation. The result is the most important formula of the lesson (below): the first-order correction equals the average of the perturbation in the unperturbed state. The physical meaning is simple: assuming the particle is still in the old state, we average the added potential energy over that state."
+ },
+ {
+  "t": "m",
+  "m": "E_n^{(1)}=\\langle n|\\hat H'|n\\rangle=H'_{nn}=\\int\\psi_n^{(0)*}\\hat H'\\psi_n^{(0)}\\,d\\tau"
+ },
+ {
+  "t": "li",
+  "uz": "**Misol: o'radagi pog'ona.** Kengligi $L$ bo'lgan o'raning chap yarmida tub $V_0$ ga ko'tarilgan. $\\psi_n^2$ o'ra markaziga nisbatan simmetrik, shuning uchun har bir holatda zarra yarim vaqtini chap yarmida o'tkazadi va barcha sathlar uchun $E_n^{(1)}=\\frac{V_0}{2}$. Agar pog'ona o'rta yarmida bo'lsa ($\\frac{L}{4}<x<\\frac{3L}{4}$), natija $n$ ga bog'liq (pastdagi formula): $n=1$ da $\\left(\\frac{1}{2}+\\frac{1}{\\pi}\\right)V_0\\approx0.818V_0$ — asosiy holat markazda to'plangan; $n=2$ da $\\frac{V_0}{2}$; katta $n$ da $\\frac{V_0}{2}$ ga intiladi — klassik o'rtacha (moslik prinsipi). [[F01]] da ikkala holat ko'rsatilgan.",
+  "ru": "**Пример: ступенька в яме.** В левой половине ямы ширины $L$ дно поднято на $V_0$. $\\psi_n^2$ симметрична относительно центра ямы, поэтому в каждом состоянии частица половину времени проводит в левой половине и для всех уровней $E_n^{(1)}=\\frac{V_0}{2}$. Если ступенька в средней половине ($\\frac{L}{4}<x<\\frac{3L}{4}$), результат зависит от $n$ (формула ниже): при $n=1$ получаем $\\left(\\frac{1}{2}+\\frac{1}{\\pi}\\right)V_0\\approx0.818V_0$ — основное состояние сосредоточено в центре; при $n=2$ — $\\frac{V_0}{2}$; при больших $n$ стремится к $\\frac{V_0}{2}$ — классическое среднее (принцип соответствия). На [[F01]] показаны оба случая.",
+  "en": "**Example: a step in a well.** In the left half of a well of width $L$ the floor is raised by $V_0$. $\\psi_n^2$ is symmetric about the centre of the well, so in every state the particle spends half its time in the left half, and for all levels $E_n^{(1)}=\\frac{V_0}{2}$. If the step is in the middle half ($\\frac{L}{4}<x<\\frac{3L}{4}$), the result depends on $n$ (the formula below): for $n=1$ it is $\\left(\\frac{1}{2}+\\frac{1}{\\pi}\\right)V_0\\approx0.818V_0$ — the ground state is concentrated in the centre; for $n=2$ it is $\\frac{V_0}{2}$; for large $n$ it tends to $\\frac{V_0}{2}$ — the classical average (the correspondence principle). [[F01]] shows both cases."
+ },
+ {
+  "t": "m",
+  "m": "E_n^{(1)}=\\frac{2V_0}{L}\\int_{L/4}^{3L/4}\\sin^2\\frac{n\\pi x}{L}\\,dx=V_0\\left[\\frac{1}{2}-\\frac{\\sin\\frac{3n\\pi}{2}-\\sin\\frac{n\\pi}{2}}{2n\\pi}\\right]"
+ },
+ {
+  "t": "fig",
+  "fig": "F01",
+  "src": {
+   "uz": "figures/B3-L11-F01.png",
+   "ru": "figures/B3-L11-F01-ru.png",
+   "en": "figures/B3-L11-F01-en.png"
+  },
+  "cap": {
+   "uz": "1-rasm",
+   "ru": "Рис. 1",
+   "en": "Fig. 1"
+  }
+ },
+ {
+  "t": "li",
+  "uz": "**Misol: delta-g'alayon.** O'ra markazida ingichka to'siq $\\hat H'=\\alpha\\delta\\left(x-\\frac{L}{2}\\right)$. Integral delta-funksiya yordamida bir zumda olinadi: $E_n^{(1)}=\\frac{2\\alpha}{L}\\sin^2\\frac{n\\pi}{2}$. Toq $n$ uchun $\\frac{2\\alpha}{L}$, juft $n$ uchun nol — juft holatlarning markazda tuguni bor va zarra to'siqni «sezmaydi». Bu GRE dagi tipik savol: tuzatish zichlik $\\left|\\psi_n\\right|^2$ ning g'alayon joyidagi qiymatiga proporsional.",
+  "ru": "**Пример: дельта-возмущение.** В центре ямы тонкий барьер $\\hat H'=\\alpha\\delta\\left(x-\\frac{L}{2}\\right)$. Интеграл с дельта-функцией берётся мгновенно: $E_n^{(1)}=\\frac{2\\alpha}{L}\\sin^2\\frac{n\\pi}{2}$. Для нечётных $n$ это $\\frac{2\\alpha}{L}$, для чётных $n$ — ноль: у чётных состояний в центре узел, и частица «не чувствует» барьера. Это типичный вопрос GRE: поправка пропорциональна плотности $\\left|\\psi_n\\right|^2$ в месте возмущения.",
+  "en": "**Example: a delta perturbation.** A thin barrier $\\hat H'=\\alpha\\delta\\left(x-\\frac{L}{2}\\right)$ sits at the centre of the well. The integral with the delta function is immediate: $E_n^{(1)}=\\frac{2\\alpha}{L}\\sin^2\\frac{n\\pi}{2}$. For odd $n$ it is $\\frac{2\\alpha}{L}$, for even $n$ zero — the even states have a node at the centre and the particle «does not feel» the barrier. This is a typical GRE question: the correction is proportional to the density $\\left|\\psi_n\\right|^2$ at the location of the perturbation."
+ },
+ {
+  "t": "li",
+  "uz": "**Misol: angarmonik ossillyator.** $\\hat H'=\\beta x^4$. Narvon operatorlari bilan (6-bo'lim) $\\langle n|x^4|n\\rangle=3\\left(\\frac{\\hbar}{2m\\omega}\\right)^2\\left(2n^2+2n+1\\right)$, demak tuzatish $n$ bilan kvadratik o'sadi (pastdagi formula), asosiy holat uchun $E_0^{(1)}=\\frac{3\\beta\\hbar^2}{4m^2\\omega^2}$. Sathlar orasidagi masofa endi doimiy emas: $\\beta>0$ da yuqoriga qarab kengayadi. Haqiqiy molekulalarda aksincha — potensial yuqorida yumshoq, sathlar zichlashadi (Morze potensiali).",
+  "ru": "**Пример: ангармонический осциллятор.** $\\hat H'=\\beta x^4$. С лестничными операторами (раздел 6) $\\langle n|x^4|n\\rangle=3\\left(\\frac{\\hbar}{2m\\omega}\\right)^2\\left(2n^2+2n+1\\right)$, значит, поправка растёт с $n$ квадратично (формула ниже), а для основного состояния $E_0^{(1)}=\\frac{3\\beta\\hbar^2}{4m^2\\omega^2}$. Расстояние между уровнями теперь не постоянно: при $\\beta>0$ оно растёт вверх. В реальных молекулах наоборот — потенциал наверху мягче, уровни сгущаются (потенциал Морзе).",
+  "en": "**Example: the anharmonic oscillator.** $\\hat H'=\\beta x^4$. With the ladder operators (section 6) $\\langle n|x^4|n\\rangle=3\\left(\\frac{\\hbar}{2m\\omega}\\right)^2\\left(2n^2+2n+1\\right)$, so the correction grows quadratically with $n$ (the formula below), and for the ground state $E_0^{(1)}=\\frac{3\\beta\\hbar^2}{4m^2\\omega^2}$. The level spacing is no longer constant: for $\\beta>0$ it widens going up. Real molecules are the other way round — the potential is softer at the top and the levels crowd together (the Morse potential)."
+ },
+ {
+  "t": "m",
+  "m": "E_n^{(1)}=3\\beta\\left(\\frac{\\hbar}{2m\\omega}\\right)^2\\left(2n^2+2n+1\\right)"
+ },
+ {
+  "t": "li",
+  "uz": "**Simmetriya beradigan nollar.** O'raning tubi bir tekis og'ganda $\\hat H'=\\varepsilon x$ (koordinata o'ra chetidan) $\\psi_n^2$ markazga nisbatan simmetrik bo'lgani uchun $\\langle x\\rangle=\\frac{L}{2}$ va barcha sathlar bir xil $\\frac{\\varepsilon L}{2}$ ga suriladi — o'tish chastotalari birinchi tartibda o'zgarmaydi. Koordinata o'ra markazidan o'lchansa, $\\langle x\\rangle=0$ va $E_n^{(1)}=0$: birinchi tartib yo'qoladi, effekt faqat ikkinchi tartibda paydo bo'ladi (4-bo'lim). Bunday nollarni ko'rish uchun avvalo juftlikni tekshiring (6-bo'lim).",
+  "ru": "**Нули, которые даёт симметрия.** Если дно ямы равномерно наклонено, $\\hat H'=\\varepsilon x$ (координата от края ямы), то, поскольку $\\psi_n^2$ симметрична относительно центра, $\\langle x\\rangle=\\frac{L}{2}$ и все уровни сдвигаются одинаково на $\\frac{\\varepsilon L}{2}$ — частоты переходов в первом порядке не меняются. Если координату отсчитывать от центра ямы, $\\langle x\\rangle=0$ и $E_n^{(1)}=0$: первый порядок исчезает, эффект появляется только во втором порядке (раздел 4). Чтобы видеть такие нули, сначала проверьте чётность (раздел 6).",
+  "en": "**Zeros given by symmetry.** If the floor of the well is tilted uniformly, $\\hat H'=\\varepsilon x$ (coordinate from the edge of the well), then, since $\\psi_n^2$ is symmetric about the centre, $\\langle x\\rangle=\\frac{L}{2}$ and all levels shift equally by $\\frac{\\varepsilon L}{2}$ — the transition frequencies do not change in first order. If the coordinate is measured from the centre of the well, $\\langle x\\rangle=0$ and $E_n^{(1)}=0$: the first order vanishes and the effect appears only in second order (section 4). To spot such zeros, check parity first (section 6)."
+ },
+ {
+  "t": "h2",
+  "uz": "3. To'lqin funksiyasining birinchi tartibli tuzatishi",
+  "ru": "3. Поправка первого порядка к волновой функции",
+  "en": "3. The first-order correction to the wave function"
+ },
+ {
+  "t": "li",
+  "uz": "**Bazis bo'yicha yoyish.** $\\psi_n^{(1)}$ ni g'alayonsiz holatlar bo'yicha yoyamiz: $\\psi_n^{(1)}=\\sum_{m\\neq n}c_m|m\\rangle$. Birinchi tartib tenglamasini $\\langle m|$ ($m\\neq n$) ga ko'paytirsak, $c_m\\left(E_m^{(0)}-E_n^{(0)}\\right)=-H'_{mn}$ chiqadi. $|n\\rangle$ bo'yicha komponentani nolga tenglash mumkin — bu faqat normallash va umumiy fazani tanlash. Natija pastdagi formula: har bir boshqa holat o'z matritsa elementi va energiya farqi nisbati bilan «aralashadi».",
+  "ru": "**Разложение по базису.** Разложим $\\psi_n^{(1)}$ по невозмущённым состояниям: $\\psi_n^{(1)}=\\sum_{m\\neq n}c_m|m\\rangle$. Умножив уравнение первого порядка на $\\langle m|$ ($m\\neq n$), получим $c_m\\left(E_m^{(0)}-E_n^{(0)}\\right)=-H'_{mn}$. Компоненту по $|n\\rangle$ можно положить равной нулю — это лишь выбор нормировки и общей фазы. Результат — формула ниже: каждое другое состояние «подмешивается» с отношением своего матричного элемента к разности энергий.",
+  "en": "**Expanding in the basis.** Expand $\\psi_n^{(1)}$ in the unperturbed states: $\\psi_n^{(1)}=\\sum_{m\\neq n}c_m|m\\rangle$. Multiplying the first-order equation by $\\langle m|$ ($m\\neq n$) gives $c_m\\left(E_m^{(0)}-E_n^{(0)}\\right)=-H'_{mn}$. The component along $|n\\rangle$ may be set to zero — this is only a choice of normalization and overall phase. The result is the formula below: each other state is «mixed in» with the ratio of its matrix element to the energy difference."
+ },
+ {
+  "t": "m",
+  "m": "\\psi_n^{(1)}=\\sum_{m\\neq n}\\frac{H'_{mn}}{E_n^{(0)}-E_m^{(0)}}|m\\rangle,\\qquad \\left|\\frac{H'_{mn}}{E_n^{(0)}-E_m^{(0)}}\\right|\\ll1"
+ },
+ {
+  "t": "li",
+  "uz": "**Ma'nosi.** Aralashish koeffitsiyenti ikki narsaga bog'liq: matritsa elementi (holatlar g'alayon orqali qanchalik «bog'langan») va energiya farqi (sathlar qanchalik yaqin). Yaqin sathlar kuchli aralashadi, uzoqlari deyarli ta'sir qilmaydi — shuning uchun amalda yig'indida bir-ikkita eng yaqin had yetarli. Barcha $|c_m|\\ll1$ bo'lishi — nazariya qo'llanishining aniq sharti; energiya farqi nolga intilsa (aynish), koeffitsiyent cheksizlikka ketadi va oddiy usul yaroqsiz bo'ladi (7-bo'lim).",
+  "ru": "**Смысл.** Коэффициент примешивания зависит от двух вещей: матричного элемента (насколько состояния «связаны» возмущением) и разности энергий (насколько близки уровни). Близкие уровни перемешиваются сильно, далёкие почти не влияют — поэтому на практике в сумме достаточно одного-двух ближайших членов. Требование, чтобы все $|c_m|\\ll1$, — точное условие применимости теории; если разность энергий стремится к нулю (вырождение), коэффициент уходит в бесконечность и обычный метод непригоден (раздел 7).",
+  "en": "**Meaning.** The mixing coefficient depends on two things: the matrix element (how strongly the states are «connected» by the perturbation) and the energy difference (how close the levels are). Nearby levels mix strongly and distant ones barely matter — so in practice one or two of the nearest terms of the sum are enough. The requirement that all $|c_m|\\ll1$ is the precise condition of validity; if an energy difference tends to zero (degeneracy), the coefficient blows up and the ordinary method fails (section 7)."
+ },
+ {
+  "t": "li",
+  "uz": "**Misol: ossillyator elektr maydonda.** Zaryad $q$ li ossillyatorga bir jinsli maydon $\\mathcal{E}$ ta'sir qiladi: $\\hat H'=-q\\mathcal{E}x$. $x$ faqat qo'shni holatlarni bog'laydi (6-bo'lim), shuning uchun asosiy holatga faqat $|1\\rangle$ aralashadi: $c_1=\\frac{q\\mathcal{E}}{\\hbar\\omega}\\sqrt{\\frac{\\hbar}{2m\\omega}}$. Bu siljigan gauss funksiyasining yoyilmasi: $\\psi_0\\left(x-x_0\\right)\\approx\\psi_0-x_0\\psi_0'$, bunda $x_0=\\frac{q\\mathcal{E}}{m\\omega^2}$ — muvozanat nuqtasining klassik siljishi. Natijada induksiyalangan dipol momenti $q\\langle x\\rangle=\\frac{q^2\\mathcal{E}}{m\\omega^2}$ hosil bo'ladi, qutblanuvchanlik $\\alpha=\\frac{q^2}{m\\omega^2}$ (Lorens modeli, B2 optikasi).",
+  "ru": "**Пример: осциллятор в электрическом поле.** На осциллятор с зарядом $q$ действует однородное поле $\\mathcal{E}$: $\\hat H'=-q\\mathcal{E}x$. $x$ связывает только соседние состояния (раздел 6), поэтому к основному состоянию примешивается только $|1\\rangle$: $c_1=\\frac{q\\mathcal{E}}{\\hbar\\omega}\\sqrt{\\frac{\\hbar}{2m\\omega}}$. Это разложение сдвинутой гауссовой функции: $\\psi_0\\left(x-x_0\\right)\\approx\\psi_0-x_0\\psi_0'$, где $x_0=\\frac{q\\mathcal{E}}{m\\omega^2}$ — классический сдвиг точки равновесия. В итоге возникает индуцированный дипольный момент $q\\langle x\\rangle=\\frac{q^2\\mathcal{E}}{m\\omega^2}$, поляризуемость $\\alpha=\\frac{q^2}{m\\omega^2}$ (модель Лоренца, оптика B2).",
+  "en": "**Example: an oscillator in an electric field.** A uniform field $\\mathcal{E}$ acts on an oscillator of charge $q$: $\\hat H'=-q\\mathcal{E}x$. $x$ connects only neighbouring states (section 6), so only $|1\\rangle$ is mixed into the ground state: $c_1=\\frac{q\\mathcal{E}}{\\hbar\\omega}\\sqrt{\\frac{\\hbar}{2m\\omega}}$. This is the expansion of a shifted Gaussian: $\\psi_0\\left(x-x_0\\right)\\approx\\psi_0-x_0\\psi_0'$, where $x_0=\\frac{q\\mathcal{E}}{m\\omega^2}$ is the classical shift of the equilibrium point. The result is an induced dipole moment $q\\langle x\\rangle=\\frac{q^2\\mathcal{E}}{m\\omega^2}$ and polarizability $\\alpha=\\frac{q^2}{m\\omega^2}$ (the Lorentz model, B2 optics)."
+ },
+ {
+  "t": "li",
+  "uz": "**Kuzatiladigan natija.** To'lqin funksiyasining tuzatishi o'zi o'lchanmaydi, lekin u o'rtachalarni o'zgartiradi: dipol momenti, o'tish ehtimolliklari, «taqiqlangan» o'tishlarning paydo bo'lishi. Masalan, vodorodning $2s$ holati maydonda $2p$ bilan aralashadi va tez nurlanib, $1s$ ga o'ta boshlaydi (8-bo'lim, metastabillikning yo'qolishi).",
+  "ru": "**Наблюдаемый результат.** Поправка к волновой функции сама не измеряется, но она меняет средние: дипольный момент, вероятности переходов, появление «запрещённых» переходов. Например, состояние $2s$ водорода в поле примешивает $2p$ и начинает быстро излучать, переходя в $1s$ (раздел 8, исчезновение метастабильности).",
+  "en": "**The observable result.** The wave-function correction is not measured itself, but it changes averages: the dipole moment, transition probabilities, the appearance of «forbidden» transitions. For example, the $2s$ state of hydrogen in a field mixes with $2p$ and begins to radiate quickly into $1s$ (section 8, the quenching of metastability)."
+ },
+ {
+  "t": "h2",
+  "uz": "4. Ikkinchi tartibli energiya tuzatishi",
+  "ru": "4. Поправка второго порядка к энергии",
+  "en": "4. The second-order energy correction"
+ },
+ {
+  "t": "li",
+  "uz": "**Formula.** Ikkinchi tartib tenglamasini $\\langle n|$ ga ko'paytirib, $E_n^{(2)}=\\langle n|\\hat H'|\\psi_n^{(1)}\\rangle$ ni olamiz va 3-bo'limdagi $\\psi_n^{(1)}$ ni qo'yamiz (pastdagi formula). Diqqat: ikkinchi tartibli energiya uchun faqat g'alayonsiz holatlar va birinchi tartibli to'lqin funksiyasi kerak. Umuman, $k$-tartibli to'lqin funksiyasi $\\left(2k+1\\right)$-tartibli energiyani beradi.",
+  "ru": "**Формула.** Умножая уравнение второго порядка на $\\langle n|$, получаем $E_n^{(2)}=\\langle n|\\hat H'|\\psi_n^{(1)}\\rangle$ и подставляем $\\psi_n^{(1)}$ из раздела 3 (формула ниже). Обратите внимание: для энергии второго порядка нужны только невозмущённые состояния и волновая функция первого порядка. Вообще, волновая функция $k$-го порядка даёт энергию $\\left(2k+1\\right)$-го порядка.",
+  "en": "**The formula.** Multiplying the second-order equation by $\\langle n|$ gives $E_n^{(2)}=\\langle n|\\hat H'|\\psi_n^{(1)}\\rangle$, and we substitute $\\psi_n^{(1)}$ from section 3 (the formula below). Note: the second-order energy requires only the unperturbed states and the first-order wave function. In general, the wave function of order $k$ gives the energy of order $\\left(2k+1\\right)$."
+ },
+ {
+  "t": "m",
+  "m": "E_n^{(2)}=\\sum_{m\\neq n}\\frac{\\left|H'_{mn}\\right|^2}{E_n^{(0)}-E_m^{(0)}}"
+ },
+ {
+  "t": "li",
+  "uz": "**Ikki muhim xossa.** 1) Asosiy holat uchun barcha maxrajlar manfiy, demak $E_0^{(2)}\\leq0$ — ikkinchi tartib asosiy holatni har doim pasaytiradi (variatsion prinsipning natijasi ham shu, 10-bo'lim). 2) **Sathlarning itarishishi:** yuqoridagi sath $n$-sathni pastga, pastdagi sath esa yuqoriga suradi; ikki sath bir-biridan «qochadi» va g'alayon ostida hech qachon kesishmaydi (agar ular orasida matritsa elementi bo'lsa). [[F02]] da ikki sathli tizimning aniq yechimi va ikkinchi tartib solishtirilgan.",
+  "ru": "**Два важных свойства.** 1) Для основного состояния все знаменатели отрицательны, значит $E_0^{(2)}\\leq0$ — второй порядок всегда понижает основное состояние (то же следует из вариационного принципа, раздел 10). 2) **Отталкивание уровней:** вышележащий уровень сдвигает $n$-й уровень вниз, нижележащий — вверх; два уровня «расталкиваются» и под возмущением никогда не пересекаются (если между ними есть матричный элемент). На [[F02]] сравнены точное решение двухуровневой системы и второй порядок.",
+  "en": "**Two important properties.** 1) For the ground state all denominators are negative, so $E_0^{(2)}\\leq0$ — second order always lowers the ground state (the variational principle gives the same, section 10). 2) **Level repulsion:** a level above pushes level $n$ down, a level below pushes it up; two levels «repel» and never cross under the perturbation (if there is a matrix element between them). [[F02]] compares the exact solution of a two-level system with second order."
+ },
+ {
+  "t": "li",
+  "uz": "**Ikki sathli tizim.** Sathlar $E_a<E_b$, oraliq $\\Delta=E_b-E_a$, ular orasidagi matritsa elementi $W$ (diagonal elementlar nol). $2\\times2$ matritsani aniq diagonallashtirish pastdagi formulani beradi. $\\left|W\\right|\\ll\\Delta$ da ildizni yoyib, $E_{a,b}\\approx E_{a,b}\\mp\\frac{\\left|W\\right|^2}{\\Delta}$ ni olamiz — bu aynan ikkinchi tartib. $\\left|W\\right|\\gg\\Delta$ da esa ajralish $2\\left|W\\right|$ ga intiladi va holatlar teng aralashadi — bu aynigan holat (7-bo'lim). Bu model ammiak molekulasi, neytrino tebranishlari, magnit rezonans va kimyoviy bog'lanishning asosi.",
+  "ru": "**Двухуровневая система.** Уровни $E_a<E_b$, промежуток $\\Delta=E_b-E_a$, матричный элемент между ними $W$ (диагональные элементы равны нулю). Точная диагонализация матрицы $2\\times2$ даёт формулу ниже. При $\\left|W\\right|\\ll\\Delta$, разлагая корень, получаем $E_{a,b}\\approx E_{a,b}\\mp\\frac{\\left|W\\right|^2}{\\Delta}$ — это ровно второй порядок. При $\\left|W\\right|\\gg\\Delta$ расщепление стремится к $2\\left|W\\right|$ и состояния перемешиваются поровну — это вырожденный случай (раздел 7). Эта модель — основа молекулы аммиака, нейтринных осцилляций, магнитного резонанса и химической связи.",
+  "en": "**The two-level system.** Levels $E_a<E_b$, gap $\\Delta=E_b-E_a$, matrix element between them $W$ (diagonal elements zero). Diagonalizing the $2\\times2$ matrix exactly gives the formula below. For $\\left|W\\right|\\ll\\Delta$, expanding the root gives $E_{a,b}\\approx E_{a,b}\\mp\\frac{\\left|W\\right|^2}{\\Delta}$ — exactly second order. For $\\left|W\\right|\\gg\\Delta$ the splitting tends to $2\\left|W\\right|$ and the states mix equally — the degenerate case (section 7). This model underlies the ammonia molecule, neutrino oscillations, magnetic resonance and the chemical bond."
+ },
+ {
+  "t": "m",
+  "m": "E_\\pm=\\frac{E_a+E_b}{2}\\pm\\sqrt{\\frac{\\Delta^2}{4}+\\left|W\\right|^2}\\ \\approx\\ \\frac{E_a+E_b}{2}\\pm\\left(\\frac{\\Delta}{2}+\\frac{\\left|W\\right|^2}{\\Delta}\\right)"
+ },
+ {
+  "t": "fig",
+  "fig": "F02",
+  "src": {
+   "uz": "figures/B3-L11-F02.png",
+   "ru": "figures/B3-L11-F02-ru.png",
+   "en": "figures/B3-L11-F02-en.png"
+  },
+  "cap": {
+   "uz": "2-rasm",
+   "ru": "Рис. 2",
+   "en": "Fig. 2"
+  }
+ },
+ {
+  "t": "li",
+  "uz": "**Qachon ikkinchi tartib asosiy.** Agar simmetriya tufayli $H'_{nn}=0$ bo'lsa (simmetrik tizim bir jinsli maydonda), effekt g'alayon kattaligining kvadratiga proporsional bo'ladi: maydon ikki marta kuchaysa, siljish to'rt marta oshadi. Bu «kvadratik» effektlar: atomning qutblanuvchanligi $\\Delta E=-\\frac{1}{2}\\alpha\\mathcal{E}^2$ (8-bo'lim), kvadratik Zeeman effekti, van der Vaals tortishishi.",
+  "ru": "**Когда главный — второй порядок.** Если из-за симметрии $H'_{nn}=0$ (симметричная система в однородном поле), эффект пропорционален квадрату величины возмущения: при удвоении поля сдвиг растёт вчетверо. Это «квадратичные» эффекты: поляризуемость атома $\\Delta E=-\\frac{1}{2}\\alpha\\mathcal{E}^2$ (раздел 8), квадратичный эффект Зеемана, ван-дер-ваальсово притяжение.",
+  "en": "**When second order is the leading one.** If by symmetry $H'_{nn}=0$ (a symmetric system in a uniform field), the effect is proportional to the square of the perturbation strength: doubling the field quadruples the shift. These are «quadratic» effects: the polarizability of an atom $\\Delta E=-\\frac{1}{2}\\alpha\\mathcal{E}^2$ (section 8), the quadratic Zeeman effect, the van der Waals attraction."
+ },
+ {
+  "t": "li",
+  "uz": "**Yig'indini baholash.** Cheksiz yig'indini hisoblash qiyin bo'lsa, eng yaqin sath bilan baholanadi. Asosiy holat uchun barcha $E_m^{(0)}-E_0^{(0)}\\geq E_1^{(0)}-E_0^{(0)}$, shuning uchun to'liqlik munosabati $\\sum_m|m\\rangle\\langle m|=1$ bilan pastdagi chegara olinadi: ikkinchi tartib g'alayonning dispersiyasidan kattaroq bo'lmaydi. Vodorodning qutblanuvchanligi uchun u $\\alpha\\leq\\frac{16}{3}\\cdot4\\pi\\varepsilon_0a_0^3$ beradi (aniq qiymat $4.5\\cdot4\\pi\\varepsilon_0a_0^3$).",
+  "ru": "**Оценка суммы.** Если бесконечную сумму вычислить трудно, её оценивают по ближайшему уровню. Для основного состояния все $E_m^{(0)}-E_0^{(0)}\\geq E_1^{(0)}-E_0^{(0)}$, поэтому с соотношением полноты $\\sum_m|m\\rangle\\langle m|=1$ получается граница ниже: второй порядок не больше дисперсии возмущения. Для поляризуемости водорода она даёт $\\alpha\\leq\\frac{16}{3}\\cdot4\\pi\\varepsilon_0a_0^3$ (точное значение $4.5\\cdot4\\pi\\varepsilon_0a_0^3$).",
+  "en": "**Estimating the sum.** If the infinite sum is hard to compute, it is estimated using the nearest level. For the ground state all $E_m^{(0)}-E_0^{(0)}\\geq E_1^{(0)}-E_0^{(0)}$, so with the completeness relation $\\sum_m|m\\rangle\\langle m|=1$ one obtains the bound below: second order is no larger than the variance of the perturbation. For the polarizability of hydrogen it gives $\\alpha\\leq\\frac{16}{3}\\cdot4\\pi\\varepsilon_0a_0^3$ (the exact value is $4.5\\cdot4\\pi\\varepsilon_0a_0^3$)."
+ },
+ {
+  "t": "m",
+  "m": "\\left|E_0^{(2)}\\right|\\leq\\frac{\\langle0|\\hat H'^2|0\\rangle-\\langle0|\\hat H'|0\\rangle^2}{E_1^{(0)}-E_0^{(0)}}"
+ },
+ {
+  "t": "h2",
+  "uz": "5. Aniq yechimlar bilan solishtirish",
+  "ru": "5. Сравнение с точными решениями",
+  "en": "5. Comparison with exact solutions"
+ },
+ {
+  "t": "li",
+  "uz": "**Ossillyator bir jinsli maydonda.** $V=\\frac{1}{2}m\\omega^2x^2-q\\mathcal{E}x$ ni to'liq kvadratga keltiramiz (pastdagi formula): bu shunchaki $x_0=\\frac{q\\mathcal{E}}{m\\omega^2}$ ga siljigan va $\\frac{q^2\\mathcal{E}^2}{2m\\omega^2}$ ga pastlagan parabola. Demak aniq yechim: barcha sathlar bir xil $-\\frac{q^2\\mathcal{E}^2}{2m\\omega^2}$ ga suriladi, $\\hbar\\omega$ o'zgarmaydi. G'alayonlar nazariyasida $E_n^{(1)}=0$, ikkinchi tartibda esa ikki had qoladi (pastdagi formula) — ular yig'indisi aniq javobga teng, yuqori tartiblar nol. [[F03]] da siljigan parabola va sathlar ko'rsatilgan.",
+  "ru": "**Осциллятор в однородном поле.** Выделяем полный квадрат в $V=\\frac{1}{2}m\\omega^2x^2-q\\mathcal{E}x$ (формула ниже): это просто парабола, сдвинутая на $x_0=\\frac{q\\mathcal{E}}{m\\omega^2}$ и опущенная на $\\frac{q^2\\mathcal{E}^2}{2m\\omega^2}$. Значит, точное решение: все уровни сдвигаются одинаково на $-\\frac{q^2\\mathcal{E}^2}{2m\\omega^2}$, $\\hbar\\omega$ не меняется. В теории возмущений $E_n^{(1)}=0$, а во втором порядке остаются два члена (формула ниже) — их сумма равна точному ответу, высшие порядки равны нулю. На [[F03]] показаны сдвинутая парабола и уровни.",
+  "en": "**An oscillator in a uniform field.** Complete the square in $V=\\frac{1}{2}m\\omega^2x^2-q\\mathcal{E}x$ (the formula below): it is simply a parabola shifted by $x_0=\\frac{q\\mathcal{E}}{m\\omega^2}$ and lowered by $\\frac{q^2\\mathcal{E}^2}{2m\\omega^2}$. So the exact solution is: all levels shift equally by $-\\frac{q^2\\mathcal{E}^2}{2m\\omega^2}$, and $\\hbar\\omega$ is unchanged. In perturbation theory $E_n^{(1)}=0$, and in second order two terms remain (the formula below) — their sum equals the exact answer and the higher orders vanish. [[F03]] shows the shifted parabola and the levels."
+ },
+ {
+  "t": "m",
+  "m": "V=\\frac{1}{2}m\\omega^2\\left(x-x_0\\right)^2-\\frac{q^2\\mathcal{E}^2}{2m\\omega^2},\\qquad E_n^{(2)}=\\frac{q^2\\mathcal{E}^2\\hbar}{2m\\omega}\\left[\\frac{n}{\\hbar\\omega}-\\frac{n+1}{\\hbar\\omega}\\right]=-\\frac{q^2\\mathcal{E}^2}{2m\\omega^2}"
+ },
+ {
+  "t": "fig",
+  "fig": "F03",
+  "src": {
+   "uz": "figures/B3-L11-F03.png",
+   "ru": "figures/B3-L11-F03-ru.png",
+   "en": "figures/B3-L11-F03-en.png"
+  },
+  "cap": {
+   "uz": "3-rasm",
+   "ru": "Рис. 3",
+   "en": "Fig. 3"
+  }
+ },
+ {
+  "t": "li",
+  "uz": "**Prujina bikrligining o'zgarishi.** $\\hat H'=\\frac{1}{2}\\delta k\\,x^2$, $\\epsilon=\\frac{\\delta k}{k}$. Aniq javob ma'lum: chastota $\\omega\\sqrt{1+\\epsilon}$ ga o'zgaradi, $E_n=\\left(n+\\frac{1}{2}\\right)\\hbar\\omega\\sqrt{1+\\epsilon}$. Uni $\\epsilon$ bo'yicha yoyamiz (pastdagi formula). Birinchi tartib $\\langle n|x^2|n\\rangle$ dan $\\frac{\\epsilon}{2}$ hadni, ikkinchi tartib (faqat $n\\pm2$ holatlar orqali) $-\\frac{\\epsilon^2}{8}$ hadni beradi — ikkalasi ham aniq yoyilma bilan mos. Masalan, $\\epsilon=0.10$ da aniq ko'paytuvchi $1.04881$, birinchi tartib $1.05$, ikkinchi tartib $1.04875$ — xatolik har tartibda taxminan $\\epsilon$ marta kamayadi.",
+  "ru": "**Изменение жёсткости пружины.** $\\hat H'=\\frac{1}{2}\\delta k\\,x^2$, $\\epsilon=\\frac{\\delta k}{k}$. Точный ответ известен: частота меняется на $\\omega\\sqrt{1+\\epsilon}$, $E_n=\\left(n+\\frac{1}{2}\\right)\\hbar\\omega\\sqrt{1+\\epsilon}$. Разложим его по $\\epsilon$ (формула ниже). Первый порядок из $\\langle n|x^2|n\\rangle$ даёт член $\\frac{\\epsilon}{2}$, второй порядок (только через состояния $n\\pm2$) — член $-\\frac{\\epsilon^2}{8}$ — оба совпадают с точным разложением. Например, при $\\epsilon=0.10$ точный множитель $1.04881$, первый порядок $1.05$, второй порядок $1.04875$ — ошибка на каждом порядке уменьшается примерно в $\\epsilon$ раз.",
+  "en": "**Changing the spring constant.** $\\hat H'=\\frac{1}{2}\\delta k\\,x^2$, $\\epsilon=\\frac{\\delta k}{k}$. The exact answer is known: the frequency changes to $\\omega\\sqrt{1+\\epsilon}$, $E_n=\\left(n+\\frac{1}{2}\\right)\\hbar\\omega\\sqrt{1+\\epsilon}$. Expand it in $\\epsilon$ (the formula below). First order, from $\\langle n|x^2|n\\rangle$, gives the term $\\frac{\\epsilon}{2}$; second order (only through the states $n\\pm2$) gives $-\\frac{\\epsilon^2}{8}$ — both agree with the exact expansion. For example, at $\\epsilon=0.10$ the exact factor is $1.04881$, first order gives $1.05$, second order $1.04875$ — the error drops by roughly a factor $\\epsilon$ at each order."
+ },
+ {
+  "t": "m",
+  "m": "E_n=\\left(n+\\frac{1}{2}\\right)\\hbar\\omega\\left(1+\\frac{\\epsilon}{2}-\\frac{\\epsilon^2}{8}+\\frac{\\epsilon^3}{16}-\\ldots\\right)"
+ },
+ {
+  "t": "li",
+  "uz": "**Qator qachon yaqinlashadi.** $\\sqrt{1+\\epsilon}$ ning qatori $\\left|\\epsilon\\right|<1$ da yaqinlashadi. $\\epsilon<-1$ da prujina «teskari» bo'lib, bog'langan holatlar umuman yo'qoladi — qatorning chegarasi fizik o'zgarishga mos keladi. $\\beta x^4$ g'alayonida esa qator hech qanday $\\beta\\neq0$ uchun yaqinlashmaydi (Dayson argumenti: $\\beta<0$ da potensial pastdan chegaralanmagan), lekin u **asimptotik** — birinchi bir necha had kichik $\\beta$ da juda aniq javob beradi. Amaliy qoida: keyingi tuzatish oldingisidan ancha kichik bo'lsa, natijaga ishonish mumkin.",
+  "ru": "**Когда ряд сходится.** Ряд для $\\sqrt{1+\\epsilon}$ сходится при $\\left|\\epsilon\\right|<1$. При $\\epsilon<-1$ пружина становится «обратной» и связанных состояний нет вовсе — граница ряда соответствует физическому изменению. Для возмущения $\\beta x^4$ ряд не сходится ни при каком $\\beta\\neq0$ (аргумент Дайсона: при $\\beta<0$ потенциал не ограничен снизу), но он **асимптотический** — первые несколько членов при малом $\\beta$ дают очень точный ответ. Практическое правило: если следующая поправка много меньше предыдущей, результату можно доверять.",
+  "en": "**When the series converges.** The series for $\\sqrt{1+\\epsilon}$ converges for $\\left|\\epsilon\\right|<1$. For $\\epsilon<-1$ the spring becomes «inverted» and there are no bound states at all — the limit of the series matches a physical change. For the perturbation $\\beta x^4$ the series converges for no $\\beta\\neq0$ (Dyson's argument: for $\\beta<0$ the potential is unbounded below), but it is **asymptotic** — the first few terms give a very accurate answer for small $\\beta$. A practical rule: if the next correction is much smaller than the previous one, the result can be trusted."
+ },
+ {
+  "t": "h2",
+  "uz": "6. Juftlik, tanlash qoidalari va matritsa elementlari",
+  "ru": "6. Чётность, правила отбора и матричные элементы",
+  "en": "6. Parity, selection rules and matrix elements"
+ },
+ {
+  "t": "li",
+  "uz": "**Juftlik.** Agar $V\\left(-x\\right)=V\\left(x\\right)$ bo'lsa, $\\hat H_0$ juftlik operatori $\\hat\\Pi$ bilan kommutatsiyalanadi va aynimagan holatlar aniq juftlikka ega: o'ra markazidan o'lchanganda va ossillyatorda $\\psi_n\\left(-x\\right)=\\left(-1\\right)^n\\psi_n\\left(x\\right)$, vodorodda $\\left(-1\\right)^l$. Integral ostidagi funksiya toq bo'lsa, simmetrik oraliqdagi integral nol. Demak **toq operator** ($x$, $z$, $p$) bir xil juftlikdagi holatlar orasida nol, **juft operator** ($x^2$, $x^4$, $r$ ning funksiyasi) qarama-qarshi juftlikdagi holatlar orasida nol (pastdagi qoida).",
+  "ru": "**Чётность.** Если $V\\left(-x\\right)=V\\left(x\\right)$, $\\hat H_0$ коммутирует с оператором чётности $\\hat\\Pi$, и невырожденные состояния имеют определённую чётность: при отсчёте от центра ямы и в осцилляторе $\\psi_n\\left(-x\\right)=\\left(-1\\right)^n\\psi_n\\left(x\\right)$, в водороде $\\left(-1\\right)^l$. Если подынтегральная функция нечётна, интеграл по симметричному промежутку равен нулю. Значит, **нечётный оператор** ($x$, $z$, $p$) равен нулю между состояниями одинаковой чётности, а **чётный оператор** ($x^2$, $x^4$, функция $r$) — между состояниями противоположной чётности (правило ниже).",
+  "en": "**Parity.** If $V\\left(-x\\right)=V\\left(x\\right)$, $\\hat H_0$ commutes with the parity operator $\\hat\\Pi$, and non-degenerate states have definite parity: measured from the centre of the well and in the oscillator $\\psi_n\\left(-x\\right)=\\left(-1\\right)^n\\psi_n\\left(x\\right)$, in hydrogen $\\left(-1\\right)^l$. If the integrand is odd, the integral over a symmetric interval vanishes. So an **odd operator** ($x$, $z$, $p$) vanishes between states of the same parity, and an **even operator** ($x^2$, $x^4$, a function of $r$) vanishes between states of opposite parity (the rule below)."
+ },
+ {
+  "t": "m",
+  "m": "\\hat\\Pi\\hat A\\hat\\Pi=\\pm\\hat A\\quad\\Rightarrow\\quad \\langle m|\\hat A|n\\rangle=0,\\ \\ \\left(-1\\right)^{m+n}=\\mp1"
+ },
+ {
+  "t": "li",
+  "uz": "**Narvon operatorlari.** Ossillyatorda $x=\\sqrt{\\frac{\\hbar}{2m\\omega}}\\left(a+a^{\\dagger}\\right)$, $a|n\\rangle=\\sqrt{n}|n-1\\rangle$, $a^{\\dagger}|n\\rangle=\\sqrt{n+1}|n+1\\rangle$ (B3-L06). Shuning uchun $x$ holatni faqat bir pog'onaga, $x^2$ — nol yoki ikki pog'onaga, $x^3$ — bir yoki uch pog'onaga suradi. Kerakli elementlar pastda. Integral olishning hojati yo'q: masalan, $\\langle n|x^4|n\\rangle$ — $a+a^{\\dagger}$ ning to'rtinchi darajasidagi $|n\\rangle$ ga qaytaruvchi oltita «yo'l» yig'indisi.",
+  "ru": "**Лестничные операторы.** В осцилляторе $x=\\sqrt{\\frac{\\hbar}{2m\\omega}}\\left(a+a^{\\dagger}\\right)$, $a|n\\rangle=\\sqrt{n}|n-1\\rangle$, $a^{\\dagger}|n\\rangle=\\sqrt{n+1}|n+1\\rangle$ (B3-L06). Поэтому $x$ сдвигает состояние только на одну ступень, $x^2$ — на ноль или две, $x^3$ — на одну или три. Нужные элементы — ниже. Интегрировать не нужно: например, $\\langle n|x^4|n\\rangle$ — сумма шести «путей» в четвёртой степени $a+a^{\\dagger}$, возвращающих в $|n\\rangle$.",
+  "en": "**Ladder operators.** In the oscillator $x=\\sqrt{\\frac{\\hbar}{2m\\omega}}\\left(a+a^{\\dagger}\\right)$, $a|n\\rangle=\\sqrt{n}|n-1\\rangle$, $a^{\\dagger}|n\\rangle=\\sqrt{n+1}|n+1\\rangle$ (B3-L06). So $x$ moves a state by only one step, $x^2$ by zero or two, $x^3$ by one or three. The elements needed are below. No integration is required: for example, $\\langle n|x^4|n\\rangle$ is the sum of the six «paths» in the fourth power of $a+a^{\\dagger}$ that return to $|n\\rangle$."
+ },
+ {
+  "t": "m",
+  "m": "\\langle n+1|x|n\\rangle=\\sqrt{\\frac{\\hbar}{2m\\omega}}\\sqrt{n+1},\\qquad \\langle n|x^2|n\\rangle=\\frac{\\hbar}{2m\\omega}\\left(2n+1\\right),\\qquad \\langle n+2|x^2|n\\rangle=\\frac{\\hbar}{2m\\omega}\\sqrt{\\left(n+1\\right)\\left(n+2\\right)}"
+ },
+ {
+  "t": "li",
+  "uz": "**Burchak bo'yicha tanlash qoidalari.** Vodorodda $\\langle n'l'm'|z|nlm\\rangle\\neq0$ faqat $\\Delta l=\\pm1$, $\\Delta m=0$ da; $x$ va $y$ uchun $\\Delta l=\\pm1$, $\\Delta m=\\pm1$ (B3-L09). Faqat $r$ ga bog'liq g'alayon $f\\left(r\\right)$ (masalan, yadro o'lchami yoki ekranlash) turli $l$ yoki $m$ larni aralashtirmaydi — u har bir $\\left(l,m\\right)$ qism fazosida diagonal. Umumiy qoida: agar g'alayon biror simmetriyani saqlasa (masalan, $\\left[\\hat L_z,\\hat H'\\right]=0$), u shu simmetriyaning turli kvant sonlariga ega holatlarni bog'lamaydi.",
+  "ru": "**Угловые правила отбора.** В водороде $\\langle n'l'm'|z|nlm\\rangle\\neq0$ только при $\\Delta l=\\pm1$, $\\Delta m=0$; для $x$ и $y$ — $\\Delta l=\\pm1$, $\\Delta m=\\pm1$ (B3-L09). Возмущение, зависящее только от $r$, $f\\left(r\\right)$ (например, размер ядра или экранирование), не перемешивает разные $l$ или $m$ — оно диагонально в каждом подпространстве $\\left(l,m\\right)$. Общее правило: если возмущение сохраняет какую-то симметрию (например, $\\left[\\hat L_z,\\hat H'\\right]=0$), оно не связывает состояния с разными квантовыми числами этой симметрии.",
+  "en": "**Angular selection rules.** In hydrogen $\\langle n'l'm'|z|nlm\\rangle\\neq0$ only for $\\Delta l=\\pm1$, $\\Delta m=0$; for $x$ and $y$, $\\Delta l=\\pm1$, $\\Delta m=\\pm1$ (B3-L09). A perturbation depending only on $r$, $f\\left(r\\right)$ (the nuclear size or screening, for example), does not mix different $l$ or $m$ — it is diagonal in each $\\left(l,m\\right)$ subspace. The general rule: if a perturbation preserves some symmetry (for example, $\\left[\\hat L_z,\\hat H'\\right]=0$), it does not connect states with different quantum numbers of that symmetry."
+ },
+ {
+  "t": "li",
+  "uz": "**GRE strategiyasi.** 1) Avval simmetriyani tekshiring: ko'p savollarda birinchi tartib nolga teng va javob «0» yoki «ikkinchi tartibga proporsional». 2) Ikkinchi tartib yig'indisida faqat noldan farqli matritsa elementlari qoladi — ossillyatorda $x$ uchun ikki had, $x^2$ uchun ham ikki had. 3) O'rada markazdan hisoblangan juftlik ishlatiladi: $n$ toq — juft funksiya, $n$ juft — toq funksiya (nomlanishi teskari!).",
+  "ru": "**Стратегия на GRE.** 1) Сначала проверьте симметрию: во многих вопросах первый порядок равен нулю, и ответ «0» или «пропорционален второму порядку». 2) В сумме второго порядка остаются только ненулевые матричные элементы — в осцилляторе для $x$ два члена, для $x^2$ тоже два. 3) В яме используется чётность относительно центра: при нечётном $n$ функция чётная, при чётном $n$ — нечётная (названия наоборот!).",
+  "en": "**GRE strategy.** 1) Check symmetry first: in many questions the first order vanishes and the answer is «0» or «proportional to second order». 2) Only the non-zero matrix elements survive in the second-order sum — in the oscillator two terms for $x$ and two for $x^2$. 3) In a well use parity about the centre: for odd $n$ the function is even, for even $n$ it is odd (the names are swapped!)."
+ },
+ {
+  "t": "h2",
+  "uz": "7. Aynigan g'alayonlar nazariyasi",
+  "ru": "7. Теория возмущений для вырожденных уровней",
+  "en": "7. Degenerate perturbation theory"
+ },
+ {
+  "t": "li",
+  "uz": "**Muammo.** Agar sath $g$ marta aynigan bo'lsa, 3-bo'limdagi maxrajlarda $E_n^{(0)}-E_m^{(0)}=0$ paydo bo'ladi va tuzatish cheksiz chiqadi — agar ular orasidagi matritsa elementi nol bo'lmasa. Sababi: aynigan holatlarning ixtiyoriy kombinatsiyasi ham $\\hat H_0$ ning xos holati, va biz g'alayon «tanlaydigan» kombinatsiyadan boshlamadik. Kichik g'alayon ham aynigan holatlarni kuchli aralashtiradi (4-bo'limdagi $\\left|W\\right|\\gg\\Delta$ holat).",
+  "ru": "**Проблема.** Если уровень $g$-кратно вырожден, в знаменателях раздела 3 появляется $E_n^{(0)}-E_m^{(0)}=0$ и поправка обращается в бесконечность — если матричный элемент между ними не равен нулю. Причина: любая комбинация вырожденных состояний — тоже собственное состояние $\\hat H_0$, а мы начали не с той комбинации, которую «выбирает» возмущение. Даже малое возмущение сильно перемешивает вырожденные состояния (случай $\\left|W\\right|\\gg\\Delta$ из раздела 4).",
+  "en": "**The problem.** If a level is $g$-fold degenerate, the denominators of section 3 contain $E_n^{(0)}-E_m^{(0)}=0$ and the correction blows up — unless the matrix element between those states is zero. The reason: any combination of degenerate states is also an eigenstate of $\\hat H_0$, and we did not start from the combination that the perturbation «chooses». Even a small perturbation mixes degenerate states strongly (the case $\\left|W\\right|\\gg\\Delta$ of section 4)."
+ },
+ {
+  "t": "li",
+  "uz": "**Yechim: sekulyar tenglama.** Aynigan qism fazoda g'alayon matritsasini tuzamiz: $W_{ij}=\\langle i|\\hat H'|j\\rangle$, $i,j=1,\\ldots,g$. Uning xos qiymatlari — birinchi tartibli tuzatishlar, xos vektorlari — «to'g'ri» nolinchi tartibli holatlar (pastdagi formula). Ikki karrali aynishda ildizlar pastda ko'rsatilgan. Diagonal elementlar teng bo'lsa ($W_{aa}=W_{bb}$), sath $\\pm\\left|W_{ab}\\right|$ ga ajraladi, to'g'ri holatlar esa $\\frac{1}{\\sqrt{2}}\\left(|a\\rangle\\pm|b\\rangle\\right)$ (agar $W_{ab}$ haqiqiy va musbat bo'lsa).",
+  "ru": "**Решение: секулярное уравнение.** В вырожденном подпространстве составляем матрицу возмущения: $W_{ij}=\\langle i|\\hat H'|j\\rangle$, $i,j=1,\\ldots,g$. Её собственные значения — поправки первого порядка, собственные векторы — «правильные» состояния нулевого порядка (формула ниже). Для двукратного вырождения корни показаны ниже. Если диагональные элементы равны ($W_{aa}=W_{bb}$), уровень расщепляется на $\\pm\\left|W_{ab}\\right|$, а правильные состояния — $\\frac{1}{\\sqrt{2}}\\left(|a\\rangle\\pm|b\\rangle\\right)$ (если $W_{ab}$ вещественно и положительно).",
+  "en": "**The solution: the secular equation.** In the degenerate subspace build the perturbation matrix $W_{ij}=\\langle i|\\hat H'|j\\rangle$, $i,j=1,\\ldots,g$. Its eigenvalues are the first-order corrections and its eigenvectors the «right» zeroth-order states (the formula below). For a two-fold degeneracy the roots are shown below. If the diagonal elements are equal ($W_{aa}=W_{bb}$), the level splits by $\\pm\\left|W_{ab}\\right|$, and the right states are $\\frac{1}{\\sqrt{2}}\\left(|a\\rangle\\pm|b\\rangle\\right)$ (if $W_{ab}$ is real and positive)."
+ },
+ {
+  "t": "m",
+  "m": "\\det\\left(W-E^{(1)}I\\right)=0,\\qquad E^{(1)}_\\pm=\\frac{W_{aa}+W_{bb}}{2}\\pm\\sqrt{\\left(\\frac{W_{aa}-W_{bb}}{2}\\right)^2+\\left|W_{ab}\\right|^2}"
+ },
+ {
+  "t": "li",
+  "uz": "**Yaxshi kvant sonlari.** Agar $\\hat H_0$ va $\\hat H'$ ikkalasi bilan kommutatsiyalanuvchi va aynigan holatlarni ajratuvchi operator $\\hat A$ topilsa, $\\hat A$ ning xos holatlarida $W$ allaqachon diagonal — sekulyar tenglamani yechish shart emas, birinchi tartib formulasi to'g'ridan-to'g'ri ishlaydi. Misollar: $z$ bo'yicha maydon uchun $\\hat L_z$ (8-bo'lim), spin–orbita uchun $\\hat J^2$ va $\\hat J_z$ (9-bo'lim). Bu GRE dagi eng tez yo'l: «to'g'ri bazisni» tanlab, faqat diagonal elementlarni hisoblash.",
+  "ru": "**Хорошие квантовые числа.** Если найден оператор $\\hat A$, коммутирующий и с $\\hat H_0$, и с $\\hat H'$ и различающий вырожденные состояния, то в собственных состояниях $\\hat A$ матрица $W$ уже диагональна — решать секулярное уравнение не нужно, формула первого порядка работает напрямую. Примеры: $\\hat L_z$ для поля вдоль $z$ (раздел 8), $\\hat J^2$ и $\\hat J_z$ для спин-орбитального взаимодействия (раздел 9). Это самый быстрый путь на GRE: выбрать «правильный базис» и вычислить только диагональные элементы.",
+  "en": "**Good quantum numbers.** If an operator $\\hat A$ is found that commutes with both $\\hat H_0$ and $\\hat H'$ and distinguishes the degenerate states, then $W$ is already diagonal in the eigenstates of $\\hat A$ — there is no need to solve the secular equation, and the first-order formula works directly. Examples: $\\hat L_z$ for a field along $z$ (section 8), $\\hat J^2$ and $\\hat J_z$ for spin–orbit coupling (section 9). This is the fastest route on the GRE: choose the «right basis» and compute only diagonal elements."
+ },
+ {
+  "t": "li",
+  "uz": "**Misol: kvadrat o'ra.** Tomoni $L$ bo'lgan ikki o'lchamli kvadrat o'rada birinchi uyg'ongan sath ikki karrali: $|12\\rangle$ va $|21\\rangle$, energiyasi $5E_1$. G'alayon $\\hat H'=\\gamma xy$ (koordinatalar burchakdan). Diagonal elementlar $\\gamma\\langle x\\rangle\\langle y\\rangle=\\frac{\\gamma L^2}{4}$, aralashtiruvchi element bir o'lchamli $\\langle1|x|2\\rangle=-\\frac{16L}{9\\pi^2}$ ning kvadrati (pastdagi formula). Sath $\\gamma L^2\\left(0.250\\pm0.032\\right)$ ga ajraladi, to'g'ri holatlar $\\frac{1}{\\sqrt{2}}\\left(|12\\rangle\\pm|21\\rangle\\right)$ — diagonallarga nisbatan simmetrik va antisimmetrik ([[F04]]). G'alayon kvadratning $x\\leftrightarrow y$ simmetriyasini saqlaydi, shuning uchun to'g'ri holatlar shu simmetriya bo'yicha tasniflanadi.",
+  "ru": "**Пример: квадратная яма.** В двумерной квадратной яме со стороной $L$ первый возбуждённый уровень двукратно вырожден: $|12\\rangle$ и $|21\\rangle$, энергия $5E_1$. Возмущение $\\hat H'=\\gamma xy$ (координаты от угла). Диагональные элементы $\\gamma\\langle x\\rangle\\langle y\\rangle=\\frac{\\gamma L^2}{4}$, перемешивающий элемент — квадрат одномерного $\\langle1|x|2\\rangle=-\\frac{16L}{9\\pi^2}$ (формула ниже). Уровень расщепляется на $\\gamma L^2\\left(0.250\\pm0.032\\right)$, правильные состояния $\\frac{1}{\\sqrt{2}}\\left(|12\\rangle\\pm|21\\rangle\\right)$ — симметричное и антисимметричное относительно диагоналей ([[F04]]). Возмущение сохраняет симметрию квадрата $x\\leftrightarrow y$, поэтому правильные состояния классифицируются по этой симметрии.",
+  "en": "**Example: a square well.** In a two-dimensional square well of side $L$ the first excited level is two-fold degenerate: $|12\\rangle$ and $|21\\rangle$, energy $5E_1$. The perturbation is $\\hat H'=\\gamma xy$ (coordinates from a corner). The diagonal elements are $\\gamma\\langle x\\rangle\\langle y\\rangle=\\frac{\\gamma L^2}{4}$; the mixing element is the square of the one-dimensional $\\langle1|x|2\\rangle=-\\frac{16L}{9\\pi^2}$ (the formula below). The level splits into $\\gamma L^2\\left(0.250\\pm0.032\\right)$, and the right states are $\\frac{1}{\\sqrt{2}}\\left(|12\\rangle\\pm|21\\rangle\\right)$ — symmetric and antisymmetric about the diagonals ([[F04]]). The perturbation preserves the $x\\leftrightarrow y$ symmetry of the square, so the right states are classified by that symmetry."
+ },
+ {
+  "t": "m",
+  "m": "W=\\gamma L^2\\begin{pmatrix}\\frac{1}{4}&\\frac{256}{81\\pi^4}\\\\ \\frac{256}{81\\pi^4}&\\frac{1}{4}\\end{pmatrix},\\qquad E^{(1)}_\\pm=\\gamma L^2\\left(\\frac{1}{4}\\pm\\frac{256}{81\\pi^4}\\right)"
+ },
+ {
+  "t": "fig",
+  "fig": "F04",
+  "src": {
+   "uz": "figures/B3-L11-F04.png",
+   "ru": "figures/B3-L11-F04-ru.png",
+   "en": "figures/B3-L11-F04-en.png"
+  },
+  "cap": {
+   "uz": "4-rasm",
+   "ru": "Рис. 4",
+   "en": "Fig. 4"
+  }
+ },
+ {
+  "t": "li",
+  "uz": "**Aynishning olinishi.** G'alayon simmetriyani pasaytirsa, aynish (to'liq yoki qisman) yo'qoladi; simmetriyani saqlasa, mos aynish qoladi. Masalan, $z$ bo'yicha elektr maydon vodorodning $n=2$ sathidagi $m=\\pm1$ aynishini olib tashlamaydi — tizim $z$ o'qi atrofida aylanishga hali ham simmetrik. Ikkinchi tartib aynigan holatda ham hisoblanadi, lekin bu safar yig'indi faqat qism fazodan tashqaridagi holatlar bo'yicha olinadi.",
+  "ru": "**Снятие вырождения.** Если возмущение понижает симметрию, вырождение (полностью или частично) снимается; если сохраняет — соответствующее вырождение остаётся. Например, электрическое поле вдоль $z$ не снимает вырождение по $m=\\pm1$ на уровне $n=2$ водорода — система по-прежнему симметрична относительно вращений вокруг оси $z$. Второй порядок вычисляется и в вырожденном случае, но сумма берётся только по состояниям вне подпространства.",
+  "en": "**Lifting the degeneracy.** If the perturbation lowers the symmetry, the degeneracy is lifted (fully or partly); if it preserves it, the corresponding degeneracy remains. For example, an electric field along $z$ does not lift the $m=\\pm1$ degeneracy of the $n=2$ level of hydrogen — the system is still symmetric under rotations about the $z$ axis. Second order is computed in the degenerate case too, but the sum then runs only over states outside the subspace."
+ },
+ {
+  "t": "h2",
+  "uz": "8. Shtark effekti",
+  "ru": "8. Эффект Штарка",
+  "en": "8. The Stark effect"
+ },
+ {
+  "t": "li",
+  "uz": "**G'alayon.** $z$ o'qi bo'yicha bir jinsli maydon $\\mathcal{E}$ da elektronning potensial energiyasi $\\hat H'=e\\mathcal{E}z$ (elektron zaryadi $-e$, maydon potensiali $-\\mathcal{E}z$). Atom ichidagi maydon $\\frac{e}{4\\pi\\varepsilon_0a_0^2}\\approx5\\cdot10^{11}\\ \\mathrm{V/m}$ — laboratoriya maydonlari undan ancha kichik, shuning uchun g'alayon nazariyasi juda aniq ishlaydi. Shtark effekti — maydonda spektral chiziqlarning ajralishi va siljishi (1913).",
+  "ru": "**Возмущение.** В однородном поле $\\mathcal{E}$ вдоль оси $z$ потенциальная энергия электрона $\\hat H'=e\\mathcal{E}z$ (заряд электрона $-e$, потенциал поля $-\\mathcal{E}z$). Поле внутри атома $\\frac{e}{4\\pi\\varepsilon_0a_0^2}\\approx5\\cdot10^{11}\\ \\mathrm{V/m}$ — лабораторные поля намного меньше, поэтому теория возмущений работает очень точно. Эффект Штарка — расщепление и сдвиг спектральных линий в поле (1913).",
+  "en": "**The perturbation.** In a uniform field $\\mathcal{E}$ along the $z$ axis the electron's potential energy is $\\hat H'=e\\mathcal{E}z$ (electron charge $-e$, field potential $-\\mathcal{E}z$). The field inside the atom is $\\frac{e}{4\\pi\\varepsilon_0a_0^2}\\approx5\\cdot10^{11}\\ \\mathrm{V/m}$ — laboratory fields are far smaller, so perturbation theory works very accurately. The Stark effect is the splitting and shifting of spectral lines in a field (1913)."
+ },
+ {
+  "t": "li",
+  "uz": "**Asosiy holat — kvadratik effekt.** $1s$ holat juft, $z$ toq: $\\langle1s|z|1s\\rangle=0$ — birinchi tartib yo'q, atomning doimiy dipol momenti yo'q. Ikkinchi tartib manfiy va $\\mathcal{E}^2$ ga proporsional: $\\Delta E=-\\frac{1}{2}\\alpha\\mathcal{E}^2$. Yig'indini aniq hisoblash (Dalgarno–Lyuis usuli) $\\alpha=4.5\\cdot4\\pi\\varepsilon_0a_0^3$ beradi, ya'ni $\\frac{\\alpha}{4\\pi\\varepsilon_0}=6.67\\cdot10^{-31}\\ \\mathrm{m^3}$; 4-bo'limdagi baho $\\frac{16}{3}\\approx5.33$ — yuqori chegara. Maydon $10^8\\ \\mathrm{V/m}$ bo'lganda ham siljish atigi $2\\cdot10^{-6}\\ \\mathrm{eV}$ atrofida.",
+  "ru": "**Основное состояние — квадратичный эффект.** Состояние $1s$ чётное, $z$ нечётен: $\\langle1s|z|1s\\rangle=0$ — первого порядка нет, постоянного дипольного момента у атома нет. Второй порядок отрицателен и пропорционален $\\mathcal{E}^2$: $\\Delta E=-\\frac{1}{2}\\alpha\\mathcal{E}^2$. Точное вычисление суммы (метод Далгарно–Льюиса) даёт $\\alpha=4.5\\cdot4\\pi\\varepsilon_0a_0^3$, т. е. $\\frac{\\alpha}{4\\pi\\varepsilon_0}=6.67\\cdot10^{-31}\\ \\mathrm{m^3}$; оценка раздела 4, $\\frac{16}{3}\\approx5.33$, — верхняя граница. Даже в поле $10^8\\ \\mathrm{V/m}$ сдвиг всего около $2\\cdot10^{-6}\\ \\mathrm{eV}$.",
+  "en": "**The ground state — a quadratic effect.** The $1s$ state is even and $z$ is odd: $\\langle1s|z|1s\\rangle=0$ — there is no first order and the atom has no permanent dipole moment. Second order is negative and proportional to $\\mathcal{E}^2$: $\\Delta E=-\\frac{1}{2}\\alpha\\mathcal{E}^2$. Evaluating the sum exactly (the Dalgarno–Lewis method) gives $\\alpha=4.5\\cdot4\\pi\\varepsilon_0a_0^3$, i.e. $\\frac{\\alpha}{4\\pi\\varepsilon_0}=6.67\\cdot10^{-31}\\ \\mathrm{m^3}$; the estimate of section 4, $\\frac{16}{3}\\approx5.33$, is an upper bound. Even in a field of $10^8\\ \\mathrm{V/m}$ the shift is only about $2\\cdot10^{-6}\\ \\mathrm{eV}$."
+ },
+ {
+  "t": "m",
+  "m": "\\Delta E_{1s}=-\\frac{1}{2}\\alpha\\mathcal{E}^2,\\qquad \\alpha=\\frac{9}{2}\\cdot4\\pi\\varepsilon_0a_0^3"
+ },
+ {
+  "t": "li",
+  "uz": "**$n=2$ — chiziqli effekt.** To'rtta aynigan holat: $2s$, $2p_0$, $2p_{+1}$, $2p_{-1}$. Tanlash qoidalari ($\\Delta l=\\pm1$, $\\Delta m=0$) bo'yicha noldan farqli yagona element $\\langle2s|z|2p_0\\rangle=-3a_0$. $4\\times4$ matritsada faqat bitta $2\\times2$ blok qoladi va uning xos qiymatlari $\\pm3ea_0\\mathcal{E}$; $2p_{\\pm1}$ o'zgarmaydi. To'g'ri holatlar $\\frac{1}{\\sqrt{2}}\\left(|2s\\rangle\\pm|2p_0\\rangle\\right)$ — ular elektron bulutining yadrodan bir tomonga siljigan, doimiy dipol momenti $3ea_0$ bo'lgan gibridlari. $\\mathcal{E}=10^7\\ \\mathrm{V/m}$ da ajralish $3ea_0\\mathcal{E}\\approx1.6\\cdot10^{-3}\\ \\mathrm{eV}$ — kvadratik effektdan ming marta katta ([[F05]]).",
+  "ru": "**$n=2$ — линейный эффект.** Четыре вырожденных состояния: $2s$, $2p_0$, $2p_{+1}$, $2p_{-1}$. По правилам отбора ($\\Delta l=\\pm1$, $\\Delta m=0$) единственный ненулевой элемент — $\\langle2s|z|2p_0\\rangle=-3a_0$. В матрице $4\\times4$ остаётся один блок $2\\times2$ с собственными значениями $\\pm3ea_0\\mathcal{E}$; $2p_{\\pm1}$ не меняются. Правильные состояния $\\frac{1}{\\sqrt{2}}\\left(|2s\\rangle\\pm|2p_0\\rangle\\right)$ — гибриды, в которых электронное облако смещено в одну сторону от ядра, с постоянным дипольным моментом $3ea_0$. При $\\mathcal{E}=10^7\\ \\mathrm{V/m}$ расщепление $3ea_0\\mathcal{E}\\approx1.6\\cdot10^{-3}\\ \\mathrm{eV}$ — в тысячу раз больше квадратичного эффекта ([[F05]]).",
+  "en": "**$n=2$ — a linear effect.** There are four degenerate states: $2s$, $2p_0$, $2p_{+1}$, $2p_{-1}$. By the selection rules ($\\Delta l=\\pm1$, $\\Delta m=0$) the only non-zero element is $\\langle2s|z|2p_0\\rangle=-3a_0$. The $4\\times4$ matrix reduces to a single $2\\times2$ block with eigenvalues $\\pm3ea_0\\mathcal{E}$; $2p_{\\pm1}$ do not change. The right states $\\frac{1}{\\sqrt{2}}\\left(|2s\\rangle\\pm|2p_0\\rangle\\right)$ are hybrids in which the electron cloud is shifted to one side of the nucleus, with a permanent dipole moment $3ea_0$. At $\\mathcal{E}=10^7\\ \\mathrm{V/m}$ the splitting is $3ea_0\\mathcal{E}\\approx1.6\\cdot10^{-3}\\ \\mathrm{eV}$ — a thousand times larger than the quadratic effect ([[F05]])."
+ },
+ {
+  "t": "m",
+  "m": "W=e\\mathcal{E}\\begin{pmatrix}0&-3a_0\\\\ -3a_0&0\\end{pmatrix}\\quad\\Rightarrow\\quad E^{(1)}=\\pm3ea_0\\mathcal{E},\\ 0,\\ 0"
+ },
+ {
+  "t": "fig",
+  "fig": "F05",
+  "src": {
+   "uz": "figures/B3-L11-F05.png",
+   "ru": "figures/B3-L11-F05-ru.png",
+   "en": "figures/B3-L11-F05-en.png"
+  },
+  "cap": {
+   "uz": "5-rasm",
+   "ru": "Рис. 5",
+   "en": "Fig. 5"
+  }
+ },
+ {
+  "t": "li",
+  "uz": "**Nega faqat vodorod.** Chiziqli effekt uchun qarama-qarshi juftlikdagi holatlar aynigan bo'lishi kerak. Vodoroddagi $l$ bo'yicha «tasodifiy» aynish (B3-L09) aynan shuni beradi. Boshqa atomlarda $2s$ va $2p$ ekranlash tufayli ajralgan (B3-L12), shuning uchun kuchsiz maydonda Shtark effekti kvadratik; maydon ajralishdan kattaroq bo'lganda chiziqli rejimga o'tadi (4-bo'limdagi ikki sathli formula). Maydon $2s$ ni $2p$ bilan aralashtirgani uchun metastabil $2s$ ning yashash vaqti keskin kamayadi — maydon orqali «so'ndirish».",
+  "ru": "**Почему только водород.** Для линейного эффекта нужны вырожденные состояния противоположной чётности. «Случайное» вырождение по $l$ в водороде (B3-L09) даёт именно это. В других атомах $2s$ и $2p$ расщеплены из-за экранирования (B3-L12), поэтому в слабом поле эффект Штарка квадратичный; когда поле больше расщепления, он переходит в линейный режим (двухуровневая формула раздела 4). Поскольку поле перемешивает $2s$ с $2p$, время жизни метастабильного $2s$ резко уменьшается — «тушение» полем.",
+  "en": "**Why only hydrogen.** The linear effect needs degenerate states of opposite parity. The «accidental» degeneracy in $l$ of hydrogen (B3-L09) provides exactly that. In other atoms $2s$ and $2p$ are split by screening (B3-L12), so in a weak field the Stark effect is quadratic; when the field exceeds the splitting, it goes over to the linear regime (the two-level formula of section 4). Because the field mixes $2s$ with $2p$, the lifetime of the metastable $2s$ drops sharply — quenching by the field."
+ },
+ {
+  "t": "h2",
+  "uz": "9. Spin–orbita o'zaro ta'siri va nozik struktura",
+  "ru": "9. Спин-орбитальное взаимодействие и тонкая структура",
+  "en": "9. Spin–orbit coupling and fine structure"
+ },
+ {
+  "t": "li",
+  "uz": "**Spin–orbita g'alayoni.** Elektron sistemasida yadro aylanib, magnit maydon hosil qiladi; spin magnit momenti bilan o'zaro ta'sir $\\hat H_{SO}=\\xi\\left(r\\right)\\hat{\\vec L}\\cdot\\hat{\\vec S}$ ko'rinishida bo'ladi (OpenStax 8.3). Sath $\\left(2l+1\\right)\\cdot2$ karra aynigan, va $\\hat L_z$, $\\hat S_z$ bazisida $\\hat H_{SO}$ diagonal emas. Lekin $\\hat{\\vec L}\\cdot\\hat{\\vec S}$ $\\hat J^2$, $\\hat L^2$, $\\hat S^2$, $\\hat J_z$ bilan kommutatsiyalanadi — $j$ va $m_j$ yaxshi kvant sonlari. Qo'shish bazisida (B3-L08) matritsa diagonal va birinchi tartib bir qadamda topiladi (pastdagi formula).",
+  "ru": "**Спин-орбитальное возмущение.** В системе электрона ядро вращается и создаёт магнитное поле; взаимодействие со спиновым магнитным моментом имеет вид $\\hat H_{SO}=\\xi\\left(r\\right)\\hat{\\vec L}\\cdot\\hat{\\vec S}$ (OpenStax 8.3). Уровень $\\left(2l+1\\right)\\cdot2$-кратно вырожден, и в базисе $\\hat L_z$, $\\hat S_z$ оператор $\\hat H_{SO}$ не диагонален. Но $\\hat{\\vec L}\\cdot\\hat{\\vec S}$ коммутирует с $\\hat J^2$, $\\hat L^2$, $\\hat S^2$, $\\hat J_z$ — $j$ и $m_j$ хорошие квантовые числа. В базисе сложения (B3-L08) матрица диагональна и первый порядок находится за один шаг (формула ниже).",
+  "en": "**The spin–orbit perturbation.** In the electron's frame the nucleus orbits and creates a magnetic field; the interaction with the spin magnetic moment has the form $\\hat H_{SO}=\\xi\\left(r\\right)\\hat{\\vec L}\\cdot\\hat{\\vec S}$ (OpenStax 8.3). The level is $\\left(2l+1\\right)\\cdot2$-fold degenerate, and in the $\\hat L_z$, $\\hat S_z$ basis $\\hat H_{SO}$ is not diagonal. But $\\hat{\\vec L}\\cdot\\hat{\\vec S}$ commutes with $\\hat J^2$, $\\hat L^2$, $\\hat S^2$, $\\hat J_z$ — $j$ and $m_j$ are good quantum numbers. In the coupled basis (B3-L08) the matrix is diagonal and first order is found in one step (the formula below)."
+ },
+ {
+  "t": "m",
+  "m": "\\langle\\hat{\\vec L}\\cdot\\hat{\\vec S}\\rangle=\\frac{\\hbar^2}{2}\\left[j\\left(j+1\\right)-l\\left(l+1\\right)-s\\left(s+1\\right)\\right],\\qquad E_{SO}=\\frac{A}{2}\\left[j\\left(j+1\\right)-l\\left(l+1\\right)-\\frac{3}{4}\\right]"
+ },
+ {
+  "t": "li",
+  "uz": "**Lande interval qoidasi.** Bir $l$ dagi ikki qo'shni $j$ sathlar orasidagi masofa $E\\left(j\\right)-E\\left(j-1\\right)=Aj$. $p$ sath ($l=1$): $j=\\frac{3}{2}$ uchun $+\\frac{A}{2}$, $j=\\frac{1}{2}$ uchun $-A$, ajralish $\\frac{3A}{2}$; «og'irlik markazi» $\\left(2j+1\\right)$ vaznlar bilan o'zgarmaydi: $4\\cdot\\frac{A}{2}+2\\cdot\\left(-A\\right)=0$. Natriyning $D$ dubleti ($3p\\to3s$): $589.0$ va $589.6\\ \\mathrm{nm}$, ya'ni $\\Delta E\\approx2.1\\cdot10^{-3}\\ \\mathrm{eV}$ — bu $3p$ sathining spin–orbita ajralishi.",
+  "ru": "**Правило интервалов Ланде.** Расстояние между соседними уровнями $j$ при одном $l$: $E\\left(j\\right)-E\\left(j-1\\right)=Aj$. Уровень $p$ ($l=1$): для $j=\\frac{3}{2}$ сдвиг $+\\frac{A}{2}$, для $j=\\frac{1}{2}$ — $-A$, расщепление $\\frac{3A}{2}$; «центр тяжести» с весами $\\left(2j+1\\right)$ не смещается: $4\\cdot\\frac{A}{2}+2\\cdot\\left(-A\\right)=0$. Дублет $D$ натрия ($3p\\to3s$): $589.0$ и $589.6\\ \\mathrm{nm}$, т. е. $\\Delta E\\approx2.1\\cdot10^{-3}\\ \\mathrm{eV}$ — это спин-орбитальное расщепление уровня $3p$.",
+  "en": "**The Landé interval rule.** The spacing between neighbouring $j$ levels of one $l$ is $E\\left(j\\right)-E\\left(j-1\\right)=Aj$. A $p$ level ($l=1$): for $j=\\frac{3}{2}$ the shift is $+\\frac{A}{2}$, for $j=\\frac{1}{2}$ it is $-A$, the splitting $\\frac{3A}{2}$; the «centre of gravity» with weights $\\left(2j+1\\right)$ does not move: $4\\cdot\\frac{A}{2}+2\\cdot\\left(-A\\right)=0$. The sodium $D$ doublet ($3p\\to3s$): $589.0$ and $589.6\\ \\mathrm{nm}$, i.e. $\\Delta E\\approx2.1\\cdot10^{-3}\\ \\mathrm{eV}$ — this is the spin–orbit splitting of the $3p$ level."
+ },
+ {
+  "t": "li",
+  "uz": "**Vodorodning nozik strukturasi — uch g'alayon.** 1) Relyativistik kinetik tuzatish $-\\frac{p^4}{8m^3c^2}$: birinchi tartibda pastdagi formula. 2) Spin–orbita ($l\\geq1$). 3) Darvin hadi (faqat $l=0$, chunki $\\left|\\psi\\left(0\\right)\\right|^2\\neq0$ faqat $s$ holatlarda). Uchala tuzatishning yig'indisi $l$ ga bog'liq bo'lmay qoladi va faqat $j$ ni o'z ichiga oladi (B3-L09 dagi natija). Asosiy holat uchun relyativistik had $-9.05\\cdot10^{-4}\\ \\mathrm{eV}$, Darvin hadi $+7.24\\cdot10^{-4}\\ \\mathrm{eV}$, jami $-1.81\\cdot10^{-4}\\ \\mathrm{eV}$.",
+  "ru": "**Тонкая структура водорода — три возмущения.** 1) Релятивистская поправка к кинетической энергии $-\\frac{p^4}{8m^3c^2}$: в первом порядке формула ниже. 2) Спин-орбитальное взаимодействие ($l\\geq1$). 3) Член Дарвина (только $l=0$, так как $\\left|\\psi\\left(0\\right)\\right|^2\\neq0$ лишь в $s$-состояниях). Сумма трёх поправок перестаёт зависеть от $l$ и содержит только $j$ (результат B3-L09). Для основного состояния релятивистский член $-9.05\\cdot10^{-4}\\ \\mathrm{eV}$, член Дарвина $+7.24\\cdot10^{-4}\\ \\mathrm{eV}$, всего $-1.81\\cdot10^{-4}\\ \\mathrm{eV}$.",
+  "en": "**Fine structure of hydrogen — three perturbations.** 1) The relativistic kinetic correction $-\\frac{p^4}{8m^3c^2}$: in first order the formula below. 2) Spin–orbit coupling ($l\\geq1$). 3) The Darwin term (only $l=0$, since $\\left|\\psi\\left(0\\right)\\right|^2\\neq0$ only in $s$ states). The sum of the three corrections no longer depends on $l$ and contains only $j$ (the result of B3-L09). For the ground state the relativistic term is $-9.05\\cdot10^{-4}\\ \\mathrm{eV}$, the Darwin term $+7.24\\cdot10^{-4}\\ \\mathrm{eV}$, a total of $-1.81\\cdot10^{-4}\\ \\mathrm{eV}$."
+ },
+ {
+  "t": "m",
+  "m": "E_{rel}^{(1)}=-\\frac{\\left(E_n^{(0)}\\right)^2}{2mc^2}\\left[\\frac{4n}{l+\\frac{1}{2}}-3\\right],\\qquad E_{nj}=-\\frac{13.6\\ \\mathrm{eV}}{n^2}\\left[1+\\frac{\\alpha^2}{n^2}\\left(\\frac{n}{j+\\frac{1}{2}}-\\frac{3}{4}\\right)\\right]"
+ },
+ {
+  "t": "li",
+  "uz": "**Masshtablar zinapoyasi.** Har bir keyingi effekt nozik struktura doimiysi $\\alpha\\approx\\frac{1}{137}$ ning qo'shimcha darajasi bilan kichrayadi: Bor sathlari $\\sim\\alpha^2m_ec^2$ ($\\sim10\\ \\mathrm{eV}$), nozik struktura $\\sim\\alpha^4m_ec^2$ ($\\sim10^{-4}\\ \\mathrm{eV}$), Lemb siljishi $\\sim\\alpha^5m_ec^2$ ($\\sim10^{-6}\\ \\mathrm{eV}$), o'ta nozik struktura $\\sim\\alpha^4m_ec^2\\cdot\\frac{m_e}{m_p}$ ($\\sim10^{-6}\\ \\mathrm{eV}$, $21\\ \\mathrm{cm}$ chizig'i). Shuning uchun ularni ketma-ket g'alayon sifatida hisoblash mumkin — har birida oldingi bosqichning «to'g'ri» holatlari bazis bo'ladi.",
+  "ru": "**Лестница масштабов.** Каждый следующий эффект меньше на лишнюю степень постоянной тонкой структуры $\\alpha\\approx\\frac{1}{137}$: боровские уровни $\\sim\\alpha^2m_ec^2$ ($\\sim10\\ \\mathrm{eV}$), тонкая структура $\\sim\\alpha^4m_ec^2$ ($\\sim10^{-4}\\ \\mathrm{eV}$), лэмбовский сдвиг $\\sim\\alpha^5m_ec^2$ ($\\sim10^{-6}\\ \\mathrm{eV}$), сверхтонкая структура $\\sim\\alpha^4m_ec^2\\cdot\\frac{m_e}{m_p}$ ($\\sim10^{-6}\\ \\mathrm{eV}$, линия $21\\ \\mathrm{cm}$). Поэтому их можно вычислять последовательно как возмущения — на каждом шаге базисом служат «правильные» состояния предыдущего этапа.",
+  "en": "**The ladder of scales.** Each next effect is smaller by an extra power of the fine-structure constant $\\alpha\\approx\\frac{1}{137}$: the Bohr levels $\\sim\\alpha^2m_ec^2$ ($\\sim10\\ \\mathrm{eV}$), fine structure $\\sim\\alpha^4m_ec^2$ ($\\sim10^{-4}\\ \\mathrm{eV}$), the Lamb shift $\\sim\\alpha^5m_ec^2$ ($\\sim10^{-6}\\ \\mathrm{eV}$), hyperfine structure $\\sim\\alpha^4m_ec^2\\cdot\\frac{m_e}{m_p}$ ($\\sim10^{-6}\\ \\mathrm{eV}$, the $21\\ \\mathrm{cm}$ line). That is why they can be computed one after another as perturbations — at each step the «right» states of the previous stage serve as the basis."
+ },
+ {
+  "t": "h2",
+  "uz": "10. Variatsion usul",
+  "ru": "10. Вариационный метод",
+  "en": "10. The variational method"
+ },
+ {
+  "t": "li",
+  "uz": "**Teorema.** Har qanday normallangan sinov funksiyasi $\\phi$ uchun $\\langle\\phi|\\hat H|\\phi\\rangle\\geq E_0$. Isbot: $\\phi=\\sum c_n\\psi_n$ yoyib, $\\langle\\hat H\\rangle=\\sum\\left|c_n\\right|^2E_n\\geq E_0\\sum\\left|c_n\\right|^2=E_0$. Demak har bir sinov funksiyasi asosiy holat energiyasining **yuqori chegarasini** beradi; parametrlarni o'zgartirib, $\\langle\\hat H\\rangle$ ni minimallashtiramiz (pastdagi formula). Usul kichik parametr talab qilmaydi — u g'alayon nazariyasi ishlamaydigan joyda ham qo'llanadi (B3-L10 dagi geliy).",
+  "ru": "**Теорема.** Для любой нормированной пробной функции $\\phi$ выполняется $\\langle\\phi|\\hat H|\\phi\\rangle\\geq E_0$. Доказательство: разлагая $\\phi=\\sum c_n\\psi_n$, получаем $\\langle\\hat H\\rangle=\\sum\\left|c_n\\right|^2E_n\\geq E_0\\sum\\left|c_n\\right|^2=E_0$. Значит, каждая пробная функция даёт **верхнюю границу** энергии основного состояния; меняя параметры, минимизируем $\\langle\\hat H\\rangle$ (формула ниже). Метод не требует малого параметра — он применим и там, где теория возмущений не работает (гелий в B3-L10).",
+  "en": "**The theorem.** For any normalized trial function $\\phi$, $\\langle\\phi|\\hat H|\\phi\\rangle\\geq E_0$. Proof: expanding $\\phi=\\sum c_n\\psi_n$ gives $\\langle\\hat H\\rangle=\\sum\\left|c_n\\right|^2E_n\\geq E_0\\sum\\left|c_n\\right|^2=E_0$. So every trial function gives an **upper bound** on the ground-state energy; varying the parameters, we minimize $\\langle\\hat H\\rangle$ (the formula below). The method needs no small parameter — it applies even where perturbation theory fails (helium in B3-L10)."
+ },
+ {
+  "t": "m",
+  "m": "E_0\\leq E\\left(b\\right)=\\frac{\\langle\\phi_b|\\hat H|\\phi_b\\rangle}{\\langle\\phi_b|\\phi_b\\rangle},\\qquad \\frac{dE}{db}=0"
+ },
+ {
+  "t": "li",
+  "uz": "**Nega energiya yaxshi chiqadi.** Agar $\\phi=\\psi_0+\\delta$ bo'lsa (xatolik $\\delta$ boshqa holatlardan iborat), energiya xatoligi $\\delta$ ga kvadratik bog'liq: to'lqin funksiyasi 10% xato bo'lsa, energiya taxminan 1% xato. Shuning uchun oddiy sinov funksiyasi ham yaxshi son beradi. Teskarisi ham to'g'ri: yaxshi energiya to'lqin funksiyasi yaxshi ekanini kafolatlamaydi (masalan, $\\langle r^2\\rangle$ katta xato bo'lishi mumkin).",
+  "ru": "**Почему энергия получается хорошо.** Если $\\phi=\\psi_0+\\delta$ (ошибка $\\delta$ состоит из других состояний), ошибка энергии квадратична по $\\delta$: если волновая функция ошибочна на 10%, энергия — примерно на 1%. Поэтому даже простая пробная функция даёт хорошее число. Обратное тоже верно: хорошая энергия не гарантирует хорошей волновой функции (например, $\\langle r^2\\rangle$ может иметь большую ошибку).",
+  "en": "**Why the energy comes out well.** If $\\phi=\\psi_0+\\delta$ (the error $\\delta$ consists of other states), the energy error is quadratic in $\\delta$: a 10% error in the wave function gives roughly a 1% error in the energy. So even a simple trial function gives a good number. The converse also holds: a good energy does not guarantee a good wave function (for example, $\\langle r^2\\rangle$ may be badly off)."
+ },
+ {
+  "t": "li",
+  "uz": "**Misol: vodorod gauss funksiyasi bilan.** $\\phi=e^{-br^2}$ uchun $\\langle T\\rangle=\\frac{3\\hbar^2b}{2m}$, $\\langle V\\rangle=-2ke^2\\sqrt{\\frac{2b}{\\pi}}$. Minimum $b=\\frac{8}{9\\pi a_0^2}$ da: $E_{min}=-\\frac{8}{3\\pi}\\cdot13.6\\ \\mathrm{eV}\\approx-11.5\\ \\mathrm{eV}$ — aniq $-13.6\\ \\mathrm{eV}$ dan yuqori, 15% xato: gauss funksiyasi yadro yonida «uchli» $e^{-r/a_0}$ ni va uzoqdagi sekin so'nishni yaxshi tasvirlamaydi. $\\phi=e^{-r/b}$ sinov funksiyasi esa aniq javobni beradi ($b=a_0$). [[F06]] da $E\\left(b\\right)$ egri chizig'i ko'rsatilgan.",
+  "ru": "**Пример: водород с гауссовой функцией.** Для $\\phi=e^{-br^2}$ имеем $\\langle T\\rangle=\\frac{3\\hbar^2b}{2m}$, $\\langle V\\rangle=-2ke^2\\sqrt{\\frac{2b}{\\pi}}$. Минимум при $b=\\frac{8}{9\\pi a_0^2}$: $E_{min}=-\\frac{8}{3\\pi}\\cdot13.6\\ \\mathrm{eV}\\approx-11.5\\ \\mathrm{eV}$ — выше точных $-13.6\\ \\mathrm{eV}$, ошибка 15%: гауссова функция плохо передаёт «острую» $e^{-r/a_0}$ у ядра и медленный спад вдали. Пробная функция $\\phi=e^{-r/b}$ даёт точный ответ ($b=a_0$). На [[F06]] показана кривая $E\\left(b\\right)$.",
+  "en": "**Example: hydrogen with a Gaussian.** For $\\phi=e^{-br^2}$, $\\langle T\\rangle=\\frac{3\\hbar^2b}{2m}$ and $\\langle V\\rangle=-2ke^2\\sqrt{\\frac{2b}{\\pi}}$. The minimum is at $b=\\frac{8}{9\\pi a_0^2}$: $E_{min}=-\\frac{8}{3\\pi}\\cdot13.6\\ \\mathrm{eV}\\approx-11.5\\ \\mathrm{eV}$ — above the exact $-13.6\\ \\mathrm{eV}$, a 15% error: the Gaussian poorly reproduces the «cusp» of $e^{-r/a_0}$ at the nucleus and the slow decay far away. The trial function $\\phi=e^{-r/b}$ gives the exact answer ($b=a_0$). [[F06]] shows the curve $E\\left(b\\right)$."
+ },
+ {
+  "t": "m",
+  "m": "E\\left(b\\right)=\\frac{3\\hbar^2b}{2m}-2ke^2\\sqrt{\\frac{2b}{\\pi}},\\qquad E_{min}=-\\frac{8}{3\\pi}\\cdot13.6\\ \\mathrm{eV}\\approx-11.5\\ \\mathrm{eV}"
+ },
+ {
+  "t": "fig",
+  "fig": "F06",
+  "src": {
+   "uz": "figures/B3-L11-F06.png",
+   "ru": "figures/B3-L11-F06-ru.png",
+   "en": "figures/B3-L11-F06-en.png"
+  },
+  "cap": {
+   "uz": "6-rasm",
+   "ru": "Рис. 6",
+   "en": "Fig. 6"
+  }
+ },
+ {
+  "t": "li",
+  "uz": "**Misol: V-simon potensial.** $V=F\\left|x\\right|$ (kvark modeli, gravitatsiyadagi neytron). Gauss sinov funksiyasi $e^{-bx^2}$ bilan $E\\left(b\\right)=\\frac{\\hbar^2b}{2m}+\\frac{F}{\\sqrt{2\\pi b}}$, minimumi $E_{min}=\\frac{3}{2}\\left(2\\pi\\right)^{-1/3}\\left(\\frac{\\hbar^2F^2}{m}\\right)^{1/3}\\approx0.813\\left(\\frac{\\hbar^2F^2}{m}\\right)^{1/3}$. Aniq qiymat (Eyri funksiyasi hosilasining birinchi noli bilan) $0.809\\left(\\frac{\\hbar^2F^2}{m}\\right)^{1/3}$ — xatolik atigi 0.5%. O'lchamlar tahlili ham shu ko'paytuvchini beradi: $\\hbar$, $m$, $F$ dan tuzilgan yagona energiya — $\\left(\\frac{\\hbar^2F^2}{m}\\right)^{1/3}$.",
+  "ru": "**Пример: V-образный потенциал.** $V=F\\left|x\\right|$ (модель кварков, нейтрон в поле тяжести). С гауссовой пробной функцией $e^{-bx^2}$ получаем $E\\left(b\\right)=\\frac{\\hbar^2b}{2m}+\\frac{F}{\\sqrt{2\\pi b}}$, минимум $E_{min}=\\frac{3}{2}\\left(2\\pi\\right)^{-1/3}\\left(\\frac{\\hbar^2F^2}{m}\\right)^{1/3}\\approx0.813\\left(\\frac{\\hbar^2F^2}{m}\\right)^{1/3}$. Точное значение (через первый нуль производной функции Эйри) $0.809\\left(\\frac{\\hbar^2F^2}{m}\\right)^{1/3}$ — ошибка всего 0.5%. Анализ размерностей даёт тот же множитель: единственная энергия из $\\hbar$, $m$, $F$ — $\\left(\\frac{\\hbar^2F^2}{m}\\right)^{1/3}$.",
+  "en": "**Example: a V-shaped potential.** $V=F\\left|x\\right|$ (a quark model, a neutron in gravity). With the Gaussian trial function $e^{-bx^2}$, $E\\left(b\\right)=\\frac{\\hbar^2b}{2m}+\\frac{F}{\\sqrt{2\\pi b}}$, with minimum $E_{min}=\\frac{3}{2}\\left(2\\pi\\right)^{-1/3}\\left(\\frac{\\hbar^2F^2}{m}\\right)^{1/3}\\approx0.813\\left(\\frac{\\hbar^2F^2}{m}\\right)^{1/3}$. The exact value (from the first zero of the derivative of the Airy function) is $0.809\\left(\\frac{\\hbar^2F^2}{m}\\right)^{1/3}$ — an error of only 0.5%. Dimensional analysis gives the same factor: the only energy made of $\\hbar$, $m$, $F$ is $\\left(\\frac{\\hbar^2F^2}{m}\\right)^{1/3}$."
+ },
+ {
+  "t": "li",
+  "uz": "**Uyg'ongan holatlar va cheklovlar.** Sinov funksiyasi asosiy holatga ortogonal bo'lsa (masalan, simmetrik potensialda toq funksiya), u birinchi uyg'ongan holatning yuqori chegarasini beradi. Variatsion usul faqat yuqori chegara beradi — xatolikning kattaligini aytmaydi; ikki sinov funksiyasidan pastroq energiya bergani yaxshiroq. Ko'p elektronli atom va molekulalarda (Xartri–Fok usuli, B3-L12) aynan shu prinsip ishlatiladi.",
+  "ru": "**Возбуждённые состояния и ограничения.** Если пробная функция ортогональна основному состоянию (например, нечётная функция в симметричном потенциале), она даёт верхнюю границу первого возбуждённого состояния. Вариационный метод даёт лишь верхнюю границу — он не говорит о величине ошибки; из двух пробных функций лучше та, что даёт более низкую энергию. Для многоэлектронных атомов и молекул (метод Хартри–Фока, B3-L12) используется именно этот принцип.",
+  "en": "**Excited states and limitations.** If the trial function is orthogonal to the ground state (an odd function in a symmetric potential, for example), it gives an upper bound on the first excited state. The variational method gives only an upper bound — it says nothing about the size of the error; of two trial functions, the one with the lower energy is better. Many-electron atoms and molecules (the Hartree–Fock method, B3-L12) rely on exactly this principle."
+ },
+ {
+  "t": "h2",
+  "uz": "11. Vaqtga bog'liq g'alayonlar",
+  "ru": "11. Возмущения, зависящие от времени",
+  "en": "11. Time-dependent perturbations"
+ },
+ {
+  "t": "li",
+  "uz": "**Endi savol boshqa.** $\\hat H=\\hat H_0+\\hat H'\\left(t\\right)$ bo'lsa, statsionar holatlar yo'q va so'raladigan narsa — tizim $|i\\rangle$ dan $|f\\rangle$ ga qanday ehtimollik bilan o'tadi. Holatni g'alayonsiz holatlar bo'yicha yoyamiz: $\\psi\\left(t\\right)=\\sum_mc_m\\left(t\\right)e^{-iE_mt/\\hbar}|m\\rangle$. Shredinger tenglamasiga qo'yib, koeffitsiyentlar uchun aniq tenglamalar tizimini olamiz (pastdagi formula), bunda $\\omega_{fm}=\\frac{E_f-E_m}{\\hbar}$ — Bor chastotasi. Boshida $c_i=1$, qolganlari nol; birinchi tartibda o'ng tomonga $c_m=\\delta_{mi}$ qo'yamiz.",
+  "ru": "**Теперь вопрос другой.** Если $\\hat H=\\hat H_0+\\hat H'\\left(t\\right)$, стационарных состояний нет, и спрашивается, с какой вероятностью система переходит из $|i\\rangle$ в $|f\\rangle$. Разложим состояние по невозмущённым: $\\psi\\left(t\\right)=\\sum_mc_m\\left(t\\right)e^{-iE_mt/\\hbar}|m\\rangle$. Подставив в уравнение Шрёдингера, получаем точную систему уравнений для коэффициентов (формула ниже), где $\\omega_{fm}=\\frac{E_f-E_m}{\\hbar}$ — боровская частота. Вначале $c_i=1$, остальные равны нулю; в первом порядке подставляем справа $c_m=\\delta_{mi}$.",
+  "en": "**Now the question is different.** If $\\hat H=\\hat H_0+\\hat H'\\left(t\\right)$, there are no stationary states, and what is asked is the probability that the system goes from $|i\\rangle$ to $|f\\rangle$. Expand the state in unperturbed states: $\\psi\\left(t\\right)=\\sum_mc_m\\left(t\\right)e^{-iE_mt/\\hbar}|m\\rangle$. Substituting into the Schrödinger equation gives an exact system of equations for the coefficients (the formula below), where $\\omega_{fm}=\\frac{E_f-E_m}{\\hbar}$ is the Bohr frequency. Initially $c_i=1$ and the rest are zero; in first order we put $c_m=\\delta_{mi}$ on the right-hand side."
+ },
+ {
+  "t": "m",
+  "m": "i\\hbar\\dot c_f=\\sum_mH'_{fm}\\left(t\\right)e^{i\\omega_{fm}t}c_m,\\qquad c_f^{(1)}\\left(t\\right)=\\frac{1}{i\\hbar}\\int_0^tH'_{fi}\\left(t'\\right)e^{i\\omega_{fi}t'}\\,dt'"
+ },
+ {
+  "t": "li",
+  "uz": "**Doimiy g'alayon ulanganda.** $t=0$ da $\\hat H'=\\hat V$ ulanadi va o'zgarmaydi. Integral oddiy, natija pastda. Rezonansda ($\\omega_{fi}\\to0$, aynigan sathlar) $P=\\frac{\\left|V_{fi}\\right|^2t^2}{\\hbar^2}$ — kvadratik o'sadi (faqat $P\\ll1$ bo'lguncha). Rezonansdan uzoqda $P$ kichik amplituda bilan tebranadi. Funksiya $\\frac{\\sin^2\\left(\\omega t/2\\right)}{\\omega^2}$ ning cho'qqisi kengligi $\\Delta\\omega\\approx\\frac{2\\pi}{t}$ — energiya–vaqt munosabati: kuzatish vaqti qancha uzun bo'lsa, «energiya saqlanishi» shuncha aniq bajariladi ([[F07]]).",
+  "ru": "**Включение постоянного возмущения.** При $t=0$ включается $\\hat H'=\\hat V$ и дальше не меняется. Интеграл простой, результат ниже. В резонансе ($\\omega_{fi}\\to0$, вырожденные уровни) $P=\\frac{\\left|V_{fi}\\right|^2t^2}{\\hbar^2}$ — растёт квадратично (лишь пока $P\\ll1$). Вдали от резонанса $P$ осциллирует с малой амплитудой. Ширина пика функции $\\frac{\\sin^2\\left(\\omega t/2\\right)}{\\omega^2}$ равна $\\Delta\\omega\\approx\\frac{2\\pi}{t}$ — соотношение энергия–время: чем дольше наблюдение, тем точнее выполняется «сохранение энергии» ([[F07]]).",
+  "en": "**Switching on a constant perturbation.** At $t=0$ the perturbation $\\hat H'=\\hat V$ is switched on and then stays constant. The integral is simple; the result is below. At resonance ($\\omega_{fi}\\to0$, degenerate levels) $P=\\frac{\\left|V_{fi}\\right|^2t^2}{\\hbar^2}$ — it grows quadratically (only while $P\\ll1$). Far from resonance $P$ oscillates with a small amplitude. The width of the peak of $\\frac{\\sin^2\\left(\\omega t/2\\right)}{\\omega^2}$ is $\\Delta\\omega\\approx\\frac{2\\pi}{t}$ — the energy–time relation: the longer the observation, the more precisely «energy conservation» holds ([[F07]])."
+ },
+ {
+  "t": "m",
+  "m": "P_{i\\to f}\\left(t\\right)=\\frac{4\\left|V_{fi}\\right|^2}{\\hbar^2\\omega_{fi}^2}\\sin^2\\frac{\\omega_{fi}t}{2}"
+ },
+ {
+  "t": "fig",
+  "fig": "F07",
+  "src": {
+   "uz": "figures/B3-L11-F07.png",
+   "ru": "figures/B3-L11-F07-ru.png",
+   "en": "figures/B3-L11-F07-en.png"
+  },
+  "cap": {
+   "uz": "7-rasm",
+   "ru": "Рис. 7",
+   "en": "Fig. 7"
+  }
+ },
+ {
+  "t": "li",
+  "uz": "**Impuls ta'siri.** Ossillyatorga gauss impulsi $\\mathcal{E}\\left(t\\right)=\\mathcal{E}_0e^{-t^2/\\tau^2}$ ta'sir qilsin ($t$ $-\\infty$ dan $+\\infty$ gacha). $x$ faqat $|0\\rangle\\to|1\\rangle$ o'tishini beradi, ehtimollik pastda. Ikki chegara: $\\omega\\tau\\gg1$ (sekin, adiabatik impuls) — ko'paytuvchi $e^{-\\omega^2\\tau^2/2}$ eksponensial kichik, tizim asosiy holatda qoladi; $\\omega\\tau\\ll1$ (qisqa zarba) — ehtimollik impuls $\\int q\\mathcal{E}dt$ ning kvadratiga bog'liq. Eng samarali o'tish $\\tau=\\frac{\\sqrt{2}}{\\omega}$ da — impuls spektri sath oralig'iga mos kelganda.",
+  "ru": "**Действие импульса.** На осциллятор действует гауссов импульс $\\mathcal{E}\\left(t\\right)=\\mathcal{E}_0e^{-t^2/\\tau^2}$ ($t$ от $-\\infty$ до $+\\infty$). $x$ даёт только переход $|0\\rangle\\to|1\\rangle$, вероятность ниже. Два предела: $\\omega\\tau\\gg1$ (медленный, адиабатический импульс) — множитель $e^{-\\omega^2\\tau^2/2}$ экспоненциально мал, система остаётся в основном состоянии; $\\omega\\tau\\ll1$ (короткий удар) — вероятность определяется квадратом импульса $\\int q\\mathcal{E}dt$. Переход эффективнее всего при $\\tau=\\frac{\\sqrt{2}}{\\omega}$ — когда спектр импульса соответствует расстоянию между уровнями.",
+  "en": "**The effect of a pulse.** A Gaussian pulse $\\mathcal{E}\\left(t\\right)=\\mathcal{E}_0e^{-t^2/\\tau^2}$ acts on an oscillator ($t$ from $-\\infty$ to $+\\infty$). $x$ gives only the transition $|0\\rangle\\to|1\\rangle$, with the probability below. Two limits: $\\omega\\tau\\gg1$ (a slow, adiabatic pulse) — the factor $e^{-\\omega^2\\tau^2/2}$ is exponentially small and the system stays in the ground state; $\\omega\\tau\\ll1$ (a short kick) — the probability is set by the square of the impulse $\\int q\\mathcal{E}dt$. The transition is most efficient at $\\tau=\\frac{\\sqrt{2}}{\\omega}$ — when the spectrum of the pulse matches the level spacing."
+ },
+ {
+  "t": "m",
+  "m": "P_{0\\to1}=\\frac{\\pi q^2\\mathcal{E}_0^2\\tau^2}{2m\\hbar\\omega}e^{-\\omega^2\\tau^2/2}"
+ },
+ {
+  "t": "li",
+  "uz": "**Keskin yaqinlashuv.** Gamiltonian $\\hat H_0$ dan $\\hat H_0'$ ga tizimning xarakterli vaqtidan ancha tez o'zgarsa, to'lqin funksiya o'zgarishga ulgurmaydi. O'tish ehtimolligi — eski holatning yangi xos holatlar bilan qoplanish kvadrati (pastdagi formula). Misol: tritiyning beta-yemirilishida $^3\\mathrm{H}\\to{}^3\\mathrm{He}^+$ yadro zaryadi bir zumda $Z=1$ dan $Z=2$ ga o'zgaradi. $1s$ elektron yangi ionning $1s$ holatida $P=\\left(\\frac{2\\sqrt{2}}{3}\\right)^6=\\frac{512}{729}\\approx0.70$, $2s$ holatida $0.25$ ehtimollik bilan qoladi.",
+  "ru": "**Внезапное приближение.** Если гамильтониан меняется от $\\hat H_0$ к $\\hat H_0'$ гораздо быстрее характерного времени системы, волновая функция не успевает измениться. Вероятность перехода — квадрат перекрытия старого состояния с новыми собственными состояниями (формула ниже). Пример: при бета-распаде трития $^3\\mathrm{H}\\to{}^3\\mathrm{He}^+$ заряд ядра мгновенно меняется с $Z=1$ на $Z=2$. Электрон $1s$ остаётся в состоянии $1s$ нового иона с вероятностью $P=\\left(\\frac{2\\sqrt{2}}{3}\\right)^6=\\frac{512}{729}\\approx0.70$, в состоянии $2s$ — с вероятностью $0.25$.",
+  "en": "**The sudden approximation.** If the Hamiltonian changes from $\\hat H_0$ to $\\hat H_0'$ much faster than the characteristic time of the system, the wave function has no time to change. The transition probability is the squared overlap of the old state with the new eigenstates (the formula below). Example: in the beta decay of tritium $^3\\mathrm{H}\\to{}^3\\mathrm{He}^+$ the nuclear charge changes instantly from $Z=1$ to $Z=2$. The $1s$ electron stays in the $1s$ state of the new ion with probability $P=\\left(\\frac{2\\sqrt{2}}{3}\\right)^6=\\frac{512}{729}\\approx0.70$, and lands in $2s$ with probability $0.25$."
+ },
+ {
+  "t": "m",
+  "m": "P_{i\\to n'}=\\left|\\langle n'|i\\rangle\\right|^2,\\qquad \\langle1s_{Z'}|1s_Z\\rangle=\\left(\\frac{2\\sqrt{ZZ'}}{Z+Z'}\\right)^3"
+ },
+ {
+  "t": "li",
+  "uz": "**Adiabatik teorema.** Aksincha, Gamiltonian juda sekin o'zgarsa ($\\left|\\frac{\\hbar\\dot H'_{mn}}{\\left(E_m-E_n\\right)^2}\\right|\\ll1$), tizim $n$-xos holatda qoladi va «uzluksiz deformatsiyalanadi»: kengayayotgan o'radagi zarra doim asosiy holatda qoladi, energiyasi $\\frac{1}{L^2}$ kabi kamayadi. Bu shart — sath oralig'i katta va o'zgarish sekin bo'lsin. Molekulalarda yadrolar sekin, elektronlar tez harakatlanadi — Born–Oppengeymer yaqinlashuvi ham adiabatik g'oyaga asoslangan.",
+  "ru": "**Адиабатическая теорема.** Наоборот, если гамильтониан меняется очень медленно ($\\left|\\frac{\\hbar\\dot H'_{mn}}{\\left(E_m-E_n\\right)^2}\\right|\\ll1$), система остаётся в $n$-м собственном состоянии и «непрерывно деформируется»: частица в расширяющейся яме всё время остаётся в основном состоянии, её энергия убывает как $\\frac{1}{L^2}$. Условие — большое расстояние между уровнями и медленное изменение. В молекулах ядра движутся медленно, электроны быстро — приближение Борна–Оппенгеймера тоже основано на адиабатической идее.",
+  "en": "**The adiabatic theorem.** Conversely, if the Hamiltonian changes very slowly ($\\left|\\frac{\\hbar\\dot H'_{mn}}{\\left(E_m-E_n\\right)^2}\\right|\\ll1$), the system stays in the $n$-th eigenstate and «deforms continuously»: a particle in an expanding well always stays in the ground state, and its energy falls as $\\frac{1}{L^2}$. The condition is a large level spacing and a slow change. In molecules the nuclei move slowly and the electrons fast — the Born–Oppenheimer approximation also rests on the adiabatic idea."
+ },
+ {
+  "t": "h2",
+  "uz": "12. Garmonik g'alayon va Fermi oltin qoidasi",
+  "ru": "12. Гармоническое возмущение и золотое правило Ферми",
+  "en": "12. Harmonic perturbation and Fermi's golden rule"
+ },
+ {
+  "t": "li",
+  "uz": "**Garmonik g'alayon.** $\\hat H'=\\hat V\\cos\\omega t=\\frac{\\hat V}{2}\\left(e^{i\\omega t}+e^{-i\\omega t}\\right)$. Integralda ikki had paydo bo'ladi, ularning maxrajlari $\\omega_{fi}-\\omega$ va $\\omega_{fi}+\\omega$. Birinchisi $E_f=E_i+\\hbar\\omega$ da (yutilish), ikkinchisi $E_f=E_i-\\hbar\\omega$ da (majburiy nurlanish) katta bo'ladi. Rezonans yaqinida faqat bittasi qoladi va 11-bo'limdagi formula $\\omega_{fi}\\to\\omega_{fi}-\\omega$, $V\\to\\frac{V}{2}$ almashtirish bilan takrorlanadi. Yutilish va majburiy nurlanish ehtimolliklari teng — $\\left|V_{fi}\\right|^2=\\left|V_{if}\\right|^2$.",
+  "ru": "**Гармоническое возмущение.** $\\hat H'=\\hat V\\cos\\omega t=\\frac{\\hat V}{2}\\left(e^{i\\omega t}+e^{-i\\omega t}\\right)$. В интеграле появляются два члена со знаменателями $\\omega_{fi}-\\omega$ и $\\omega_{fi}+\\omega$. Первый велик при $E_f=E_i+\\hbar\\omega$ (поглощение), второй — при $E_f=E_i-\\hbar\\omega$ (вынужденное излучение). Вблизи резонанса остаётся только один, и формула раздела 11 повторяется с заменой $\\omega_{fi}\\to\\omega_{fi}-\\omega$, $V\\to\\frac{V}{2}$. Вероятности поглощения и вынужденного излучения равны — $\\left|V_{fi}\\right|^2=\\left|V_{if}\\right|^2$.",
+  "en": "**A harmonic perturbation.** $\\hat H'=\\hat V\\cos\\omega t=\\frac{\\hat V}{2}\\left(e^{i\\omega t}+e^{-i\\omega t}\\right)$. The integral produces two terms with denominators $\\omega_{fi}-\\omega$ and $\\omega_{fi}+\\omega$. The first is large at $E_f=E_i+\\hbar\\omega$ (absorption), the second at $E_f=E_i-\\hbar\\omega$ (stimulated emission). Near resonance only one survives, and the formula of section 11 repeats with the replacement $\\omega_{fi}\\to\\omega_{fi}-\\omega$, $V\\to\\frac{V}{2}$. The probabilities of absorption and stimulated emission are equal — $\\left|V_{fi}\\right|^2=\\left|V_{if}\\right|^2$."
+ },
+ {
+  "t": "li",
+  "uz": "**Uzluksiz spektrga o'tish.** Agar oxirgi holatlar uzluksiz bo'lsa (ionlanish, yemirilish, sochilish), ehtimollikni holatlar zichligi $\\rho\\left(E\\right)$ bilan yig'amiz. Katta $t$ da $\\frac{\\sin^2\\left(\\omega t/2\\right)}{\\left(\\omega/2\\right)^2}\\to2\\pi t\\,\\delta\\left(\\omega\\right)$ — cho'qqi torayib, balandlashadi, yuzasi $t$ ga proporsional. Natijada umumiy ehtimollik vaqtga **chiziqli** o'sadi, ya'ni o'tish tezligi doimiy (pastdagi formula) — bu Fermi oltin qoidasi. Garmonik g'alayonda $\\left|V_{fi}\\right|^2$ o'rniga $\\frac{\\left|V_{fi}\\right|^2}{4}$ yoziladi.",
+  "ru": "**Переход в непрерывный спектр.** Если конечные состояния образуют континуум (ионизация, распад, рассеяние), вероятность суммируем с плотностью состояний $\\rho\\left(E\\right)$. При больших $t$ имеем $\\frac{\\sin^2\\left(\\omega t/2\\right)}{\\left(\\omega/2\\right)^2}\\to2\\pi t\\,\\delta\\left(\\omega\\right)$ — пик сужается и растёт, его площадь пропорциональна $t$. В итоге полная вероятность растёт со временем **линейно**, т. е. скорость перехода постоянна (формула ниже) — это золотое правило Ферми. Для гармонического возмущения вместо $\\left|V_{fi}\\right|^2$ пишется $\\frac{\\left|V_{fi}\\right|^2}{4}$.",
+  "en": "**Transitions into a continuum.** If the final states form a continuum (ionization, decay, scattering), we sum the probability with the density of states $\\rho\\left(E\\right)$. For large $t$, $\\frac{\\sin^2\\left(\\omega t/2\\right)}{\\left(\\omega/2\\right)^2}\\to2\\pi t\\,\\delta\\left(\\omega\\right)$ — the peak narrows and grows, with area proportional to $t$. As a result the total probability grows **linearly** in time, i.e. the transition rate is constant (the formula below) — this is Fermi's golden rule. For a harmonic perturbation $\\left|V_{fi}\\right|^2$ is replaced by $\\frac{\\left|V_{fi}\\right|^2}{4}$."
+ },
+ {
+  "t": "m",
+  "m": "\\Gamma_{i\\to f}=\\frac{2\\pi}{\\hbar}\\left|V_{fi}\\right|^2\\rho\\left(E_f\\right),\\qquad P\\left(t\\right)=\\Gamma t"
+ },
+ {
+  "t": "li",
+  "uz": "**Eksponensial yemirilish va chiziq kengligi.** Doimiy tezlik $\\Gamma$ boshlang'ich holatning $e^{-\\Gamma t}$ qonuni bilan kamayishini beradi (Vayskopf–Vigner nazariyasi): yashash vaqti $\\tau=\\frac{1}{\\Gamma}$. Energiya–vaqt munosabati bo'yicha sath kengligi $\\Delta E=\\hbar\\Gamma=\\frac{\\hbar}{\\tau}$, chiziq shakli — Lorens egri chizig'i. Oltin qoida juda ko'p joyda ishlatiladi: beta-yemirilish, fotoeffekt, Born yaqinlashuvidagi sochilish, yarimo'tkazgichlarda yutilish, tunnel tok.",
+  "ru": "**Экспоненциальный распад и ширина линии.** Постоянная скорость $\\Gamma$ даёт убывание начального состояния по закону $e^{-\\Gamma t}$ (теория Вайскопфа–Вигнера): время жизни $\\tau=\\frac{1}{\\Gamma}$. По соотношению энергия–время ширина уровня $\\Delta E=\\hbar\\Gamma=\\frac{\\hbar}{\\tau}$, форма линии — лоренцева кривая. Золотое правило используется очень широко: бета-распад, фотоэффект, рассеяние в борновском приближении, поглощение в полупроводниках, туннельный ток.",
+  "en": "**Exponential decay and line width.** A constant rate $\\Gamma$ gives a decay of the initial state as $e^{-\\Gamma t}$ (the Weisskopf–Wigner theory): the lifetime is $\\tau=\\frac{1}{\\Gamma}$. By the energy–time relation the level width is $\\Delta E=\\hbar\\Gamma=\\frac{\\hbar}{\\tau}$, and the line shape is a Lorentzian. The golden rule is used very widely: beta decay, the photoelectric effect, scattering in the Born approximation, absorption in semiconductors, tunnelling current."
+ },
+ {
+  "t": "li",
+  "uz": "**Qo'llanish oralig'i.** Oltin qoida ikki shart orasida ishlaydi: $t$ yetarlicha katta (cho'qqi kengligi $\\frac{2\\pi\\hbar}{t}$ uzluksiz spektrning xarakterli kengligidan kichik) va yetarlicha kichik (umumiy ehtimollik $\\Gamma t\\ll1$, aks holda boshlang'ich holat kamayadi va birinchi tartib yetmaydi — lekin eksponensial qonun baribir saqlanadi). Diskret ikki sath orasidagi o'tishda tezlik emas, balki Rabi tebranishlari bo'ladi.",
+  "ru": "**Область применимости.** Золотое правило работает между двумя условиями: $t$ достаточно велико (ширина пика $\\frac{2\\pi\\hbar}{t}$ меньше характерной ширины континуума) и достаточно мало (полная вероятность $\\Gamma t\\ll1$, иначе начальное состояние убывает и первого порядка недостаточно — хотя экспоненциальный закон всё равно сохраняется). При переходе между двумя дискретными уровнями вместо скорости возникают осцилляции Раби.",
+  "en": "**The range of validity.** The golden rule works between two conditions: $t$ large enough (the peak width $\\frac{2\\pi\\hbar}{t}$ is smaller than the characteristic width of the continuum) and small enough (the total probability $\\Gamma t\\ll1$; otherwise the initial state is depleted and first order is not enough — although the exponential law still holds). For a transition between two discrete levels one gets Rabi oscillations instead of a rate."
+ },
+ {
+  "t": "h2",
+  "uz": "13. Atom va nurlanish: Eynshteyn koeffitsiyentlari",
+  "ru": "13. Атом и излучение: коэффициенты Эйнштейна",
+  "en": "13. The atom and radiation: Einstein coefficients"
+ },
+ {
+  "t": "li",
+  "uz": "**Dipol yaqinlashuvi.** Yorug'lik to'lqini uzunligi ($\\sim500\\ \\mathrm{nm}$) atom o'lchamidan ($\\sim0.1\\ \\mathrm{nm}$) ancha katta, shuning uchun atom ichida maydon bir jinsli: $\\hat H'=e\\vec{\\mathcal{E}}_0\\cdot\\vec r\\cos\\omega t$. O'tish dipol matritsa elementi $\\vec d_{fi}=-e\\langle f|\\vec r|i\\rangle$ bilan aniqlanadi va 6-bo'limdagi tanlash qoidalari ($\\Delta l=\\pm1$, $\\Delta m=0,\\pm1$, juftlik o'zgaradi) shu yerdan keladi. «Taqiqlangan» o'tishlar (magnit dipol, kvadrupol) $\\left(\\frac{a_0}{\\lambda}\\right)^2$ marta sekinroq.",
+  "ru": "**Дипольное приближение.** Длина световой волны ($\\sim500\\ \\mathrm{nm}$) много больше размера атома ($\\sim0.1\\ \\mathrm{nm}$), поэтому внутри атома поле однородно: $\\hat H'=e\\vec{\\mathcal{E}}_0\\cdot\\vec r\\cos\\omega t$. Переход определяется дипольным матричным элементом $\\vec d_{fi}=-e\\langle f|\\vec r|i\\rangle$, отсюда и правила отбора раздела 6 ($\\Delta l=\\pm1$, $\\Delta m=0,\\pm1$, чётность меняется). «Запрещённые» переходы (магнитный диполь, квадруполь) медленнее в $\\left(\\frac{a_0}{\\lambda}\\right)^2$ раз.",
+  "en": "**The dipole approximation.** The wavelength of light ($\\sim500\\ \\mathrm{nm}$) is much larger than the size of the atom ($\\sim0.1\\ \\mathrm{nm}$), so the field is uniform inside the atom: $\\hat H'=e\\vec{\\mathcal{E}}_0\\cdot\\vec r\\cos\\omega t$. The transition is governed by the dipole matrix element $\\vec d_{fi}=-e\\langle f|\\vec r|i\\rangle$, which is where the selection rules of section 6 ($\\Delta l=\\pm1$, $\\Delta m=0,\\pm1$, parity changes) come from. «Forbidden» transitions (magnetic dipole, quadrupole) are slower by a factor $\\left(\\frac{a_0}{\\lambda}\\right)^2$."
+ },
+ {
+  "t": "li",
+  "uz": "**Uch jarayon.** Ikki sathli atomlar ($N_1$, $N_2$, aynish $g_1$, $g_2$) spektral zichligi $u\\left(\\omega\\right)$ bo'lgan nurlanishda: yutilish $B_{12}u N_1$, majburiy nurlanish $B_{21}uN_2$, spontan nurlanish $A_{21}N_2$ ([[F08]]). Muvozanatda Boltsman taqsimoti va Plank formulasi bilan solishtirib, Eynshteyn munosabatlarini olamiz (pastda, OpenStax 8.6). Majburiy nurlangan foton tushgan foton bilan bir xil yo'nalish, chastota va fazaga ega — lazerning asosi (B3-L14).",
+  "ru": "**Три процесса.** Двухуровневые атомы ($N_1$, $N_2$, кратности $g_1$, $g_2$) в излучении со спектральной плотностью $u\\left(\\omega\\right)$: поглощение $B_{12}u N_1$, вынужденное излучение $B_{21}uN_2$, спонтанное излучение $A_{21}N_2$ ([[F08]]). Сравнивая равновесие с распределением Больцмана и формулой Планка, получаем соотношения Эйнштейна (ниже, OpenStax 8.6). Фотон вынужденного излучения имеет то же направление, частоту и фазу, что и падающий, — основа лазера (B3-L14).",
+  "en": "**Three processes.** Two-level atoms ($N_1$, $N_2$, degeneracies $g_1$, $g_2$) in radiation of spectral density $u\\left(\\omega\\right)$: absorption $B_{12}u N_1$, stimulated emission $B_{21}uN_2$, spontaneous emission $A_{21}N_2$ ([[F08]]). Comparing equilibrium with the Boltzmann distribution and Planck's formula gives the Einstein relations (below, OpenStax 8.6). A photon from stimulated emission has the same direction, frequency and phase as the incident one — the basis of the laser (B3-L14)."
+ },
+ {
+  "t": "m",
+  "m": "g_1B_{12}=g_2B_{21},\\qquad \\frac{A_{21}}{B_{21}}=\\frac{\\hbar\\omega^3}{\\pi^2c^3},\\qquad \\frac{B_{21}u\\left(\\omega\\right)}{A_{21}}=\\frac{1}{e^{\\hbar\\omega/kT}-1}"
+ },
+ {
+  "t": "fig",
+  "fig": "F08",
+  "src": {
+   "uz": "figures/B3-L11-F08.png",
+   "ru": "figures/B3-L11-F08-ru.png",
+   "en": "figures/B3-L11-F08-en.png"
+  },
+  "cap": {
+   "uz": "8-rasm",
+   "ru": "Рис. 8",
+   "en": "Fig. 8"
+  }
+ },
+ {
+  "t": "li",
+  "uz": "**Spontan nurlanish tezligi.** Kvant elektrodinamikasi (yoki Eynshteyn munosabati va majburiy o'tishning oltin qoidasi) pastdagi formulani beradi. Vodorodning $2p\\to1s$ o'tishi uchun ($\\hbar\\omega=10.2\\ \\mathrm{eV}$, $\\left|\\langle1s|z|2p_0\\rangle\\right|=0.745a_0$) $A=6.3\\cdot10^8\\ \\mathrm{s^{-1}}$, yashash vaqti $\\tau=1.6\\ \\mathrm{ns}$. $A\\propto\\omega^3$: rentgen o'tishlari femtosekundlarda, $21\\ \\mathrm{cm}$ chizig'i (magnit dipol) esa $A\\approx2.9\\cdot10^{-15}\\ \\mathrm{s^{-1}}$ — o'rtacha 11 million yil.",
+  "ru": "**Скорость спонтанного излучения.** Квантовая электродинамика (или соотношение Эйнштейна вместе с золотым правилом для вынужденного перехода) даёт формулу ниже. Для перехода $2p\\to1s$ водорода ($\\hbar\\omega=10.2\\ \\mathrm{eV}$, $\\left|\\langle1s|z|2p_0\\rangle\\right|=0.745a_0$) $A=6.3\\cdot10^8\\ \\mathrm{s^{-1}}$, время жизни $\\tau=1.6\\ \\mathrm{ns}$. $A\\propto\\omega^3$: рентгеновские переходы идут за фемтосекунды, а для линии $21\\ \\mathrm{cm}$ (магнитный диполь) $A\\approx2.9\\cdot10^{-15}\\ \\mathrm{s^{-1}}$ — в среднем 11 миллионов лет.",
+  "en": "**The spontaneous emission rate.** Quantum electrodynamics (or the Einstein relation together with the golden rule for the stimulated transition) gives the formula below. For the $2p\\to1s$ transition of hydrogen ($\\hbar\\omega=10.2\\ \\mathrm{eV}$, $\\left|\\langle1s|z|2p_0\\rangle\\right|=0.745a_0$), $A=6.3\\cdot10^8\\ \\mathrm{s^{-1}}$ and the lifetime is $\\tau=1.6\\ \\mathrm{ns}$. $A\\propto\\omega^3$: X-ray transitions take femtoseconds, while for the $21\\ \\mathrm{cm}$ line (a magnetic dipole) $A\\approx2.9\\cdot10^{-15}\\ \\mathrm{s^{-1}}$ — 11 million years on average."
+ },
+ {
+  "t": "m",
+  "m": "A_{21}=\\frac{\\omega^3\\left|\\vec d_{21}\\right|^2}{3\\pi\\varepsilon_0\\hbar c^3},\\qquad \\tau=\\frac{1}{\\sum A},\\qquad \\Delta E=\\frac{\\hbar}{\\tau}"
+ },
+ {
+  "t": "li",
+  "uz": "**Spontan va majburiy nisbati.** $\\frac{1}{e^{\\hbar\\omega/kT}-1}$ nisbat ko'rinadigan yorug'lik uchun ($\\hbar\\omega\\approx2\\ \\mathrm{eV}$) xona haroratida ($kT=0.026\\ \\mathrm{eV}$) $10^{-33}$ atrofida — issiqlik manbalari deyarli faqat spontan nurlaydi. Mikroto'lqinlarda ($\\hbar\\omega\\ll kT$) aksincha, majburiy nurlanish ustun — mazer birinchi bo'lib yaratilgani shundan. Lazer uchun teskari bandlik $\\frac{N_2}{g_2}>\\frac{N_1}{g_1}$ kerak — muvozanatda bu mumkin emas.",
+  "ru": "**Отношение спонтанного и вынужденного.** Отношение $\\frac{1}{e^{\\hbar\\omega/kT}-1}$ для видимого света ($\\hbar\\omega\\approx2\\ \\mathrm{eV}$) при комнатной температуре ($kT=0.026\\ \\mathrm{eV}$) порядка $10^{-33}$ — тепловые источники почти целиком излучают спонтанно. В микроволновом диапазоне ($\\hbar\\omega\\ll kT$) наоборот, преобладает вынужденное излучение — потому первым был создан мазер. Для лазера нужна инверсная заселённость $\\frac{N_2}{g_2}>\\frac{N_1}{g_1}$ — в равновесии это невозможно.",
+  "en": "**Spontaneous versus stimulated.** The ratio $\\frac{1}{e^{\\hbar\\omega/kT}-1}$ for visible light ($\\hbar\\omega\\approx2\\ \\mathrm{eV}$) at room temperature ($kT=0.026\\ \\mathrm{eV}$) is about $10^{-33}$ — thermal sources emit almost entirely spontaneously. At microwave frequencies ($\\hbar\\omega\\ll kT$) it is the other way round: stimulated emission dominates — which is why the maser came first. A laser needs a population inversion $\\frac{N_2}{g_2}>\\frac{N_1}{g_1}$ — impossible in equilibrium."
+ },
+ {
+  "t": "li",
+  "uz": "**Tabiiy kenglik va boshqa kengayishlar.** $2p$ sath uchun $\\Delta E=\\frac{\\hbar}{\\tau}\\approx4\\cdot10^{-7}\\ \\mathrm{eV}$, chastota bo'yicha $\\Delta\\nu=\\frac{1}{2\\pi\\tau}\\approx100\\ \\mathrm{MHz}$. Amalda chiziq odatda kengroq: Doppler kengayishi (gaz atomlari harakati, $\\frac{\\Delta\\nu}{\\nu}\\sim\\frac{v}{c}\\sim10^{-5}$, ya'ni GHz) va to'qnashuv kengayishi. Agar ikkala sath ham beqaror bo'lsa, kengliklar qo'shiladi: $\\Gamma=\\Gamma_1+\\Gamma_2$.",
+  "ru": "**Естественная ширина и другие уширения.** Для уровня $2p$ имеем $\\Delta E=\\frac{\\hbar}{\\tau}\\approx4\\cdot10^{-7}\\ \\mathrm{eV}$, по частоте $\\Delta\\nu=\\frac{1}{2\\pi\\tau}\\approx100\\ \\mathrm{MHz}$. На практике линия обычно шире: доплеровское уширение (движение атомов газа, $\\frac{\\Delta\\nu}{\\nu}\\sim\\frac{v}{c}\\sim10^{-5}$, т. е. ГГц) и столкновительное уширение. Если оба уровня нестабильны, ширины складываются: $\\Gamma=\\Gamma_1+\\Gamma_2$.",
+  "en": "**Natural width and other broadenings.** For the $2p$ level $\\Delta E=\\frac{\\hbar}{\\tau}\\approx4\\cdot10^{-7}\\ \\mathrm{eV}$, in frequency $\\Delta\\nu=\\frac{1}{2\\pi\\tau}\\approx100\\ \\mathrm{MHz}$. In practice the line is usually broader: Doppler broadening (motion of gas atoms, $\\frac{\\Delta\\nu}{\\nu}\\sim\\frac{v}{c}\\sim10^{-5}$, i.e. GHz) and collisional broadening. If both levels are unstable, the widths add: $\\Gamma=\\Gamma_1+\\Gamma_2$."
+ },
+ {
+  "t": "h2",
+  "uz": "14. GRE tuzoqlari va tezkor usullar",
+  "ru": "14. Ловушки GRE и быстрые приёмы",
+  "en": "14. GRE traps and quick methods"
+ },
+ {
+  "t": "li",
+  "uz": "**Statsionar g'alayon.** 1) $E_n^{(1)}=\\langle n|\\hat H'|n\\rangle$ — g'alayonning eski holatdagi o'rtachasi; to'lqin funksiyasining tuzatishi kerak emas. 2) Doimiy $V_0$ — barcha sathlar $V_0$ ga suriladi, o'tish chastotalari o'zgarmaydi. 3) Juftlik: simmetrik tizimda $\\langle x\\rangle=0$, demak bir jinsli maydonda birinchi tartib nol, effekt $\\propto\\mathcal{E}^2$. 4) Delta-g'alayon: tuzatish $\\left|\\psi\\left(x_0\\right)\\right|^2$ ga proporsional; tugunda nol. 5) Asosiy holat uchun $E^{(2)}\\leq0$ har doim. 6) Sathlar itarishadi: yuqoridagi pastga, pastdagi yuqoriga. 7) Ossillyatorda $x$ faqat $n\\pm1$ ni, $x^2$ faqat $n$, $n\\pm2$ ni bog'laydi. 8) Shart: $\\left|H'_{mn}\\right|\\ll\\left|E_n-E_m\\right|$, «$\\hat H'$ kichik» emas.",
+  "ru": "**Стационарное возмущение.** 1) $E_n^{(1)}=\\langle n|\\hat H'|n\\rangle$ — среднее возмущения в старом состоянии; поправка к волновой функции не нужна. 2) Постоянное $V_0$ сдвигает все уровни на $V_0$, частоты переходов не меняются. 3) Чётность: в симметричной системе $\\langle x\\rangle=0$, значит в однородном поле первый порядок равен нулю, эффект $\\propto\\mathcal{E}^2$. 4) Дельта-возмущение: поправка пропорциональна $\\left|\\psi\\left(x_0\\right)\\right|^2$; в узле — ноль. 5) Для основного состояния всегда $E^{(2)}\\leq0$. 6) Уровни отталкиваются: верхний толкает вниз, нижний — вверх. 7) В осцилляторе $x$ связывает только $n\\pm1$, $x^2$ — только $n$, $n\\pm2$. 8) Условие: $\\left|H'_{mn}\\right|\\ll\\left|E_n-E_m\\right|$, а не «$\\hat H'$ мало».",
+  "en": "**Stationary perturbation.** 1) $E_n^{(1)}=\\langle n|\\hat H'|n\\rangle$ — the average of the perturbation in the old state; no wave-function correction is needed. 2) A constant $V_0$ shifts all levels by $V_0$; transition frequencies do not change. 3) Parity: in a symmetric system $\\langle x\\rangle=0$, so in a uniform field the first order vanishes and the effect is $\\propto\\mathcal{E}^2$. 4) A delta perturbation: the correction is proportional to $\\left|\\psi\\left(x_0\\right)\\right|^2$; zero at a node. 5) For the ground state always $E^{(2)}\\leq0$. 6) Levels repel: the upper one pushes down, the lower one up. 7) In the oscillator $x$ connects only $n\\pm1$, and $x^2$ only $n$, $n\\pm2$. 8) The condition is $\\left|H'_{mn}\\right|\\ll\\left|E_n-E_m\\right|$, not «$\\hat H'$ is small»."
+ },
+ {
+  "t": "li",
+  "uz": "**Aynish va atomlar.** 9) Aynigan sath — $W$ matritsasini diagonallashtiring; $W_{aa}=W_{bb}$ bo'lsa, ajralish $2\\left|W_{ab}\\right|$. 10) Yaxshi kvant sonlari bazisida matritsa diagonal: spin–orbita uchun $j$, $z$-maydon uchun $m$. 11) Vodorod $n=2$: chiziqli Shtark, $\\pm3ea_0\\mathcal{E}$ va ikki karrali nol; asosiy holat — kvadratik, $\\alpha=4.5\\cdot4\\pi\\varepsilon_0a_0^3$. 12) Chiziqli Shtark faqat qarama-qarshi juftlikdagi aynigan holatlarda. 13) $\\langle\\vec L\\cdot\\vec S\\rangle=\\frac{\\hbar^2}{2}\\left[j\\left(j+1\\right)-l\\left(l+1\\right)-s\\left(s+1\\right)\\right]$; $p$ sath: $+\\frac{A}{2}$ va $-A$. 14) Variatsion energiya — yuqori chegara: haqiqiy qiymatdan **past** javob variantini tashlang.",
+  "ru": "**Вырождение и атомы.** 9) Вырожденный уровень — диагонализируйте матрицу $W$; при $W_{aa}=W_{bb}$ расщепление $2\\left|W_{ab}\\right|$. 10) В базисе хороших квантовых чисел матрица диагональна: $j$ для спин-орбиты, $m$ для поля вдоль $z$. 11) Водород $n=2$: линейный Штарк, $\\pm3ea_0\\mathcal{E}$ и дважды вырожденный ноль; основное состояние — квадратичный, $\\alpha=4.5\\cdot4\\pi\\varepsilon_0a_0^3$. 12) Линейный Штарк — только у вырожденных состояний противоположной чётности. 13) $\\langle\\vec L\\cdot\\vec S\\rangle=\\frac{\\hbar^2}{2}\\left[j\\left(j+1\\right)-l\\left(l+1\\right)-s\\left(s+1\\right)\\right]$; уровень $p$: $+\\frac{A}{2}$ и $-A$. 14) Вариационная энергия — верхняя граница: отбросьте вариант ответа **ниже** истинного значения.",
+  "en": "**Degeneracy and atoms.** 9) A degenerate level — diagonalize the matrix $W$; for $W_{aa}=W_{bb}$ the splitting is $2\\left|W_{ab}\\right|$. 10) In the basis of good quantum numbers the matrix is diagonal: $j$ for spin–orbit, $m$ for a field along $z$. 11) Hydrogen $n=2$: linear Stark, $\\pm3ea_0\\mathcal{E}$ and a doubly degenerate zero; the ground state — quadratic, $\\alpha=4.5\\cdot4\\pi\\varepsilon_0a_0^3$. 12) Linear Stark occurs only for degenerate states of opposite parity. 13) $\\langle\\vec L\\cdot\\vec S\\rangle=\\frac{\\hbar^2}{2}\\left[j\\left(j+1\\right)-l\\left(l+1\\right)-s\\left(s+1\\right)\\right]$; a $p$ level: $+\\frac{A}{2}$ and $-A$. 14) A variational energy is an upper bound: discard any answer choice **below** the true value."
+ },
+ {
+  "t": "li",
+  "uz": "**Vaqtga bog'liq.** 15) Rezonansda $P\\propto t^2$ (diskret sath, qisqa vaqt), uzluksiz spektrga $P\\propto t$ (oltin qoida). 16) $\\Gamma=\\frac{2\\pi}{\\hbar}\\left|V\\right|^2\\rho$ — $\\rho$ birligi $\\frac{1}{J}$, javob birligi $\\mathrm{s^{-1}}$. 17) Keskin o'zgarish — qoplanish kvadrati; sekin — tizim xos holatda qoladi. 18) $A\\propto\\omega^3\\left|d\\right|^2$: chastota ikki marta oshsa, yashash vaqti sakkiz marta kamayadi. 19) $\\frac{A}{B}\\propto\\omega^3$; majburiy/spontan $=\\frac{1}{e^{\\hbar\\omega/kT}-1}$. 20) $\\Delta E=\\frac{\\hbar}{\\tau}$, $\\Delta\\nu=\\frac{1}{2\\pi\\tau}$ — $2\\pi$ ni yo'qotmang. 21) Yutilish va majburiy nurlanish tezliklari bir xil ($g_1=g_2$ da) — ikki sathli tizimda teskari bandlik optik damlash bilan erishilmaydi.",
+  "ru": "**Зависящее от времени.** 15) В резонансе $P\\propto t^2$ (дискретный уровень, малое время), в континуум $P\\propto t$ (золотое правило). 16) $\\Gamma=\\frac{2\\pi}{\\hbar}\\left|V\\right|^2\\rho$ — единица $\\rho$ равна $\\frac{1}{J}$, ответ в $\\mathrm{s^{-1}}$. 17) Внезапное изменение — квадрат перекрытия; медленное — система остаётся в собственном состоянии. 18) $A\\propto\\omega^3\\left|d\\right|^2$: при удвоении частоты время жизни уменьшается в восемь раз. 19) $\\frac{A}{B}\\propto\\omega^3$; вынужденное/спонтанное $=\\frac{1}{e^{\\hbar\\omega/kT}-1}$. 20) $\\Delta E=\\frac{\\hbar}{\\tau}$, $\\Delta\\nu=\\frac{1}{2\\pi\\tau}$ — не потеряйте $2\\pi$. 21) Скорости поглощения и вынужденного излучения одинаковы (при $g_1=g_2$) — в двухуровневой системе инверсия оптической накачкой не достигается.",
+  "en": "**Time-dependent.** 15) At resonance $P\\propto t^2$ (a discrete level, short times); into a continuum $P\\propto t$ (the golden rule). 16) $\\Gamma=\\frac{2\\pi}{\\hbar}\\left|V\\right|^2\\rho$ — $\\rho$ has units of $\\frac{1}{J}$, the answer is in $\\mathrm{s^{-1}}$. 17) A sudden change — the squared overlap; a slow one — the system stays in an eigenstate. 18) $A\\propto\\omega^3\\left|d\\right|^2$: doubling the frequency shortens the lifetime eightfold. 19) $\\frac{A}{B}\\propto\\omega^3$; stimulated/spontaneous $=\\frac{1}{e^{\\hbar\\omega/kT}-1}$. 20) $\\Delta E=\\frac{\\hbar}{\\tau}$, $\\Delta\\nu=\\frac{1}{2\\pi\\tau}$ — do not lose the $2\\pi$. 21) The absorption and stimulated-emission rates are equal (for $g_1=g_2$) — in a two-level system optical pumping cannot achieve inversion."
+ },
+ {
+  "t": "h2",
+  "uz": "Asosiy formulalar",
+  "ru": "Основные формулы",
+  "en": "Key formulas"
+ },
+ {
+  "t": "tbl",
+  "rows": [
+   {
+    "uz": "G'alayon",
+    "ru": "Возмущение",
+    "en": "Perturbation",
+    "m": "\\hat H=\\hat H_0+\\lambda\\hat H',\\qquad H'_{mn}=\\langle m|\\hat H'|n\\rangle"
+   },
+   {
+    "uz": "Birinchi tartib",
+    "ru": "Первый порядок",
+    "en": "First order",
+    "m": "E_n^{(1)}=\\langle n|\\hat H'|n\\rangle"
+   },
+   {
+    "uz": "To'lqin funksiyasi",
+    "ru": "Волновая функция",
+    "en": "Wave function",
+    "m": "\\psi_n^{(1)}=\\sum_{m\\neq n}\\frac{H'_{mn}}{E_n^{(0)}-E_m^{(0)}}|m\\rangle"
+   },
+   {
+    "uz": "Ikkinchi tartib",
+    "ru": "Второй порядок",
+    "en": "Second order",
+    "m": "E_n^{(2)}=\\sum_{m\\neq n}\\frac{\\left|H'_{mn}\\right|^2}{E_n^{(0)}-E_m^{(0)}}"
+   },
+   {
+    "uz": "Qo'llanish sharti",
+    "ru": "Условие применимости",
+    "en": "Validity condition",
+    "m": "\\left|H'_{mn}\\right|\\ll\\left|E_n^{(0)}-E_m^{(0)}\\right|"
+   },
+   {
+    "uz": "Ikki sathli tizim",
+    "ru": "Двухуровневая система",
+    "en": "Two-level system",
+    "m": "E_\\pm=\\frac{E_a+E_b}{2}\\pm\\sqrt{\\frac{\\Delta^2}{4}+\\left|W\\right|^2}"
+   },
+   {
+    "uz": "Delta-g'alayon",
+    "ru": "Дельта-возмущение",
+    "en": "Delta perturbation",
+    "m": "E_n^{(1)}=\\alpha\\left|\\psi_n\\left(x_0\\right)\\right|^2"
+   },
+   {
+    "uz": "Ossillyator matritsasi",
+    "ru": "Матрица осциллятора",
+    "en": "Oscillator matrix",
+    "m": "\\langle n+1|x|n\\rangle=\\sqrt{\\frac{\\hbar\\left(n+1\\right)}{2m\\omega}}"
+   },
+   {
+    "uz": "Angarmonizm",
+    "ru": "Ангармонизм",
+    "en": "Anharmonicity",
+    "m": "\\langle n|x^4|n\\rangle=3\\left(\\frac{\\hbar}{2m\\omega}\\right)^2\\left(2n^2+2n+1\\right)"
+   },
+   {
+    "uz": "Ossillyator maydonda",
+    "ru": "Осциллятор в поле",
+    "en": "Oscillator in a field",
+    "m": "\\Delta E=-\\frac{q^2\\mathcal{E}^2}{2m\\omega^2}"
+   },
+   {
+    "uz": "Aynigan sath",
+    "ru": "Вырожденный уровень",
+    "en": "Degenerate level",
+    "m": "\\det\\left(W-E^{(1)}I\\right)=0"
+   },
+   {
+    "uz": "Chiziqli Shtark",
+    "ru": "Линейный Штарк",
+    "en": "Linear Stark",
+    "m": "E^{(1)}=\\pm3ea_0\\mathcal{E},\\ 0,\\ 0\\quad\\left(n=2\\right)"
+   },
+   {
+    "uz": "Kvadratik Shtark",
+    "ru": "Квадратичный Штарк",
+    "en": "Quadratic Stark",
+    "m": "\\Delta E=-\\frac{1}{2}\\alpha\\mathcal{E}^2,\\quad \\alpha=4.5\\cdot4\\pi\\varepsilon_0a_0^3"
+   },
+   {
+    "uz": "Spin–orbita",
+    "ru": "Спин-орбита",
+    "en": "Spin–orbit",
+    "m": "\\langle\\vec L\\cdot\\vec S\\rangle=\\frac{\\hbar^2}{2}\\left[j\\left(j+1\\right)-l\\left(l+1\\right)-s\\left(s+1\\right)\\right]"
+   },
+   {
+    "uz": "Lande qoidasi",
+    "ru": "Правило Ланде",
+    "en": "Landé rule",
+    "m": "E\\left(j\\right)-E\\left(j-1\\right)=Aj"
+   },
+   {
+    "uz": "Nozik struktura",
+    "ru": "Тонкая структура",
+    "en": "Fine structure",
+    "m": "\\Delta E_{nj}=-\\frac{13.6\\ \\mathrm{eV}\\cdot\\alpha^2}{n^3}\\left(\\frac{1}{j+\\frac{1}{2}}-\\frac{3}{4n}\\right)"
+   },
+   {
+    "uz": "Variatsion prinsip",
+    "ru": "Вариационный принцип",
+    "en": "Variational principle",
+    "m": "\\langle\\phi|\\hat H|\\phi\\rangle\\geq E_0"
+   },
+   {
+    "uz": "Gauss sinov funksiyasi",
+    "ru": "Гауссова пробная функция",
+    "en": "Gaussian trial function",
+    "m": "E_{min}=-\\frac{8}{3\\pi}\\cdot13.6\\ \\mathrm{eV}=-11.5\\ \\mathrm{eV}"
+   },
+   {
+    "uz": "Birinchi tartib amplitudasi",
+    "ru": "Амплитуда первого порядка",
+    "en": "First-order amplitude",
+    "m": "c_f=\\frac{1}{i\\hbar}\\int_0^tH'_{fi}e^{i\\omega_{fi}t'}dt'"
+   },
+   {
+    "uz": "Doimiy g'alayon",
+    "ru": "Постоянное возмущение",
+    "en": "Constant perturbation",
+    "m": "P=\\frac{4\\left|V_{fi}\\right|^2}{\\hbar^2\\omega_{fi}^2}\\sin^2\\frac{\\omega_{fi}t}{2}"
+   },
+   {
+    "uz": "Keskin yaqinlashuv",
+    "ru": "Внезапное приближение",
+    "en": "Sudden approximation",
+    "m": "P=\\left|\\langle n'|i\\rangle\\right|^2"
+   },
+   {
+    "uz": "Fermi oltin qoidasi",
+    "ru": "Золотое правило Ферми",
+    "en": "Fermi's golden rule",
+    "m": "\\Gamma=\\frac{2\\pi}{\\hbar}\\left|V_{fi}\\right|^2\\rho\\left(E_f\\right)"
+   },
+   {
+    "uz": "Eynshteyn munosabatlari",
+    "ru": "Соотношения Эйнштейна",
+    "en": "Einstein relations",
+    "m": "g_1B_{12}=g_2B_{21},\\quad \\frac{A_{21}}{B_{21}}=\\frac{\\hbar\\omega^3}{\\pi^2c^3}"
+   },
+   {
+    "uz": "Spontan nurlanish",
+    "ru": "Спонтанное излучение",
+    "en": "Spontaneous emission",
+    "m": "A=\\frac{\\omega^3\\left|d\\right|^2}{3\\pi\\varepsilon_0\\hbar c^3},\\quad \\Delta E=\\frac{\\hbar}{\\tau}"
+   }
+  ]
+ }
+]
