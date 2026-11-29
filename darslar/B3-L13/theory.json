@@ -1,0 +1,727 @@
+[
+ {
+  "t": "h1",
+  "uz": "Zeeman effekti, nozik struktura (The Zeeman effect, fine structure)",
+  "ru": "Эффект Зеемана, тонкая структура",
+  "en": "The Zeeman effect, fine structure"
+ },
+ {
+  "t": "p",
+  "uz": "**Maqsad.** Dars oxirida siz atomning orbital va spin magnit momentlarini, Zeeman Gamiltonianini yozasiz; normal Zeeman effektida sathlar va spektral chiziqlar qanday ajralishini, komponentalarning qutblanishi va kuzatish yo'nalishiga bog'liqligini tushuntirasiz; vektor model yordamida Lande omilini keltirib chiqarasiz va anomal Zeeman effektining komponentalarini sanaysiz; kuchsiz, oraliq va kuchli (Pashen–Bak) maydon rejimlarini ajratasiz; vodorodning nozik strukturasini, Lemb siljishini va o'ta nozik strukturani (21 sm chiziq) tahlil qilasiz; elektron spin rezonansi va yadro magnit rezonansi chastotalarini hisoblaysiz; Shtern–Gerlax tajribasida dastalar soni va og'ishini topasiz; diamagnit hadning qachon muhim bo'lishini baholaysiz.",
+  "ru": "**Цель.** После урока вы запишете орбитальный и спиновый магнитные моменты атома и гамильтониан Зеемана; объясните, как расщепляются уровни и спектральные линии в нормальном эффекте Зеемана, как поляризация компонент зависит от направления наблюдения; выведете фактор Ланде с помощью векторной модели и посчитаете компоненты аномального эффекта Зеемана; различите режимы слабого, промежуточного и сильного (Пашен–Бак) поля; проанализируете тонкую структуру водорода, лэмбовский сдвиг и сверхтонкую структуру (линия 21 см); вычислите частоты электронного спинового и ядерного магнитного резонанса; найдёте число пучков и отклонение в опыте Штерна–Герлаха; оцените, когда важен диамагнитный член.",
+  "en": "**Goal.** After this lesson you will write the orbital and spin magnetic moments of an atom and the Zeeman Hamiltonian; explain how levels and spectral lines split in the normal Zeeman effect and how the polarization of the components depends on the direction of observation; derive the Landé factor with the vector model and count the components of the anomalous Zeeman effect; distinguish the weak-, intermediate- and strong-field (Paschen–Back) regimes; analyse the fine structure of hydrogen, the Lamb shift and the hyperfine structure (the 21 cm line); compute electron spin resonance and nuclear magnetic resonance frequencies; find the number of beams and the deflection in the Stern–Gerlach experiment; and estimate when the diamagnetic term matters."
+ },
+ {
+  "t": "p",
+  "uz": "1896 yilda Piter Zeeman natriy alangasini kuchli elektromagnit qutblari orasiga qo'yib, $D$ chiziqlarining kengayganini ko'rdi; Lorens buni elektron tebranishining magnit maydondagi o'zgarishi bilan tushuntirdi va $\\frac{e}{m}$ ni baholadi — bu elektron kashf etilishidan oldin edi. Keyinchalik ko'p chiziqlar «noto'g'ri» — uchtadan ko'p komponentaga ajralishi aniqlandi (anomal effekt) va uni faqat elektron spini tushuntirdi. Bugun Zeeman effekti Quyosh va yulduzlar magnit maydonini o'lchash, atom soatlari, lazer bilan sovutish, EPR va MRT ning asosi. GRE da sathlar soni, $g_J$, ajralish kattaligi, Pashen–Bak sharti va 21 sm chizig'i bo'yicha savollar ko'p uchraydi. **Avval takrorlang:** B3-L08 (spin), B3-L09 (vodorod), B3-L11 (aynigan g'alayonlar), B3-L12 (termlar va $g_J$).",
+  "ru": "В 1896 году Питер Зееман поместил пламя натрия между полюсами сильного электромагнита и увидел уширение линий $D$; Лоренц объяснил это изменением колебаний электрона в магнитном поле и оценил $\\frac{e}{m}$ — ещё до открытия электрона. Позже выяснилось, что многие линии расщепляются «неправильно» — больше чем на три компоненты (аномальный эффект), и объяснил это только спин электрона. Сегодня эффект Зеемана — основа измерения магнитных полей Солнца и звёзд, атомных часов, лазерного охлаждения, ЭПР и МРТ. На GRE часты вопросы о числе подуровней, $g_J$, величине расщепления, условии Пашена–Бака и линии 21 см. **Сначала повторите:** B3-L08 (спин), B3-L09 (водород), B3-L11 (вырожденные возмущения), B3-L12 (термы и $g_J$).",
+  "en": "In 1896 Pieter Zeeman placed a sodium flame between the poles of a strong electromagnet and saw the $D$ lines broaden; Lorentz explained it by the change of the electron's oscillation in a magnetic field and estimated $\\frac{e}{m}$ — before the electron was discovered. Later many lines were found to split «wrongly» — into more than three components (the anomalous effect), and only the electron spin explained it. Today the Zeeman effect underlies the measurement of solar and stellar magnetic fields, atomic clocks, laser cooling, ESR and MRI. The GRE often asks about the number of sublevels, $g_J$, the size of the splitting, the Paschen–Back condition and the 21 cm line. **Review first:** B3-L08 (spin), B3-L09 (hydrogen), B3-L11 (degenerate perturbations), B3-L12 (terms and $g_J$)."
+ },
+ {
+  "t": "h2",
+  "uz": "1. Atomning magnit momenti va Zeeman Gamiltoniani",
+  "ru": "1. Магнитный момент атома и гамильтониан Зеемана",
+  "en": "1. The magnetic moment of the atom and the Zeeman Hamiltonian"
+ },
+ {
+  "t": "li",
+  "uz": "**Orbital moment.** Aylanayotgan elektron tok halqasi: $\\mu=IA=\\frac{e}{2m}L$ (OpenStax 8.2). Elektron manfiy, shuning uchun $\\vec\\mu_L=-\\frac{e}{2m}\\vec L$. Kvantlashgan $L_z=m_l\\hbar$ bilan $\\mu_z=-m_l\\mu_B$, bunda **Bor magnetoni** $\\mu_B=\\frac{e\\hbar}{2m}$ (pastdagi formula) — atom magnetizmining tabiiy birligi. Proton uchun shunga o'xshash yadro magnetoni $\\mu_N=\\frac{e\\hbar}{2m_p}$ — 1836 marta kichik.",
+  "ru": "**Орбитальный момент.** Вращающийся электрон — кольцо тока: $\\mu=IA=\\frac{e}{2m}L$ (OpenStax 8.2). Электрон отрицателен, поэтому $\\vec\\mu_L=-\\frac{e}{2m}\\vec L$. С квантованием $L_z=m_l\\hbar$ получаем $\\mu_z=-m_l\\mu_B$, где **магнетон Бора** $\\mu_B=\\frac{e\\hbar}{2m}$ (формула ниже) — естественная единица атомного магнетизма. Для протона аналогичный ядерный магнетон $\\mu_N=\\frac{e\\hbar}{2m_p}$ — в 1836 раз меньше.",
+  "en": "**The orbital moment.** A circulating electron is a current loop: $\\mu=IA=\\frac{e}{2m}L$ (OpenStax 8.2). The electron is negative, so $\\vec\\mu_L=-\\frac{e}{2m}\\vec L$. With quantized $L_z=m_l\\hbar$ we get $\\mu_z=-m_l\\mu_B$, where the **Bohr magneton** $\\mu_B=\\frac{e\\hbar}{2m}$ (the formula below) is the natural unit of atomic magnetism. For the proton the analogous nuclear magneton $\\mu_N=\\frac{e\\hbar}{2m_p}$ is 1836 times smaller."
+ },
+ {
+  "t": "m",
+  "m": "\\mu_B=\\frac{e\\hbar}{2m_e}=9.27\\cdot10^{-24}\\ \\mathrm{J/T}=5.79\\cdot10^{-5}\\ \\mathrm{eV/T},\\qquad \\frac{\\mu_B}{h}=14.0\\ \\mathrm{GHz/T}"
+ },
+ {
+  "t": "li",
+  "uz": "**Spin moment.** Spin uchun giromagnit omil ikki baravar katta: $\\vec\\mu_S=-g_S\\frac{e}{2m}\\vec S$, $g_S\\approx2$ (Dirak nazariyasi; kvant elektrodinamikasi bilan $g_S=2.0023$). Umumiy moment $\\vec\\mu=-\\frac{\\mu_B}{\\hbar}\\left(\\vec L+g_S\\vec S\\right)$ — u $\\vec J=\\vec L+\\vec S$ ga parallel emas. Bu farq anomal Zeeman effektining sababi (4-bo'lim).",
+  "ru": "**Спиновый момент.** Для спина гиромагнитный множитель вдвое больше: $\\vec\\mu_S=-g_S\\frac{e}{2m}\\vec S$, $g_S\\approx2$ (теория Дирака; с квантовой электродинамикой $g_S=2.0023$). Полный момент $\\vec\\mu=-\\frac{\\mu_B}{\\hbar}\\left(\\vec L+g_S\\vec S\\right)$ не параллелен $\\vec J=\\vec L+\\vec S$. Это различие — причина аномального эффекта Зеемана (раздел 4).",
+  "en": "**The spin moment.** For spin the gyromagnetic factor is twice as large: $\\vec\\mu_S=-g_S\\frac{e}{2m}\\vec S$, $g_S\\approx2$ (Dirac theory; with quantum electrodynamics $g_S=2.0023$). The total moment $\\vec\\mu=-\\frac{\\mu_B}{\\hbar}\\left(\\vec L+g_S\\vec S\\right)$ is not parallel to $\\vec J=\\vec L+\\vec S$. This difference is the cause of the anomalous Zeeman effect (section 4)."
+ },
+ {
+  "t": "li",
+  "uz": "**Zeeman Gamiltoniani.** $\\vec B=B\\hat z$ maydonda magnit dipolning energiyasi $-\\vec\\mu\\cdot\\vec B$, demak g'alayon pastdagi ko'rinishda. Ajralish shkalasi $\\mu_BB$: $1\\ \\mathrm{T}$ da $5.79\\cdot10^{-5}\\ \\mathrm{eV}$ — optik o'tish energiyasidan ($\\sim2\\ \\mathrm{eV}$) $10^5$ marta kichik, lekin nozik struktura bilan solishtirsa bo'ladi ($10^{-5}$–$10^{-3}\\ \\mathrm{eV}$). Shu sababli ajralish turi maydon kuchiga va spin–orbita kattaligiga bog'liq: kuchsiz maydon — $\\hat H_Z$ g'alayon, kuchli maydon — spin–orbita g'alayon.",
+  "ru": "**Гамильтониан Зеемана.** Энергия магнитного диполя в поле $\\vec B=B\\hat z$ равна $-\\vec\\mu\\cdot\\vec B$, значит, возмущение имеет вид ниже. Масштаб расщепления $\\mu_BB$: при $1\\ \\mathrm{T}$ это $5.79\\cdot10^{-5}\\ \\mathrm{eV}$ — в $10^5$ раз меньше энергии оптического перехода ($\\sim2\\ \\mathrm{eV}$), но сравнимо с тонкой структурой ($10^{-5}$–$10^{-3}\\ \\mathrm{eV}$). Поэтому вид расщепления зависит от силы поля и величины спин-орбиты: в слабом поле возмущение — $\\hat H_Z$, в сильном — спин-орбита.",
+  "en": "**The Zeeman Hamiltonian.** The energy of a magnetic dipole in a field $\\vec B=B\\hat z$ is $-\\vec\\mu\\cdot\\vec B$, so the perturbation takes the form below. The scale of the splitting is $\\mu_BB$: at $1\\ \\mathrm{T}$ it is $5.79\\cdot10^{-5}\\ \\mathrm{eV}$ — $10^5$ times smaller than an optical transition energy ($\\sim2\\ \\mathrm{eV}$), but comparable with fine structure ($10^{-5}$–$10^{-3}\\ \\mathrm{eV}$). So the type of splitting depends on the field strength and on the size of spin–orbit coupling: in a weak field $\\hat H_Z$ is the perturbation, in a strong field spin–orbit is."
+ },
+ {
+  "t": "m",
+  "m": "\\hat H_Z=-\\vec\\mu\\cdot\\vec B=\\frac{\\mu_BB}{\\hbar}\\left(\\hat L_z+g_S\\hat S_z\\right)\\approx\\frac{\\mu_BB}{\\hbar}\\left(\\hat L_z+2\\hat S_z\\right)"
+ },
+ {
+  "t": "li",
+  "uz": "**Larmor pretsessiyasi.** Klassik tasvirda maydondagi magnit moment kuch momenti $\\vec\\mu\\times\\vec B$ ta'sirida $\\vec B$ atrofida aylanadi — orbital moment uchun Larmor chastotasi $\\omega_L=\\frac{eB}{2m}$ bilan. Kvant tilida bu qo'shni $m_l$ sathlar orasidagi masofa: $\\hbar\\omega_L=\\mu_BB$. **Larmor teoremasi:** kuchsiz maydondagi elektronlar harakati maydonsiz harakatga $\\omega_L$ burchak tezligidagi aylanishni qo'shganiga teng.",
+  "ru": "**Ларморова прецессия.** В классической картине магнитный момент в поле под действием момента сил $\\vec\\mu\\times\\vec B$ вращается вокруг $\\vec B$ — для орбитального момента с ларморовой частотой $\\omega_L=\\frac{eB}{2m}$. На квантовом языке это расстояние между соседними уровнями $m_l$: $\\hbar\\omega_L=\\mu_BB$. **Теорема Лармора:** движение электронов в слабом поле равно движению без поля, к которому добавлено вращение с угловой скоростью $\\omega_L$.",
+  "en": "**Larmor precession.** In the classical picture a magnetic moment in a field rotates about $\\vec B$ under the torque $\\vec\\mu\\times\\vec B$ — for orbital moment with the Larmor frequency $\\omega_L=\\frac{eB}{2m}$. In quantum language this is the spacing of neighbouring $m_l$ levels: $\\hbar\\omega_L=\\mu_BB$. **Larmor's theorem:** the motion of electrons in a weak field equals the field-free motion with a rotation at angular velocity $\\omega_L$ added."
+ },
+ {
+  "t": "h2",
+  "uz": "2. Normal Zeeman effekti",
+  "ru": "2. Нормальный эффект Зеемана",
+  "en": "2. The normal Zeeman effect"
+ },
+ {
+  "t": "li",
+  "uz": "**Qachon «normal».** Agar to'la spin $S=0$ bo'lsa (singlet termlar: $^1P$, $^1D$ …), faqat orbital moment qoladi va $J=L$. Shunda sath $2L+1$ ta teng oraliqli qism sathga ajraladi (pastdagi formula), oraliq barcha atomlar va sathlar uchun bir xil — $\\mu_BB$. Masalan, $^1D_2$ — 5 ta, $^1P_1$ — 3 ta qism sath. Spinsiz modeldagi vodorod ham shunday ajralar edi (spin hisobga olinsa — yo'q).",
+  "ru": "**Когда «нормальный».** Если полный спин $S=0$ (синглетные термы: $^1P$, $^1D$ …), остаётся только орбитальный момент и $J=L$. Тогда уровень расщепляется на $2L+1$ равноотстоящих подуровней (формула ниже), интервал одинаков для всех атомов и уровней — $\\mu_BB$. Например, $^1D_2$ — 5 подуровней, $^1P_1$ — 3. Так расщеплялся бы и водород в бесспиновой модели (с учётом спина — нет).",
+  "en": "**When it is «normal».** If the total spin $S=0$ (singlet terms: $^1P$, $^1D$ …), only the orbital moment remains and $J=L$. The level then splits into $2L+1$ equally spaced sublevels (the formula below), with a spacing that is the same for all atoms and levels — $\\mu_BB$. For example, $^1D_2$ has 5 sublevels, $^1P_1$ has 3. Hydrogen would split this way in a spinless model (with spin it does not)."
+ },
+ {
+  "t": "m",
+  "m": "\\Delta E=\\mu_BB\\,m_l,\\qquad m_l=-L,\\ldots,L,\\qquad \\Delta m_l=0,\\pm1"
+ },
+ {
+  "t": "li",
+  "uz": "**Uchta chiziq (Lorens tripleti).** Dipol o'tishlarida $\\Delta m_l=0,\\pm1$. Yuqori va pastki sathlarning oraliqlari bir xil bo'lgani uchun barcha o'tishlar foton energiyasini faqat uch qiymatga suradi: $0$, $\\pm\\mu_BB$. Masalan, kadmiyning qizil chizig'i $643.8\\ \\mathrm{nm}$ ($^1D_2\\to{}^1P_1$) — 9 ta ruxsat etilgan o'tish, lekin faqat 3 ta komponenta ([[F01]]). Chastota bo'yicha siljish $\\Delta\\nu=\\frac{\\mu_BB}{h}=14.0\\ \\mathrm{GHz}$ $1\\ \\mathrm{T}$ da.",
+  "ru": "**Три линии (триплет Лоренца).** В дипольных переходах $\\Delta m_l=0,\\pm1$. Поскольку интервалы верхнего и нижнего уровней одинаковы, все переходы сдвигают энергию фотона лишь на три значения: $0$, $\\pm\\mu_BB$. Например, красная линия кадмия $643.8\\ \\mathrm{nm}$ ($^1D_2\\to{}^1P_1$) — 9 разрешённых переходов, но лишь 3 компоненты ([[F01]]). Сдвиг по частоте $\\Delta\\nu=\\frac{\\mu_BB}{h}=14.0\\ \\mathrm{GHz}$ при $1\\ \\mathrm{T}$.",
+  "en": "**Three lines (the Lorentz triplet).** Dipole transitions obey $\\Delta m_l=0,\\pm1$. Because the spacings of the upper and lower levels are the same, all transitions shift the photon energy by only three values: $0$, $\\pm\\mu_BB$. For example, the red cadmium line at $643.8\\ \\mathrm{nm}$ ($^1D_2\\to{}^1P_1$) has 9 allowed transitions but only 3 components ([[F01]]). The shift in frequency is $\\Delta\\nu=\\frac{\\mu_BB}{h}=14.0\\ \\mathrm{GHz}$ at $1\\ \\mathrm{T}$."
+ },
+ {
+  "t": "fig",
+  "fig": "F01",
+  "src": {
+   "uz": "figures/B3-L13-F01.png",
+   "ru": "figures/B3-L13-F01-ru.png",
+   "en": "figures/B3-L13-F01-en.png"
+  },
+  "cap": {
+   "uz": "1-rasm",
+   "ru": "Рис. 1",
+   "en": "Fig. 1"
+  }
+ },
+ {
+  "t": "li",
+  "uz": "**To'lqin uzunligi bo'yicha.** $E=\\frac{hc}{\\lambda}$ dan $\\left|\\Delta\\lambda\\right|=\\frac{\\lambda^2\\Delta E}{hc}$ (pastdagi formula) — siljish $\\lambda^2$ ga proporsional: qizil va infraqizil chiziqlarda effekt kattaroq ko'rinadi. Kadmiy chizig'i uchun $1\\ \\mathrm{T}$ da $\\Delta\\lambda\\approx0.019\\ \\mathrm{nm}$ — oddiy spektrometr ajrata olmaydi; Fabri–Pero interferometri yoki difraksion panjaraning yuqori tartiblari kerak ($R=\\frac{\\lambda}{\\Delta\\lambda}\\sim3\\cdot10^4$).",
+  "ru": "**По длине волны.** Из $E=\\frac{hc}{\\lambda}$ следует $\\left|\\Delta\\lambda\\right|=\\frac{\\lambda^2\\Delta E}{hc}$ (формула ниже) — сдвиг пропорционален $\\lambda^2$: в красных и инфракрасных линиях эффект заметнее. Для линии кадмия при $1\\ \\mathrm{T}$ $\\Delta\\lambda\\approx0.019\\ \\mathrm{nm}$ — обычный спектрометр не разрешит; нужен интерферометр Фабри–Перо или высокие порядки дифракционной решётки ($R=\\frac{\\lambda}{\\Delta\\lambda}\\sim3\\cdot10^4$).",
+  "en": "**In wavelength.** From $E=\\frac{hc}{\\lambda}$ we get $\\left|\\Delta\\lambda\\right|=\\frac{\\lambda^2\\Delta E}{hc}$ (the formula below) — the shift is proportional to $\\lambda^2$: the effect is more visible in red and infrared lines. For the cadmium line at $1\\ \\mathrm{T}$, $\\Delta\\lambda\\approx0.019\\ \\mathrm{nm}$ — an ordinary spectrometer cannot resolve it; a Fabry–Pérot interferometer or high orders of a diffraction grating are needed ($R=\\frac{\\lambda}{\\Delta\\lambda}\\sim3\\cdot10^4$)."
+ },
+ {
+  "t": "m",
+  "m": "\\left|\\Delta\\lambda\\right|=\\frac{\\lambda^2\\,\\Delta E}{hc}=\\frac{\\lambda^2\\mu_BB}{hc}"
+ },
+ {
+  "t": "li",
+  "uz": "**Klassik tushuntirish (Lorens).** Garmonik bog'langan elektronni $z$ bo'ylab va $xy$ tekisligidagi ikkita aylanma tebranishga ajratamiz. $z$ bo'ylab tebranishga Lorens kuchi ta'sir qilmaydi — chastota $\\omega_0$. Aylanma tebranishlarda Lorens kuchi markazga yoki markazdan yo'nalgan va chastotalar $\\omega_0\\pm\\omega_L$ ga suriladi. Natija aynan uchta chiziq va to'g'ri $\\frac{e}{m}$ — shuning uchun bu effekt «normal» deb ataldi.",
+  "ru": "**Классическое объяснение (Лоренц).** Гармонически связанный электрон разлагаем на колебание вдоль $z$ и два вращательных колебания в плоскости $xy$. На колебание вдоль $z$ сила Лоренца не действует — частота $\\omega_0$. Во вращательных колебаниях сила Лоренца направлена к центру или от него, и частоты сдвигаются на $\\omega_0\\pm\\omega_L$. Получаются ровно три линии и правильное $\\frac{e}{m}$ — потому эффект и назвали «нормальным».",
+  "en": "**The classical explanation (Lorentz).** Decompose a harmonically bound electron into an oscillation along $z$ and two circular oscillations in the $xy$ plane. The Lorentz force does not act on the oscillation along $z$ — frequency $\\omega_0$. In the circular oscillations the Lorentz force points towards or away from the centre and the frequencies shift to $\\omega_0\\pm\\omega_L$. The result is exactly three lines and the correct $\\frac{e}{m}$ — which is why the effect was called «normal»."
+ },
+ {
+  "t": "h2",
+  "uz": "3. Qutblanish va kuzatish geometriyasi",
+  "ru": "3. Поляризация и геометрия наблюдения",
+  "en": "3. Polarization and the geometry of observation"
+ },
+ {
+  "t": "li",
+  "uz": "**$\\pi$ va $\\sigma$ komponentalar.** $\\Delta m=0$ o'tishlari ($\\pi$) $z$ bo'ylab tebranuvchi dipolga mos; $\\Delta m=\\pm1$ ($\\sigma^\\pm$) — $xy$ tekisligida aylanuvchi dipolga. Tebranuvchi dipol o'z o'qi bo'ylab nurlamaydi (B2: dipol nurlanishi $\\sin^2\\theta$), aylanuvchi dipol esa o'q bo'ylab doiraviy qutblangan, yon tomonga — chiziqli qutblangan nur chiqaradi.",
+  "ru": "**Компоненты $\\pi$ и $\\sigma$.** Переходы с $\\Delta m=0$ ($\\pi$) соответствуют диполю, колеблющемуся вдоль $z$; с $\\Delta m=\\pm1$ ($\\sigma^\\pm$) — диполю, вращающемуся в плоскости $xy$. Колеблющийся диполь не излучает вдоль своей оси (B2: излучение диполя $\\sin^2\\theta$), а вращающийся излучает вдоль оси циркулярно поляризованный, вбок — линейно поляризованный свет.",
+  "en": "**The $\\pi$ and $\\sigma$ components.** $\\Delta m=0$ transitions ($\\pi$) correspond to a dipole oscillating along $z$; $\\Delta m=\\pm1$ ($\\sigma^\\pm$) to a dipole rotating in the $xy$ plane. An oscillating dipole does not radiate along its axis (B2: dipole radiation $\\sin^2\\theta$), while a rotating dipole emits circularly polarized light along the axis and linearly polarized light sideways."
+ },
+ {
+  "t": "li",
+  "uz": "**Ko'ndalang kuzatish ($\\perp\\vec B$).** Uchala komponenta ko'rinadi: $\\pi$ — $\\vec B$ ga parallel chiziqli qutblangan, $\\sigma^\\pm$ — $\\vec B$ ga perpendikulyar chiziqli qutblangan. Intensivliklar nisbati $\\sigma^-:\\pi:\\sigma^+=1:2:1$ (normal triplet uchun). **Bo'ylama kuzatish ($\\parallel\\vec B$).** $\\pi$ komponenta yo'qoladi, ikkita $\\sigma$ qoladi — qarama-qarshi yo'nalishda doiraviy qutblangan ([[F02]]). Doiraviy qutblanish ishorasi maydon yo'nalishini beradi — Quyosh dog'larida magnit maydon qutbini aniqlash shundan (Heyl, 1908).",
+  "ru": "**Поперечное наблюдение ($\\perp\\vec B$).** Видны все три компоненты: $\\pi$ линейно поляризована параллельно $\\vec B$, $\\sigma^\\pm$ — линейно перпендикулярно $\\vec B$. Отношение интенсивностей $\\sigma^-:\\pi:\\sigma^+=1:2:1$ (для нормального триплета). **Продольное наблюдение ($\\parallel\\vec B$).** Компонента $\\pi$ исчезает, остаются две $\\sigma$ — циркулярно поляризованные в противоположных направлениях ([[F02]]). Знак циркулярной поляризации даёт направление поля — так определяют полярность магнитного поля солнечных пятен (Хейл, 1908).",
+  "en": "**Transverse observation ($\\perp\\vec B$).** All three components are seen: $\\pi$ linearly polarized parallel to $\\vec B$, $\\sigma^\\pm$ linearly polarized perpendicular to $\\vec B$. The intensity ratio is $\\sigma^-:\\pi:\\sigma^+=1:2:1$ (for the normal triplet). **Longitudinal observation ($\\parallel\\vec B$).** The $\\pi$ component vanishes and two $\\sigma$ remain — circularly polarized in opposite senses ([[F02]]). The sense of circular polarization gives the field direction — this is how the polarity of sunspot magnetic fields is found (Hale, 1908)."
+ },
+ {
+  "t": "fig",
+  "fig": "F02",
+  "src": {
+   "uz": "figures/B3-L13-F02.png",
+   "ru": "figures/B3-L13-F02-ru.png",
+   "en": "figures/B3-L13-F02-en.png"
+  },
+  "cap": {
+   "uz": "2-rasm",
+   "ru": "Рис. 2",
+   "en": "Fig. 2"
+  }
+ },
+ {
+  "t": "li",
+  "uz": "**Tanlash qoidalari va impuls momentining saqlanishi.** Foton spini 1; $\\sigma^\\pm$ fotonlar $\\vec B$ bo'ylab $\\pm\\hbar$ impuls momenti olib ketadi, shuning uchun atomning $m$ i bittaga o'zgaradi. $\\Delta m=0$ da $J=0\\to J=0$ va $m=0\\to m=0$ ($\\Delta J=0$ da) taqiqlangan. Bu qoidalar lazer bilan optik damlash (atomlarni bitta $m$ holatga «haydash») va magnito-optik tuzoqlarning asosi.",
+  "ru": "**Правила отбора и сохранение момента импульса.** Спин фотона равен 1; фотоны $\\sigma^\\pm$ уносят вдоль $\\vec B$ момент $\\pm\\hbar$, поэтому $m$ атома меняется на единицу. При $\\Delta m=0$ запрещены $J=0\\to J=0$ и $m=0\\to m=0$ (при $\\Delta J=0$). Эти правила — основа оптической накачки лазером («загон» атомов в одно состояние $m$) и магнитооптических ловушек.",
+  "en": "**Selection rules and conservation of angular momentum.** The photon has spin 1; $\\sigma^\\pm$ photons carry angular momentum $\\pm\\hbar$ along $\\vec B$, so the atom's $m$ changes by one. For $\\Delta m=0$, $J=0\\to J=0$ and $m=0\\to m=0$ (when $\\Delta J=0$) are forbidden. These rules underlie laser optical pumping («herding» atoms into a single $m$ state) and magneto-optical traps."
+ },
+ {
+  "t": "m",
+  "m": "\\Delta m=0\\ \\left(\\pi\\right),\\qquad \\Delta m=\\pm1\\ \\left(\\sigma^\\pm\\right),\\qquad \\left(J=0\\not\\to J=0\\right),\\quad \\left(m=0\\not\\to m=0,\\ \\Delta J=0\\right)"
+ },
+ {
+  "t": "h2",
+  "uz": "4. Vektor model va Lande omili",
+  "ru": "4. Векторная модель и фактор Ланде",
+  "en": "4. The vector model and the Landé factor"
+ },
+ {
+  "t": "li",
+  "uz": "**Muammo.** $S\\neq0$ bo'lsa, $\\vec\\mu\\propto\\vec L+2\\vec S$ $\\vec J$ ga parallel emas. Kuchsiz maydonda spin–orbita o'zaro ta'siri ancha kuchli: $\\vec L$ va $\\vec S$ $\\vec J$ atrofida tez pretsessiyalanadi, $\\vec J$ esa $\\vec B$ atrofida sekin. Shunda $\\vec\\mu$ ning $\\vec J$ ga perpendikulyar qismi o'rtachalanib yo'qoladi va faqat $\\vec J$ bo'ylab proyeksiyasi qoladi (B3-L12).",
+  "ru": "**Проблема.** При $S\\neq0$ момент $\\vec\\mu\\propto\\vec L+2\\vec S$ не параллелен $\\vec J$. В слабом поле спин-орбитальное взаимодействие гораздо сильнее: $\\vec L$ и $\\vec S$ быстро прецессируют вокруг $\\vec J$, а $\\vec J$ — медленно вокруг $\\vec B$. Тогда перпендикулярная $\\vec J$ часть $\\vec\\mu$ усредняется до нуля и остаётся лишь проекция на $\\vec J$ (B3-L12).",
+  "en": "**The problem.** For $S\\neq0$, $\\vec\\mu\\propto\\vec L+2\\vec S$ is not parallel to $\\vec J$. In a weak field spin–orbit coupling is much stronger: $\\vec L$ and $\\vec S$ precess rapidly about $\\vec J$, while $\\vec J$ precesses slowly about $\\vec B$. The part of $\\vec\\mu$ perpendicular to $\\vec J$ then averages to zero and only the projection onto $\\vec J$ remains (B3-L12)."
+ },
+ {
+  "t": "li",
+  "uz": "**Proyeksiya teoremasi.** Aynigan qism fazoda (bitta $J$) har qanday vektor operatorning matritsa elementlari $\\vec J$ nikiga proporsional: $\\langle\\vec L+2\\vec S\\rangle=g_J\\langle\\vec J\\rangle$ (pastdagi formula). Skalyar ko'paytmalarni $\\vec L=\\vec J-\\vec S$, $\\vec S=\\vec J-\\vec L$ dan topamiz: $\\vec J\\cdot\\vec S=\\frac{1}{2}\\left(J^2+S^2-L^2\\right)$. Natija Lande formulasi. Chegaralar: $S=0$ da $g_J=1$ (normal effekt), $L=0$ da $g_J=2$ (sof spin).",
+  "ru": "**Теорема о проекции.** В вырожденном подпространстве (одно $J$) матричные элементы любого векторного оператора пропорциональны элементам $\\vec J$: $\\langle\\vec L+2\\vec S\\rangle=g_J\\langle\\vec J\\rangle$ (формула ниже). Скалярные произведения находим из $\\vec L=\\vec J-\\vec S$, $\\vec S=\\vec J-\\vec L$: $\\vec J\\cdot\\vec S=\\frac{1}{2}\\left(J^2+S^2-L^2\\right)$. Результат — формула Ланде. Пределы: при $S=0$ $g_J=1$ (нормальный эффект), при $L=0$ $g_J=2$ (чистый спин).",
+  "en": "**The projection theorem.** In a degenerate subspace (one $J$) the matrix elements of any vector operator are proportional to those of $\\vec J$: $\\langle\\vec L+2\\vec S\\rangle=g_J\\langle\\vec J\\rangle$ (the formula below). The scalar products follow from $\\vec L=\\vec J-\\vec S$, $\\vec S=\\vec J-\\vec L$: $\\vec J\\cdot\\vec S=\\frac{1}{2}\\left(J^2+S^2-L^2\\right)$. The result is the Landé formula. Limits: $g_J=1$ for $S=0$ (the normal effect), $g_J=2$ for $L=0$ (pure spin)."
+ },
+ {
+  "t": "m",
+  "m": "g_J=\\frac{\\langle\\left(\\vec L+2\\vec S\\right)\\cdot\\vec J\\rangle}{\\langle J^2\\rangle}=1+\\frac{J\\left(J+1\\right)+S\\left(S+1\\right)-L\\left(L+1\\right)}{2J\\left(J+1\\right)}"
+ },
+ {
+  "t": "li",
+  "uz": "**Sath ajralishi.** Kuchsiz maydonda birinchi tartibli g'alayon (B3-L11, «yaxshi» kvant sonlari $J$, $m_J$) pastdagi formulani beradi: $2J+1$ ta teng oraliqli qism sath, lekin oraliq $g_J\\mu_BB$ — har bir sath uchun boshqacha. Qiziq holat: $^4D_{1/2}$ uchun $g_J=0$ — sath kuchsiz maydonda umuman ajralmaydi. $g_J$ manfiy ham bo'lishi mumkin ($^6F_{1/2}$: $g_J=-\\frac{2}{3}$).",
+  "ru": "**Расщепление уровня.** В слабом поле возмущение первого порядка (B3-L11, «хорошие» квантовые числа $J$, $m_J$) даёт формулу ниже: $2J+1$ равноотстоящих подуровней, но интервал $g_J\\mu_BB$ — свой для каждого уровня. Любопытный случай: для $^4D_{1/2}$ $g_J=0$ — уровень в слабом поле вообще не расщепляется. $g_J$ может быть и отрицательным ($^6F_{1/2}$: $g_J=-\\frac{2}{3}$).",
+  "en": "**Level splitting.** In a weak field first-order perturbation theory (B3-L11, «good» quantum numbers $J$, $m_J$) gives the formula below: $2J+1$ equally spaced sublevels, but the spacing $g_J\\mu_BB$ is different for each level. A curious case: for $^4D_{1/2}$, $g_J=0$ — the level does not split at all in a weak field. $g_J$ can even be negative ($^6F_{1/2}$: $g_J=-\\frac{2}{3}$)."
+ },
+ {
+  "t": "m",
+  "m": "\\Delta E=g_J\\mu_BB\\,m_J,\\qquad m_J=-J,\\ldots,J"
+ },
+ {
+  "t": "li",
+  "uz": "**Jadval: tez-tez uchraydigan $g_J$.** $^2S_{1/2}$: $2$; $^2P_{1/2}$: $\\frac{2}{3}$; $^2P_{3/2}$: $\\frac{4}{3}$; $^2D_{3/2}$: $\\frac{4}{5}$; $^2D_{5/2}$: $\\frac{6}{5}$; $^3P_1$: $\\frac{3}{2}$; $^3P_2$: $\\frac{3}{2}$; $^3S_1$: $2$; $^1P_1$: $1$. Foydali qoida: $S=\\frac{1}{2}$, $j=l\\pm\\frac{1}{2}$ uchun $g_J=1\\pm\\frac{1}{2l+1}$.",
+  "ru": "**Таблица: часто встречающиеся $g_J$.** $^2S_{1/2}$: $2$; $^2P_{1/2}$: $\\frac{2}{3}$; $^2P_{3/2}$: $\\frac{4}{3}$; $^2D_{3/2}$: $\\frac{4}{5}$; $^2D_{5/2}$: $\\frac{6}{5}$; $^3P_1$: $\\frac{3}{2}$; $^3P_2$: $\\frac{3}{2}$; $^3S_1$: $2$; $^1P_1$: $1$. Полезное правило: для $S=\\frac{1}{2}$, $j=l\\pm\\frac{1}{2}$ $g_J=1\\pm\\frac{1}{2l+1}$.",
+  "en": "**Table: common $g_J$ values.** $^2S_{1/2}$: $2$; $^2P_{1/2}$: $\\frac{2}{3}$; $^2P_{3/2}$: $\\frac{4}{3}$; $^2D_{3/2}$: $\\frac{4}{5}$; $^2D_{5/2}$: $\\frac{6}{5}$; $^3P_1$: $\\frac{3}{2}$; $^3P_2$: $\\frac{3}{2}$; $^3S_1$: $2$; $^1P_1$: $1$. A useful rule: for $S=\\frac{1}{2}$, $j=l\\pm\\frac{1}{2}$, $g_J=1\\pm\\frac{1}{2l+1}$."
+ },
+ {
+  "t": "h2",
+  "uz": "5. Anomal Zeeman effekti",
+  "ru": "5. Аномальный эффект Зеемана",
+  "en": "5. The anomalous Zeeman effect"
+ },
+ {
+  "t": "li",
+  "uz": "**Komponentalar energiyasi.** Yuqori sath ($g_u$, $m_u$) dan pastki sath ($g_l$, $m_l$) ga o'tishda foton energiyasining siljishi pastda. $g_u\\neq g_l$ bo'lgani uchun turli $m$ juftlari turli siljish beradi — chiziq uchtadan ko'p komponentaga ajraladi. Bu «anomal» effekt aslida eng ko'p uchraydigan holat; «normal» effekt faqat $S=0$ dagi xususiy hol.",
+  "ru": "**Энергии компонент.** Сдвиг энергии фотона при переходе с верхнего уровня ($g_u$, $m_u$) на нижний ($g_l$, $m_l$) — ниже. Так как $g_u\\neq g_l$, разные пары $m$ дают разные сдвиги — линия расщепляется больше чем на три компоненты. Этот «аномальный» эффект на самом деле самый распространённый; «нормальный» — лишь частный случай $S=0$.",
+  "en": "**Component energies.** The shift of the photon energy for a transition from the upper level ($g_u$, $m_u$) to the lower one ($g_l$, $m_l$) is below. Since $g_u\\neq g_l$, different pairs of $m$ give different shifts — the line splits into more than three components. This «anomalous» effect is in fact the most common case; the «normal» effect is just the special case $S=0$."
+ },
+ {
+  "t": "m",
+  "m": "\\Delta E_{\\gamma}=\\mu_BB\\left(g_um_u-g_lm_l\\right),\\qquad m_u-m_l=0,\\pm1"
+ },
+ {
+  "t": "li",
+  "uz": "**Natriy $D_1$ ($^2P_{1/2}\\to{}^2S_{1/2}$).** $g_u=\\frac{2}{3}$, $g_l=2$, $m=\\pm\\frac{1}{2}$. To'rtta o'tish: $\\pi$ — $\\pm\\frac{2}{3}\\mu_BB$; $\\sigma$ — $\\pm\\frac{4}{3}\\mu_BB$. Jami 4 komponenta. **$D_2$ ($^2P_{3/2}\\to{}^2S_{1/2}$).** $g_u=\\frac{4}{3}$, $m_u=\\pm\\frac{3}{2},\\pm\\frac{1}{2}$: $\\pi$ — $\\pm\\frac{1}{3}\\mu_BB$; $\\sigma$ — $\\pm1$ va $\\pm\\frac{5}{3}\\mu_BB$. Jami 6 komponenta ([[F03]]). Aynan shu 4 va 6 Zeeman va Lorensni hayron qoldirgan va spin kashf etilishiga turtki bo'lgan.",
+  "ru": "**Натрий $D_1$ ($^2P_{1/2}\\to{}^2S_{1/2}$).** $g_u=\\frac{2}{3}$, $g_l=2$, $m=\\pm\\frac{1}{2}$. Четыре перехода: $\\pi$ — $\\pm\\frac{2}{3}\\mu_BB$; $\\sigma$ — $\\pm\\frac{4}{3}\\mu_BB$. Всего 4 компоненты. **$D_2$ ($^2P_{3/2}\\to{}^2S_{1/2}$).** $g_u=\\frac{4}{3}$, $m_u=\\pm\\frac{3}{2},\\pm\\frac{1}{2}$: $\\pi$ — $\\pm\\frac{1}{3}\\mu_BB$; $\\sigma$ — $\\pm1$ и $\\pm\\frac{5}{3}\\mu_BB$. Всего 6 компонент ([[F03]]). Именно эти 4 и 6 озадачили Зеемана и Лоренца и подтолкнули к открытию спина.",
+  "en": "**Sodium $D_1$ ($^2P_{1/2}\\to{}^2S_{1/2}$).** $g_u=\\frac{2}{3}$, $g_l=2$, $m=\\pm\\frac{1}{2}$. Four transitions: $\\pi$ — $\\pm\\frac{2}{3}\\mu_BB$; $\\sigma$ — $\\pm\\frac{4}{3}\\mu_BB$. Four components in all. **$D_2$ ($^2P_{3/2}\\to{}^2S_{1/2}$).** $g_u=\\frac{4}{3}$, $m_u=\\pm\\frac{3}{2},\\pm\\frac{1}{2}$: $\\pi$ — $\\pm\\frac{1}{3}\\mu_BB$; $\\sigma$ — $\\pm1$ and $\\pm\\frac{5}{3}\\mu_BB$. Six components in all ([[F03]]). It was exactly these 4 and 6 that puzzled Zeeman and Lorentz and led to the discovery of spin."
+ },
+ {
+  "t": "fig",
+  "fig": "F03",
+  "src": {
+   "uz": "figures/B3-L13-F03.png",
+   "ru": "figures/B3-L13-F03-ru.png",
+   "en": "figures/B3-L13-F03-en.png"
+  },
+  "cap": {
+   "uz": "3-rasm",
+   "ru": "Рис. 3",
+   "en": "Fig. 3"
+  }
+ },
+ {
+  "t": "li",
+  "uz": "**Komponentalarni sanash usuli.** 1) Har ikki sath uchun $g_J$ ni toping. 2) Barcha $\\left(m_u,m_l\\right)$ juftlarini $\\Delta m=0,\\pm1$ bilan yozing ($\\Delta J=0$ da $0\\to0$ ni chiqarib tashlang). 3) $g_um_u-g_lm_l$ ning turli qiymatlarini sanang. Simmetriya: komponentalar $\\Delta E=0$ ga nisbatan simmetrik. Agar $g_u=g_l$ bo'lsa, natija normal tripletga qaytadi — masalan, $^3S_1\\to{}^3P_2$ uchun emas ($2$ va $\\frac{3}{2}$), lekin $^3P_2\\to{}^3P_1$ uchun ($\\frac{3}{2}$ va $\\frac{3}{2}$) — «normal» ko'rinadi, garchi $S\\neq0$ bo'lsa ham.",
+  "ru": "**Способ подсчёта компонент.** 1) Найдите $g_J$ обоих уровней. 2) Выпишите все пары $\\left(m_u,m_l\\right)$ с $\\Delta m=0,\\pm1$ (при $\\Delta J=0$ исключите $0\\to0$). 3) Посчитайте различные значения $g_um_u-g_lm_l$. Симметрия: компоненты симметричны относительно $\\Delta E=0$. Если $g_u=g_l$, результат возвращается к нормальному триплету — например, не для $^3S_1\\to{}^3P_2$ ($2$ и $\\frac{3}{2}$), но для $^3P_2\\to{}^3P_1$ ($\\frac{3}{2}$ и $\\frac{3}{2}$) — выглядит «нормально», хотя $S\\neq0$.",
+  "en": "**How to count components.** 1) Find $g_J$ for both levels. 2) List all pairs $\\left(m_u,m_l\\right)$ with $\\Delta m=0,\\pm1$ (exclude $0\\to0$ when $\\Delta J=0$). 3) Count the distinct values of $g_um_u-g_lm_l$. Symmetry: the components are symmetric about $\\Delta E=0$. If $g_u=g_l$, the result returns to the normal triplet — not for $^3S_1\\to{}^3P_2$ ($2$ and $\\frac{3}{2}$), for example, but for $^3P_2\\to{}^3P_1$ ($\\frac{3}{2}$ and $\\frac{3}{2}$) — it looks «normal» even though $S\\neq0$."
+ },
+ {
+  "t": "h2",
+  "uz": "6. Kuchli maydon: Pashen–Bak effekti",
+  "ru": "6. Сильное поле: эффект Пашена–Бака",
+  "en": "6. The strong field: the Paschen–Back effect"
+ },
+ {
+  "t": "li",
+  "uz": "**Rejimni almashtirish.** Agar $\\mu_BB$ nozik struktura ajralishidan katta bo'lsa, maydon $\\vec L$ va $\\vec S$ ni bir-biridan «uzadi»: ular $\\vec J$ atrofida emas, alohida-alohida $\\vec B$ atrofida pretsessiyalanadi. Endi $J$ yaxshi kvant soni emas, uning o'rnida $m_l$ va $m_s$. Asosiy had $\\hat H_Z$, spin–orbita esa kichik tuzatish (pastdagi formula, B3-L11 dagi yaxshi kvant sonlari g'oyasi).",
+  "ru": "**Смена режима.** Если $\\mu_BB$ больше тонкого расщепления, поле «разрывает» связь $\\vec L$ и $\\vec S$: они прецессируют не вокруг $\\vec J$, а каждый отдельно вокруг $\\vec B$. Теперь $J$ — не хорошее квантовое число, вместо него $m_l$ и $m_s$. Главный член — $\\hat H_Z$, а спин-орбита — малая поправка (формула ниже, идея хороших квантовых чисел из B3-L11).",
+  "en": "**The change of regime.** If $\\mu_BB$ exceeds the fine-structure splitting, the field «breaks» the coupling of $\\vec L$ and $\\vec S$: they precess not about $\\vec J$ but each separately about $\\vec B$. Now $J$ is no longer a good quantum number; $m_l$ and $m_s$ take its place. The main term is $\\hat H_Z$, and spin–orbit is a small correction (the formula below, the good-quantum-number idea of B3-L11)."
+ },
+ {
+  "t": "m",
+  "m": "E\\approx E_0+\\mu_BB\\left(m_l+2m_s\\right)+A\\,m_lm_s,\\qquad \\mu_BB\\gg\\Delta E_{FS}"
+ },
+ {
+  "t": "li",
+  "uz": "**Yana triplet.** Dipol o'tishi spinni o'zgartirmaydi ($\\Delta m_s=0$), $\\Delta m_l=0,\\pm1$. Shuning uchun foton energiyasi siljishi $\\mu_BB\\Delta m_l$ — yana uchta chiziq, xuddi normal effektdagidek (har biri $A$ tartibidagi kichik ajralish bilan). Kuchsiz maydondagi murakkab anomal manzara maydon oshishi bilan uzluksiz normal tripletga o'tadi ([[F04]]).",
+  "ru": "**Снова триплет.** Дипольный переход не меняет спин ($\\Delta m_s=0$), $\\Delta m_l=0,\\pm1$. Поэтому сдвиг энергии фотона $\\mu_BB\\Delta m_l$ — снова три линии, как в нормальном эффекте (каждая с малым расщеплением порядка $A$). Сложная аномальная картина слабого поля с ростом поля непрерывно переходит в нормальный триплет ([[F04]]).",
+  "en": "**A triplet again.** A dipole transition does not change spin ($\\Delta m_s=0$), and $\\Delta m_l=0,\\pm1$. So the photon-energy shift is $\\mu_BB\\Delta m_l$ — three lines again, as in the normal effect (each with a small splitting of order $A$). The complicated anomalous pattern of a weak field passes continuously into the normal triplet as the field grows ([[F04]])."
+ },
+ {
+  "t": "li",
+  "uz": "**Kerakli maydon.** Shart $\\mu_BB\\gg\\Delta E_{FS}$: natriyning $3p$ sathi uchun ($2.1\\ \\mathrm{meV}$) $B\\gg37\\ \\mathrm{T}$ — laboratoriyada deyarli erishib bo'lmaydi; vodorodning $2p$ sathi ($4.5\\cdot10^{-5}\\ \\mathrm{eV}$) uchun $B\\gg0.8\\ \\mathrm{T}$ — oddiy magnit yetarli; litiy $2p$ ($4.2\\cdot10^{-5}\\ \\mathrm{eV}$) — ham shunday. Og'ir atomlarda nozik struktura katta, Pashen–Bak rejimi faqat neytron yulduzlari kabi o'ta kuchli maydonlarda.",
+  "ru": "**Нужное поле.** Условие $\\mu_BB\\gg\\Delta E_{FS}$: для уровня $3p$ натрия ($2.1\\ \\mathrm{meV}$) $B\\gg37\\ \\mathrm{T}$ — в лаборатории почти недостижимо; для уровня $2p$ водорода ($4.5\\cdot10^{-5}\\ \\mathrm{eV}$) $B\\gg0.8\\ \\mathrm{T}$ — хватает обычного магнита; литий $2p$ ($4.2\\cdot10^{-5}\\ \\mathrm{eV}$) — так же. У тяжёлых атомов тонкая структура велика, режим Пашена–Бака — лишь в сверхсильных полях вроде нейтронных звёзд.",
+  "en": "**The field needed.** The condition is $\\mu_BB\\gg\\Delta E_{FS}$: for the $3p$ level of sodium ($2.1\\ \\mathrm{meV}$) $B\\gg37\\ \\mathrm{T}$ — hardly reachable in the lab; for the $2p$ level of hydrogen ($4.5\\cdot10^{-5}\\ \\mathrm{eV}$) $B\\gg0.8\\ \\mathrm{T}$ — an ordinary magnet suffices; lithium $2p$ ($4.2\\cdot10^{-5}\\ \\mathrm{eV}$) — likewise. Heavy atoms have large fine structure; the Paschen–Back regime is reached only in ultra-strong fields such as those of neutron stars."
+ },
+ {
+  "t": "m",
+  "m": "B_{PB}\\sim\\frac{\\Delta E_{FS}}{\\mu_B}:\\qquad \\mathrm{Na}\\ 3p:\\ 37\\ \\mathrm{T},\\qquad \\mathrm{H}\\ 2p:\\ 0.8\\ \\mathrm{T}"
+ },
+ {
+  "t": "h2",
+  "uz": "7. Oraliq maydon: aniq yechim",
+  "ru": "7. Промежуточное поле: точное решение",
+  "en": "7. The intermediate field: the exact solution"
+ },
+ {
+  "t": "li",
+  "uz": "**Ikkala g'alayon teng.** $\\mu_BB\\sim A$ bo'lganda na $J$, na $m_l$, $m_s$ yaxshi kvant soni emas — faqat $m_J=m_l+m_s$ saqlanadi ($\\hat H$ $z$ o'qi atrofida aylanishga simmetrik). Shuning uchun $p$ elektron uchun $\\hat H=A\\vec L\\cdot\\vec S+\\frac{\\mu_BB}{\\hbar}\\left(L_z+2S_z\\right)$ ni har bir $m_J$ qism fazosida diagonallashtiramiz: $m_J=\\pm\\frac{3}{2}$ — bittadan holat, $m_J=\\pm\\frac{1}{2}$ — ikkitadan, ya'ni $2\\times2$ matritsa (B3-L11 dagi ikki sathli tizim).",
+  "ru": "**Оба возмущения сравнимы.** При $\\mu_BB\\sim A$ ни $J$, ни $m_l$, $m_s$ не являются хорошими квантовыми числами — сохраняется только $m_J=m_l+m_s$ ($\\hat H$ симметричен относительно вращений вокруг $z$). Поэтому для $p$-электрона диагонализируем $\\hat H=A\\vec L\\cdot\\vec S+\\frac{\\mu_BB}{\\hbar}\\left(L_z+2S_z\\right)$ в каждом подпространстве $m_J$: $m_J=\\pm\\frac{3}{2}$ — по одному состоянию, $m_J=\\pm\\frac{1}{2}$ — по два, т. е. матрица $2\\times2$ (двухуровневая система B3-L11).",
+  "en": "**Both perturbations are comparable.** For $\\mu_BB\\sim A$ neither $J$ nor $m_l$, $m_s$ are good quantum numbers — only $m_J=m_l+m_s$ is conserved ($\\hat H$ is symmetric under rotations about $z$). So for a $p$ electron we diagonalize $\\hat H=A\\vec L\\cdot\\vec S+\\frac{\\mu_BB}{\\hbar}\\left(L_z+2S_z\\right)$ in each $m_J$ subspace: $m_J=\\pm\\frac{3}{2}$ — one state each, $m_J=\\pm\\frac{1}{2}$ — two each, i.e. a $2\\times2$ matrix (the two-level system of B3-L11)."
+ },
+ {
+  "t": "m",
+  "m": "m_J=\\pm\\frac{3}{2}:\\ E=\\frac{A}{2}\\pm2\\mu_BB;\\qquad m_J=\\pm\\frac{1}{2}:\\ E=-\\frac{A}{4}+m_J\\mu_BB\\pm\\frac{1}{4}\\sqrt{9A^2+8m_JA\\mu_BB+4\\left(\\mu_BB\\right)^2}"
+ },
+ {
+  "t": "li",
+  "uz": "**Chegaralarni tekshirish.** $B\\to0$: ildiz $3A$ ga teng, sathlar $\\frac{A}{2}$ ($j=\\frac{3}{2}$) va $-A$ ($j=\\frac{1}{2}$) — interval qoidasi (B3-L12). Kichik $B$ da ildizni yoysak, $\\frac{A}{2}+\\frac{4}{3}m_J\\mu_BB$ va $-A+\\frac{2}{3}m_J\\mu_BB$ — aynan $g_J=\\frac{4}{3}$ va $\\frac{2}{3}$. Katta $B$ da ildiz $\\approx\\mu_BB$ va energiyalar $\\mu_BB\\left(m_l+2m_s\\right)$ ga intiladi. [[F04]] da oltita sathning maydonga bog'liqligi: kuchsiz maydondagi «yelpig'ich» kuchli maydonda beshta chiziqqa (bittasi ikki karrali) aylanadi.",
+  "ru": "**Проверка пределов.** $B\\to0$: корень равен $3A$, уровни $\\frac{A}{2}$ ($j=\\frac{3}{2}$) и $-A$ ($j=\\frac{1}{2}$) — правило интервалов (B3-L12). Разлагая корень при малом $B$, получаем $\\frac{A}{2}+\\frac{4}{3}m_J\\mu_BB$ и $-A+\\frac{2}{3}m_J\\mu_BB$ — ровно $g_J=\\frac{4}{3}$ и $\\frac{2}{3}$. При большом $B$ корень $\\approx\\mu_BB$, и энергии стремятся к $\\mu_BB\\left(m_l+2m_s\\right)$. На [[F04]] — зависимость шести уровней от поля: «веер» слабого поля в сильном поле превращается в пять линий (одна двукратная).",
+  "en": "**Checking the limits.** $B\\to0$: the root equals $3A$, the levels are $\\frac{A}{2}$ ($j=\\frac{3}{2}$) and $-A$ ($j=\\frac{1}{2}$) — the interval rule (B3-L12). Expanding the root for small $B$ gives $\\frac{A}{2}+\\frac{4}{3}m_J\\mu_BB$ and $-A+\\frac{2}{3}m_J\\mu_BB$ — exactly $g_J=\\frac{4}{3}$ and $\\frac{2}{3}$. For large $B$ the root is $\\approx\\mu_BB$ and the energies tend to $\\mu_BB\\left(m_l+2m_s\\right)$. [[F04]] shows the six levels versus field: the weak-field «fan» turns into five lines (one doubly degenerate) in a strong field."
+ },
+ {
+  "t": "fig",
+  "fig": "F04",
+  "src": {
+   "uz": "figures/B3-L13-F04.png",
+   "ru": "figures/B3-L13-F04-ru.png",
+   "en": "figures/B3-L13-F04-en.png"
+  },
+  "cap": {
+   "uz": "4-rasm",
+   "ru": "Рис. 4",
+   "en": "Fig. 4"
+  }
+ },
+ {
+  "t": "li",
+  "uz": "**Kesishmaslik qoidasi.** Bir xil $m_J$ li sathlar maydon o'zgarganda kesishmaydi — ular itarishadi (B3-L11 dagi sathlar itarishishi); turli $m_J$ li sathlar esa bemalol kesishadi. [[F04]] da $m_J=\\frac{1}{2}$ ning ikki sathi bir-biriga yaqinlashib, yana uzoqlashadi. Bu umumiy qoida (Vigner–Noyman): simmetriyasi bir xil holatlar «kesishishdan qochadi».",
+  "ru": "**Правило непересечения.** Уровни с одинаковым $m_J$ при изменении поля не пересекаются — они отталкиваются (отталкивание уровней B3-L11); уровни с разными $m_J$ спокойно пересекаются. На [[F04]] два уровня с $m_J=\\frac{1}{2}$ сближаются и снова расходятся. Это общее правило (Вигнер–Нейман): состояния одинаковой симметрии «избегают пересечения».",
+  "en": "**The non-crossing rule.** Levels with the same $m_J$ do not cross as the field changes — they repel (level repulsion, B3-L11); levels with different $m_J$ cross freely. In [[F04]] the two $m_J=\\frac{1}{2}$ levels approach and separate again. This is a general rule (Wigner–von Neumann): states of the same symmetry «avoid crossing»."
+ },
+ {
+  "t": "h2",
+  "uz": "8. Vodorodning nozik strukturasi",
+  "ru": "8. Тонкая структура водорода",
+  "en": "8. The fine structure of hydrogen"
+ },
+ {
+  "t": "li",
+  "uz": "**Natija (B3-L09, B3-L11).** Relyativistik tuzatish, spin–orbita va Darvin hadi birgalikda sathni faqat $n$ va $j$ ga bog'liq qiladi (pastdagi formula). Bir xil $n$ va $j$, lekin har xil $l$ li holatlar ($2s_{1/2}$ va $2p_{1/2}$; $3p_{3/2}$ va $3d_{3/2}$) Dirak nazariyasida aynigan. Ajralish $\\alpha^2\\approx5.3\\cdot10^{-5}$ marta Bor energiyasidan kichik va $Z^4$ kabi o'sadi: $\\mathrm{He}^+$ da 16 marta katta.",
+  "ru": "**Результат (B3-L09, B3-L11).** Релятивистская поправка, спин-орбита и член Дарвина вместе делают уровень зависящим только от $n$ и $j$ (формула ниже). Состояния с одинаковыми $n$ и $j$, но разными $l$ ($2s_{1/2}$ и $2p_{1/2}$; $3p_{3/2}$ и $3d_{3/2}$) в теории Дирака вырождены. Расщепление в $\\alpha^2\\approx5.3\\cdot10^{-5}$ раз меньше боровской энергии и растёт как $Z^4$: у $\\mathrm{He}^+$ в 16 раз больше.",
+  "en": "**The result (B3-L09, B3-L11).** The relativistic correction, spin–orbit and the Darwin term together make the level depend only on $n$ and $j$ (the formula below). States with the same $n$ and $j$ but different $l$ ($2s_{1/2}$ and $2p_{1/2}$; $3p_{3/2}$ and $3d_{3/2}$) are degenerate in Dirac theory. The splitting is $\\alpha^2\\approx5.3\\cdot10^{-5}$ times smaller than the Bohr energy and grows as $Z^4$: 16 times larger in $\\mathrm{He}^+$."
+ },
+ {
+  "t": "m",
+  "m": "E_{nj}=-\\frac{13.6\\ \\mathrm{eV}\\,Z^2}{n^2}\\left[1+\\frac{\\left(Z\\alpha\\right)^2}{n^2}\\left(\\frac{n}{j+\\frac{1}{2}}-\\frac{3}{4}\\right)\\right]"
+ },
+ {
+  "t": "li",
+  "uz": "**$n=2$ sathi.** $2s_{1/2}$ va $2p_{1/2}$ birga, $2p_{3/2}$ ulardan $4.5\\cdot10^{-5}\\ \\mathrm{eV}$ ($10.9\\ \\mathrm{GHz}$, $2.7\\ \\mathrm{cm}$) yuqorida ([[F05]]). Butun $n=2$ manifold Bor qiymatidan biroz pastga siljigan. Vodorod nozik strukturasi spin–orbita va relyativistik effektlarning eng toza tekshiruvi; aynan shu yerda kvant elektrodinamikasining birinchi muvaffaqiyati — Lemb siljishi topildi (9-bo'lim).",
+  "ru": "**Уровень $n=2$.** $2s_{1/2}$ и $2p_{1/2}$ вместе, $2p_{3/2}$ на $4.5\\cdot10^{-5}\\ \\mathrm{eV}$ ($10.9\\ \\mathrm{GHz}$, $2.7\\ \\mathrm{cm}$) выше ([[F05]]). Весь мультиплет $n=2$ немного смещён вниз от боровского значения. Тонкая структура водорода — самая чистая проверка спин-орбитальных и релятивистских эффектов; именно здесь найден первый успех квантовой электродинамики — лэмбовский сдвиг (раздел 9).",
+  "en": "**The $n=2$ level.** $2s_{1/2}$ and $2p_{1/2}$ coincide, $2p_{3/2}$ lies $4.5\\cdot10^{-5}\\ \\mathrm{eV}$ ($10.9\\ \\mathrm{GHz}$, $2.7\\ \\mathrm{cm}$) above them ([[F05]]). The whole $n=2$ manifold is shifted slightly below the Bohr value. The fine structure of hydrogen is the cleanest test of spin–orbit and relativistic effects; it was here that the first success of quantum electrodynamics, the Lamb shift, was found (section 9)."
+ },
+ {
+  "t": "fig",
+  "fig": "F05",
+  "src": {
+   "uz": "figures/B3-L13-F05.png",
+   "ru": "figures/B3-L13-F05-ru.png",
+   "en": "figures/B3-L13-F05-en.png"
+  },
+  "cap": {
+   "uz": "5-rasm",
+   "ru": "Рис. 5",
+   "en": "Fig. 5"
+  }
+ },
+ {
+  "t": "li",
+  "uz": "**Balmer-$\\alpha$ chizig'ining tuzilishi.** $n=3\\to n=2$ o'tishida $3s_{1/2}$, $3p_{1/2}$, $3p_{3/2}$, $3d_{3/2}$, $3d_{5/2}$ dan $2s_{1/2}$, $2p_{1/2}$, $2p_{3/2}$ ga $\\Delta l=\\pm1$, $\\Delta j=0,\\pm1$ bilan ettita o'tish ruxsat etilgan. Dirak nazariyasida ular beshta turli energiyaga to'g'ri keladi, butun manzara $\\approx0.02\\ \\mathrm{nm}$ ichida. Xona haroratidagi Doppler kengligi ($\\approx0.008\\ \\mathrm{nm}$) yaqin komponentalar oralig'idan katta — shuning uchun nozik struktura sovutilgan gazlarda yoki Doppler kengayishisiz spektroskopiyada o'lchanadi.",
+  "ru": "**Структура линии Бальмер-$\\alpha$.** В переходе $n=3\\to n=2$ из $3s_{1/2}$, $3p_{1/2}$, $3p_{3/2}$, $3d_{3/2}$, $3d_{5/2}$ в $2s_{1/2}$, $2p_{1/2}$, $2p_{3/2}$ разрешены семь переходов с $\\Delta l=\\pm1$, $\\Delta j=0,\\pm1$. В теории Дирака им соответствуют пять различных энергий, вся картина в пределах $\\approx0.02\\ \\mathrm{nm}$. Доплеровская ширина при комнатной температуре ($\\approx0.008\\ \\mathrm{nm}$) больше расстояния между близкими компонентами — поэтому тонкую структуру измеряют в охлаждённых газах или бездоплеровской спектроскопией.",
+  "en": "**The structure of the Balmer-$\\alpha$ line.** In the $n=3\\to n=2$ transition seven transitions from $3s_{1/2}$, $3p_{1/2}$, $3p_{3/2}$, $3d_{3/2}$, $3d_{5/2}$ to $2s_{1/2}$, $2p_{1/2}$, $2p_{3/2}$ are allowed by $\\Delta l=\\pm1$, $\\Delta j=0,\\pm1$. In Dirac theory they correspond to five distinct energies, the whole pattern lying within $\\approx0.02\\ \\mathrm{nm}$. The room-temperature Doppler width ($\\approx0.008\\ \\mathrm{nm}$) exceeds the spacing of close components — so fine structure is measured in cooled gases or with Doppler-free spectroscopy."
+ },
+ {
+  "t": "h2",
+  "uz": "9. Lemb siljishi va o'ta nozik struktura",
+  "ru": "9. Лэмбовский сдвиг и сверхтонкая структура",
+  "en": "9. The Lamb shift and hyperfine structure"
+ },
+ {
+  "t": "li",
+  "uz": "**Lemb siljishi.** 1947 yilda Lemb va Riterford mikroto'lqin usulida $2s_{1/2}$ $2p_{1/2}$ dan $1057.8\\ \\mathrm{MHz}$ ($4.37\\cdot10^{-6}\\ \\mathrm{eV}$) yuqori ekanini topishdi — Dirak nazariyasi aynishni bashorat qilgan edi. Sababi vakuum fluktuatsiyalari: elektron virtual fotonlar bilan o'zaro ta'sirlashib «titraydi» va yadro yonidagi potensialni biroz kamroq sezadi; $s$ holatlar yadroga eng yaqin, shuning uchun ular ko'proq siljiydi. Hisob kvant elektrodinamikasining ($\\alpha^5m_ec^2$ tartibi) birinchi tasdig'i bo'ldi.",
+  "ru": "**Лэмбовский сдвиг.** В 1947 году Лэмб и Ризерфорд микроволновым методом нашли, что $2s_{1/2}$ лежит выше $2p_{1/2}$ на $1057.8\\ \\mathrm{MHz}$ ($4.37\\cdot10^{-6}\\ \\mathrm{eV}$) — теория Дирака предсказывала вырождение. Причина — флуктуации вакуума: электрон, взаимодействуя с виртуальными фотонами, «дрожит» и чуть слабее чувствует потенциал у ядра; $s$-состояния ближе всего к ядру, поэтому смещаются сильнее. Расчёт стал первым подтверждением квантовой электродинамики (порядок $\\alpha^5m_ec^2$).",
+  "en": "**The Lamb shift.** In 1947 Lamb and Retherford found with a microwave method that $2s_{1/2}$ lies $1057.8\\ \\mathrm{MHz}$ ($4.37\\cdot10^{-6}\\ \\mathrm{eV}$) above $2p_{1/2}$ — Dirac theory had predicted degeneracy. The cause is vacuum fluctuations: interacting with virtual photons, the electron «jitters» and feels the potential near the nucleus slightly less; $s$ states are closest to the nucleus, so they shift most. The calculation was the first confirmation of quantum electrodynamics (order $\\alpha^5m_ec^2$)."
+ },
+ {
+  "t": "li",
+  "uz": "**Yadro spini.** Proton spini $I=\\frac{1}{2}$ va magnit momenti $\\mu_p=2.79\\mu_N$ ga ega. Elektronning maydoni bilan o'zaro ta'sir $A\\vec I\\cdot\\vec J$ ko'rinishida va to'la impuls momenti $\\vec F=\\vec I+\\vec J$ bo'yicha sathlarni ajratadi (pastdagi formula). Vodorodning asosiy holatida $J=\\frac{1}{2}$, $I=\\frac{1}{2}$: $F=1$ (triplet) va $F=0$ (singlet), farq $5.87\\cdot10^{-6}\\ \\mathrm{eV}$, $\\nu=1420.4\\ \\mathrm{MHz}$, $\\lambda=21.1\\ \\mathrm{cm}$. Masshtab $\\frac{m_e}{m_p}$ tufayli nozik strukturadan ming marta kichik.",
+  "ru": "**Спин ядра.** Протон имеет спин $I=\\frac{1}{2}$ и магнитный момент $\\mu_p=2.79\\mu_N$. Взаимодействие с полем электрона имеет вид $A\\vec I\\cdot\\vec J$ и расщепляет уровни по полному моменту $\\vec F=\\vec I+\\vec J$ (формула ниже). В основном состоянии водорода $J=\\frac{1}{2}$, $I=\\frac{1}{2}$: $F=1$ (триплет) и $F=0$ (синглет), разность $5.87\\cdot10^{-6}\\ \\mathrm{eV}$, $\\nu=1420.4\\ \\mathrm{MHz}$, $\\lambda=21.1\\ \\mathrm{cm}$. Из-за множителя $\\frac{m_e}{m_p}$ масштаб в тысячу раз меньше тонкой структуры.",
+  "en": "**Nuclear spin.** The proton has spin $I=\\frac{1}{2}$ and magnetic moment $\\mu_p=2.79\\mu_N$. Its interaction with the electron's field has the form $A\\vec I\\cdot\\vec J$ and splits the levels by the total angular momentum $\\vec F=\\vec I+\\vec J$ (the formula below). In the hydrogen ground state $J=\\frac{1}{2}$, $I=\\frac{1}{2}$: $F=1$ (triplet) and $F=0$ (singlet), separated by $5.87\\cdot10^{-6}\\ \\mathrm{eV}$, $\\nu=1420.4\\ \\mathrm{MHz}$, $\\lambda=21.1\\ \\mathrm{cm}$. Because of the factor $\\frac{m_e}{m_p}$ the scale is a thousand times smaller than fine structure."
+ },
+ {
+  "t": "m",
+  "m": "\\vec F=\\vec I+\\vec J,\\qquad E_F=\\frac{A}{2}\\left[F\\left(F+1\\right)-I\\left(I+1\\right)-J\\left(J+1\\right)\\right],\\qquad \\nu_{21}=1420.4\\ \\mathrm{MHz}"
+ },
+ {
+  "t": "li",
+  "uz": "**21 sm chizig'i.** $F=1\\to F=0$ o'tishi magnit dipol bo'lib juda sekin ($A\\approx2.9\\cdot10^{-15}\\ \\mathrm{s^{-1}}$, B3-L11), lekin Galaktikadagi vodorod juda ko'p, shuning uchun chiziq radio-astronomiyaning asosiy vositasi: spiral qo'llar xaritasi, galaktikalar aylanishi (qorong'i materiya) shu chiziq Doppler siljishidan o'lchangan. Deyteriy uchun ($I=1$) chastota $327.4\\ \\mathrm{MHz}$.",
+  "ru": "**Линия 21 см.** Переход $F=1\\to F=0$ — магнитно-дипольный и очень медленный ($A\\approx2.9\\cdot10^{-15}\\ \\mathrm{s^{-1}}$, B3-L11), но водорода в Галактике очень много, поэтому линия — главный инструмент радиоастрономии: карта спиральных рукавов, вращение галактик (тёмная материя) измерены по её доплеровскому сдвигу. Для дейтерия ($I=1$) частота $327.4\\ \\mathrm{MHz}$.",
+  "en": "**The 21 cm line.** The $F=1\\to F=0$ transition is magnetic-dipole and very slow ($A\\approx2.9\\cdot10^{-15}\\ \\mathrm{s^{-1}}$, B3-L11), but there is a great deal of hydrogen in the Galaxy, so the line is the main tool of radio astronomy: the map of the spiral arms and the rotation of galaxies (dark matter) were measured from its Doppler shift. For deuterium ($I=1$) the frequency is $327.4\\ \\mathrm{MHz}$."
+ },
+ {
+  "t": "li",
+  "uz": "**O'ta nozik sathlarning Zeeman effekti.** Kuchsiz maydonda $\\Delta E=g_F\\mu_BBm_F$ (vodorod $F=1$ uchun $g_F=1$), kuchli maydonda $I$ va $J$ ajralib, $\\Delta E\\approx g_J\\mu_BBm_J+Am_Im_J$. Oraliq rejim Breyt–Rabi formulasi bilan aniq yechiladi ([[F06]]); vodorod uchun o'tish maydoni $B_0=\\frac{\\Delta E_{hf}}{2\\mu_B}\\approx0.05\\ \\mathrm{T}$. Atom soatlarida $m_F=0\\to m_F=0$ o'tishi ishlatiladi — u maydonga faqat kvadratik bog'liq (seziy: $9192631770\\ \\mathrm{Hz}$ — sekund ta'rifi).",
+  "ru": "**Эффект Зеемана сверхтонких уровней.** В слабом поле $\\Delta E=g_F\\mu_BBm_F$ (для водорода $F=1$ $g_F=1$), в сильном $I$ и $J$ развязываются, и $\\Delta E\\approx g_J\\mu_BBm_J+Am_Im_J$. Промежуточный режим решается точно формулой Брейта–Раби ([[F06]]); для водорода поле перехода $B_0=\\frac{\\Delta E_{hf}}{2\\mu_B}\\approx0.05\\ \\mathrm{T}$. В атомных часах используется переход $m_F=0\\to m_F=0$ — он зависит от поля лишь квадратично (цезий: $9192631770\\ \\mathrm{Hz}$ — определение секунды).",
+  "en": "**The Zeeman effect of hyperfine levels.** In a weak field $\\Delta E=g_F\\mu_BBm_F$ ($g_F=1$ for hydrogen $F=1$); in a strong field $I$ and $J$ decouple and $\\Delta E\\approx g_J\\mu_BBm_J+Am_Im_J$. The intermediate regime is solved exactly by the Breit–Rabi formula ([[F06]]); for hydrogen the crossover field is $B_0=\\frac{\\Delta E_{hf}}{2\\mu_B}\\approx0.05\\ \\mathrm{T}$. Atomic clocks use the $m_F=0\\to m_F=0$ transition — it depends on the field only quadratically (caesium: $9192631770\\ \\mathrm{Hz}$ — the definition of the second)."
+ },
+ {
+  "t": "fig",
+  "fig": "F06",
+  "src": {
+   "uz": "figures/B3-L13-F06.png",
+   "ru": "figures/B3-L13-F06-ru.png",
+   "en": "figures/B3-L13-F06-en.png"
+  },
+  "cap": {
+   "uz": "6-rasm",
+   "ru": "Рис. 6",
+   "en": "Fig. 6"
+  }
+ },
+ {
+  "t": "h2",
+  "uz": "10. Magnit rezonans: EPR va YaMR",
+  "ru": "10. Магнитный резонанс: ЭПР и ЯМР",
+  "en": "10. Magnetic resonance: ESR and NMR"
+ },
+ {
+  "t": "li",
+  "uz": "**Elektron paramagnit rezonansi (EPR).** Juftlanmagan elektronli namunani doimiy maydon $B$ ga joylab, mikroto'lqin chastotasini sathlar oralig'iga tenglashtiramiz: $h\\nu=g\\mu_BB$ (pastdagi formula). Erkin elektron uchun $g=2.0023$, $\\frac{\\nu}{B}=28.0\\ \\mathrm{GHz/T}$; X-diapazon ($9.4\\ \\mathrm{GHz}$) $0.34\\ \\mathrm{T}$ da rezonans beradi. $g$ ning $2$ dan chetlanishi va o'ta nozik ajralish molekulalar tuzilishini, erkin radikallarni, nuqsonlarni aniqlaydi.",
+  "ru": "**Электронный парамагнитный резонанс (ЭПР).** Помещая образец с неспаренными электронами в постоянное поле $B$, приравниваем частоту микроволн интервалу уровней: $h\\nu=g\\mu_BB$ (формула ниже). Для свободного электрона $g=2.0023$, $\\frac{\\nu}{B}=28.0\\ \\mathrm{GHz/T}$; X-диапазон ($9.4\\ \\mathrm{GHz}$) даёт резонанс при $0.34\\ \\mathrm{T}$. Отклонение $g$ от $2$ и сверхтонкое расщепление определяют строение молекул, свободные радикалы, дефекты.",
+  "en": "**Electron spin (paramagnetic) resonance (ESR).** Placing a sample with unpaired electrons in a steady field $B$, we match the microwave frequency to the level spacing: $h\\nu=g\\mu_BB$ (the formula below). For a free electron $g=2.0023$, $\\frac{\\nu}{B}=28.0\\ \\mathrm{GHz/T}$; the X band ($9.4\\ \\mathrm{GHz}$) resonates at $0.34\\ \\mathrm{T}$. The deviation of $g$ from $2$ and the hyperfine splitting reveal molecular structure, free radicals and defects."
+ },
+ {
+  "t": "m",
+  "m": "h\\nu=g\\mu_BB,\\qquad \\frac{\\nu}{B}=28.0\\ \\mathrm{GHz/T}\\ \\left(g=2\\right),\\qquad \\frac{\\nu}{B}=42.58\\ \\mathrm{MHz/T}\\ \\left(^1\\mathrm{H}\\right)"
+ },
+ {
+  "t": "li",
+  "uz": "**Yadro magnit rezonansi (YaMR) va MRT.** Proton momenti elektronnikidan $\\sim660$ marta kichik, rezonans chastotasi $\\frac{\\gamma_p}{2\\pi}=42.58\\ \\mathrm{MHz/T}$ — radiochastota: $1.5\\ \\mathrm{T}$ da $63.9\\ \\mathrm{MHz}$, $3\\ \\mathrm{T}$ da $128\\ \\mathrm{MHz}$. Sathlar oralig'i $kT$ dan juda kichik, populyatsiyalar farqi $\\sim10^{-5}$, lekin protonlar soni ulkan. MRT da maydon gradiyenti chastotani koordinataga bog'laydi: $\\nu\\left(z\\right)=\\frac{\\gamma}{2\\pi}\\left(B_0+Gz\\right)$ — signal chastotasi joyni ko'rsatadi.",
+  "ru": "**Ядерный магнитный резонанс (ЯМР) и МРТ.** Момент протона в $\\sim660$ раз меньше электронного, частота резонанса $\\frac{\\gamma_p}{2\\pi}=42.58\\ \\mathrm{MHz/T}$ — радиодиапазон: при $1.5\\ \\mathrm{T}$ $63.9\\ \\mathrm{MHz}$, при $3\\ \\mathrm{T}$ $128\\ \\mathrm{MHz}$. Интервал уровней много меньше $kT$, разность заселённостей $\\sim10^{-5}$, но протонов огромное число. В МРТ градиент поля связывает частоту с координатой: $\\nu\\left(z\\right)=\\frac{\\gamma}{2\\pi}\\left(B_0+Gz\\right)$ — частота сигнала указывает место.",
+  "en": "**Nuclear magnetic resonance (NMR) and MRI.** The proton moment is $\\sim660$ times smaller than the electron's, and its resonance frequency $\\frac{\\gamma_p}{2\\pi}=42.58\\ \\mathrm{MHz/T}$ is in the radio range: $63.9\\ \\mathrm{MHz}$ at $1.5\\ \\mathrm{T}$, $128\\ \\mathrm{MHz}$ at $3\\ \\mathrm{T}$. The level spacing is far below $kT$ and the population difference is $\\sim10^{-5}$, but the number of protons is enormous. In MRI a field gradient ties frequency to position: $\\nu\\left(z\\right)=\\frac{\\gamma}{2\\pi}\\left(B_0+Gz\\right)$ — the signal frequency marks the location."
+ },
+ {
+  "t": "fig",
+  "fig": "F07",
+  "src": {
+   "uz": "figures/B3-L13-F07.png",
+   "ru": "figures/B3-L13-F07-ru.png",
+   "en": "figures/B3-L13-F07-en.png"
+  },
+  "cap": {
+   "uz": "7-rasm",
+   "ru": "Рис. 7",
+   "en": "Fig. 7"
+  }
+ },
+ {
+  "t": "li",
+  "uz": "**Klassik rasm: Larmor pretsessiyasi va rezonans.** Magnit moment $\\vec B_0$ atrofida $\\omega_0=\\gamma B_0$ chastota bilan pretsessiyalanadi. Unga perpendikulyar, $\\omega_0$ bilan aylanuvchi kichik maydon $\\vec B_1$ momentni og'diradi (Rabi tebranishlari, B3-L11). $90^{\\circ}$ impulsdan keyin moment ko'ndalang tekislikda aylanadi va g'altakda signal hosil qiladi; relaksatsiya vaqtlari $T_1$, $T_2$ to'qimalar kontrastini beradi.",
+  "ru": "**Классическая картина: ларморова прецессия и резонанс.** Магнитный момент прецессирует вокруг $\\vec B_0$ с частотой $\\omega_0=\\gamma B_0$. Малое перпендикулярное поле $\\vec B_1$, вращающееся с $\\omega_0$, отклоняет момент (осцилляции Раби, B3-L11). После $90^{\\circ}$-импульса момент вращается в поперечной плоскости и наводит сигнал в катушке; времена релаксации $T_1$, $T_2$ дают контраст тканей.",
+  "en": "**The classical picture: Larmor precession and resonance.** A magnetic moment precesses about $\\vec B_0$ at frequency $\\omega_0=\\gamma B_0$. A small perpendicular field $\\vec B_1$ rotating at $\\omega_0$ tips the moment (Rabi oscillations, B3-L11). After a $90^{\\circ}$ pulse the moment rotates in the transverse plane and induces a signal in a coil; the relaxation times $T_1$, $T_2$ give tissue contrast."
+ },
+ {
+  "t": "h2",
+  "uz": "11. Shtern–Gerlax tajribasi",
+  "ru": "11. Опыт Штерна–Герлаха",
+  "en": "11. The Stern–Gerlach experiment"
+ },
+ {
+  "t": "li",
+  "uz": "**G'oya.** Bir jinsli maydon magnit dipolni faqat buradi, bir jinsli bo'lmagan maydon esa kuch bilan tortadi: $F_z=\\mu_z\\frac{\\partial B_z}{\\partial z}$ (pastdagi formula). Klassik fizikada $\\mu_z$ uzluksiz taqsimlangan — ekranda yoyilgan chiziq kutiladi. 1922 yilda Shtern va Gerlax kumush atomlari dastasini kesimi pichoqsimon qutblar orasidan o'tkazib, **ikkita** alohida dog' olishdi: magnit moment proyeksiyasi kvantlangan (fazoviy kvantlanish).",
+  "ru": "**Идея.** Однородное поле лишь поворачивает магнитный диполь, а неоднородное тянет его силой: $F_z=\\mu_z\\frac{\\partial B_z}{\\partial z}$ (формула ниже). В классике $\\mu_z$ распределено непрерывно — ожидается размытая полоса на экране. В 1922 году Штерн и Герлах пропустили пучок атомов серебра между полюсами с ножевидным сечением и получили **два** отдельных пятна: проекция магнитного момента квантуется (пространственное квантование).",
+  "en": "**The idea.** A uniform field only rotates a magnetic dipole, while a non-uniform field pulls it with a force: $F_z=\\mu_z\\frac{\\partial B_z}{\\partial z}$ (the formula below). Classically $\\mu_z$ is continuously distributed — a smeared band on the screen is expected. In 1922 Stern and Gerlach passed a beam of silver atoms between knife-edged pole pieces and obtained **two** separate spots: the projection of the magnetic moment is quantized (space quantization)."
+ },
+ {
+  "t": "m",
+  "m": "F_z=-g_J\\mu_Bm_J\\frac{\\partial B_z}{\\partial z},\\qquad z=\\frac{F_z}{2M}\\left(\\frac{L}{v}\\right)^2"
+ },
+ {
+  "t": "li",
+  "uz": "**Nima uchun ikkita.** Kumush $\\left[\\mathrm{Kr}\\right]4d^{10}5s^1$: orbital moment nol, faqat bitta spin — $^2S_{1/2}$, $g_J=2$, $m_J=\\pm\\frac{1}{2}$, $\\mu_z=\\mp\\mu_B$. Dastalar soni umuman $2J+1$: agar orbital moment sababchi bo'lganida, $2l+1$ — toq son chiqardi. Juft son (ikki) yarim butun impuls momentini — spinni ko'rsatdi (garchi spin g'oyasi 1925 yilda paydo bo'lgan bo'lsa ham). Vodorod (Fipps–Teylor, 1927) ham ikki dasta berdi. Dastalar soni $2J+1$ ([[F08]]): $^3P_2$ — 5, $^2P_{3/2}$ — 4, $^1S_0$ — 1 (og'maydi).",
+  "ru": "**Почему два.** Серебро $\\left[\\mathrm{Kr}\\right]4d^{10}5s^1$: орбитальный момент ноль, только один спин — $^2S_{1/2}$, $g_J=2$, $m_J=\\pm\\frac{1}{2}$, $\\mu_z=\\mp\\mu_B$. Число пучков в общем случае $2J+1$: будь причиной орбитальный момент, вышло бы $2l+1$ — нечётное число. Чётное число (два) указало на полуцелый момент — спин (хотя идея спина появилась лишь в 1925 году). Водород (Фиппс–Тейлор, 1927) тоже дал два пучка. Число пучков $2J+1$ ([[F08]]): $^3P_2$ — 5, $^2P_{3/2}$ — 4, $^1S_0$ — 1 (не отклоняется).",
+  "en": "**Why two.** Silver is $\\left[\\mathrm{Kr}\\right]4d^{10}5s^1$: zero orbital moment, a single spin — $^2S_{1/2}$, $g_J=2$, $m_J=\\pm\\frac{1}{2}$, $\\mu_z=\\mp\\mu_B$. The number of beams is in general $2J+1$: had orbital moment been the cause, there would be $2l+1$ — an odd number. An even number (two) pointed to half-integer angular momentum — spin (even though the idea of spin appeared only in 1925). Hydrogen (Phipps–Taylor, 1927) also gave two beams. The number of beams is $2J+1$ ([[F08]]): $^3P_2$ — 5, $^2P_{3/2}$ — 4, $^1S_0$ — 1 (undeflected)."
+ },
+ {
+  "t": "fig",
+  "fig": "F08",
+  "src": {
+   "uz": "figures/B3-L13-F08.png",
+   "ru": "figures/B3-L13-F08-ru.png",
+   "en": "figures/B3-L13-F08-en.png"
+  },
+  "cap": {
+   "uz": "8-rasm",
+   "ru": "Рис. 8",
+   "en": "Fig. 8"
+  }
+ },
+ {
+  "t": "li",
+  "uz": "**Og'ish kattaligi.** Magnit ichida atom $L$ uzunlikni $t=\\frac{L}{v}$ vaqtda o'tadi va doimiy tezlanish bilan $z=\\frac{F}{2M}t^2$ ga siljiydi; magnitdan keyingi erkin uchish masofasi $D$ og'ishni yana $\\frac{F}{M}\\frac{LD}{v^2}$ ga oshiradi. Og'ish $\\frac{1}{v^2}$ ga, ya'ni $\\frac{1}{T}$ ga proporsional: issiq pechdan chiqqan dastalarda tezliklar taqsimoti dog'larni cho'zadi. Elektron uchun tajriba o'tmaydi — Lorens kuchi spin kuchidan ancha katta va noaniqlik munosabati dastalarni aralashtiradi (Bor argumenti).",
+  "ru": "**Величина отклонения.** Внутри магнита атом проходит длину $L$ за время $t=\\frac{L}{v}$ и с постоянным ускорением смещается на $z=\\frac{F}{2M}t^2$; свободный пролёт $D$ после магнита увеличивает отклонение ещё на $\\frac{F}{M}\\frac{LD}{v^2}$. Отклонение пропорционально $\\frac{1}{v^2}$, т. е. $\\frac{1}{T}$: распределение скоростей в пучке из горячей печи вытягивает пятна. Для электрона опыт не работает — сила Лоренца много больше спиновой силы, и соотношение неопределённостей смешивает пучки (аргумент Бора).",
+  "en": "**The size of the deflection.** Inside the magnet the atom crosses the length $L$ in time $t=\\frac{L}{v}$ and, with constant acceleration, shifts by $z=\\frac{F}{2M}t^2$; a free flight $D$ after the magnet adds another $\\frac{F}{M}\\frac{LD}{v^2}$. The deflection is proportional to $\\frac{1}{v^2}$, i.e. to $\\frac{1}{T}$: the velocity distribution in a beam from a hot oven elongates the spots. The experiment does not work for free electrons — the Lorentz force is far larger than the spin force, and the uncertainty relation blurs the beams (Bohr's argument)."
+ },
+ {
+  "t": "li",
+  "uz": "**Ketma-ket apparatlar.** Shtern–Gerlax apparati — kvant o'lchovining namunaviy modeli (B3-L08): $z$ bo'ylab ajratilgan $m_s=+\\frac{1}{2}$ dastani $x$ bo'yicha apparatdan o'tkazsak, yana teng ikkiga bo'linadi; keyin yana $z$ apparati — yana ikkiga, ya'ni $x$ o'lchovi $z$ haqidagi ma'lumotni «o'chiradi». Ehtimollik $\\cos^2\\frac{\\theta}{2}$, $\\theta$ — apparat o'qlari orasidagi burchak.",
+  "ru": "**Последовательные приборы.** Прибор Штерна–Герлаха — образцовая модель квантового измерения (B3-L08): если пучок $m_s=+\\frac{1}{2}$, отобранный по $z$, пропустить через прибор по $x$, он снова делится пополам; затем снова прибор по $z$ — снова пополам, т. е. измерение по $x$ «стирает» информацию о $z$. Вероятность $\\cos^2\\frac{\\theta}{2}$, $\\theta$ — угол между осями приборов.",
+  "en": "**Sequential devices.** The Stern–Gerlach device is the model example of quantum measurement (B3-L08): if the $m_s=+\\frac{1}{2}$ beam selected along $z$ is sent through a device along $x$, it splits in half again; then another $z$ device — in half again, i.e. the $x$ measurement «erases» the information about $z$. The probability is $\\cos^2\\frac{\\theta}{2}$, where $\\theta$ is the angle between the device axes."
+ },
+ {
+  "t": "h2",
+  "uz": "12. Diamagnit had va kuchli maydonlar",
+  "ru": "12. Диамагнитный член и сильные поля",
+  "en": "12. The diamagnetic term and strong fields"
+ },
+ {
+  "t": "li",
+  "uz": "**To'liq Gamiltonian.** $\\vec p\\to\\vec p+e\\vec A$ almashtirishda $\\vec A=\\frac{1}{2}\\vec B\\times\\vec r$ bilan kinetik energiyadan ikki had chiqadi: chiziqli (paramagnit) — bu Zeeman hadi, va kvadratik (diamagnit) — pastdagi formula. Diamagnit had har doim musbat: maydon atomni «siqadi» va energiyani oshiradi (Lens qoidasining kvant ko'rinishi). Asosiy holatdagi vodorod uchun $\\langle x^2+y^2\\rangle=2a_0^2$, $1\\ \\mathrm{T}$ da $\\Delta E_{dia}=1.2\\cdot10^{-10}\\ \\mathrm{eV}$ — Zeeman hadidan $5\\cdot10^5$ marta kichik.",
+  "ru": "**Полный гамильтониан.** При замене $\\vec p\\to\\vec p+e\\vec A$ с $\\vec A=\\frac{1}{2}\\vec B\\times\\vec r$ из кинетической энергии возникают два члена: линейный (парамагнитный) — член Зеемана, и квадратичный (диамагнитный) — формула ниже. Диамагнитный член всегда положителен: поле «сжимает» атом и повышает энергию (квантовая форма правила Ленца). Для водорода в основном состоянии $\\langle x^2+y^2\\rangle=2a_0^2$, при $1\\ \\mathrm{T}$ $\\Delta E_{dia}=1.2\\cdot10^{-10}\\ \\mathrm{eV}$ — в $5\\cdot10^5$ раз меньше зеемановского.",
+  "en": "**The full Hamiltonian.** Substituting $\\vec p\\to\\vec p+e\\vec A$ with $\\vec A=\\frac{1}{2}\\vec B\\times\\vec r$ produces two terms from the kinetic energy: a linear (paramagnetic) one — the Zeeman term — and a quadratic (diamagnetic) one — the formula below. The diamagnetic term is always positive: the field «squeezes» the atom and raises the energy (the quantum form of Lenz's rule). For hydrogen in the ground state $\\langle x^2+y^2\\rangle=2a_0^2$, and at $1\\ \\mathrm{T}$ $\\Delta E_{dia}=1.2\\cdot10^{-10}\\ \\mathrm{eV}$ — $5\\cdot10^5$ times smaller than the Zeeman term."
+ },
+ {
+  "t": "m",
+  "m": "\\hat H_{dia}=\\frac{e^2B^2}{8m_e}\\left(x^2+y^2\\right),\\qquad \\Delta E_{1s}=\\frac{e^2B^2a_0^2}{4m_e}"
+ },
+ {
+  "t": "li",
+  "uz": "**Qachon muhim.** 1) $L=S=0$ bo'lgan atomlarda (inert gazlar, yopiq qobiqlar) chiziqli had nol — faqat diamagnetizm qoladi; bu moddaning diamagnit qabul qiluvchanligini beradi ($\\chi<0$, B2). 2) Ridberg holatlarida $\\langle r^2\\rangle\\propto n^4a_0^2$ — $n\\sim30$ da bir necha teslada diamagnit had Zeemannikiga yetadi («kvadratik Zeeman effekti»). 3) Atom birligidagi maydon $\\frac{\\hbar}{ea_0^2}=2.35\\cdot10^5\\ \\mathrm{T}$ da magnit energiya kulon energiyasiga teng — oq mittilar ($10^2$–$10^5\\ \\mathrm{T}$) va neytron yulduzlari ($10^8\\ \\mathrm{T}$) atmosferasida atomlar ignasimon cho'ziladi.",
+  "ru": "**Когда важен.** 1) У атомов с $L=S=0$ (инертные газы, замкнутые оболочки) линейный член равен нулю — остаётся только диамагнетизм; он даёт диамагнитную восприимчивость вещества ($\\chi<0$, B2). 2) В ридберговских состояниях $\\langle r^2\\rangle\\propto n^4a_0^2$ — при $n\\sim30$ в нескольких теслах диамагнитный член догоняет зеемановский («квадратичный эффект Зеемана»). 3) В поле атомной единицы $\\frac{\\hbar}{ea_0^2}=2.35\\cdot10^5\\ \\mathrm{T}$ магнитная энергия равна кулоновской — в атмосферах белых карликов ($10^2$–$10^5\\ \\mathrm{T}$) и нейтронных звёзд ($10^8\\ \\mathrm{T}$) атомы вытягиваются в иглы.",
+  "en": "**When it matters.** 1) In atoms with $L=S=0$ (noble gases, closed shells) the linear term vanishes — only diamagnetism remains; it gives the diamagnetic susceptibility of matter ($\\chi<0$, B2). 2) In Rydberg states $\\langle r^2\\rangle\\propto n^4a_0^2$ — for $n\\sim30$ at a few tesla the diamagnetic term catches up with the Zeeman term («the quadratic Zeeman effect»). 3) At the atomic unit of field $\\frac{\\hbar}{ea_0^2}=2.35\\cdot10^5\\ \\mathrm{T}$ the magnetic energy equals the Coulomb energy — in the atmospheres of white dwarfs ($10^2$–$10^5\\ \\mathrm{T}$) and neutron stars ($10^8\\ \\mathrm{T}$) atoms are stretched into needles."
+ },
+ {
+  "t": "li",
+  "uz": "**Paramagnit va diamagnit atomlar.** Doimiy magnit momentli atomlar ($J\\neq0$) maydonga tortiladi (paramagnit), kuchsiz maydonda o'rtacha moment Kyuri qonuniga bo'ysunadi: $\\langle\\mu_z\\rangle\\approx\\frac{g_J^2\\mu_B^2J\\left(J+1\\right)B}{3kT}$. Xona haroratida $\\mu_BB\\ll kT$ ($1\\ \\mathrm{T}$: $5.8\\cdot10^{-5}$ va $0.026\\ \\mathrm{eV}$), shuning uchun magnitlanish kichik; to'yinish uchun past harorat va kuchli maydon kerak.",
+  "ru": "**Парамагнитные и диамагнитные атомы.** Атомы с постоянным моментом ($J\\neq0$) втягиваются в поле (парамагнетики), в слабом поле средний момент подчиняется закону Кюри: $\\langle\\mu_z\\rangle\\approx\\frac{g_J^2\\mu_B^2J\\left(J+1\\right)B}{3kT}$. При комнатной температуре $\\mu_BB\\ll kT$ ($1\\ \\mathrm{T}$: $5.8\\cdot10^{-5}$ и $0.026\\ \\mathrm{eV}$), поэтому намагниченность мала; для насыщения нужны низкая температура и сильное поле.",
+  "en": "**Paramagnetic and diamagnetic atoms.** Atoms with a permanent moment ($J\\neq0$) are drawn into the field (paramagnets); in a weak field the mean moment obeys Curie's law: $\\langle\\mu_z\\rangle\\approx\\frac{g_J^2\\mu_B^2J\\left(J+1\\right)B}{3kT}$. At room temperature $\\mu_BB\\ll kT$ ($1\\ \\mathrm{T}$: $5.8\\cdot10^{-5}$ versus $0.026\\ \\mathrm{eV}$), so the magnetization is small; saturation requires low temperature and a strong field."
+ },
+ {
+  "t": "m",
+  "m": "\\langle\\mu_z\\rangle\\approx\\frac{g_J^2\\mu_B^2J\\left(J+1\\right)B}{3kT},\\qquad \\mu_BB\\ll kT"
+ },
+ {
+  "t": "h2",
+  "uz": "13. Qo'llanishlar: osmondan laboratoriyagacha",
+  "ru": "13. Применения: от неба до лаборатории",
+  "en": "13. Applications: from the sky to the laboratory"
+ },
+ {
+  "t": "li",
+  "uz": "**Quyosh dog'lari.** Heyl 1908 yilda dog'lar spektrida chiziqlar ajralishini ko'rib, ularning maydoni $\\sim0.3\\ \\mathrm{T}$ ekanini topdi — Yerdan tashqaridagi birinchi magnit maydon o'lchovi. Katta $g$ li chiziqlar tanlanadi: $\\mathrm{Fe\\,I}$ $525.0\\ \\mathrm{nm}$ uchun samarali $g=3$ va $0.3\\ \\mathrm{T}$ da $\\Delta\\lambda\\approx0.012\\ \\mathrm{nm}$. Bugun Quyosh magnitograflari har bir piksel uchun $\\sigma^\\pm$ doiraviy qutblanish farqidan maydonning nazar chizig'idagi tashkil etuvchisini xaritalaydi.",
+  "ru": "**Солнечные пятна.** Хейл в 1908 году увидел расщепление линий в спектре пятен и нашёл, что их поле $\\sim0.3\\ \\mathrm{T}$ — первое измерение внеземного магнитного поля. Выбирают линии с большим $g$: для $\\mathrm{Fe\\,I}$ $525.0\\ \\mathrm{nm}$ эффективный $g=3$, и при $0.3\\ \\mathrm{T}$ $\\Delta\\lambda\\approx0.012\\ \\mathrm{nm}$. Сегодня солнечные магнитографы для каждого пикселя по разности циркулярных поляризаций $\\sigma^\\pm$ картируют компоненту поля вдоль луча зрения.",
+  "en": "**Sunspots.** In 1908 Hale saw lines split in sunspot spectra and found their field to be $\\sim0.3\\ \\mathrm{T}$ — the first measurement of an extraterrestrial magnetic field. Lines with large $g$ are chosen: for $\\mathrm{Fe\\,I}$ at $525.0\\ \\mathrm{nm}$ the effective $g=3$, and at $0.3\\ \\mathrm{T}$ $\\Delta\\lambda\\approx0.012\\ \\mathrm{nm}$. Today solar magnetographs map the line-of-sight field component for every pixel from the difference of the $\\sigma^\\pm$ circular polarizations."
+ },
+ {
+  "t": "li",
+  "uz": "**Atom soatlari.** Seziy-133 ($I=\\frac{7}{2}$) asosiy holatining $F=4$ va $F=3$ o'ta nozik sathlari orasidagi o'tish sekundni belgilaydi. Kichik doimiy maydon $m_F$ sathlarni ajratadi va faqat maydonga sezgir bo'lmagan $m_F=0\\to m_F=0$ o'tish tanlanadi; uning siljishi $\\propto B^2$. Rubidiy ($6.83\\ \\mathrm{GHz}$) va vodorod mazerlari ($1420\\ \\mathrm{MHz}$) ham shu printsipda ishlaydi; GPS dagi aniqlik shu soatlarga tayanadi.",
+  "ru": "**Атомные часы.** Переход между сверхтонкими уровнями $F=4$ и $F=3$ основного состояния цезия-133 ($I=\\frac{7}{2}$) задаёт секунду. Малое постоянное поле расщепляет уровни $m_F$, и выбирают только нечувствительный к полю переход $m_F=0\\to m_F=0$; его сдвиг $\\propto B^2$. Рубидиевые ($6.83\\ \\mathrm{GHz}$) и водородные мазеры ($1420\\ \\mathrm{MHz}$) работают по тому же принципу; точность GPS опирается на эти часы.",
+  "en": "**Atomic clocks.** The transition between the $F=4$ and $F=3$ hyperfine levels of the caesium-133 ground state ($I=\\frac{7}{2}$) defines the second. A small steady field splits the $m_F$ levels and only the field-insensitive $m_F=0\\to m_F=0$ transition is chosen; its shift is $\\propto B^2$. Rubidium ($6.83\\ \\mathrm{GHz}$) and hydrogen masers ($1420\\ \\mathrm{MHz}$) work on the same principle; GPS accuracy relies on these clocks."
+ },
+ {
+  "t": "li",
+  "uz": "**Lazer bilan sovutish.** Zeeman sekinlatgichida atom dastasi qarshi lazer nuriga qarab uchadi; tezlik kamaygan sari Doppler siljishi kamayadi va rezonans yo'qolar edi — buni koordinataga qarab o'zgaruvchan maydon Zeeman siljishi bilan kompensatsiya qiladi: $\\frac{v\\left(z\\right)}{\\lambda}=\\frac{\\mu'B\\left(z\\right)}{h}$. Magnito-optik tuzoqda (MOT) maydon gradiyenti va $\\sigma^\\pm$ nurlar markazdan uzoqlashgan atomni orqaga itaradi. Shunday qilib mikrokelvin haroratgacha sovutish va Boze–Eynshteyn kondensati olinadi.",
+  "ru": "**Лазерное охлаждение.** В зеемановском замедлителе пучок атомов летит навстречу лазерному лучу; по мере уменьшения скорости доплеровский сдвиг уменьшается, и резонанс бы пропал — это компенсирует зеемановский сдвиг в поле, меняющемся вдоль координаты: $\\frac{v\\left(z\\right)}{\\lambda}=\\frac{\\mu'B\\left(z\\right)}{h}$. В магнитооптической ловушке (МОЛ) градиент поля и пучки $\\sigma^\\pm$ толкают ушедший от центра атом обратно. Так достигают микрокельвиновых температур и бозе-эйнштейновской конденсации.",
+  "en": "**Laser cooling.** In a Zeeman slower an atomic beam flies against a laser beam; as the speed drops the Doppler shift decreases and resonance would be lost — this is compensated by the Zeeman shift in a field that varies along the coordinate: $\\frac{v\\left(z\\right)}{\\lambda}=\\frac{\\mu'B\\left(z\\right)}{h}$. In a magneto-optical trap (MOT) a field gradient and $\\sigma^\\pm$ beams push an atom that has left the centre back. This is how microkelvin temperatures and Bose–Einstein condensation are reached."
+ },
+ {
+  "t": "h2",
+  "uz": "14. GRE tuzoqlari va tezkor usullar",
+  "ru": "14. Ловушки GRE и быстрые приёмы",
+  "en": "14. GRE traps and quick methods"
+ },
+ {
+  "t": "li",
+  "uz": "**Ajralish.** 1) Sath $2J+1$ ta qism sathga ajraladi (yarim butun $J$ da juft son), $g_J=0$ bo'lsa — ajralmaydi. 2) Normal effekt faqat $S=0$ da: har qanday chiziq 3 komponenta, oraliq $\\mu_BB$. 3) $\\mu_B=5.79\\cdot10^{-5}\\ \\mathrm{eV/T}$, $\\frac{\\mu_B}{h}=14.0\\ \\mathrm{GHz/T}$ — yodlang. 4) $\\left|\\Delta\\lambda\\right|=\\frac{\\lambda^2\\Delta E}{hc}$, $\\lambda^2$ ga proporsional. 5) Elektron magnit momenti spin yo'nalishiga **qarama-qarshi** — $m_s=+\\frac{1}{2}$ sath maydonda yuqoriga ko'tariladi. 6) $g_S=2$, $g_L=1$: shuning uchun $\\vec\\mu\\nparallel\\vec J$.",
+  "ru": "**Расщепление.** 1) Уровень расщепляется на $2J+1$ подуровней (чётное число при полуцелом $J$), при $g_J=0$ — не расщепляется. 2) Нормальный эффект только при $S=0$: любая линия — 3 компоненты, интервал $\\mu_BB$. 3) $\\mu_B=5.79\\cdot10^{-5}\\ \\mathrm{eV/T}$, $\\frac{\\mu_B}{h}=14.0\\ \\mathrm{GHz/T}$ — запомните. 4) $\\left|\\Delta\\lambda\\right|=\\frac{\\lambda^2\\Delta E}{hc}$, пропорционально $\\lambda^2$. 5) Магнитный момент электрона **противоположен** спину — подуровень $m_s=+\\frac{1}{2}$ в поле поднимается. 6) $g_S=2$, $g_L=1$: поэтому $\\vec\\mu\\nparallel\\vec J$.",
+  "en": "**Splitting.** 1) A level splits into $2J+1$ sublevels (an even number for half-integer $J$); if $g_J=0$ it does not split. 2) The normal effect occurs only for $S=0$: every line has 3 components, spacing $\\mu_BB$. 3) $\\mu_B=5.79\\cdot10^{-5}\\ \\mathrm{eV/T}$, $\\frac{\\mu_B}{h}=14.0\\ \\mathrm{GHz/T}$ — memorize. 4) $\\left|\\Delta\\lambda\\right|=\\frac{\\lambda^2\\Delta E}{hc}$, proportional to $\\lambda^2$. 5) The electron's magnetic moment is **opposite** to its spin — the $m_s=+\\frac{1}{2}$ sublevel moves up in a field. 6) $g_S=2$, $g_L=1$: hence $\\vec\\mu\\nparallel\\vec J$."
+ },
+ {
+  "t": "li",
+  "uz": "**Komponentalar va rejimlar.** 7) Ko'ndalang kuzatishda $\\pi$ va $\\sigma$, bo'ylama kuzatishda faqat $\\sigma^\\pm$ (doiraviy). 8) Na $D_1$ — 4, $D_2$ — 6 komponenta. 9) Agar $g_u=g_l$ — chiziq yana uchta komponenta. 10) Pashen–Bak: $\\mu_BB\\gg\\Delta E_{FS}$, energiya $\\mu_BB\\left(m_l+2m_s\\right)$, spektr — triplet. 11) Kuchsiz maydon: yaxshi kvant sonlari $J$, $m_J$; kuchli: $m_l$, $m_s$; har doim: $m_J$. 12) Bir xil $m_J$ li sathlar kesishmaydi. 13) Ajralishning kuchli/kuchsizligi atomga bog'liq: bir xil $1\\ \\mathrm{T}$ vodorod uchun «kuchli», natriy uchun «kuchsiz».",
+  "ru": "**Компоненты и режимы.** 7) При поперечном наблюдении $\\pi$ и $\\sigma$, при продольном — только $\\sigma^\\pm$ (циркулярные). 8) Na $D_1$ — 4, $D_2$ — 6 компонент. 9) Если $g_u=g_l$ — линия снова из трёх компонент. 10) Пашен–Бак: $\\mu_BB\\gg\\Delta E_{FS}$, энергия $\\mu_BB\\left(m_l+2m_s\\right)$, спектр — триплет. 11) Слабое поле: хорошие квантовые числа $J$, $m_J$; сильное: $m_l$, $m_s$; всегда: $m_J$. 12) Уровни с одинаковым $m_J$ не пересекаются. 13) Сильное или слабое — зависит от атома: те же $1\\ \\mathrm{T}$ для водорода «сильное», для натрия «слабое».",
+  "en": "**Components and regimes.** 7) Transverse observation shows $\\pi$ and $\\sigma$; longitudinal shows only $\\sigma^\\pm$ (circular). 8) Na $D_1$ has 4 components, $D_2$ has 6. 9) If $g_u=g_l$ the line again has three components. 10) Paschen–Back: $\\mu_BB\\gg\\Delta E_{FS}$, energy $\\mu_BB\\left(m_l+2m_s\\right)$, the spectrum is a triplet. 11) Weak field: good quantum numbers $J$, $m_J$; strong: $m_l$, $m_s$; always: $m_J$. 12) Levels with the same $m_J$ do not cross. 13) Strong or weak depends on the atom: the same $1\\ \\mathrm{T}$ is «strong» for hydrogen and «weak» for sodium."
+ },
+ {
+  "t": "li",
+  "uz": "**Nozik va o'ta nozik.** 14) Vodorodda energiya faqat $n$ va $j$ ga bog'liq (Dirak): $2s_{1/2}$ va $2p_{1/2}$ aynigan; Lemb siljishi $2s_{1/2}$ ni $1058\\ \\mathrm{MHz}$ ga ko'taradi. 15) Nozik struktura $\\sim\\alpha^2E$, $\\propto Z^4$; o'ta nozik $\\sim\\frac{m_e}{m_p}\\alpha^2E$. 16) 21 sm: $F=1\\to F=0$, $1420\\ \\mathrm{MHz}$, $5.9\\ \\mu\\mathrm{eV}$. 17) EPR: $28\\ \\mathrm{GHz/T}$; YaMR (proton): $42.6\\ \\mathrm{MHz/T}$ — nisbat $\\approx660$. 18) Shtern–Gerlax: dastalar soni $2J+1$, kuch $\\propto\\frac{\\partial B}{\\partial z}$, bir jinsli maydonda og'ish yo'q. 19) Diamagnit had $\\propto B^2$, doim musbat. 20) Ehtiyot: $\\mu_N$ $\\mu_B$ dan 1836 marta kichik, lekin $g_p=5.59$.",
+  "ru": "**Тонкая и сверхтонкая.** 14) В водороде энергия зависит только от $n$ и $j$ (Дирак): $2s_{1/2}$ и $2p_{1/2}$ вырождены; лэмбовский сдвиг поднимает $2s_{1/2}$ на $1058\\ \\mathrm{MHz}$. 15) Тонкая структура $\\sim\\alpha^2E$, $\\propto Z^4$; сверхтонкая $\\sim\\frac{m_e}{m_p}\\alpha^2E$. 16) 21 см: $F=1\\to F=0$, $1420\\ \\mathrm{MHz}$, $5.9\\ \\mu\\mathrm{eV}$. 17) ЭПР: $28\\ \\mathrm{GHz/T}$; ЯМР (протон): $42.6\\ \\mathrm{MHz/T}$ — отношение $\\approx660$. 18) Штерн–Герлах: число пучков $2J+1$, сила $\\propto\\frac{\\partial B}{\\partial z}$, в однородном поле отклонения нет. 19) Диамагнитный член $\\propto B^2$, всегда положителен. 20) Осторожно: $\\mu_N$ в 1836 раз меньше $\\mu_B$, но $g_p=5.59$.",
+  "en": "**Fine and hyperfine.** 14) In hydrogen the energy depends only on $n$ and $j$ (Dirac): $2s_{1/2}$ and $2p_{1/2}$ are degenerate; the Lamb shift raises $2s_{1/2}$ by $1058\\ \\mathrm{MHz}$. 15) Fine structure $\\sim\\alpha^2E$, $\\propto Z^4$; hyperfine $\\sim\\frac{m_e}{m_p}\\alpha^2E$. 16) 21 cm: $F=1\\to F=0$, $1420\\ \\mathrm{MHz}$, $5.9\\ \\mu\\mathrm{eV}$. 17) ESR: $28\\ \\mathrm{GHz/T}$; NMR (proton): $42.6\\ \\mathrm{MHz/T}$ — ratio $\\approx660$. 18) Stern–Gerlach: number of beams $2J+1$, force $\\propto\\frac{\\partial B}{\\partial z}$, no deflection in a uniform field. 19) The diamagnetic term is $\\propto B^2$ and always positive. 20) Careful: $\\mu_N$ is 1836 times smaller than $\\mu_B$, but $g_p=5.59$."
+ },
+ {
+  "t": "li",
+  "uz": "**Tezkor usullar.** a) $S=\\frac{1}{2}$ uchun $g_J=1\\pm\\frac{1}{2l+1}$. b) Komponentalar sonini topishda $g_um_u-g_lm_l$ ni $\\frac{1}{3}$ yoki $\\frac{1}{15}$ birliklarida yozing — butun sonlar bilan sanash oson. c) «Qaysi maydonda Pashen–Bak» — $B\\sim\\frac{\\Delta E_{FS}}{\\mu_B}$, $\\Delta E_{FS}$ ni eV da, $\\mu_B$ ni $5.8\\cdot10^{-5}\\ \\mathrm{eV/T}$ da oling. d) Chastotalar: $\\nu\\left[\\mathrm{GHz}\\right]\\approx14gB\\left[\\mathrm{T}\\right]$. e) Javoblarni chegaralar bilan tekshiring: $B\\to0$ da nozik struktura, $B\\to\\infty$ da $m_l+2m_s$.",
+  "ru": "**Быстрые приёмы.** а) Для $S=\\frac{1}{2}$ $g_J=1\\pm\\frac{1}{2l+1}$. б) При подсчёте компонент записывайте $g_um_u-g_lm_l$ в единицах $\\frac{1}{3}$ или $\\frac{1}{15}$ — считать целыми числами проще. в) «При каком поле Пашен–Бак» — $B\\sim\\frac{\\Delta E_{FS}}{\\mu_B}$, $\\Delta E_{FS}$ в eV, $\\mu_B$ берите $5.8\\cdot10^{-5}\\ \\mathrm{eV/T}$. г) Частоты: $\\nu\\left[\\mathrm{GHz}\\right]\\approx14gB\\left[\\mathrm{T}\\right]$. д) Проверяйте ответы пределами: при $B\\to0$ тонкая структура, при $B\\to\\infty$ $m_l+2m_s$.",
+  "en": "**Quick methods.** a) For $S=\\frac{1}{2}$, $g_J=1\\pm\\frac{1}{2l+1}$. b) When counting components write $g_um_u-g_lm_l$ in units of $\\frac{1}{3}$ or $\\frac{1}{15}$ — counting with integers is easier. c) «At what field is it Paschen–Back» — $B\\sim\\frac{\\Delta E_{FS}}{\\mu_B}$, with $\\Delta E_{FS}$ in eV and $\\mu_B$ taken as $5.8\\cdot10^{-5}\\ \\mathrm{eV/T}$. d) Frequencies: $\\nu\\left[\\mathrm{GHz}\\right]\\approx14gB\\left[\\mathrm{T}\\right]$. e) Check answers with limits: fine structure as $B\\to0$, $m_l+2m_s$ as $B\\to\\infty$."
+ },
+ {
+  "t": "h2",
+  "uz": "Asosiy formulalar",
+  "ru": "Основные формулы",
+  "en": "Key formulas"
+ },
+ {
+  "t": "tbl",
+  "rows": [
+   {
+    "uz": "Bor magnetoni",
+    "ru": "Магнетон Бора",
+    "en": "Bohr magneton",
+    "m": "\\mu_B=\\frac{e\\hbar}{2m_e}=5.79\\cdot10^{-5}\\ \\mathrm{eV/T}"
+   },
+   {
+    "uz": "Orbital moment",
+    "ru": "Орбитальный момент",
+    "en": "Orbital moment",
+    "m": "\\vec\\mu_L=-\\frac{\\mu_B}{\\hbar}\\vec L"
+   },
+   {
+    "uz": "Spin moment",
+    "ru": "Спиновый момент",
+    "en": "Spin moment",
+    "m": "\\vec\\mu_S=-g_S\\frac{\\mu_B}{\\hbar}\\vec S,\\ g_S\\approx2"
+   },
+   {
+    "uz": "Zeeman Gamiltoniani",
+    "ru": "Гамильтониан Зеемана",
+    "en": "Zeeman Hamiltonian",
+    "m": "\\hat H_Z=\\frac{\\mu_BB}{\\hbar}\\left(\\hat L_z+2\\hat S_z\\right)"
+   },
+   {
+    "uz": "Larmor chastotasi",
+    "ru": "Ларморова частота",
+    "en": "Larmor frequency",
+    "m": "\\omega_L=\\frac{eB}{2m_e}"
+   },
+   {
+    "uz": "Normal Zeeman",
+    "ru": "Нормальный Зееман",
+    "en": "Normal Zeeman",
+    "m": "\\Delta E=\\mu_BBm_l"
+   },
+   {
+    "uz": "To'lqin uzunligi siljishi",
+    "ru": "Сдвиг длины волны",
+    "en": "Wavelength shift",
+    "m": "\\left|\\Delta\\lambda\\right|=\\frac{\\lambda^2\\Delta E}{hc}"
+   },
+   {
+    "uz": "Tanlash qoidasi",
+    "ru": "Правило отбора",
+    "en": "Selection rule",
+    "m": "\\Delta m=0,\\pm1"
+   },
+   {
+    "uz": "Lande omili",
+    "ru": "Фактор Ланде",
+    "en": "Landé factor",
+    "m": "g_J=1+\\frac{J\\left(J+1\\right)+S\\left(S+1\\right)-L\\left(L+1\\right)}{2J\\left(J+1\\right)}"
+   },
+   {
+    "uz": "Bir elektron uchun",
+    "ru": "Для одного электрона",
+    "en": "For one electron",
+    "m": "g_j=1\\pm\\frac{1}{2l+1}"
+   },
+   {
+    "uz": "Kuchsiz maydon",
+    "ru": "Слабое поле",
+    "en": "Weak field",
+    "m": "\\Delta E=g_J\\mu_BBm_J"
+   },
+   {
+    "uz": "Anomal komponentalar",
+    "ru": "Аномальные компоненты",
+    "en": "Anomalous components",
+    "m": "\\Delta E_{\\gamma}=\\mu_BB\\left(g_um_u-g_lm_l\\right)"
+   },
+   {
+    "uz": "Pashen–Bak",
+    "ru": "Пашен–Бак",
+    "en": "Paschen–Back",
+    "m": "E=\\mu_BB\\left(m_l+2m_s\\right)+Am_lm_s"
+   },
+   {
+    "uz": "Rejim chegarasi",
+    "ru": "Граница режимов",
+    "en": "Regime boundary",
+    "m": "B_{PB}\\sim\\frac{\\Delta E_{FS}}{\\mu_B}"
+   },
+   {
+    "uz": "Oraliq maydon",
+    "ru": "Промежуточное поле",
+    "en": "Intermediate field",
+    "m": "E=-\\frac{A}{4}+m_J\\mu_BB\\pm\\frac{1}{4}\\sqrt{9A^2+8m_JA\\mu_BB+4\\mu_B^2B^2}"
+   },
+   {
+    "uz": "Nozik struktura",
+    "ru": "Тонкая структура",
+    "en": "Fine structure",
+    "m": "\\Delta E_{nj}=\\frac{E_n\\left(Z\\alpha\\right)^2}{n^2}\\left(\\frac{n}{j+\\frac{1}{2}}-\\frac{3}{4}\\right)"
+   },
+   {
+    "uz": "O'ta nozik sathlar",
+    "ru": "Сверхтонкие уровни",
+    "en": "Hyperfine levels",
+    "m": "E_F=\\frac{A}{2}\\left[F\\left(F+1\\right)-I\\left(I+1\\right)-J\\left(J+1\\right)\\right]"
+   },
+   {
+    "uz": "21 sm chizig'i",
+    "ru": "Линия 21 см",
+    "en": "21 cm line",
+    "m": "\\nu=1420.4\\ \\mathrm{MHz},\\ \\Delta E=5.87\\cdot10^{-6}\\ \\mathrm{eV}"
+   },
+   {
+    "uz": "Magnit rezonans",
+    "ru": "Магнитный резонанс",
+    "en": "Magnetic resonance",
+    "m": "h\\nu=g\\mu_BB"
+   },
+   {
+    "uz": "Proton rezonansi",
+    "ru": "Резонанс протона",
+    "en": "Proton resonance",
+    "m": "\\nu=\\frac{\\gamma_p}{2\\pi}B,\\ \\frac{\\gamma_p}{2\\pi}=42.58\\ \\mathrm{MHz/T}"
+   },
+   {
+    "uz": "Shtern–Gerlax kuchi",
+    "ru": "Сила Штерна–Герлаха",
+    "en": "Stern–Gerlach force",
+    "m": "F_z=-g_J\\mu_Bm_J\\frac{\\partial B_z}{\\partial z}"
+   },
+   {
+    "uz": "Dastalar soni",
+    "ru": "Число пучков",
+    "en": "Number of beams",
+    "m": "N=2J+1"
+   },
+   {
+    "uz": "Diamagnit had",
+    "ru": "Диамагнитный член",
+    "en": "Diamagnetic term",
+    "m": "\\hat H_{dia}=\\frac{e^2B^2}{8m_e}\\left(x^2+y^2\\right)"
+   },
+   {
+    "uz": "Kyuri qonuni",
+    "ru": "Закон Кюри",
+    "en": "Curie's law",
+    "m": "\\langle\\mu_z\\rangle=\\frac{g_J^2\\mu_B^2J\\left(J+1\\right)B}{3kT}"
+   }
+  ]
+ }
+]
