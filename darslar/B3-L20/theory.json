@@ -1,0 +1,629 @@
+[
+ {
+  "t": "h1",
+  "uz": "Lorens almashtirishlari (Lorentz transformations)",
+  "ru": "Преобразования Лоренца",
+  "en": "Lorentz transformations"
+ },
+ {
+  "t": "p",
+  "uz": "**Maqsad.** Dars oxirida siz Eynshteyn postulatlaridan Lorens almashtirishlarini keltirib chiqarasiz va ularni hodisalar koordinatalariga qo'llaysiz; Minkovskiy diagrammasini chizasiz va o'qiysiz; bir vaqtlilikning nisbiyligi, vaqt sekinlashishi va uzunlik qisqarishini almashtirishlardan olasiz va qaysi vaqt yoki uzunlik «xususiy» ekanini aniqlaysiz; interval invariantligidan foydalanib, hodisalarni vaqtsimon, fazosimon va yorug'liksimonlarga ajratasiz; xususiy vaqtni hisoblab, egizaklar va narvon–ombor paradokslarini yechasiz; ketma-ket almashtirishlarni tezkorlik yordamida qo'shasiz.",
+  "ru": "**Цель.** После урока вы выведете преобразования Лоренца из постулатов Эйнштейна и примените их к координатам событий; построите и прочитаете диаграмму Минковского; получите из преобразований относительность одновременности, замедление времени и сокращение длины и определите, какое время или длина «собственные»; с помощью инвариантности интервала разделите события на времениподобные, пространственноподобные и светоподобные; вычислите собственное время и разрешите парадоксы близнецов и лестницы в сарае; сложите последовательные преобразования с помощью быстроты.",
+  "en": "**Goal.** After this lesson you will derive the Lorentz transformations from Einstein's postulates and apply them to the coordinates of events; draw and read a Minkowski diagram; obtain the relativity of simultaneity, time dilation and length contraction from the transformations and decide which time or length is «proper»; use the invariance of the interval to classify events as timelike, spacelike or lightlike; compute proper time and resolve the twin and pole–barn paradoxes; and combine successive transformations using rapidity."
+ },
+ {
+  "t": "p",
+  "uz": "Maxsus nisbiylik GRE da taxminan $6$ foiz savolni egallaydi, ammo bu savollar odatda bir-ikki qatorli hisob talab qiladi — asosiysi qaysi formulani qaysi sanoq sistemasida qo'llashni bilish. Bu darsda kinematikaning asosi — koordinatalar va vaqtning almashinuvi; tezliklarni qo'shish va Doppler effekti B3-L21 da, energiya va impuls B3-L22 da. **Avval takrorlang:** B1-L47 (nisbiylik elementlari), B2-L01 (Galiley almashtirishlari), B2-L25 (interferensiya), B0-L09 (matritsalar).",
+  "ru": "Специальная относительность занимает в GRE около $6$ процентов вопросов, но они обычно требуют расчёта в одну-две строки — главное знать, какую формулу в какой системе отсчёта применять. В этом уроке основа кинематики — преобразование координат и времени; сложение скоростей и эффект Доплера — в B3-L21, энергия и импульс — в B3-L22. **Повторите сначала:** B1-L47 (элементы теории относительности), B2-L01 (преобразования Галилея), B2-L25 (интерференция), B0-L09 (матрицы).",
+  "en": "Special relativity accounts for about $6$ percent of GRE questions, but they usually need a one- or two-line calculation — the key is knowing which formula to apply in which frame. This lesson covers the core of kinematics — the transformation of coordinates and time; velocity addition and the Doppler effect are in B3-L21, energy and momentum in B3-L22. **Review first:** B1-L47 (elements of relativity), B2-L01 (Galilean transformations), B2-L25 (interference), B0-L09 (matrices)."
+ },
+ {
+  "t": "h2",
+  "uz": "1. Postulatlar va Maykelson–Morli tajribasi",
+  "ru": "1. Постулаты и опыт Майкельсона–Морли",
+  "en": "1. The postulates and the Michelson–Morley experiment"
+ },
+ {
+  "t": "li",
+  "uz": "**Galiley almashtirishlari.** Klassik mexanikada $S'$ sistema $S$ ga nisbatan $v$ tezlik bilan harakatlansa, $x'=x-vt$, $t'=t$ va tezliklar oddiy qo'shiladi: $u'=u-v$ (B2-L01). Nyuton qonunlari bu almashtirishga nisbatan invariant. Ammo Maksvell tenglamalari yorug'lik tezligi $c$ ni beradi — qaysi sistemada? XIX asrda javob «efirga nisbatan» edi: efirga nisbatan harakatlanayotgan kuzatuvchi yorug'likni $c\\pm v$ tezlikda o'lchashi kerak edi.",
+  "ru": "**Преобразования Галилея.** В классической механике, если $S'$ движется относительно $S$ со скоростью $v$, то $x'=x-vt$, $t'=t$, и скорости просто складываются: $u'=u-v$ (B2-L01). Законы Ньютона инвариантны относительно этого преобразования. Но уравнения Максвелла дают скорость света $c$ — в какой системе? В XIX веке отвечали «относительно эфира»: наблюдатель, движущийся относительно эфира, должен был бы измерять скорость света $c\\pm v$.",
+  "en": "**Galilean transformations.** In classical mechanics, if $S'$ moves relative to $S$ with velocity $v$, then $x'=x-vt$, $t'=t$, and velocities simply add: $u'=u-v$ (B2-L01). Newton's laws are invariant under this transformation. But Maxwell's equations give the speed of light $c$ — in which frame? In the 19th century the answer was «relative to the ether»: an observer moving through the ether should measure light speeds $c\\pm v$."
+ },
+ {
+  "t": "li",
+  "uz": "**Maykelson–Morli tajribasi** (1887). Interferometr (B2-L25) yelkalari $L$, Yer efirga nisbatan $v=30\\ \\mathrm{km/s}$ bilan harakatlansa, ikki nurning yo'l vaqtlari farqi $\\frac{L}{c}\\beta^2$ tartibida. Asbobni $90^\\circ$ ga burganda polosalar siljishi pastdagi formula bilan beriladi. $L=11\\ \\mathrm{m}$, $\\lambda=500\\ \\mathrm{nm}$ uchun $\\Delta N=0.44$ polosa kutilgan, o'lchangani esa $0.01$ dan kichik — **nol natija**. Efir yo'q: yorug'lik tezligi barcha inersial sistemalarda bir xil.",
+  "ru": "**Опыт Майкельсона–Морли** (1887). Если плечи интерферометра (B2-L25) равны $L$, а Земля движется относительно эфира со скоростью $v=30\\ \\mathrm{km/s}$, разность времён хода двух лучей порядка $\\frac{L}{c}\\beta^2$. При повороте прибора на $90^\\circ$ сдвиг полос даётся формулой ниже. Для $L=11\\ \\mathrm{m}$, $\\lambda=500\\ \\mathrm{nm}$ ожидался сдвиг $\\Delta N=0.44$ полосы, а измеренный был меньше $0.01$ — **нулевой результат**. Эфира нет: скорость света одинакова во всех инерциальных системах.",
+  "en": "**The Michelson–Morley experiment** (1887). If the interferometer arms (B2-L25) have length $L$ and the Earth moves through the ether at $v=30\\ \\mathrm{km/s}$, the travel times of the two beams differ by about $\\frac{L}{c}\\beta^2$. Rotating the apparatus by $90^\\circ$ should shift the fringes by the formula below. For $L=11\\ \\mathrm{m}$, $\\lambda=500\\ \\mathrm{nm}$ a shift of $\\Delta N=0.44$ fringe was expected, but less than $0.01$ was measured — a **null result**. There is no ether: the speed of light is the same in all inertial frames."
+ },
+ {
+  "t": "m",
+  "m": "\\Delta t\\approx\\frac{L}{c}\\beta^2,\\qquad \\Delta N=\\frac{2L}{\\lambda}\\beta^2,\\qquad \\beta=\\frac{v}{c}"
+ },
+ {
+  "t": "li",
+  "uz": "**Eynshteyn postulatlari** (1905). (1) **Nisbiylik prinsipi:** fizika qonunlari barcha inersial sanoq sistemalarida bir xil ko'rinishga ega; hech bir tajriba «absolyut tinchlik»ni aniqlay olmaydi. (2) **Yorug'lik tezligining doimiyligi:** vakuumda yorug'lik tezligi $c=299\\,792\\,458\\ \\mathrm{m/s}$ manba va kuzatuvchining harakatiga bog'liq emas. Ikkinchi postulat Galiley almashtirishlari bilan mos kelmaydi — demak, vaqt va fazo almashinuvi o'zgarishi kerak.",
+  "ru": "**Постулаты Эйнштейна** (1905). (1) **Принцип относительности:** законы физики имеют одинаковый вид во всех инерциальных системах отсчёта; никакой опыт не может обнаружить «абсолютный покой». (2) **Постоянство скорости света:** скорость света в вакууме $c=299\\,792\\,458\\ \\mathrm{m/s}$ не зависит от движения источника и наблюдателя. Второй постулат несовместим с преобразованиями Галилея — значит, преобразование времени и пространства должно измениться.",
+  "en": "**Einstein's postulates** (1905). (1) **The principle of relativity:** the laws of physics take the same form in all inertial frames; no experiment can detect «absolute rest». (2) **Constancy of the speed of light:** the speed of light in vacuum, $c=299\\,792\\,458\\ \\mathrm{m/s}$, does not depend on the motion of the source or the observer. The second postulate is incompatible with the Galilean transformations — so the transformation of time and space must change."
+ },
+ {
+  "t": "h2",
+  "uz": "2. Lorens almashtirishlari",
+  "ru": "2. Преобразования Лоренца",
+  "en": "2. The Lorentz transformations"
+ },
+ {
+  "t": "li",
+  "uz": "**Keltirib chiqarish.** Fazo bir jinsli bo'lgani uchun almashtirish chiziqli: $x'=\\gamma\\left(x-vt\\right)$ (koordinata boshi $x'=0$ nuqtasi $x=vt$ bo'ylab harakatlanadi). Nisbiylik prinsipi bo'yicha teskari almashtirish ham shunday: $x=\\gamma\\left(x'+vt'\\right)$, faqat $v\\to-v$. $t=0$ da ikkala boshdan chiqqan yorug'lik signali ikkala sistemada $x=ct$ va $x'=ct'$ ni qanoatlantirishi kerak. Ikki tenglamani ko'paytirib, $\\gamma^2\\left(1-\\beta^2\\right)=1$ ni olamiz. Ko'ndalang koordinatalar o'zgarmaydi: $y'=y$, $z'=z$.",
+  "ru": "**Вывод.** Пространство однородно, поэтому преобразование линейно: $x'=\\gamma\\left(x-vt\\right)$ (начало $x'=0$ движется по $x=vt$). По принципу относительности обратное преобразование такое же: $x=\\gamma\\left(x'+vt'\\right)$, лишь $v\\to-v$. Световой сигнал, вышедший из совпадающих начал при $t=0$, должен удовлетворять $x=ct$ и $x'=ct'$ в обеих системах. Перемножая два уравнения, получаем $\\gamma^2\\left(1-\\beta^2\\right)=1$. Поперечные координаты не меняются: $y'=y$, $z'=z$.",
+  "en": "**Derivation.** Space is homogeneous, so the transformation is linear: $x'=\\gamma\\left(x-vt\\right)$ (the origin $x'=0$ moves along $x=vt$). By the principle of relativity the inverse has the same form: $x=\\gamma\\left(x'+vt'\\right)$, with just $v\\to-v$. A light signal leaving the coinciding origins at $t=0$ must satisfy $x=ct$ and $x'=ct'$ in both frames. Multiplying the two equations gives $\\gamma^2\\left(1-\\beta^2\\right)=1$. Transverse coordinates do not change: $y'=y$, $z'=z$."
+ },
+ {
+  "t": "m",
+  "m": "x'=\\gamma\\left(x-vt\\right),\\qquad t'=\\gamma\\left(t-\\frac{vx}{c^2}\\right),\\qquad y'=y,\\qquad z'=z,\\qquad \\gamma=\\frac{1}{\\sqrt{1-\\beta^2}}"
+ },
+ {
+  "t": "li",
+  "uz": "**Teskari almashtirish** — $v$ ning ishorasini almashtirish bilan: $x=\\gamma\\left(x'+vt'\\right)$, $t=\\gamma\\left(t'+\\frac{vx'}{c^2}\\right)$. Ayirmalar uchun ham xuddi shunday: $\\Delta x'=\\gamma\\left(\\Delta x-v\\Delta t\\right)$, $\\Delta t'=\\gamma\\left(\\Delta t-\\frac{v\\Delta x}{c^2}\\right)$ — masalalarda odatda shu shakl qulay. $ct$ ni koordinata sifatida olsak, almashtirish simmetrik ko'rinadi: $ct'=\\gamma\\left(ct-\\beta x\\right)$, $x'=\\gamma\\left(x-\\beta ct\\right)$.",
+  "ru": "**Обратное преобразование** — сменой знака $v$: $x=\\gamma\\left(x'+vt'\\right)$, $t=\\gamma\\left(t'+\\frac{vx'}{c^2}\\right)$. То же для разностей: $\\Delta x'=\\gamma\\left(\\Delta x-v\\Delta t\\right)$, $\\Delta t'=\\gamma\\left(\\Delta t-\\frac{v\\Delta x}{c^2}\\right)$ — в задачах обычно удобна именно эта форма. Если взять $ct$ как координату, преобразование выглядит симметрично: $ct'=\\gamma\\left(ct-\\beta x\\right)$, $x'=\\gamma\\left(x-\\beta ct\\right)$.",
+  "en": "**The inverse transformation** — by changing the sign of $v$: $x=\\gamma\\left(x'+vt'\\right)$, $t=\\gamma\\left(t'+\\frac{vx'}{c^2}\\right)$. The same holds for differences: $\\Delta x'=\\gamma\\left(\\Delta x-v\\Delta t\\right)$, $\\Delta t'=\\gamma\\left(\\Delta t-\\frac{v\\Delta x}{c^2}\\right)$ — usually the handiest form in problems. Taking $ct$ as a coordinate, the transformation looks symmetric: $ct'=\\gamma\\left(ct-\\beta x\\right)$, $x'=\\gamma\\left(x-\\beta ct\\right)$."
+ },
+ {
+  "t": "fig",
+  "fig": "F01",
+  "src": {
+   "uz": "figures/B3-L20-F01.png",
+   "ru": "figures/B3-L20-F01-ru.png",
+   "en": "figures/B3-L20-F01-en.png"
+  },
+  "cap": {
+   "uz": "1-rasm",
+   "ru": "Рис. 1",
+   "en": "Fig. 1"
+  }
+ },
+ {
+  "t": "li",
+  "uz": "**Lorens omili** ([[F01]]). $\\gamma\\geq1$ va $\\beta\\to1$ da cheksizlikka intiladi. Yodlash foydali qiymatlar: $\\beta=0.6$ da $\\gamma=1.25$; $\\beta=0.8$ da $\\gamma=\\frac{5}{3}$; $\\beta=\\frac{\\sqrt3}{2}=0.866$ da $\\gamma=2$; $\\beta=0.99$ da $\\gamma=7.09$; $\\beta=0.995$ da $\\gamma=10$. Kichik tezlikda $\\gamma\\approx1+\\frac{\\beta^2}{2}$ va Lorens almashtirishlari Galileynikiga o'tadi ($\\frac{vx}{c^2}$ hadi yo'qoladi). $v>c$ da $\\gamma$ mavhum — jismlar yorug'likdan tez harakatlana olmaydi.",
+  "ru": "**Множитель Лоренца** ([[F01]]). $\\gamma\\geq1$ и стремится к бесконечности при $\\beta\\to1$. Полезно помнить: при $\\beta=0.6$ $\\gamma=1.25$; при $\\beta=0.8$ $\\gamma=\\frac{5}{3}$; при $\\beta=\\frac{\\sqrt3}{2}=0.866$ $\\gamma=2$; при $\\beta=0.99$ $\\gamma=7.09$; при $\\beta=0.995$ $\\gamma=10$. При малых скоростях $\\gamma\\approx1+\\frac{\\beta^2}{2}$, и преобразования Лоренца переходят в преобразования Галилея (слагаемое $\\frac{vx}{c^2}$ исчезает). При $v>c$ $\\gamma$ мнимое — тела не могут двигаться быстрее света.",
+  "en": "**The Lorentz factor** ([[F01]]). $\\gamma\\geq1$ and tends to infinity as $\\beta\\to1$. Values worth memorizing: $\\beta=0.6$ gives $\\gamma=1.25$; $\\beta=0.8$ gives $\\gamma=\\frac{5}{3}$; $\\beta=\\frac{\\sqrt3}{2}=0.866$ gives $\\gamma=2$; $\\beta=0.99$ gives $\\gamma=7.09$; $\\beta=0.995$ gives $\\gamma=10$. At low speed $\\gamma\\approx1+\\frac{\\beta^2}{2}$ and the Lorentz transformations reduce to Galileo's (the $\\frac{vx}{c^2}$ term disappears). For $v>c$, $\\gamma$ is imaginary — bodies cannot move faster than light."
+ },
+ {
+  "t": "h2",
+  "uz": "3. Minkovskiy diagrammasi",
+  "ru": "3. Диаграмма Минковского",
+  "en": "3. The Minkowski diagram"
+ },
+ {
+  "t": "li",
+  "uz": "**Fazo-vaqt.** Hodisa — fazoning nuqtasi va vaqt momenti: $\\left(ct,x\\right)$. Minkovskiy diagrammasida gorizontal o'q $x$, vertikal o'q $ct$; yorug'lik nuri $45^\\circ$ chiziq. Jismning harakat tarixi — **dunyo chizig'i**: tinch jism vertikal, $v$ tezlikli jism vertikalga $\\arctan\\beta$ burchak ostida. $S'$ sistemaning $ct'$ o'qi ($x'=0$) — uning boshining dunyo chizig'i $x=\\beta ct$; $x'$ o'qi ($t'=0$) — $ct=\\beta x$ chizig'i. Ikkala o'q yorug'lik chizig'iga qarab bir xil $\\alpha=\\arctan\\beta$ burchakka «qisiladi».",
+  "ru": "**Пространство-время.** Событие — точка пространства и момент времени: $\\left(ct,x\\right)$. На диаграмме Минковского горизонтальная ось $x$, вертикальная $ct$; луч света — линия под $45^\\circ$. История тела — **мировая линия**: покоящееся тело — вертикаль, тело со скоростью $v$ — линия под углом $\\arctan\\beta$ к вертикали. Ось $ct'$ системы $S'$ ($x'=0$) — мировая линия её начала $x=\\beta ct$; ось $x'$ ($t'=0$) — линия $ct=\\beta x$. Обе оси «прижимаются» к световой линии на одинаковый угол $\\alpha=\\arctan\\beta$.",
+  "en": "**Spacetime.** An event is a point of space at a moment of time: $\\left(ct,x\\right)$. On a Minkowski diagram the horizontal axis is $x$ and the vertical is $ct$; a light ray is a $45^\\circ$ line. The history of a body is its **world line**: a body at rest is vertical, a body with speed $v$ is tilted by $\\arctan\\beta$ from the vertical. The $ct'$ axis of $S'$ ($x'=0$) is the world line of its origin, $x=\\beta ct$; the $x'$ axis ($t'=0$) is the line $ct=\\beta x$. Both axes «close in» on the light line by the same angle $\\alpha=\\arctan\\beta$."
+ },
+ {
+  "t": "m",
+  "m": "ct'=0:\\ ct=\\beta x,\\qquad x'=0:\\ x=\\beta ct,\\qquad \\tan\\alpha=\\beta"
+ },
+ {
+  "t": "fig",
+  "fig": "F02",
+  "src": {
+   "uz": "figures/B3-L20-F02.png",
+   "ru": "figures/B3-L20-F02-ru.png",
+   "en": "figures/B3-L20-F02-en.png"
+  },
+  "cap": {
+   "uz": "2-rasm",
+   "ru": "Рис. 2",
+   "en": "Fig. 2"
+  }
+ },
+ {
+  "t": "li",
+  "uz": "**Diagrammani o'qish** ([[F02]]). Hodisaning $S'$ dagi koordinatalari — $x'$ o'qiga parallel chiziq bo'ylab $ct'$ o'qiga, $ct'$ o'qiga parallel chiziq bo'ylab $x'$ o'qiga proyeksiya. Qiyshiq o'qlarda shkala boshqacha: $ct'=1$ nuqtasi $\\left(ct,x\\right)=\\left(\\gamma,\\gamma\\beta\\right)$ da, ya'ni $\\sqrt{\\frac{1+\\beta^2}{1-\\beta^2}}$ uzunlikda. Shkalalarni giperbolalar $c^2t^2-x^2=\\pm1$ belgilaydi (7-bo'lim). Diagramma bir vaqtlilik, sekinlashish va qisqarishni hisobsiz «ko'rish» imkonini beradi.",
+  "ru": "**Чтение диаграммы** ([[F02]]). Координаты события в $S'$ — проекции на ось $ct'$ вдоль линии, параллельной оси $x'$, и на ось $x'$ вдоль линии, параллельной оси $ct'$. На косых осях другой масштаб: точка $ct'=1$ лежит в $\\left(ct,x\\right)=\\left(\\gamma,\\gamma\\beta\\right)$, т. е. на расстоянии $\\sqrt{\\frac{1+\\beta^2}{1-\\beta^2}}$. Масштабы задают гиперболы $c^2t^2-x^2=\\pm1$ (раздел 7). Диаграмма позволяет «увидеть» одновременность, замедление и сокращение без вычислений.",
+  "en": "**Reading the diagram** ([[F02]]). The $S'$ coordinates of an event are its projections onto the $ct'$ axis along a line parallel to the $x'$ axis, and onto the $x'$ axis along a line parallel to the $ct'$ axis. The tilted axes have a different scale: the point $ct'=1$ is at $\\left(ct,x\\right)=\\left(\\gamma,\\gamma\\beta\\right)$, a distance $\\sqrt{\\frac{1+\\beta^2}{1-\\beta^2}}$ from the origin. The scales are set by the hyperbolas $c^2t^2-x^2=\\pm1$ (section 7). The diagram lets you «see» simultaneity, dilation and contraction without calculation."
+ },
+ {
+  "t": "h2",
+  "uz": "4. Bir vaqtlilikning nisbiyligi",
+  "ru": "4. Относительность одновременности",
+  "en": "4. The relativity of simultaneity"
+ },
+ {
+  "t": "li",
+  "uz": "**Asosiy natija.** $S$ da bir vaqtda ($\\Delta t=0$), ammo turli joylarda ($\\Delta x\\neq0$) ro'y bergan ikki hodisa $S'$ da bir vaqtda emas: pastdagi formula. Harakat yo'nalishida oldinda turgan hodisa $S'$ da **oldinroq** ro'y beradi ($\\Delta x>0$ da $\\Delta t'<0$). Diagrammada bu $x'$ o'qining qiyaligidan ko'rinadi: $S$ dagi gorizontal chiziq $S'$ ning bir vaqtlilik chiziqlariga parallel emas ([[F03]]).",
+  "ru": "**Главный результат.** Два события, одновременные в $S$ ($\\Delta t=0$), но разнесённые в пространстве ($\\Delta x\\neq0$), в $S'$ не одновременны: формула ниже. Событие, находящееся впереди по направлению движения, в $S'$ происходит **раньше** (при $\\Delta x>0$ $\\Delta t'<0$). На диаграмме это видно из наклона оси $x'$: горизонталь $S$ не параллельна линиям одновременности $S'$ ([[F03]]).",
+  "en": "**The key result.** Two events simultaneous in $S$ ($\\Delta t=0$) but at different places ($\\Delta x\\neq0$) are not simultaneous in $S'$: formula below. The event further ahead in the direction of motion happens **earlier** in $S'$ ($\\Delta t'<0$ for $\\Delta x>0$). On the diagram this follows from the tilt of the $x'$ axis: a horizontal line of $S$ is not parallel to the simultaneity lines of $S'$ ([[F03]])."
+ },
+ {
+  "t": "m",
+  "m": "\\Delta t=0:\\qquad \\Delta t'=-\\gamma\\frac{v\\Delta x}{c^2},\\qquad \\Delta x'=\\gamma\\Delta x"
+ },
+ {
+  "t": "fig",
+  "fig": "F03",
+  "src": {
+   "uz": "figures/B3-L20-F03.png",
+   "ru": "figures/B3-L20-F03-ru.png",
+   "en": "figures/B3-L20-F03-en.png"
+  },
+  "cap": {
+   "uz": "3-rasm",
+   "ru": "Рис. 3",
+   "en": "Fig. 3"
+  }
+ },
+ {
+  "t": "li",
+  "uz": "**Poyezd misoli.** Vagon o'rtasidagi chiroqdan chiqqan yorug'lik vagon ichidagi kuzatuvchi uchun old va orqa devorlarga bir vaqtda yetadi. Yerdagi kuzatuvchi uchun orqa devor yorug'likka qarab, old devor undan qochib harakatlanadi, va yorug'lik ikkala yo'nalishda $c$ tezlikda — shuning uchun avval orqa devorga yetadi. Bir vaqtlilik mutlaq emas; ammo bir joyda ro'y bergan hodisalar ($\\Delta x=0$, $\\Delta t=0$) barcha sistemalarda bir vaqtda. **Sinxronlash.** Harakatlanayotgan sistemada sinxronlangan, oralig'i $L_0$ bo'lgan ikki soat $S$ dan qaraganda farq qiladi: orqadagisi $\\frac{L_0v}{c^2}$ ga oldinda.",
+  "ru": "**Пример с поездом.** Свет от лампы в середине вагона для наблюдателя в вагоне доходит до передней и задней стенок одновременно. Для наблюдателя на земле задняя стенка движется навстречу свету, а передняя убегает, свет же идёт в обе стороны со скоростью $c$ — поэтому сначала он достигает задней стенки. Одновременность не абсолютна; но события в одной точке ($\\Delta x=0$, $\\Delta t=0$) одновременны во всех системах. **Синхронизация.** Два часа, синхронизированные в движущейся системе на расстоянии $L_0$, из $S$ показывают разное: задние опережают на $\\frac{L_0v}{c^2}$.",
+  "en": "**The train example.** Light from a lamp in the middle of a carriage reaches the front and rear walls simultaneously for an observer in the carriage. For an observer on the ground the rear wall moves towards the light and the front wall away, while the light travels at $c$ both ways — so it reaches the rear wall first. Simultaneity is not absolute; but events at the same place ($\\Delta x=0$, $\\Delta t=0$) are simultaneous in all frames. **Synchronization.** Two clocks synchronized in a moving frame a distance $L_0$ apart read differently when viewed from $S$: the rear one is ahead by $\\frac{L_0v}{c^2}$."
+ },
+ {
+  "t": "h2",
+  "uz": "5. Vaqt sekinlashishi",
+  "ru": "5. Замедление времени",
+  "en": "5. Time dilation"
+ },
+ {
+  "t": "li",
+  "uz": "**Xususiy vaqt.** Bitta joyda (soatga nisbatan tinch turgan nuqtada) ro'y bergan ikki hodisa orasidagi vaqt — **xususiy vaqt** $\\tau$. Soat $S'$ da tinch ($\\Delta x'=0$): teskari almashtirishdan $\\Delta t=\\gamma\\Delta t'$. Harakatlanayotgan soat sekinroq yuradi: $S$ dagi kuzatuvchi uning har bir sekundini $\\gamma$ sekund deb o'lchaydi. Qoida: **xususiy vaqt eng qisqa**; boshqa har qanday sistemada vaqt oralig'i $\\gamma$ marta uzun.",
+  "ru": "**Собственное время.** Время между двумя событиями, происходящими в одном месте (в точке, покоящейся относительно часов), — **собственное время** $\\tau$. Часы покоятся в $S'$ ($\\Delta x'=0$): из обратного преобразования $\\Delta t=\\gamma\\Delta t'$. Движущиеся часы идут медленнее: наблюдатель в $S$ измеряет каждую их секунду как $\\gamma$ секунд. Правило: **собственное время наименьшее**; в любой другой системе промежуток в $\\gamma$ раз длиннее.",
+  "en": "**Proper time.** The time between two events at the same place (at a point at rest relative to the clock) is the **proper time** $\\tau$. The clock is at rest in $S'$ ($\\Delta x'=0$): the inverse transformation gives $\\Delta t=\\gamma\\Delta t'$. A moving clock runs slow: an observer in $S$ measures each of its seconds as $\\gamma$ seconds. Rule: **proper time is the shortest**; in any other frame the interval is $\\gamma$ times longer."
+ },
+ {
+  "t": "m",
+  "m": "\\Delta t=\\gamma\\tau,\\qquad \\tau=\\frac{\\Delta t}{\\gamma}=\\Delta t\\sqrt{1-\\beta^2}"
+ },
+ {
+  "t": "li",
+  "uz": "**Yorug'lik soati.** Ikki ko'zgu orasida $d$ masofada yorug'lik qaytadi: tinch soatda bir «chiqillash» $\\frac{2d}{c}$. Harakatlanayotgan soatda yorug'lik diagonal bo'yicha yuradi; Pifagor teoremasidan $\\left(\\frac{c\\Delta t}{2}\\right)^2=d^2+\\left(\\frac{v\\Delta t}{2}\\right)^2$, demak $\\Delta t=\\frac{2d}{c}\\gamma$. Ko'ndalang o'lcham $d$ o'zgarmasligi muhim — busiz soatlar farqini aniqlash mumkin bo'lardi va nisbiylik prinsipi buzilardi.",
+  "ru": "**Световые часы.** Свет отражается между двумя зеркалами на расстоянии $d$: в покоящихся часах один «тик» длится $\\frac{2d}{c}$. В движущихся часах свет идёт по диагонали; по теореме Пифагора $\\left(\\frac{c\\Delta t}{2}\\right)^2=d^2+\\left(\\frac{v\\Delta t}{2}\\right)^2$, откуда $\\Delta t=\\frac{2d}{c}\\gamma$. Важно, что поперечный размер $d$ не меняется — иначе часы можно было бы различить и принцип относительности нарушился бы.",
+  "en": "**The light clock.** Light bounces between two mirrors a distance $d$ apart: one «tick» of a clock at rest lasts $\\frac{2d}{c}$. In a moving clock the light runs along a diagonal; Pythagoras gives $\\left(\\frac{c\\Delta t}{2}\\right)^2=d^2+\\left(\\frac{v\\Delta t}{2}\\right)^2$, so $\\Delta t=\\frac{2d}{c}\\gamma$. It matters that the transverse size $d$ does not change — otherwise the clocks could be told apart and the principle of relativity would fail."
+ },
+ {
+  "t": "fig",
+  "fig": "F04",
+  "src": {
+   "uz": "figures/B3-L20-F04.png",
+   "ru": "figures/B3-L20-F04-ru.png",
+   "en": "figures/B3-L20-F04-en.png"
+  },
+  "cap": {
+   "uz": "4-rasm",
+   "ru": "Рис. 4",
+   "en": "Fig. 4"
+  }
+ },
+ {
+  "t": "li",
+  "uz": "**Myuonlar** ([[F04]]). Kosmik nurlar atmosferaning yuqori qatlamida myuonlar hosil qiladi; myuonning xususiy o'rtacha yashash vaqti $\\tau_0=2.197\\ \\mu\\mathrm{s}$, shuning uchun klassik hisobda u o'rtacha $c\\tau_0=659\\ \\mathrm{m}$ yo'l bosib parchalanishi kerak edi. $\\gamma=10$ ($\\beta=0.995$) myuon Yer sistemasida $\\gamma\\tau_0$ yashaydi va o'rtacha $\\gamma\\beta c\\tau_0=6.6\\ \\mathrm{km}$ o'tadi — ko'pchiligi dengiz sathiga yetadi. Tezlatkichlarda bu effekt aniq tekshirilgan: aylanma halqada tez myuonlar tinchlaridan $\\gamma$ marta uzoq yashaydi.",
+  "ru": "**Мюоны** ([[F04]]). Космические лучи рождают мюоны в верхних слоях атмосферы; собственное среднее время жизни мюона $\\tau_0=2.197\\ \\mu\\mathrm{s}$, поэтому классически он должен был бы распадаться, пройдя в среднем $c\\tau_0=659\\ \\mathrm{m}$. Мюон с $\\gamma=10$ ($\\beta=0.995$) живёт в системе Земли $\\gamma\\tau_0$ и проходит в среднем $\\gamma\\beta c\\tau_0=6.6\\ \\mathrm{km}$ — большинство достигает уровня моря. На ускорителях эффект проверен точно: в накопительном кольце быстрые мюоны живут в $\\gamma$ раз дольше покоящихся.",
+  "en": "**Muons** ([[F04]]). Cosmic rays produce muons high in the atmosphere; the muon's proper mean lifetime is $\\tau_0=2.197\\ \\mu\\mathrm{s}$, so classically it would decay after travelling on average $c\\tau_0=659\\ \\mathrm{m}$. A muon with $\\gamma=10$ ($\\beta=0.995$) lives $\\gamma\\tau_0$ in the Earth frame and travels on average $\\gamma\\beta c\\tau_0=6.6\\ \\mathrm{km}$ — most reach sea level. Accelerators test this precisely: in a storage ring fast muons live $\\gamma$ times longer than muons at rest."
+ },
+ {
+  "t": "h2",
+  "uz": "6. Uzunlik qisqarishi",
+  "ru": "6. Сокращение длины",
+  "en": "6. Length contraction"
+ },
+ {
+  "t": "li",
+  "uz": "**Xususiy uzunlik.** Sterjen $S'$ da tinch, uning u yerdagi uzunligi — **xususiy uzunlik** $L_0=\\Delta x'$. $S$ da uzunlikni o'lchash — ikkala uchning koordinatasini **bir vaqtda** ($\\Delta t=0$) qayd etish. $\\Delta x'=\\gamma\\left(\\Delta x-v\\Delta t\\right)$ dan $\\Delta t=0$ da $L_0=\\gamma L$. Harakat yo'nalishidagi uzunlik $\\gamma$ marta qisqaradi, ko'ndalang o'lchamlar o'zgarmaydi. **Xususiy uzunlik eng katta.**",
+  "ru": "**Собственная длина.** Стержень покоится в $S'$, его длина там — **собственная длина** $L_0=\\Delta x'$. Измерить длину в $S$ — значит **одновременно** ($\\Delta t=0$) отметить координаты обоих концов. Из $\\Delta x'=\\gamma\\left(\\Delta x-v\\Delta t\\right)$ при $\\Delta t=0$ $L_0=\\gamma L$. Длина вдоль движения сокращается в $\\gamma$ раз, поперечные размеры не меняются. **Собственная длина наибольшая.**",
+  "en": "**Proper length.** A rod is at rest in $S'$; its length there is the **proper length** $L_0=\\Delta x'$. Measuring the length in $S$ means recording the coordinates of both ends **simultaneously** ($\\Delta t=0$). From $\\Delta x'=\\gamma\\left(\\Delta x-v\\Delta t\\right)$ with $\\Delta t=0$, $L_0=\\gamma L$. Length along the motion shrinks by $\\gamma$; transverse dimensions do not change. **Proper length is the largest.**"
+ },
+ {
+  "t": "m",
+  "m": "L=\\frac{L_0}{\\gamma}=L_0\\sqrt{1-\\beta^2},\\qquad L_{\\perp}=L_{0\\perp}"
+ },
+ {
+  "t": "li",
+  "uz": "**Ikki tavsif bir-biriga mos.** Myuon misolida Yer sistemasida myuon soati sekin (vaqt sekinlashishi); myuon sistemasida esa atmosfera qatlami qisqargan: $6.6\\ \\mathrm{km}$ qatlam myuon uchun $\\frac{6.6}{\\gamma}=0.66\\ \\mathrm{km}$, u buni o'z yashash vaqtida o'tadi. Ikkala sistemada «nechta myuon yetib keladi» degan savolga javob bir xil — sanoq hodisasi invariant. Har bir masalada avval hodisalarni, keyin qaysi kattalik xususiy ekanini aniqlang.",
+  "ru": "**Два описания согласованы.** В примере с мюонами в системе Земли часы мюона идут медленно (замедление времени); в системе мюона же сокращён слой атмосферы: слой $6.6\\ \\mathrm{km}$ для мюона равен $\\frac{6.6}{\\gamma}=0.66\\ \\mathrm{km}$, и он проходит его за своё время жизни. Ответ на вопрос «сколько мюонов долетит» одинаков в обеих системах — подсчёт событий инвариантен. В каждой задаче сначала определите события, затем — какая величина собственная.",
+  "en": "**The two descriptions agree.** In the muon example, in the Earth frame the muon's clock runs slow (time dilation); in the muon frame the atmosphere is contracted: a $6.6\\ \\mathrm{km}$ layer is $\\frac{6.6}{\\gamma}=0.66\\ \\mathrm{km}$ for the muon, which crosses it within its lifetime. The answer to «how many muons arrive» is the same in both frames — counting events is invariant. In every problem first identify the events, then which quantity is proper."
+ },
+ {
+  "t": "li",
+  "uz": "**Qiya sterjen.** Xususiy sistemada harakat yo'nalishiga $\\theta_0$ burchak ostidagi sterjenning bo'ylama tashkil etuvchisi qisqaradi, ko'ndalangi o'zgarmaydi: $\\tan\\theta=\\gamma\\tan\\theta_0$ — sterjen harakatga nisbatan «tikroq» ko'rinadi, uzunligi $L_0\\sqrt{\\frac{\\cos^2\\theta_0}{\\gamma^2}+\\sin^2\\theta_0}$. Hajm ham $\\gamma$ marta kamayadi, demak zarralar konsentratsiyasi $\\gamma$ marta ortadi: $n=\\gamma n_0$.",
+  "ru": "**Наклонный стержень.** У стержня, расположенного в собственной системе под углом $\\theta_0$ к направлению движения, продольная составляющая сокращается, поперечная не меняется: $\\tan\\theta=\\gamma\\tan\\theta_0$ — стержень выглядит «круче» относительно движения, его длина $L_0\\sqrt{\\frac{\\cos^2\\theta_0}{\\gamma^2}+\\sin^2\\theta_0}$. Объём тоже уменьшается в $\\gamma$ раз, значит концентрация частиц растёт в $\\gamma$ раз: $n=\\gamma n_0$.",
+  "en": "**A tilted rod.** For a rod at angle $\\theta_0$ to the motion in its rest frame, the longitudinal component contracts and the transverse one does not: $\\tan\\theta=\\gamma\\tan\\theta_0$ — the rod looks «steeper» relative to the motion, with length $L_0\\sqrt{\\frac{\\cos^2\\theta_0}{\\gamma^2}+\\sin^2\\theta_0}$. Volume also shrinks by $\\gamma$, so the particle concentration grows by $\\gamma$: $n=\\gamma n_0$."
+ },
+ {
+  "t": "h2",
+  "uz": "7. Interval va yorug'lik konusi",
+  "ru": "7. Интервал и световой конус",
+  "en": "7. The interval and the light cone"
+ },
+ {
+  "t": "li",
+  "uz": "**Invariant.** Lorens almashtirishlari $\\Delta t$ va $\\Delta x$ ni alohida o'zgartiradi, ammo pastdagi kombinatsiya — **interval** — barcha inersial sistemalarda bir xil. Buni almashtirishni qo'yib tekshirish oson: $\\gamma^2\\left(c\\Delta t-\\beta\\Delta x\\right)^2-\\gamma^2\\left(\\Delta x-\\beta c\\Delta t\\right)^2=c^2\\Delta t^2-\\Delta x^2$. Bu yevklid masofasining fazo-vaqtdagi o'xshashi, faqat ishorasi boshqacha; shuning uchun Lorens almashtirishi — «giperbolik burilish».",
+  "ru": "**Инвариант.** Преобразования Лоренца меняют $\\Delta t$ и $\\Delta x$ по отдельности, но комбинация ниже — **интервал** — одинакова во всех инерциальных системах. Это легко проверить подстановкой: $\\gamma^2\\left(c\\Delta t-\\beta\\Delta x\\right)^2-\\gamma^2\\left(\\Delta x-\\beta c\\Delta t\\right)^2=c^2\\Delta t^2-\\Delta x^2$. Это аналог евклидова расстояния в пространстве-времени, лишь со знаком минус; поэтому преобразование Лоренца — «гиперболический поворот».",
+  "en": "**The invariant.** The Lorentz transformations change $\\Delta t$ and $\\Delta x$ separately, but the combination below — the **interval** — is the same in all inertial frames. Substitution checks this easily: $\\gamma^2\\left(c\\Delta t-\\beta\\Delta x\\right)^2-\\gamma^2\\left(\\Delta x-\\beta c\\Delta t\\right)^2=c^2\\Delta t^2-\\Delta x^2$. It is the spacetime analogue of Euclidean distance, only with a minus sign; hence a Lorentz transformation is a «hyperbolic rotation»."
+ },
+ {
+  "t": "m",
+  "m": "s^2=c^2\\Delta t^2-\\Delta x^2-\\Delta y^2-\\Delta z^2=c^2\\Delta t'^2-\\Delta x'^2-\\Delta y'^2-\\Delta z'^2"
+ },
+ {
+  "t": "li",
+  "uz": "**Tasnif.** (1) $s^2>0$ — **vaqtsimon**: hodisalarni bir joyda ro'y beradigan sistema bor, ular orasidagi xususiy vaqt $\\tau=\\frac{s}{c}$; tartib barcha sistemalarda bir xil, biri ikkinchisiga sabab bo'lishi mumkin. (2) $s^2<0$ — **fazosimon**: hodisalarni bir vaqtda ko'radigan sistema bor, xususiy masofa $\\sqrt{-s^2}$; tartib sistemaga bog'liq va sababiy bog'lanish yo'q. (3) $s^2=0$ — **yorug'liksimon**: hodisalarni yorug'lik signali bog'laydi. Hodisaning **yorug'lik konusi** ($s^2=0$) kelajak, o'tmish va «boshqa joy» sohalarini ajratadi ([[F05]]).",
+  "ru": "**Классификация.** (1) $s^2>0$ — **времениподобный**: есть система, где события происходят в одном месте, собственное время между ними $\\tau=\\frac{s}{c}$; порядок одинаков во всех системах, одно может быть причиной другого. (2) $s^2<0$ — **пространственноподобный**: есть система, где события одновременны, собственное расстояние $\\sqrt{-s^2}$; порядок зависит от системы, причинной связи нет. (3) $s^2=0$ — **светоподобный**: события связаны световым сигналом. **Световой конус** события ($s^2=0$) отделяет будущее, прошлое и «другое место» ([[F05]]).",
+  "en": "**Classification.** (1) $s^2>0$ — **timelike**: there is a frame where the events happen at the same place; the proper time between them is $\\tau=\\frac{s}{c}$; the order is the same in all frames and one may cause the other. (2) $s^2<0$ — **spacelike**: there is a frame where the events are simultaneous; the proper distance is $\\sqrt{-s^2}$; the order depends on the frame and there is no causal link. (3) $s^2=0$ — **lightlike**: the events are linked by a light signal. The **light cone** of an event ($s^2=0$) separates the future, the past and «elsewhere» ([[F05]])."
+ },
+ {
+  "t": "fig",
+  "fig": "F05",
+  "src": {
+   "uz": "figures/B3-L20-F05.png",
+   "ru": "figures/B3-L20-F05-ru.png",
+   "en": "figures/B3-L20-F05-en.png"
+  },
+  "cap": {
+   "uz": "5-rasm",
+   "ru": "Рис. 5",
+   "en": "Fig. 5"
+  }
+ },
+ {
+  "t": "li",
+  "uz": "**Kalibrlash giperbolalari** ([[F05]]). $c^2t^2-x^2=1$ giperbola — barcha inersial kuzatuvchilar uchun «$1$ birlik xususiy vaqt» nuqtalari; $x^2-c^2t^2=1$ esa «$1$ birlik masofa». Ular qiyshiq o'qlardagi shkalani beradi va vaqt sekinlashishi hamda uzunlik qisqarishi simmetrik ekanini ko'rsatadi: har bir kuzatuvchi boshqasining soatini sekin, sterjenini qisqa deb topadi — qarama-qarshilik yo'q, chunki ular turli hodisa juftlarini solishtiradi.",
+  "ru": "**Калибровочные гиперболы** ([[F05]]). Гипербола $c^2t^2-x^2=1$ — точки «$1$ единицы собственного времени» для всех инерциальных наблюдателей; $x^2-c^2t^2=1$ — «$1$ единица расстояния». Они задают масштаб на косых осях и показывают, что замедление времени и сокращение длины симметричны: каждый наблюдатель находит часы другого медленными, а стержень — коротким; противоречия нет, потому что сравниваются разные пары событий.",
+  "en": "**Calibration hyperbolas** ([[F05]]). The hyperbola $c^2t^2-x^2=1$ holds the points of «$1$ unit of proper time» for all inertial observers; $x^2-c^2t^2=1$ marks «$1$ unit of distance». They set the scale on the tilted axes and show that time dilation and length contraction are symmetric: each observer finds the other's clocks slow and rods short — no contradiction, because different pairs of events are being compared."
+ },
+ {
+  "t": "h2",
+  "uz": "8. Xususiy vaqt va egizaklar paradoksi",
+  "ru": "8. Собственное время и парадокс близнецов",
+  "en": "8. Proper time and the twin paradox"
+ },
+ {
+  "t": "li",
+  "uz": "**Dunyo chizig'i bo'yicha xususiy vaqt.** Tezligi o'zgaruvchan soat uchun har bir kichik bo'lakda $d\\tau=\\frac{dt}{\\gamma}$; xususiy vaqt — integral (pastda). Ikki hodisa orasidagi barcha dunyo chiziqlari ichida **inersial (to'g'ri) chiziqning xususiy vaqti eng katta** — yevklid geometriyasidagi «to'g'ri chiziq eng qisqa» qoidasining teskarisi.",
+  "ru": "**Собственное время вдоль мировой линии.** Для часов с переменной скоростью на каждом малом участке $d\\tau=\\frac{dt}{\\gamma}$; собственное время — интеграл (ниже). Среди всех мировых линий между двумя событиями **у инерциальной (прямой) линии собственное время наибольшее** — обращение евклидова правила «прямая короче всего».",
+  "en": "**Proper time along a world line.** For a clock with varying speed, $d\\tau=\\frac{dt}{\\gamma}$ on each small segment; the proper time is the integral (below). Among all world lines between two events, **the inertial (straight) one has the largest proper time** — the reverse of the Euclidean rule «a straight line is shortest»."
+ },
+ {
+  "t": "m",
+  "m": "\\tau=\\int\\sqrt{1-\\frac{v^2\\left(t\\right)}{c^2}}\\,dt=\\frac{1}{c}\\int\\sqrt{c^2dt^2-dx^2}"
+ },
+ {
+  "t": "fig",
+  "fig": "F06",
+  "src": {
+   "uz": "figures/B3-L20-F06.png",
+   "ru": "figures/B3-L20-F06-ru.png",
+   "en": "figures/B3-L20-F06-en.png"
+  },
+  "cap": {
+   "uz": "6-rasm",
+   "ru": "Рис. 6",
+   "en": "Fig. 6"
+  }
+ },
+ {
+  "t": "li",
+  "uz": "**Egizaklar** ([[F06]]). Bir egizak $3$ yorug'lik yili uzoqlikdagi yulduzga $\\beta=0.6$ bilan borib, darhol qaytadi. Yer sistemasida sayohat $\\frac{2\\cdot3}{0.6}=10$ yil davom etadi, sayohatchining xususiy vaqti esa $\\frac{10}{\\gamma}=8$ yil — u $2$ yil yosh qaytadi. Simmetriya yo'q: Yerdagi egizak inersial, sayohatchi esa burilishda sistemasini almashtiradi. Burilish paytida sayohatchining bir vaqtlilik chizig'i keskin aylanadi va u uchun Yerdagi soat «sakraydi» — paradoksning yechimi shu.",
+  "ru": "**Близнецы** ([[F06]]). Один близнец летит к звезде в $3$ световых годах при $\\beta=0.6$ и сразу возвращается. В системе Земли полёт длится $\\frac{2\\cdot3}{0.6}=10$ лет, а собственное время путешественника $\\frac{10}{\\gamma}=8$ лет — он возвращается моложе на $2$ года. Симметрии нет: земной близнец инерциален, путешественник же при развороте меняет систему. В момент разворота линия одновременности путешественника резко поворачивается, и для него земные часы «прыгают» — в этом разрешение парадокса.",
+  "en": "**The twins** ([[F06]]). One twin flies to a star $3$ light-years away at $\\beta=0.6$ and immediately returns. In the Earth frame the trip takes $\\frac{2\\cdot3}{0.6}=10$ years, while the traveller's proper time is $\\frac{10}{\\gamma}=8$ years — he comes back $2$ years younger. There is no symmetry: the Earth twin is inertial, whereas the traveller changes frame at the turnaround. At that moment his line of simultaneity swings abruptly and, for him, the Earth clock «jumps» — that resolves the paradox."
+ },
+ {
+  "t": "h2",
+  "uz": "9. Matritsa ko'rinishi va tezkorlik",
+  "ru": "9. Матричная форма и быстрота",
+  "en": "9. Matrix form and rapidity"
+ },
+ {
+  "t": "li",
+  "uz": "**Matritsa.** $\\left(ct,x\\right)$ ustun vektor deb olinsa, Lorens almashtirishi — $2\\times2$ matritsa (B0-L09) $\\Lambda\\left(\\beta\\right)$; uning determinanti $\\gamma^2\\left(1-\\beta^2\\right)=1$, teskarisi $\\Lambda\\left(-\\beta\\right)$. To'rt o'lchovli **to'rt-vektor** $x^\\mu=\\left(ct,x,y,z\\right)$ shunday almashadigan har qanday kattalik; uning «uzunligi» — interval — invariant. B3-L22 da energiya va impuls ham to'rt-vektor ekanini ko'ramiz.",
+  "ru": "**Матрица.** Если взять $\\left(ct,x\\right)$ как столбец, преобразование Лоренца — матрица $2\\times2$ (B0-L09) $\\Lambda\\left(\\beta\\right)$; её определитель $\\gamma^2\\left(1-\\beta^2\\right)=1$, обратная — $\\Lambda\\left(-\\beta\\right)$. **4-вектор** $x^\\mu=\\left(ct,x,y,z\\right)$ — любая величина, преобразующаяся так же; его «длина» — интервал — инвариантна. В B3-L22 увидим, что энергия и импульс тоже образуют 4-вектор.",
+  "en": "**The matrix.** Taking $\\left(ct,x\\right)$ as a column vector, a Lorentz transformation is a $2\\times2$ matrix (B0-L09) $\\Lambda\\left(\\beta\\right)$; its determinant is $\\gamma^2\\left(1-\\beta^2\\right)=1$ and its inverse is $\\Lambda\\left(-\\beta\\right)$. A **four-vector** $x^\\mu=\\left(ct,x,y,z\\right)$ is any quantity that transforms this way; its «length» — the interval — is invariant. In B3-L22 we shall see that energy and momentum also form a four-vector."
+ },
+ {
+  "t": "m",
+  "m": "\\begin{pmatrix}ct'\\\\x'\\end{pmatrix}=\\begin{pmatrix}\\gamma&-\\gamma\\beta\\\\-\\gamma\\beta&\\gamma\\end{pmatrix}\\begin{pmatrix}ct\\\\x\\end{pmatrix}=\\begin{pmatrix}\\cosh\\phi&-\\sinh\\phi\\\\-\\sinh\\phi&\\cosh\\phi\\end{pmatrix}\\begin{pmatrix}ct\\\\x\\end{pmatrix}"
+ },
+ {
+  "t": "li",
+  "uz": "**Tezkorlik.** $\\beta=\\tanh\\phi$ deb belgilasak, $\\gamma=\\cosh\\phi$, $\\gamma\\beta=\\sinh\\phi$ va almashtirish burilish matritsasining giperbolik o'xshashi. Bir yo'nalishdagi ketma-ket ikki almashtirish bitta almashtirish: $\\Lambda\\left(\\phi_1\\right)\\Lambda\\left(\\phi_2\\right)=\\Lambda\\left(\\phi_1+\\phi_2\\right)$ — **tezkorliklar qo'shiladi**, tezliklar emas. Masalan, $\\beta=0.6$ ($\\phi=\\ln2$) va $\\beta=0.6$ birgalikda $\\phi=\\ln4$, ya'ni $\\beta=\\frac{15}{17}=0.882$. Tezliklarni qo'shish formulasi shundan kelib chiqadi (B3-L21). Kichik tezlikda $\\phi\\approx\\beta$.",
+  "ru": "**Быстрота.** Обозначив $\\beta=\\tanh\\phi$, получаем $\\gamma=\\cosh\\phi$, $\\gamma\\beta=\\sinh\\phi$, и преобразование — гиперболический аналог матрицы поворота. Два последовательных преобразования в одном направлении — одно преобразование: $\\Lambda\\left(\\phi_1\\right)\\Lambda\\left(\\phi_2\\right)=\\Lambda\\left(\\phi_1+\\phi_2\\right)$ — **складываются быстроты**, а не скорости. Например, $\\beta=0.6$ ($\\phi=\\ln2$) и ещё $\\beta=0.6$ дают $\\phi=\\ln4$, т. е. $\\beta=\\frac{15}{17}=0.882$. Отсюда следует формула сложения скоростей (B3-L21). При малых скоростях $\\phi\\approx\\beta$.",
+  "en": "**Rapidity.** Writing $\\beta=\\tanh\\phi$ gives $\\gamma=\\cosh\\phi$, $\\gamma\\beta=\\sinh\\phi$, and the transformation is the hyperbolic analogue of a rotation matrix. Two successive boosts in one direction are a single boost: $\\Lambda\\left(\\phi_1\\right)\\Lambda\\left(\\phi_2\\right)=\\Lambda\\left(\\phi_1+\\phi_2\\right)$ — **rapidities add**, velocities do not. For example, $\\beta=0.6$ ($\\phi=\\ln2$) followed by another $\\beta=0.6$ gives $\\phi=\\ln4$, i.e. $\\beta=\\frac{15}{17}=0.882$. The velocity-addition formula follows from this (B3-L21). At low speed $\\phi\\approx\\beta$."
+ },
+ {
+  "t": "fig",
+  "fig": "F07",
+  "src": {
+   "uz": "figures/B3-L20-F07.png",
+   "ru": "figures/B3-L20-F07-ru.png",
+   "en": "figures/B3-L20-F07-en.png"
+  },
+  "cap": {
+   "uz": "7-rasm",
+   "ru": "Рис. 7",
+   "en": "Fig. 7"
+  }
+ },
+ {
+  "t": "li",
+  "uz": "**Doimiy xususiy tezlanish** ([[F07]]). Raketa har bir oniy tinch sistemasida $g$ tezlanish bilan harakatlansa, tezkorlik xususiy vaqtga chiziqli o'sadi: $\\phi=\\frac{g\\tau}{c}$. Demak $\\beta=\\tanh\\frac{g\\tau}{c}$ hech qachon $1$ ga yetmaydi, Yer vaqti $t=\\frac{c}{g}\\sinh\\frac{g\\tau}{c}$, bosib o'tilgan yo'l $\\frac{c^2}{g}\\left(\\cosh\\frac{g\\tau}{c}-1\\right)$ — dunyo chizig'i giperbola. $g=9.8\\ \\mathrm{m/s^2}$ uchun $\\frac{c}{g}=0.97$ yil.",
+  "ru": "**Постоянное собственное ускорение** ([[F07]]). Если ракета в каждой мгновенной сопутствующей системе имеет ускорение $g$, быстрота растёт линейно с собственным временем: $\\phi=\\frac{g\\tau}{c}$. Тогда $\\beta=\\tanh\\frac{g\\tau}{c}$ никогда не достигает $1$, земное время $t=\\frac{c}{g}\\sinh\\frac{g\\tau}{c}$, пройденный путь $\\frac{c^2}{g}\\left(\\cosh\\frac{g\\tau}{c}-1\\right)$ — мировая линия гипербола. Для $g=9.8\\ \\mathrm{m/s^2}$ $\\frac{c}{g}=0.97$ года.",
+  "en": "**Constant proper acceleration** ([[F07]]). If a rocket has acceleration $g$ in each instantaneous rest frame, its rapidity grows linearly with proper time: $\\phi=\\frac{g\\tau}{c}$. Then $\\beta=\\tanh\\frac{g\\tau}{c}$ never reaches $1$, the Earth time is $t=\\frac{c}{g}\\sinh\\frac{g\\tau}{c}$ and the distance covered is $\\frac{c^2}{g}\\left(\\cosh\\frac{g\\tau}{c}-1\\right)$ — the world line is a hyperbola. For $g=9.8\\ \\mathrm{m/s^2}$, $\\frac{c}{g}=0.97$ years."
+ },
+ {
+  "t": "h2",
+  "uz": "10. Narvon va ombor paradoksi",
+  "ru": "10. Парадокс лестницы и сарая",
+  "en": "10. The pole–barn paradox"
+ },
+ {
+  "t": "li",
+  "uz": "**Shart.** Xususiy uzunligi $L_0$ bo'lgan narvon xususiy uzunligi $D<L_0$ bo'lgan omborga tez kiradi. Ombor sistemasida narvon $\\frac{L_0}{\\gamma}$ gacha qisqaradi va $\\frac{L_0}{\\gamma}<D$ bo'lsa, ikkala eshikni **bir vaqtda** yopish mumkin. Narvon sistemasida esa ombor $\\frac{D}{\\gamma}$ gacha qisqarib, narvon unga sig'maydi. Qaysi biri to'g'ri?",
+  "ru": "**Условие.** Лестница собственной длины $L_0$ быстро въезжает в сарай собственной длины $D<L_0$. В системе сарая лестница сокращается до $\\frac{L_0}{\\gamma}$, и при $\\frac{L_0}{\\gamma}<D$ обе двери можно закрыть **одновременно**. В системе лестницы же сарай сокращается до $\\frac{D}{\\gamma}$, и лестница в нём не помещается. Кто прав?",
+  "en": "**The setup.** A pole of proper length $L_0$ rushes into a barn of proper length $D<L_0$. In the barn frame the pole contracts to $\\frac{L_0}{\\gamma}$, and if $\\frac{L_0}{\\gamma}<D$ both doors can be shut **simultaneously**. In the pole frame the barn contracts to $\\frac{D}{\\gamma}$ and the pole does not fit. Who is right?"
+ },
+ {
+  "t": "fig",
+  "fig": "F08",
+  "src": {
+   "uz": "figures/B3-L20-F08.png",
+   "ru": "figures/B3-L20-F08-ru.png",
+   "en": "figures/B3-L20-F08-en.png"
+  },
+  "cap": {
+   "uz": "8-rasm",
+   "ru": "Рис. 8",
+   "en": "Fig. 8"
+  }
+ },
+ {
+  "t": "li",
+  "uz": "**Yechim** ([[F08]]). Ikkalasi ham. «Ikkala eshik bir vaqtda yopiq» — ikki fazosimon hodisa, ularning bir vaqtliligi sistemaga bog'liq. Narvon sistemasida chiqish eshigi avval yopiladi va narvonning oldi undan chiqib ketgandan keyin ochiladi, kirish eshigi esa keyinroq — narvonning orqasi kirgach yopiladi. Hech qaysi sistemada narvon eshikka urilmaydi. Agar eshiklar narvonni to'xtatsa, signal (zarba) narvon bo'ylab tovushdan tez tarqala olmaydi — mutlaq qattiq jism nisbiylikda mavjud emas.",
+  "ru": "**Решение** ([[F08]]). Правы оба. «Обе двери закрыты одновременно» — два пространственноподобных события, их одновременность зависит от системы. В системе лестницы дальняя (выходная) дверь закрывается раньше и открывается после того, как передний конец лестницы выйдет, а входная — позже, когда задний конец войдёт. Ни в какой системе лестница не ударяется о дверь. Если же двери останавливают лестницу, сигнал (удар) не может бежать по ней быстрее звука — абсолютно твёрдого тела в теории относительности нет.",
+  "en": "**The resolution** ([[F08]]). Both are. «Both doors shut at once» is a pair of spacelike events whose simultaneity depends on the frame. In the pole frame the far (exit) door shuts first and opens again after the pole's front end has left, while the entrance door shuts later, after the pole's rear end has entered. In no frame does the pole hit a door. If the doors do stop the pole, the signal (the impact) cannot run along it faster than sound — there is no perfectly rigid body in relativity."
+ },
+ {
+  "t": "h2",
+  "uz": "11. Umumiy almashtirish va o'lchash tartibi",
+  "ru": "11. Общее преобразование и процедура измерения",
+  "en": "11. The general boost and how measurements are made"
+ },
+ {
+  "t": "li",
+  "uz": "**Ixtiyoriy yo'nalish.** $S'$ ning tezligi $\\vec v$ ixtiyoriy yo'nalishda bo'lsa, radius-vektorni $\\vec v$ ga parallel va perpendikulyar qismlarga ajratamiz: parallel qism va vaqt odatdagi formulalar bilan almashadi, perpendikulyar qism o'zgarmaydi (pastdagi formula). Ko'ndalang o'lchamlarning o'zgarmasligi simmetriyadan kelib chiqadi: bir-biriga qarab uchayotgan ikki bir xil halqadan biri ikkinchisidan ichkaridan o'tsa, ikkala sistemada natija bir xil bo'lishi kerak — bu faqat $y'=y$ bo'lganda mumkin.",
+  "ru": "**Произвольное направление.** Если скорость $S'$ — вектор $\\vec v$ произвольного направления, раскладываем радиус-вектор на части, параллельную и перпендикулярную $\\vec v$: параллельная часть и время преобразуются по обычным формулам, перпендикулярная не меняется (формула ниже). Неизменность поперечных размеров следует из симметрии: если из двух одинаковых колец, летящих навстречу, одно проходит внутри другого, результат должен быть одинаков в обеих системах — это возможно лишь при $y'=y$.",
+  "en": "**An arbitrary direction.** If the velocity of $S'$ is a vector $\\vec v$ in any direction, split the position vector into parts parallel and perpendicular to $\\vec v$: the parallel part and the time transform by the usual formulas, the perpendicular part does not change (formula below). The invariance of transverse dimensions follows from symmetry: if of two identical hoops flying towards each other one passes inside the other, the outcome must be the same in both frames — possible only if $y'=y$."
+ },
+ {
+  "t": "m",
+  "m": "\\vec r_{\\parallel}'=\\gamma\\left(\\vec r_{\\parallel}-\\vec vt\\right),\\qquad \\vec r_{\\perp}'=\\vec r_{\\perp},\\qquad t'=\\gamma\\left(t-\\frac{\\vec v\\cdot\\vec r}{c^2}\\right)"
+ },
+ {
+  "t": "li",
+  "uz": "**«Kuzatuvchi» nimani anglatadi.** Nisbiylikda kuzatuvchi — bitta odam emas, balki o'z sistemasida tinch turgan va Eynshteyn usulida sinxronlangan soatlar to'ri: soat $A$ dan $B$ ga yuborilgan signal qaytgach, $B$ ga yetish vaqti borish-qaytish vaqtining yarmi deb olinadi. Hodisa vaqti — **shu joydagi** soat ko'rsatkichi. Shuning uchun Lorens almashtirishlari «nima ko'rinadi»ni emas, yorug'likning kechikishi hisobga olingandan keyingi koordinatalarni beradi.",
+  "ru": "**Что значит «наблюдатель».** В теории относительности наблюдатель — не один человек, а сетка часов, покоящихся в его системе и синхронизированных по Эйнштейну: если сигнал из часов $A$ в $B$ вернулся обратно, момент прихода в $B$ считается серединой времени туда-обратно. Время события — показание часов **в этом месте**. Поэтому преобразования Лоренца дают не то, «что видно», а координаты после учёта запаздывания света.",
+  "en": "**What an «observer» means.** In relativity an observer is not one person but a lattice of clocks at rest in their frame and synchronized by Einstein's method: if a signal from clock $A$ to $B$ comes back, its arrival at $B$ is taken as half the round-trip time. The time of an event is the reading of the clock **at that place**. So the Lorentz transformations give not «what is seen» but the coordinates after the light delay has been taken into account."
+ },
+ {
+  "t": "h2",
+  "uz": "12. O'lchash va ko'rish",
+  "ru": "12. Измерение и видимость",
+  "en": "12. Measuring versus seeing"
+ },
+ {
+  "t": "li",
+  "uz": "**Ko'rinadigan tezlik.** Kuzatuvchiga $\\theta$ burchak ostida $\\beta c$ tezlik bilan yaqinlashayotgan manba ketma-ket chiqargan yorug'lik orasidagi masofani qisqartiradi. Natijada ko'rinish tekisligidagi ko'rinadigan tezlik pastdagi formula; uning maksimumi $\\cos\\theta=\\beta$ da $\\gamma\\beta c$ ga teng va $\\beta>0.71$ da $c$ dan katta bo'lishi mumkin. Kvazarlarning «yorug'likdan tez» oqimlari shunday tushuntiriladi: $\\beta=0.98$ da ko'rinadigan tezlik $4.9c$ gacha yetadi.",
+  "ru": "**Видимая скорость.** Источник, приближающийся к наблюдателю под углом $\\theta$ со скоростью $\\beta c$, сокращает расстояние между последовательно испущенными порциями света. В итоге видимая скорость в картинной плоскости даётся формулой ниже; её максимум при $\\cos\\theta=\\beta$ равен $\\gamma\\beta c$ и при $\\beta>0.71$ может превышать $c$. Так объясняются «сверхсветовые» выбросы квазаров: при $\\beta=0.98$ видимая скорость доходит до $4.9c$.",
+  "en": "**Apparent speed.** A source approaching the observer at angle $\\theta$ with speed $\\beta c$ shortens the distance between successively emitted light. As a result the apparent speed across the sky is given by the formula below; its maximum, at $\\cos\\theta=\\beta$, equals $\\gamma\\beta c$ and can exceed $c$ for $\\beta>0.71$. This explains the «faster-than-light» jets of quasars: at $\\beta=0.98$ the apparent speed reaches $4.9c$."
+ },
+ {
+  "t": "m",
+  "m": "v_{app}=\\frac{\\beta c\\sin\\theta}{1-\\beta\\cos\\theta},\\qquad v_{app,max}=\\gamma\\beta c"
+ },
+ {
+  "t": "li",
+  "uz": "**Terrell burilishi.** Tez uchayotgan sharning fotosuratida u yassilangan emas, balki burilgan shar bo'lib ko'rinadi: qisqarish va yorug'likning kechikishi bir-birini kompensatsiya qiladi. Xulosa: «ko'rinish» savollarida yorug'lik yo'lini alohida hisoblash kerak; GRE savollari odatda **o'lchangan** kattaliklarni so'raydi.",
+  "ru": "**Поворот Террелла.** На фотографии быстро летящий шар выглядит не сплюснутым, а повёрнутым шаром: сокращение и запаздывание света компенсируют друг друга. Вывод: в вопросах о «видимом» нужно отдельно учитывать путь света; вопросы GRE обычно спрашивают об **измеренных** величинах.",
+  "en": "**Terrell rotation.** A photograph of a fast sphere shows not a flattened sphere but a rotated one: contraction and light delay compensate each other. Conclusion: questions about what is «seen» require tracing the light separately; GRE questions usually ask about **measured** quantities."
+ },
+ {
+  "t": "h2",
+  "uz": "13. Kichik tezliklar va amaliy misollar",
+  "ru": "13. Малые скорости и практические примеры",
+  "en": "13. Low speeds and practical examples"
+ },
+ {
+  "t": "li",
+  "uz": "**Yoyilmalar.** $\\beta\\ll1$ da $\\gamma\\approx1+\\frac{\\beta^2}{2}$, $\\frac{1}{\\gamma}\\approx1-\\frac{\\beta^2}{2}$: nisbiy effekt $\\frac{\\beta^2}{2}$ tartibida. Samolyot ($250\\ \\mathrm{m/s}$) uchun $\\beta^2/2\\approx3.5\\cdot10^{-13}$ — bir kunda $30\\ \\mathrm{ns}$; buni atom soatlari 1971 yilda o'lchagan. **GPS** sun'iy yo'ldoshi $v=3.87\\ \\mathrm{km/s}$ bilan harakatlanadi: nisbiy sekinlashish $8.3\\cdot10^{-11}$, kuniga $7.2\\ \\mu\\mathrm{s}$. Gravitatsion effekt (umumiy nisbiylik) soatni kuniga taxminan $45\\ \\mu\\mathrm{s}$ tezlashtiradi; jami $38\\ \\mu\\mathrm{s}$ — tuzatilmasa joy aniqlash kuniga $11\\ \\mathrm{km}$ ga xatolashadi.",
+  "ru": "**Разложения.** При $\\beta\\ll1$ $\\gamma\\approx1+\\frac{\\beta^2}{2}$, $\\frac{1}{\\gamma}\\approx1-\\frac{\\beta^2}{2}$: относительный эффект порядка $\\frac{\\beta^2}{2}$. Для самолёта ($250\\ \\mathrm{m/s}$) $\\beta^2/2\\approx3.5\\cdot10^{-13}$ — $30\\ \\mathrm{ns}$ за сутки; это измерили атомными часами в 1971 году. Спутник **GPS** движется со скоростью $v=3.87\\ \\mathrm{km/s}$: относительное замедление $8.3\\cdot10^{-11}$, $7.2\\ \\mu\\mathrm{s}$ в сутки. Гравитационный эффект (общая теория относительности) ускоряет часы примерно на $45\\ \\mu\\mathrm{s}$ в сутки; итого $38\\ \\mu\\mathrm{s}$ — без поправки ошибка навигации росла бы на $11\\ \\mathrm{km}$ в сутки.",
+  "en": "**Expansions.** For $\\beta\\ll1$, $\\gamma\\approx1+\\frac{\\beta^2}{2}$ and $\\frac{1}{\\gamma}\\approx1-\\frac{\\beta^2}{2}$: the relative effect is of order $\\frac{\\beta^2}{2}$. For an aircraft ($250\\ \\mathrm{m/s}$), $\\beta^2/2\\approx3.5\\cdot10^{-13}$ — $30\\ \\mathrm{ns}$ per day; atomic clocks measured this in 1971. A **GPS** satellite moves at $v=3.87\\ \\mathrm{km/s}$: the relative slowing is $8.3\\cdot10^{-11}$, $7.2\\ \\mu\\mathrm{s}$ per day. The gravitational effect (general relativity) speeds the clock up by about $45\\ \\mu\\mathrm{s}$ per day; the net $38\\ \\mu\\mathrm{s}$ would, uncorrected, make positioning drift by $11\\ \\mathrm{km}$ per day."
+ },
+ {
+  "t": "m",
+  "m": "\\gamma\\approx1+\\frac{\\beta^2}{2},\\qquad \\Delta t-\\tau\\approx\\frac{\\beta^2}{2}\\Delta t,\\qquad L_0-L\\approx\\frac{\\beta^2}{2}L_0"
+ },
+ {
+  "t": "li",
+  "uz": "**Juda katta tezliklar.** $\\beta\\to1$ da $1-\\beta\\approx\\frac{1}{2\\gamma^2}$ qulay: $\\gamma=100$ zarra uchun $1-\\beta=5\\cdot10^{-5}$. LHC protonlari ($\\gamma\\approx7000$) uchun $1-\\beta\\approx10^{-8}$ — ular yorug'likdan sekundiga atigi $3\\ \\mathrm{m}$ ga orqada qoladi. Bunday zarra uchun $27\\ \\mathrm{km}$ halqa $\\frac{27}{\\gamma}\\ \\mathrm{km}\\approx4\\ \\mathrm{m}$ ga qisqaradi.",
+  "ru": "**Очень большие скорости.** При $\\beta\\to1$ удобно $1-\\beta\\approx\\frac{1}{2\\gamma^2}$: для частицы с $\\gamma=100$ $1-\\beta=5\\cdot10^{-5}$. Для протонов БАК ($\\gamma\\approx7000$) $1-\\beta\\approx10^{-8}$ — они отстают от света лишь на $3\\ \\mathrm{m}$ в секунду. Для такой частицы кольцо $27\\ \\mathrm{km}$ сокращается до $\\frac{27}{\\gamma}\\ \\mathrm{km}\\approx4\\ \\mathrm{m}$.",
+  "en": "**Very high speeds.** For $\\beta\\to1$ the relation $1-\\beta\\approx\\frac{1}{2\\gamma^2}$ is handy: a particle with $\\gamma=100$ has $1-\\beta=5\\cdot10^{-5}$. LHC protons ($\\gamma\\approx7000$) have $1-\\beta\\approx10^{-8}$ — they lag light by only $3\\ \\mathrm{m}$ per second. For such a particle the $27\\ \\mathrm{km}$ ring contracts to $\\frac{27}{\\gamma}\\ \\mathrm{km}\\approx4\\ \\mathrm{m}$."
+ },
+ {
+  "t": "h2",
+  "uz": "14. GRE tuzoqlari va tezkor usullar",
+  "ru": "14. Ловушки GRE и быстрые приёмы",
+  "en": "14. GRE traps and quick methods"
+ },
+ {
+  "t": "li",
+  "uz": "**Tuzoqlar (1–10).** (1) Xususiy vaqt — bir joyda ro'y bergan hodisalar orasidagi vaqt; u **eng qisqa**: $\\Delta t=\\gamma\\tau$, $\\frac{\\tau}{\\gamma}$ emas. (2) Xususiy uzunlik — jism tinch turgan sistemada; u **eng uzun**: $L=\\frac{L_0}{\\gamma}$. (3) Uzunlik faqat harakat yo'nalishida qisqaradi. (4) Bir vaqtlilik nisbiy, ammo bir joydagi bir vaqtli hodisalar hamma uchun bir vaqtli. (5) Oldindagi hodisa harakatlanayotgan sistemada oldinroq: $\\Delta t'=-\\gamma\\frac{v\\Delta x}{c^2}$. (6) Orqadagi soat $\\frac{L_0v}{c^2}$ ga oldinda. (7) Sekinlashish simmetrik: har biri boshqasining soatini sekin deb topadi. (8) Egizaklarda burilgan (noinersial) egizak yosh qoladi. (9) Inersial dunyo chizig'ining xususiy vaqti eng katta. (10) $\\gamma$ ni $\\beta$ bilan adashtirmang: $\\beta=0.6$ da $\\gamma=1.25$, $\\frac{1}{\\gamma}=0.8$.",
+  "ru": "**Ловушки (1–10).** (1) Собственное время — время между событиями в одной точке; оно **наименьшее**: $\\Delta t=\\gamma\\tau$, а не $\\frac{\\tau}{\\gamma}$. (2) Собственная длина — в системе покоя тела; она **наибольшая**: $L=\\frac{L_0}{\\gamma}$. (3) Длина сокращается только вдоль движения. (4) Одновременность относительна, но одновременные события в одной точке одновременны для всех. (5) Переднее событие в движущейся системе происходит раньше: $\\Delta t'=-\\gamma\\frac{v\\Delta x}{c^2}$. (6) Задние часы опережают на $\\frac{L_0v}{c^2}$. (7) Замедление симметрично: каждый находит часы другого медленными. (8) У близнецов моложе тот, кто разворачивался (неинерциальный). (9) У инерциальной мировой линии собственное время наибольшее. (10) Не путайте $\\gamma$ и $\\beta$: при $\\beta=0.6$ $\\gamma=1.25$, $\\frac{1}{\\gamma}=0.8$.",
+  "en": "**Traps (1–10).** (1) Proper time is the time between events at one place; it is the **shortest**: $\\Delta t=\\gamma\\tau$, not $\\frac{\\tau}{\\gamma}$. (2) Proper length is measured in the body's rest frame; it is the **longest**: $L=\\frac{L_0}{\\gamma}$. (3) Length contracts only along the motion. (4) Simultaneity is relative, but simultaneous events at one place are simultaneous for everyone. (5) The forward event happens earlier in the moving frame: $\\Delta t'=-\\gamma\\frac{v\\Delta x}{c^2}$. (6) The rear clock is ahead by $\\frac{L_0v}{c^2}$. (7) Dilation is symmetric: each finds the other's clocks slow. (8) Of the twins, the one who turned around (non-inertial) is younger. (9) The inertial world line has the largest proper time. (10) Do not mix up $\\gamma$ and $\\beta$: for $\\beta=0.6$, $\\gamma=1.25$ and $\\frac{1}{\\gamma}=0.8$."
+ },
+ {
+  "t": "li",
+  "uz": "**Tuzoqlar (11–20).** (11) Interval belgisi: vaqtsimon $s^2>0$ (sabab bo'lishi mumkin), fazosimon $s^2<0$ (tartib o'zgarishi mumkin). (12) Fazosimon hodisalarni bir vaqtda ko'radigan sistema tezligi $\\beta=\\frac{c\\Delta t}{\\Delta x}$. (13) Vaqtsimon hodisalarni bir joyda ko'radigan sistema tezligi $\\beta=\\frac{\\Delta x}{c\\Delta t}$. (14) Tezkorliklar qo'shiladi, tezliklar emas. (15) Minkovskiy diagrammasida $x'$ va $ct'$ o'qlari yorug'lik chizig'iga qarab bir xil burchakka egiladi. (16) Myuon masalasida bitta sistemani tanlang: Yerda — sekinlashish, myuonda — qisqarish; ikkalasini birga qo'llamang. (17) «Ko'rinadigan» va «o'lchangan» farq qiladi — yorug'likning kechikishi. (18) Ko'ndalang koordinatalar o'zgarmaydi. (19) Kichik tezlikda effekt $\\frac{\\beta^2}{2}$, $\\beta$ emas. (20) Yorug'lik tezligi barcha sistemalarda $c$ — manbaning tezligi qo'shilmaydi.",
+  "ru": "**Ловушки (11–20).** (11) Знак интервала: времениподобный $s^2>0$ (возможна причинная связь), пространственноподобный $s^2<0$ (порядок может меняться). (12) Скорость системы, где пространственноподобные события одновременны, $\\beta=\\frac{c\\Delta t}{\\Delta x}$. (13) Скорость системы, где времениподобные события в одной точке, $\\beta=\\frac{\\Delta x}{c\\Delta t}$. (14) Складываются быстроты, а не скорости. (15) На диаграмме Минковского оси $x'$ и $ct'$ наклоняются к световой линии на одинаковый угол. (16) В задаче о мюонах выберите одну систему: на Земле — замедление, у мюона — сокращение; не применяйте оба сразу. (17) «Видимое» и «измеренное» различаются — запаздывание света. (18) Поперечные координаты не меняются. (19) При малых скоростях эффект $\\frac{\\beta^2}{2}$, а не $\\beta$. (20) Скорость света во всех системах $c$ — скорость источника не прибавляется.",
+  "en": "**Traps (11–20).** (11) The sign of the interval: timelike $s^2>0$ (a causal link is possible), spacelike $s^2<0$ (the order can change). (12) The frame in which spacelike events are simultaneous moves at $\\beta=\\frac{c\\Delta t}{\\Delta x}$. (13) The frame in which timelike events are at one place moves at $\\beta=\\frac{\\Delta x}{c\\Delta t}$. (14) Rapidities add, velocities do not. (15) On a Minkowski diagram the $x'$ and $ct'$ axes tilt towards the light line by the same angle. (16) In the muon problem choose one frame: on Earth — dilation, for the muon — contraction; do not apply both at once. (17) «Seen» and «measured» differ — the light delay. (18) Transverse coordinates do not change. (19) At low speed the effect is $\\frac{\\beta^2}{2}$, not $\\beta$. (20) The speed of light is $c$ in every frame — the source speed is not added."
+ },
+ {
+  "t": "li",
+  "uz": "**Tezkor usullar.** (1) Pifagor uchliklari: $\\beta=0.6\\to\\gamma=1.25$, $\\beta=0.8\\to\\gamma=\\frac{5}{3}$, $\\beta=\\frac{5}{13}\\to\\gamma=\\frac{13}{12}$, $\\beta=\\frac{12}{13}\\to\\gamma=\\frac{13}{5}$. (2) Birlikda $c=1$ ishlang: masofa — yorug'lik yilida, vaqt — yilda; keyin $c$ ni qaytaring. (3) $\\gamma\\beta=\\sqrt{\\gamma^2-1}$. (4) Masalani intervalga keltiring: $c^2\\tau^2=c^2\\Delta t^2-\\Delta x^2$ ko'pincha almashtirishlarsiz javob beradi. (5) $1-\\beta\\approx\\frac{1}{2\\gamma^2}$ katta $\\gamma$ da. (6) Variantlarda $\\gamma>1$ va $L<L_0$ shartini tekshirib, noto'g'rilarini darhol tashlang.",
+  "ru": "**Быстрые приёмы.** (1) Пифагоровы тройки: $\\beta=0.6\\to\\gamma=1.25$, $\\beta=0.8\\to\\gamma=\\frac{5}{3}$, $\\beta=\\frac{5}{13}\\to\\gamma=\\frac{13}{12}$, $\\beta=\\frac{12}{13}\\to\\gamma=\\frac{13}{5}$. (2) Работайте в единицах $c=1$: расстояние в световых годах, время в годах; затем верните $c$. (3) $\\gamma\\beta=\\sqrt{\\gamma^2-1}$. (4) Сведите задачу к интервалу: $c^2\\tau^2=c^2\\Delta t^2-\\Delta x^2$ часто даёт ответ без преобразований. (5) $1-\\beta\\approx\\frac{1}{2\\gamma^2}$ при больших $\\gamma$. (6) Проверьте в вариантах условия $\\gamma>1$ и $L<L_0$ и сразу отбросьте неверные.",
+  "en": "**Quick methods.** (1) Pythagorean triples: $\\beta=0.6\\to\\gamma=1.25$, $\\beta=0.8\\to\\gamma=\\frac{5}{3}$, $\\beta=\\frac{5}{13}\\to\\gamma=\\frac{13}{12}$, $\\beta=\\frac{12}{13}\\to\\gamma=\\frac{13}{5}$. (2) Work in units with $c=1$: distance in light-years, time in years; restore $c$ afterwards. (3) $\\gamma\\beta=\\sqrt{\\gamma^2-1}$. (4) Reduce the problem to the interval: $c^2\\tau^2=c^2\\Delta t^2-\\Delta x^2$ often gives the answer without transformations. (5) $1-\\beta\\approx\\frac{1}{2\\gamma^2}$ for large $\\gamma$. (6) Check $\\gamma>1$ and $L<L_0$ in the options and discard the wrong ones at once."
+ },
+ {
+  "t": "h2",
+  "uz": "Asosiy formulalar",
+  "ru": "Основные формулы",
+  "en": "Key formulas"
+ },
+ {
+  "t": "tbl",
+  "rows": [
+   {
+    "uz": "Galiley almashtirishlari",
+    "ru": "Преобразования Галилея",
+    "en": "Galilean transformation",
+    "m": "x'=x-vt,\\ t'=t"
+   },
+   {
+    "uz": "Maykelson–Morli siljishi",
+    "ru": "Сдвиг Майкельсона–Морли",
+    "en": "Michelson–Morley shift",
+    "m": "\\Delta N=\\frac{2L}{\\lambda}\\beta^2"
+   },
+   {
+    "uz": "Lorens omili",
+    "ru": "Множитель Лоренца",
+    "en": "Lorentz factor",
+    "m": "\\gamma=\\frac{1}{\\sqrt{1-\\beta^2}},\\ \\beta=\\frac{v}{c}"
+   },
+   {
+    "uz": "Lorens almashtirishlari",
+    "ru": "Преобразования Лоренца",
+    "en": "Lorentz transformations",
+    "m": "x'=\\gamma\\left(x-vt\\right),\\ t'=\\gamma\\left(t-\\frac{vx}{c^2}\\right)"
+   },
+   {
+    "uz": "Teskari almashtirish",
+    "ru": "Обратное преобразование",
+    "en": "Inverse transformation",
+    "m": "x=\\gamma\\left(x'+vt'\\right),\\ t=\\gamma\\left(t'+\\frac{vx'}{c^2}\\right)"
+   },
+   {
+    "uz": "Ko'ndalang koordinatalar",
+    "ru": "Поперечные координаты",
+    "en": "Transverse coordinates",
+    "m": "y'=y,\\ z'=z"
+   },
+   {
+    "uz": "Minkovskiy o'qlari",
+    "ru": "Оси Минковского",
+    "en": "Minkowski axes",
+    "m": "x'=0:\\ x=\\beta ct;\\ t'=0:\\ ct=\\beta x"
+   },
+   {
+    "uz": "Bir vaqtlilikning nisbiyligi",
+    "ru": "Относительность одновременности",
+    "en": "Relativity of simultaneity",
+    "m": "\\Delta t'=-\\gamma\\frac{v\\Delta x}{c^2}"
+   },
+   {
+    "uz": "Soatlar sinxronligi",
+    "ru": "Синхронизация часов",
+    "en": "Clock synchronization",
+    "m": "\\Delta t=\\frac{L_0v}{c^2}"
+   },
+   {
+    "uz": "Vaqt sekinlashishi",
+    "ru": "Замедление времени",
+    "en": "Time dilation",
+    "m": "\\Delta t=\\gamma\\tau"
+   },
+   {
+    "uz": "Uzunlik qisqarishi",
+    "ru": "Сокращение длины",
+    "en": "Length contraction",
+    "m": "L=\\frac{L_0}{\\gamma}"
+   },
+   {
+    "uz": "Qiya sterjen",
+    "ru": "Наклонный стержень",
+    "en": "Tilted rod",
+    "m": "\\tan\\theta=\\gamma\\tan\\theta_0"
+   },
+   {
+    "uz": "Interval",
+    "ru": "Интервал",
+    "en": "Interval",
+    "m": "s^2=c^2\\Delta t^2-\\Delta x^2"
+   },
+   {
+    "uz": "Vaqtsimon interval",
+    "ru": "Времениподобный интервал",
+    "en": "Timelike interval",
+    "m": "s^2>0,\\ \\tau=\\frac{s}{c}"
+   },
+   {
+    "uz": "Fazosimon interval",
+    "ru": "Пространственноподобный",
+    "en": "Spacelike interval",
+    "m": "s^2<0,\\ \\ell=\\sqrt{-s^2}"
+   },
+   {
+    "uz": "Bir vaqtlilik sistemasi",
+    "ru": "Система одновременности",
+    "en": "Frame of simultaneity",
+    "m": "\\beta=\\frac{c\\Delta t}{\\Delta x}"
+   },
+   {
+    "uz": "Xususiy vaqt",
+    "ru": "Собственное время",
+    "en": "Proper time",
+    "m": "\\tau=\\int\\sqrt{1-\\frac{v^2}{c^2}}dt"
+   },
+   {
+    "uz": "Matritsa",
+    "ru": "Матрица",
+    "en": "Matrix",
+    "m": "\\Lambda=\\begin{pmatrix}\\gamma&-\\gamma\\beta\\\\-\\gamma\\beta&\\gamma\\end{pmatrix}"
+   },
+   {
+    "uz": "Tezkorlik",
+    "ru": "Быстрота",
+    "en": "Rapidity",
+    "m": "\\beta=\\tanh\\phi,\\ \\gamma=\\cosh\\phi"
+   },
+   {
+    "uz": "Tezkorliklar qo'shilishi",
+    "ru": "Сложение быстрот",
+    "en": "Adding rapidities",
+    "m": "\\phi=\\phi_1+\\phi_2"
+   },
+   {
+    "uz": "Doimiy xususiy tezlanish",
+    "ru": "Постоянное собственное ускорение",
+    "en": "Constant proper acceleration",
+    "m": "\\beta=\\tanh\\frac{g\\tau}{c},\\ t=\\frac{c}{g}\\sinh\\frac{g\\tau}{c}"
+   },
+   {
+    "uz": "Ko'rinadigan tezlik",
+    "ru": "Видимая скорость",
+    "en": "Apparent speed",
+    "m": "v_{app}=\\frac{\\beta c\\sin\\theta}{1-\\beta\\cos\\theta}"
+   },
+   {
+    "uz": "Kichik tezliklar",
+    "ru": "Малые скорости",
+    "en": "Low speeds",
+    "m": "\\gamma\\approx1+\\frac{\\beta^2}{2}"
+   },
+   {
+    "uz": "Katta tezliklar",
+    "ru": "Большие скорости",
+    "en": "High speeds",
+    "m": "1-\\beta\\approx\\frac{1}{2\\gamma^2}"
+   }
+  ]
+ }
+]
