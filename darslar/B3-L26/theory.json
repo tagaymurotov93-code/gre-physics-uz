@@ -1,0 +1,633 @@
+[
+ {
+  "t": "h1",
+  "uz": "Qattiq jism fizikasi, yarimo'tkazgichlar (Condensed matter physics, semiconductors)",
+  "ru": "Физика твёрдого тела, полупроводники",
+  "en": "Condensed matter physics, semiconductors"
+ },
+ {
+  "t": "p",
+  "uz": "**Maqsad.** Dars oxirida siz kristall panjaralarni (oddiy, hajmi markazlashgan, yoqlari markazlashgan kub, olmos) tasvirlaysiz va ularning zichligi, to'ldirish ulushi, qo'shnilar sonini hisoblaysiz; teskari panjara va Brillyuen zonasini tushunasiz; kristall bog'lanish turlarini va bog'lanish energiyasini baholaysiz; Drude modeli bilan o'tkazuvchanlik, harakatchanlik va Xoll effektini hisoblaysiz; Blox teoremasi va zonalar nazariyasidan metall, dielektrik va yarimo'tkazgichni farqlaysiz; effektiv massa va kovak tushunchalarini qo'llaysiz; xususiy va aralashmali yarimo'tkazgichlarda tashuvchilar konsentratsiyasi va Fermi sathini topasiz; p–n o'tish, diod, svetodiod va quyosh elementini tahlil qilasiz; o'ta o'tkazuvchanlikning asosiy qonunlarini qo'llaysiz.",
+  "ru": "**Цель.** После урока вы будете описывать кристаллические решётки (простую, объёмноцентрированную, гранецентрированную кубические, алмазную) и вычислять их плотность, коэффициент заполнения, число ближайших соседей; понимать обратную решётку и зону Бриллюэна; оценивать типы кристаллической связи и энергию связи; вычислять по модели Друде проводимость, подвижность и эффект Холла; по теореме Блоха и зонной теории отличать металл, диэлектрик и полупроводник; применять понятия эффективной массы и дырки; находить концентрации носителей и уровень Ферми в собственных и примесных полупроводниках; анализировать p–n-переход, диод, светодиод и солнечный элемент; применять основные законы сверхпроводимости.",
+  "en": "**Goal.** After this lesson you will describe crystal lattices (simple, body-centred and face-centred cubic, diamond) and compute their density, packing fraction and number of nearest neighbours; understand the reciprocal lattice and the Brillouin zone; estimate the types of crystal bonding and the binding energy; compute conductivity, mobility and the Hall effect with the Drude model; use Bloch's theorem and band theory to tell metals, insulators and semiconductors apart; apply the ideas of effective mass and holes; find carrier concentrations and the Fermi level in intrinsic and doped semiconductors; analyse the p–n junction, the diode, the LED and the solar cell; and apply the basic laws of superconductivity."
+ },
+ {
+  "t": "p",
+  "uz": "GRE da qattiq jism fizikasi «Maxsus mavzular» bo'limiga kiradi va odatda 2–4 savol beriladi: kristall tuzilishi va zichlik, zona tuzilishi va yarimo'tkazgichlar, legirlash, Xoll effekti, o'ta o'tkazuvchanlik. Ko'pchiligi sifat savollari yoki bitta formulaga hisob. Bu dars oldingi uch darsni birlashtiradi: B3-L17 da erkin elektronlar Fermi gazi, B3-L19 da panjara tebranishlari va fononlar, B3-L15 da kristallardagi difraksiya ko'rilgan. **Avval takrorlang:** B3-L17 (Fermi energiyasi, holatlar zichligi), B3-L19 (fononlar, Debay modeli), B3-L15 (Vulf–Bregg sharti), B3-L04 (potensial o'ra), B2-L36 (diod va tranzistor).",
+  "ru": "На GRE физика твёрдого тела входит в раздел «Специальные темы» и обычно даёт 2–4 вопроса: кристаллическая структура и плотность, зонная структура и полупроводники, легирование, эффект Холла, сверхпроводимость. Большинство из них — качественные вопросы или расчёт по одной формуле. Этот урок объединяет три предыдущих: в B3-L17 рассмотрен ферми-газ свободных электронов, в B3-L19 — колебания решётки и фононы, в B3-L15 — дифракция в кристаллах. **Сначала повторите:** B3-L17 (энергия Ферми, плотность состояний), B3-L19 (фононы, модель Дебая), B3-L15 (условие Вульфа–Брэгга), B3-L04 (потенциальная яма), B2-L36 (диод и транзистор).",
+  "en": "On the GRE, condensed matter belongs to the «Specialized topics» part and usually gives 2–4 questions: crystal structure and density, band structure and semiconductors, doping, the Hall effect, superconductivity. Most are qualitative or a one-formula calculation. This lesson ties together three earlier ones: B3-L17 treated the free-electron Fermi gas, B3-L19 lattice vibrations and phonons, B3-L15 diffraction in crystals. **Review first:** B3-L17 (Fermi energy, density of states), B3-L19 (phonons, the Debye model), B3-L15 (the Bragg condition), B3-L04 (the potential well), B2-L36 (the diode and transistor)."
+ },
+ {
+  "t": "h2",
+  "uz": "1. Kristall panjaralar",
+  "ru": "1. Кристаллические решётки",
+  "en": "1. Crystal lattices"
+ },
+ {
+  "t": "li",
+  "uz": "**Panjara va bazis.** Kristall — davriy takrorlanuvchi tuzilish: kristall panjara (crystal lattice) nuqtalari $\\vec R=n_1\\vec a_1+n_2\\vec a_2+n_3\\vec a_3$ va har bir nuqtaga biriktirilgan atomlar guruhi — bazis. Uch o'lchamda 14 ta Brave panjarasi bor. Elementar yacheyka (unit cell) — butun kristallni takrorlab hosil qiluvchi eng kichik hajm. GRE uchun asosan kub panjaralar muhim (1-rasm): oddiy kub (sc), hajmi markazlashgan kub (bcc: Na, Fe, W) va yoqlari markazlashgan kub (fcc: Cu, Al, Au, Ar).",
+  "ru": "**Решётка и базис.** Кристалл — периодически повторяющаяся структура: узлы кристаллической решётки $\\vec R=n_1\\vec a_1+n_2\\vec a_2+n_3\\vec a_3$ и группа атомов, прикреплённая к каждому узлу, — базис. В трёх измерениях существует 14 решёток Браве. Элементарная ячейка — наименьший объём, повторением которого строится весь кристалл. Для GRE важны в основном кубические решётки (рис. 1): простая кубическая (sc), объёмноцентрированная (bcc: Na, Fe, W) и гранецентрированная (fcc: Cu, Al, Au, Ar).",
+  "en": "**Lattice and basis.** A crystal is a periodically repeated structure: crystal-lattice points $\\vec R=n_1\\vec a_1+n_2\\vec a_2+n_3\\vec a_3$ plus a group of atoms attached to each point — the basis. In three dimensions there are 14 Bravais lattices. The unit cell is the smallest volume whose repetition builds the whole crystal. For the GRE the cubic lattices matter most (Fig. 1): simple cubic (sc), body-centred cubic (bcc: Na, Fe, W) and face-centred cubic (fcc: Cu, Al, Au, Ar)."
+ },
+ {
+  "t": "li",
+  "uz": "**Sanash.** Kubning har bir uchidagi atom $8$ ta yacheykaga, yog'idagi atom $2$ tasiga tegishli. Shuning uchun yacheykadagi atomlar soni: sc — $1$, bcc — $1+1=2$, fcc — $1+3=4$. Eng yaqin qo'shnilar soni (koordinatsion son) $6$, $8$, $12$; eng yaqin masofa $a$, $\\frac{\\sqrt3}{2}a$, $\\frac{a}{\\sqrt2}$. Qattiq sharlar modelida to'ldirish ulushi $\\frac{\\pi}{6}=0.52$, $\\frac{\\sqrt3\\pi}{8}=0.68$, $\\frac{\\sqrt2\\pi}{6}=0.74$ — fcc va geksagonal zich joylashuv (hcp) eng zich. Olmos tuzilishi (C, Si, Ge) — ikki fcc panjara $\\frac{1}{4}\\left(1,1,1\\right)a$ ga siljigan: yacheykada $8$ atom, har biri $4$ qo'shni bilan tetraedrik bog'langan, to'ldirish ulushi atigi $0.34$.",
+  "ru": "**Подсчёт.** Атом в вершине куба принадлежит $8$ ячейкам, атом на грани — $2$. Поэтому число атомов в ячейке: sc — $1$, bcc — $1+1=2$, fcc — $1+3=4$. Число ближайших соседей (координационное число) $6$, $8$, $12$; расстояние до ближайшего соседа $a$, $\\frac{\\sqrt3}{2}a$, $\\frac{a}{\\sqrt2}$. В модели жёстких шаров коэффициент заполнения $\\frac{\\pi}{6}=0.52$, $\\frac{\\sqrt3\\pi}{8}=0.68$, $\\frac{\\sqrt2\\pi}{6}=0.74$ — fcc и гексагональная плотная упаковка (hcp) самые плотные. Структура алмаза (C, Si, Ge) — две fcc-решётки, сдвинутые на $\\frac{1}{4}\\left(1,1,1\\right)a$: в ячейке $8$ атомов, каждый тетраэдрически связан с $4$ соседями, заполнение всего $0.34$.",
+  "en": "**Counting.** An atom at a cube corner belongs to $8$ cells, one on a face to $2$. So the atoms per cell are: sc — $1$, bcc — $1+1=2$, fcc — $1+3=4$. The numbers of nearest neighbours (coordination numbers) are $6$, $8$, $12$; the nearest-neighbour distances $a$, $\\frac{\\sqrt3}{2}a$, $\\frac{a}{\\sqrt2}$. In the hard-sphere model the packing fractions are $\\frac{\\pi}{6}=0.52$, $\\frac{\\sqrt3\\pi}{8}=0.68$, $\\frac{\\sqrt2\\pi}{6}=0.74$ — fcc and hexagonal close packing (hcp) are the densest. The diamond structure (C, Si, Ge) is two fcc lattices shifted by $\\frac{1}{4}\\left(1,1,1\\right)a$: $8$ atoms per cell, each bonded tetrahedrally to $4$ neighbours, packing fraction only $0.34$."
+ },
+ {
+  "t": "m",
+  "m": "\\rho=\\frac{NM}{N_Aa^3},\\qquad N=1,\\ 2,\\ 4,\\ 8\\quad\\left(\\mathrm{sc},\\ \\mathrm{bcc},\\ \\mathrm{fcc},\\ \\mathrm{C}\\right)"
+ },
+ {
+  "t": "fig",
+  "fig": "F01",
+  "src": {
+   "uz": "figures/B3-L26-F01.png",
+   "ru": "figures/B3-L26-F01-ru.png",
+   "en": "figures/B3-L26-F01-en.png"
+  },
+  "cap": {
+   "uz": "1-rasm",
+   "ru": "Рис. 1",
+   "en": "Fig. 1"
+  }
+ },
+ {
+  "t": "h2",
+  "uz": "2. Teskari panjara va Brillyuen zonasi",
+  "ru": "2. Обратная решётка и зона Бриллюэна",
+  "en": "2. The reciprocal lattice and the Brillouin zone"
+ },
+ {
+  "t": "li",
+  "uz": "**Teskari panjara.** Davriy funksiya (zichlik, potensial) Furye qatoriga yoyiladi: $U\\left(\\vec r\\right)=\\sum_{\\vec G}U_{\\vec G}e^{i\\vec G\\cdot\\vec r}$, bunda $\\vec G$ — teskari panjara vektorlari, $e^{i\\vec G\\cdot\\vec R}=1$ shartidan. Bir o'lchamli panjarada $G=\\frac{2\\pi n}{a}$; oddiy kub uchun teskari panjara ham oddiy kub, davri $\\frac{2\\pi}{a}$; bcc ning teskarisi fcc va aksincha. Tekisliklar oilasi $\\left(hkl\\right)$ — Miller indekslari (Miller indices) — $\\vec G_{hkl}$ ga perpendikulyar, oraliq $d_{hkl}=\\frac{2\\pi}{\\left|\\vec G_{hkl}\\right|}$; kub uchun $d=\\frac{a}{\\sqrt{h^2+k^2+l^2}}$.",
+  "ru": "**Обратная решётка.** Периодическая функция (плотность, потенциал) раскладывается в ряд Фурье: $U\\left(\\vec r\\right)=\\sum_{\\vec G}U_{\\vec G}e^{i\\vec G\\cdot\\vec r}$, где $\\vec G$ — векторы обратной решётки из условия $e^{i\\vec G\\cdot\\vec R}=1$. В одномерной решётке $G=\\frac{2\\pi n}{a}$; для простой кубической обратная решётка тоже простая кубическая с периодом $\\frac{2\\pi}{a}$; обратная к bcc — fcc и наоборот. Семейство плоскостей $\\left(hkl\\right)$ — индексы Миллера — перпендикулярно $\\vec G_{hkl}$, расстояние между плоскостями $d_{hkl}=\\frac{2\\pi}{\\left|\\vec G_{hkl}\\right|}$; для куба $d=\\frac{a}{\\sqrt{h^2+k^2+l^2}}$.",
+  "en": "**The reciprocal lattice.** A periodic function (density, potential) expands in a Fourier series: $U\\left(\\vec r\\right)=\\sum_{\\vec G}U_{\\vec G}e^{i\\vec G\\cdot\\vec r}$, where $\\vec G$ are the reciprocal-lattice vectors defined by $e^{i\\vec G\\cdot\\vec R}=1$. In a one-dimensional lattice $G=\\frac{2\\pi n}{a}$; the reciprocal of simple cubic is simple cubic with period $\\frac{2\\pi}{a}$; the reciprocal of bcc is fcc and vice versa. The family of planes $\\left(hkl\\right)$ — the Miller indices — is perpendicular to $\\vec G_{hkl}$, with spacing $d_{hkl}=\\frac{2\\pi}{\\left|\\vec G_{hkl}\\right|}$; for a cube $d=\\frac{a}{\\sqrt{h^2+k^2+l^2}}$."
+ },
+ {
+  "t": "li",
+  "uz": "**Laue sharti va Brillyuen zonasi.** To'lqin elastik sochilganda $\\vec k'-\\vec k=\\vec G$ — bu B3-L15 dagi Vulf–Bregg sharti $2d\\sin\\theta=n\\lambda$ ning boshqa ko'rinishi. $\\left|\\vec k'\\right|=\\left|\\vec k\\right|$ bo'lgani uchun shart $2\\vec k\\cdot\\vec G=G^2$: $\\vec k$ ning uchi $\\vec G$ ni teng ikkiga bo'luvchi tekislikda yotadi. Bunday tekisliklar bilan chegaralangan eng kichik soha — birinchi Brillyuen zonasi (Brillouin zone); bir o'lchamda $-\\frac{\\pi}{a}<k\\leq\\frac{\\pi}{a}$. Zona chegarasidagi elektron yoki fonon to'lqini Bregg qaytishiga uchraydi va turg'un to'lqinga aylanadi — energetik tirqish shu yerda ochiladi (5-bo'lim). Kvazi-impuls $\\hbar\\vec k$ faqat $\\hbar\\vec G$ aniqligida saqlanadi (B3-L19 dagi fononlar).",
+  "ru": "**Условие Лауэ и зона Бриллюэна.** При упругом рассеянии волны $\\vec k'-\\vec k=\\vec G$ — это другая форма условия Вульфа–Брэгга $2d\\sin\\theta=n\\lambda$ из B3-L15. Так как $\\left|\\vec k'\\right|=\\left|\\vec k\\right|$, условие принимает вид $2\\vec k\\cdot\\vec G=G^2$: конец $\\vec k$ лежит на плоскости, делящей $\\vec G$ пополам. Наименьшая область, ограниченная такими плоскостями, — первая зона Бриллюэна; в одном измерении $-\\frac{\\pi}{a}<k\\leq\\frac{\\pi}{a}$. Электронная или фононная волна на границе зоны испытывает брэгговское отражение и превращается в стоячую — здесь открывается энергетическая щель (раздел 5). Квазиимпульс $\\hbar\\vec k$ сохраняется лишь с точностью до $\\hbar\\vec G$ (фононы из B3-L19).",
+  "en": "**The Laue condition and the Brillouin zone.** In elastic scattering of a wave $\\vec k'-\\vec k=\\vec G$ — another form of the Bragg condition $2d\\sin\\theta=n\\lambda$ of B3-L15. Since $\\left|\\vec k'\\right|=\\left|\\vec k\\right|$, the condition becomes $2\\vec k\\cdot\\vec G=G^2$: the tip of $\\vec k$ lies on the plane bisecting $\\vec G$. The smallest region bounded by such planes is the first Brillouin zone; in one dimension $-\\frac{\\pi}{a}<k\\leq\\frac{\\pi}{a}$. An electron or phonon wave at the zone boundary is Bragg-reflected and becomes a standing wave — this is where an energy gap opens (section 5). Crystal momentum $\\hbar\\vec k$ is conserved only up to $\\hbar\\vec G$ (the phonons of B3-L19)."
+ },
+ {
+  "t": "m",
+  "m": "\\vec k'-\\vec k=\\vec G\\quad\\Leftrightarrow\\quad2d\\sin\\theta=n\\lambda,\\qquad k_{BZ}=\\frac{\\pi}{a}"
+ },
+ {
+  "t": "h2",
+  "uz": "3. Kristall bog'lanish turlari",
+  "ru": "3. Типы кристаллической связи",
+  "en": "3. Types of crystal bonding"
+ },
+ {
+  "t": "li",
+  "uz": "**Ion bog'lanish** (NaCl, KCl): $\\mathrm{Na}$ elektronini $\\mathrm{Cl}$ ga beradi, ionlar Kulon kuchi bilan tortishadi. Bir juft ionning energiyasi $U\\left(r\\right)=-\\frac{\\alpha ke^2}{r}+\\frac{B}{r^n}$; bu yerda Madelung doimiysi $\\alpha$ butun panjara bo'yicha Kulon yig'indisi (NaCl uchun $1.7476$), itarish ko'rsatkichi $n\\approx8$–$10$ (Pauli prinsipi). Muvozanatda $\\frac{dU}{dr}=0$ dan $U_0=-\\frac{\\alpha ke^2}{r_0}\\left(1-\\frac{1}{n}\\right)$ — panjara energiyasi bir necha eV. Ion kristallari qattiq, mo'rt, yuqori haroratda eriydi, yaxshi izolyator.",
+  "ru": "**Ионная связь** (NaCl, KCl): $\\mathrm{Na}$ отдаёт электрон $\\mathrm{Cl}$, ионы притягиваются кулоновской силой. Энергия одной пары ионов $U\\left(r\\right)=-\\frac{\\alpha ke^2}{r}+\\frac{B}{r^n}$; постоянная Маделунга $\\alpha$ — кулоновская сумма по всей решётке (для NaCl $1.7476$), показатель отталкивания $n\\approx8$–$10$ (принцип Паули). В равновесии из $\\frac{dU}{dr}=0$ $U_0=-\\frac{\\alpha ke^2}{r_0}\\left(1-\\frac{1}{n}\\right)$ — энергия решётки порядка нескольких эВ. Ионные кристаллы твёрдые, хрупкие, тугоплавкие, хорошие изоляторы.",
+  "en": "**Ionic bonding** (NaCl, KCl): $\\mathrm{Na}$ gives its electron to $\\mathrm{Cl}$, and the ions attract by the Coulomb force. The energy per ion pair is $U\\left(r\\right)=-\\frac{\\alpha ke^2}{r}+\\frac{B}{r^n}$; the Madelung constant $\\alpha$ is the Coulomb sum over the whole lattice ($1.7476$ for NaCl) and the repulsion exponent is $n\\approx8$–$10$ (the Pauli principle). In equilibrium $\\frac{dU}{dr}=0$ gives $U_0=-\\frac{\\alpha ke^2}{r_0}\\left(1-\\frac{1}{n}\\right)$ — a lattice energy of a few eV. Ionic crystals are hard, brittle, high-melting and good insulators."
+ },
+ {
+  "t": "m",
+  "m": "U_0=-\\frac{\\alpha ke^2}{r_0}\\left(1-\\frac{1}{n}\\right),\\qquad \\alpha_{NaCl}=1.7476"
+ },
+ {
+  "t": "li",
+  "uz": "**Boshqa turlar.** Kovalent bog'lanish (olmos, Si, Ge): qo'shni atomlar elektron juftlarini baham ko'radi, $sp^3$ gibrid orbitallar yo'naltirilgan; bog'lanish $\\sim$ bir necha eV, juda qattiq. Metall bog'lanish (Na, Cu): valent elektronlar butun kristall bo'ylab erkin — musbat ionlarni «elektron gazi» ushlaydi; plastik, yaxshi o'tkazgich. Van der Vaals bog'lanish (Ar, Ne, molekulyar kristallar): induksiyalangan dipollar orasidagi tortishish $\\propto\\frac{1}{r^6}$, Lennard-Jons potensiali $U=4\\varepsilon\\left[\\left(\\frac{\\sigma}{r}\\right)^{12}-\\left(\\frac{\\sigma}{r}\\right)^6\\right]$; energiya $\\sim10$–$100\\ \\mathrm{meV}$, past erish harorati. Vodorod bog'lanish (muz, DNK) — $\\sim0.1\\ \\mathrm{eV}$.",
+  "ru": "**Другие типы.** Ковалентная связь (алмаз, Si, Ge): соседние атомы обобществляют электронные пары, гибридные $sp^3$-орбитали направлены; связь $\\sim$ несколько эВ, очень твёрдые. Металлическая связь (Na, Cu): валентные электроны свободны по всему кристаллу — положительные ионы удерживает «электронный газ»; пластичны, хорошие проводники. Ван-дер-ваальсова связь (Ar, Ne, молекулярные кристаллы): притяжение наведённых диполей $\\propto\\frac{1}{r^6}$, потенциал Леннард-Джонса $U=4\\varepsilon\\left[\\left(\\frac{\\sigma}{r}\\right)^{12}-\\left(\\frac{\\sigma}{r}\\right)^6\\right]$; энергия $\\sim10$–$100\\ \\mathrm{meV}$, низкая температура плавления. Водородная связь (лёд, ДНК) — $\\sim0.1\\ \\mathrm{eV}$.",
+  "en": "**Other types.** Covalent bonding (diamond, Si, Ge): neighbouring atoms share electron pairs in directed $sp^3$ hybrid orbitals; bonds of $\\sim$ a few eV, very hard. Metallic bonding (Na, Cu): the valence electrons are free throughout the crystal — an «electron gas» holds the positive ions together; ductile, good conductors. Van der Waals bonding (Ar, Ne, molecular crystals): attraction between induced dipoles $\\propto\\frac{1}{r^6}$, the Lennard-Jones potential $U=4\\varepsilon\\left[\\left(\\frac{\\sigma}{r}\\right)^{12}-\\left(\\frac{\\sigma}{r}\\right)^6\\right]$; energies $\\sim10$–$100\\ \\mathrm{meV}$, low melting points. Hydrogen bonding (ice, DNA) — $\\sim0.1\\ \\mathrm{eV}$."
+ },
+ {
+  "t": "h2",
+  "uz": "4. Erkin elektronlar: Drude modeli va Xoll effekti",
+  "ru": "4. Свободные электроны: модель Друде и эффект Холла",
+  "en": "4. Free electrons: the Drude model and the Hall effect"
+ },
+ {
+  "t": "li",
+  "uz": "**Drude modeli** (Drude model). Elektronlar maydonda tezlanadi va o'rtacha $\\tau$ vaqtda ionlar va nuqsonlarda sochilib, tezligini «unutadi»: $m\\frac{d\\vec v}{dt}=-e\\vec E-\\frac{m\\vec v}{\\tau}$. Turg'un holatda dreyf tezligi $\\vec v_d=-\\frac{e\\tau}{m}\\vec E=-\\mu\\vec E$, harakatchanlik (mobility) $\\mu=\\frac{e\\tau}{m}$, tok zichligi $\\vec j=-nev_d$, bundan Om qonuni $\\vec j=\\sigma\\vec E$ va solishtirma o'tkazuvchanlik $\\sigma=\\frac{ne^2\\tau}{m}=ne\\mu$. Metallarda $\\tau\\sim10^{-14}\\ \\mathrm{s}$. Kvant tuzatmasi (B3-L17): sochilishda faqat Fermi sathidagi elektronlar qatnashadi, shuning uchun erkin yugurish yo'li $\\ell=v_F\\tau$, $v_F\\sim10^6\\ \\mathrm{m/s}$, $\\ell\\sim10$–$100\\ \\mathrm{nm}$ — panjara doimiysidan ancha uzun.",
+  "ru": "**Модель Друде.** Электроны ускоряются полем и в среднем за время $\\tau$ рассеиваются на ионах и дефектах, «забывая» скорость: $m\\frac{d\\vec v}{dt}=-e\\vec E-\\frac{m\\vec v}{\\tau}$. В стационарном состоянии скорость дрейфа $\\vec v_d=-\\frac{e\\tau}{m}\\vec E=-\\mu\\vec E$, подвижность $\\mu=\\frac{e\\tau}{m}$, плотность тока $\\vec j=-nev_d$, отсюда закон Ома $\\vec j=\\sigma\\vec E$ и удельная проводимость $\\sigma=\\frac{ne^2\\tau}{m}=ne\\mu$. В металлах $\\tau\\sim10^{-14}\\ \\mathrm{s}$. Квантовая поправка (B3-L17): в рассеянии участвуют только электроны у уровня Ферми, поэтому длина свободного пробега $\\ell=v_F\\tau$, $v_F\\sim10^6\\ \\mathrm{m/s}$, $\\ell\\sim10$–$100\\ \\mathrm{nm}$ — намного больше постоянной решётки.",
+  "en": "**The Drude model.** Electrons accelerate in the field and, after a mean time $\\tau$, scatter off ions and defects and «forget» their velocity: $m\\frac{d\\vec v}{dt}=-e\\vec E-\\frac{m\\vec v}{\\tau}$. In steady state the drift velocity is $\\vec v_d=-\\frac{e\\tau}{m}\\vec E=-\\mu\\vec E$ with mobility $\\mu=\\frac{e\\tau}{m}$; the current density $\\vec j=-nev_d$ gives Ohm's law $\\vec j=\\sigma\\vec E$ with conductivity $\\sigma=\\frac{ne^2\\tau}{m}=ne\\mu$. In metals $\\tau\\sim10^{-14}\\ \\mathrm{s}$. The quantum correction (B3-L17): only electrons at the Fermi level take part in scattering, so the mean free path is $\\ell=v_F\\tau$ with $v_F\\sim10^6\\ \\mathrm{m/s}$, $\\ell\\sim10$–$100\\ \\mathrm{nm}$ — much longer than the lattice constant."
+ },
+ {
+  "t": "m",
+  "m": "\\sigma=\\frac{ne^2\\tau}{m}=ne\\mu,\\qquad \\mu=\\frac{e\\tau}{m},\\qquad \\rho=\\frac{1}{\\sigma}"
+ },
+ {
+  "t": "li",
+  "uz": "**Xoll effekti** (Hall effect). Tok $I$ oqayotgan plastinkaga (qalinligi $t$) perpendikulyar $B$ maydon qo'yilsa, Lorens kuchi tashuvchilarni bir yon tomonga suradi va ko'ndalang maydon hosil bo'ladi; muvozanatda $qE_H=qv_dB$. Natija: $V_H=\\frac{IB}{nqt}$, Xoll koeffitsiyenti $R_H=\\frac{E_H}{jB}=\\frac{1}{nq}$. Uning ishorasi tashuvchi zaryadining ishorasini beradi — Al, Be, Zn kabi metallarda $R_H>0$, ya'ni ular «kovaklar» orqali o'tkazadi (6-bo'lim); bu klassik modelning eng katta muvaffaqiyatsizligi edi. Yarimo'tkazgichlarda $n$ kichik, shuning uchun $V_H$ millivoltlar — Xoll datchiklari magnit maydonni shunday o'lchaydi.",
+  "ru": "**Эффект Холла.** Если на пластину толщиной $t$ с током $I$ наложить перпендикулярное поле $B$, сила Лоренца смещает носители к одной стороне и возникает поперечное поле; в равновесии $qE_H=qv_dB$. Результат: $V_H=\\frac{IB}{nqt}$, коэффициент Холла $R_H=\\frac{E_H}{jB}=\\frac{1}{nq}$. Его знак даёт знак заряда носителей — в металлах вроде Al, Be, Zn $R_H>0$, т. е. проводимость идёт «дырками» (раздел 6); это была крупнейшая неудача классической модели. В полупроводниках $n$ мало, поэтому $V_H$ — милливольты; так датчики Холла измеряют магнитное поле.",
+  "en": "**The Hall effect.** If a field $B$ is applied perpendicular to a slab of thickness $t$ carrying current $I$, the Lorentz force pushes the carriers to one side and a transverse field builds up; in equilibrium $qE_H=qv_dB$. Result: $V_H=\\frac{IB}{nqt}$ with Hall coefficient $R_H=\\frac{E_H}{jB}=\\frac{1}{nq}$. Its sign gives the sign of the carriers — metals such as Al, Be, Zn have $R_H>0$, i.e. they conduct by «holes» (section 6); this was the biggest failure of the classical model. In semiconductors $n$ is small, so $V_H$ is millivolts — this is how Hall sensors measure magnetic fields."
+ },
+ {
+  "t": "m",
+  "m": "V_H=\\frac{IB}{nqt},\\qquad R_H=\\frac{1}{nq}"
+ },
+ {
+  "t": "li",
+  "uz": "**Vidman–Frans qonuni.** Metallarda issiqlik ham asosan elektronlar bilan tashiladi; $\\frac{\\kappa}{\\sigma T}=L$ — barcha metallar uchun bir xil. Kvant (Zommerfeld) natija $L=\\frac{\\pi^2}{3}\\left(\\frac{k_B}{e}\\right)^2=2.44\\cdot10^{-8}\\ \\mathrm{W}\\,\\Omega/\\mathrm{K^2}$; klassik Drude natijasi $\\frac{3}{2}\\left(\\frac{k_B}{e}\\right)^2$ — ikki marta kichik (xatolar tasodifan qisman qisqargan: issiqlik sig'imi $100$ marta katta, tezlik kvadrati $100$ marta kichik olingan). Qarshilik haroratga bog'liqligi: yuqori $T$ da fononlarda sochilish $\\rho\\propto T$, past $T$ da $\\rho\\propto T^5$ (Blox–Gryunayzen) va nuqsonlardan qoldiq $\\rho_0$ (Mattissen qoidasi $\\rho=\\rho_0+\\rho_{ph}\\left(T\\right)$).",
+  "ru": "**Закон Видемана–Франца.** В металлах тепло тоже переносится в основном электронами; $\\frac{\\kappa}{\\sigma T}=L$ одинаково для всех металлов. Квантовый (зоммерфельдовский) результат $L=\\frac{\\pi^2}{3}\\left(\\frac{k_B}{e}\\right)^2=2.44\\cdot10^{-8}\\ \\mathrm{W}\\,\\Omega/\\mathrm{K^2}$; классический результат Друде $\\frac{3}{2}\\left(\\frac{k_B}{e}\\right)^2$ вдвое меньше (ошибки случайно частично сократились: теплоёмкость взята в $100$ раз больше, квадрат скорости — в $100$ раз меньше). Зависимость сопротивления от температуры: при высоких $T$ рассеяние на фононах $\\rho\\propto T$, при низких $T$ $\\rho\\propto T^5$ (Блох–Грюнайзен) и остаточное $\\rho_0$ от дефектов (правило Маттиссена $\\rho=\\rho_0+\\rho_{ph}\\left(T\\right)$).",
+  "en": "**The Wiedemann–Franz law.** In metals heat is also carried mainly by electrons; $\\frac{\\kappa}{\\sigma T}=L$ is the same for all metals. The quantum (Sommerfeld) result is $L=\\frac{\\pi^2}{3}\\left(\\frac{k_B}{e}\\right)^2=2.44\\cdot10^{-8}\\ \\mathrm{W}\\,\\Omega/\\mathrm{K^2}$; the classical Drude result $\\frac{3}{2}\\left(\\frac{k_B}{e}\\right)^2$ is half as large (the errors partly cancelled by luck: the heat capacity was taken $100$ times too large, the squared speed $100$ times too small). Temperature dependence of resistivity: at high $T$ phonon scattering gives $\\rho\\propto T$, at low $T$ $\\rho\\propto T^5$ (Bloch–Grüneisen), plus a residual $\\rho_0$ from defects (Matthiessen's rule $\\rho=\\rho_0+\\rho_{ph}\\left(T\\right)$)."
+ },
+ {
+  "t": "h2",
+  "uz": "5. Davriy potensial: Blox teoremasi va energetik zonalar",
+  "ru": "5. Периодический потенциал: теорема Блоха и энергетические зоны",
+  "en": "5. Periodic potential: Bloch's theorem and energy bands"
+ },
+ {
+  "t": "li",
+  "uz": "**Blox teoremasi** (Bloch's theorem). Davriy potensial $U\\left(\\vec r+\\vec R\\right)=U\\left(\\vec r\\right)$ da Shredinger tenglamasining yechimlari $\\psi_{\\vec k}\\left(\\vec r\\right)=e^{i\\vec k\\cdot\\vec r}u_{\\vec k}\\left(\\vec r\\right)$ ko'rinishida, bunda $u_{\\vec k}$ panjara davri bilan davriy. Ya'ni elektron — modulyatsiyalangan yassi to'lqin; u ideal panjarada umuman sochilmaydi (qarshilik faqat nuqson va fononlardan). $\\vec k$ va $\\vec k+\\vec G$ bir xil holatni beradi, shuning uchun hamma holatlarni birinchi Brillyuen zonasida ko'rsatish mumkin — har bir $k$ da $E_n\\left(k\\right)$ zonalari (energy bands) to'plami.",
+  "ru": "**Теорема Блоха.** В периодическом потенциале $U\\left(\\vec r+\\vec R\\right)=U\\left(\\vec r\\right)$ решения уравнения Шрёдингера имеют вид $\\psi_{\\vec k}\\left(\\vec r\\right)=e^{i\\vec k\\cdot\\vec r}u_{\\vec k}\\left(\\vec r\\right)$, где $u_{\\vec k}$ периодична с периодом решётки. То есть электрон — модулированная плоская волна; в идеальной решётке он вообще не рассеивается (сопротивление — только от дефектов и фононов). $\\vec k$ и $\\vec k+\\vec G$ дают одно и то же состояние, поэтому все состояния можно показать в первой зоне Бриллюэна — набор энергетических зон $E_n\\left(k\\right)$ при каждом $k$.",
+  "en": "**Bloch's theorem.** In a periodic potential $U\\left(\\vec r+\\vec R\\right)=U\\left(\\vec r\\right)$ the solutions of the Schrödinger equation have the form $\\psi_{\\vec k}\\left(\\vec r\\right)=e^{i\\vec k\\cdot\\vec r}u_{\\vec k}\\left(\\vec r\\right)$, where $u_{\\vec k}$ has the period of the lattice. So an electron is a modulated plane wave; in a perfect lattice it does not scatter at all (resistance comes only from defects and phonons). $\\vec k$ and $\\vec k+\\vec G$ describe the same state, so all states can be shown in the first Brillouin zone — a set of energy bands $E_n\\left(k\\right)$ at each $k$."
+ },
+ {
+  "t": "m",
+  "m": "\\psi_{\\vec k}\\left(\\vec r\\right)=e^{i\\vec k\\cdot\\vec r}u_{\\vec k}\\left(\\vec r\\right),\\qquad u_{\\vec k}\\left(\\vec r+\\vec R\\right)=u_{\\vec k}\\left(\\vec r\\right)"
+ },
+ {
+  "t": "li",
+  "uz": "**Deyarli erkin elektronlar.** Kuchsiz potensial $U\\left(x\\right)=2U_1\\cos\\frac{2\\pi x}{a}$ da $k=\\pm\\frac{\\pi}{a}$ holatlar bir xil energiyaga ega va potensial ularni aralashtiradi (B3-L11 dagi aynigan g'alayonlar nazariyasi). Ikki turg'un to'lqin $\\cos\\frac{\\pi x}{a}$ va $\\sin\\frac{\\pi x}{a}$ hosil bo'ladi: birinchisi elektronni ionlar ustida, ikkinchisi ular orasida to'playdi, energiyalari farqi — taqiqlangan zona kengligi (band gap) $E_g=2\\left|U_1\\right|$. Chegara yaqinida $E_\\pm=E_0+x\\pm\\sqrt{U_1^2+4E_0x}$, $x=\\frac{\\hbar^2q^2}{2m}$. Kuchli bog'lanish chegarasida esa (atom sathlaridan) $E\\left(k\\right)=E_0-2t\\cos ka$ — zona kengligi $4t$, $t$ — qo'shni orbitallarning ustma-ust tushish integrali. Kronig–Penni modeli ikkala chegarani birlashtiradi (2-rasm).",
+  "ru": "**Почти свободные электроны.** В слабом потенциале $U\\left(x\\right)=2U_1\\cos\\frac{2\\pi x}{a}$ состояния $k=\\pm\\frac{\\pi}{a}$ имеют одинаковую энергию, и потенциал их смешивает (вырожденная теория возмущений из B3-L11). Возникают две стоячие волны $\\cos\\frac{\\pi x}{a}$ и $\\sin\\frac{\\pi x}{a}$: первая собирает электрон на ионах, вторая — между ними, разность их энергий — ширина запрещённой зоны $E_g=2\\left|U_1\\right|$. Вблизи границы $E_\\pm=E_0+x\\pm\\sqrt{U_1^2+4E_0x}$, $x=\\frac{\\hbar^2q^2}{2m}$. В пределе сильной связи (из атомных уровней) $E\\left(k\\right)=E_0-2t\\cos ka$ — ширина зоны $4t$, $t$ — интеграл перекрытия соседних орбиталей. Модель Кронига–Пенни объединяет оба предела (рис. 2).",
+  "en": "**Nearly free electrons.** In a weak potential $U\\left(x\\right)=2U_1\\cos\\frac{2\\pi x}{a}$ the states $k=\\pm\\frac{\\pi}{a}$ have equal energy and the potential mixes them (degenerate perturbation theory of B3-L11). Two standing waves form, $\\cos\\frac{\\pi x}{a}$ and $\\sin\\frac{\\pi x}{a}$: the first piles the electron up on the ions, the second between them, and their energy difference is the band gap $E_g=2\\left|U_1\\right|$. Near the boundary $E_\\pm=E_0+x\\pm\\sqrt{U_1^2+4E_0x}$ with $x=\\frac{\\hbar^2q^2}{2m}$. In the tight-binding limit (from atomic levels) $E\\left(k\\right)=E_0-2t\\cos ka$ — a bandwidth of $4t$, where $t$ is the overlap integral between neighbouring orbitals. The Kronig–Penney model joins both limits (Fig. 2)."
+ },
+ {
+  "t": "m",
+  "m": "\\cos ka=\\cos qa+P\\frac{\\sin qa}{qa},\\qquad q=\\frac{\\sqrt{2mE}}{\\hbar},\\qquad E_g=2\\left|U_1\\right|"
+ },
+ {
+  "t": "fig",
+  "fig": "F02",
+  "src": {
+   "uz": "figures/B3-L26-F02.png",
+   "ru": "figures/B3-L26-F02-ru.png",
+   "en": "figures/B3-L26-F02-en.png"
+  },
+  "cap": {
+   "uz": "2-rasm",
+   "ru": "Рис. 2",
+   "en": "Fig. 2"
+  }
+ },
+ {
+  "t": "h2",
+  "uz": "6. Metall, dielektrik, yarimo'tkazgich. Effektiv massa va kovaklar",
+  "ru": "6. Металл, диэлектрик, полупроводник. Эффективная масса и дырки",
+  "en": "6. Metal, insulator, semiconductor. Effective mass and holes"
+ },
+ {
+  "t": "li",
+  "uz": "**Zonalarning to'lishi.** Har bir zonada $N$ ta yacheyka uchun $N$ ta $k$ qiymati, spin bilan $2N$ holat bor. Shuning uchun yacheykada toq sonli valent elektron bo'lsa (Na, Cu — bittadan), yuqori zona yarmigacha to'ladi — Fermi sathi zona ichida, cheksiz kichik maydon ham elektronlarni bo'sh holatlarga o'tkaza oladi: metall. Juft son bo'lsa, zonalar butunlay to'lishi mumkin: to'lgan zona tok o'tkazmaydi (har bir $\\vec k$ ga $-\\vec k$ juft), Fermi sathi tirqishda — dielektrik (insulator), agar $E_g\\gg k_BT$ (olmos $5.5\\ \\mathrm{eV}$, $\\mathrm{SiO_2}$ $9\\ \\mathrm{eV}$), yoki yarimo'tkazgich (semiconductor), agar $E_g\\lesssim2\\ \\mathrm{eV}$ (3-rasm). Ikki valentli Mg, Be, Ca zonalar bir-birini qoplagani uchun metall.",
+  "ru": "**Заполнение зон.** В каждой зоне на $N$ ячеек приходится $N$ значений $k$, со спином — $2N$ состояний. Поэтому при нечётном числе валентных электронов на ячейку (Na, Cu — по одному) верхняя зона заполнена наполовину — уровень Ферми внутри зоны, и сколь угодно малое поле переводит электроны в свободные состояния: металл. При чётном числе зоны могут заполниться целиком: заполненная зона ток не проводит (каждому $\\vec k$ есть пара $-\\vec k$), уровень Ферми в щели — диэлектрик, если $E_g\\gg k_BT$ (алмаз $5.5\\ \\mathrm{eV}$, $\\mathrm{SiO_2}$ $9\\ \\mathrm{eV}$), или полупроводник, если $E_g\\lesssim2\\ \\mathrm{eV}$ (рис. 3). Двухвалентные Mg, Be, Ca — металлы, так как их зоны перекрываются.",
+  "en": "**Band filling.** Each band holds $N$ values of $k$ for $N$ cells, i.e. $2N$ states with spin. So with an odd number of valence electrons per cell (Na, Cu — one each) the top band is half full — the Fermi level lies inside a band and an arbitrarily small field can move electrons into empty states: a metal. With an even number the bands may fill completely: a full band carries no current (every $\\vec k$ is paired with $-\\vec k$), the Fermi level sits in the gap — an insulator if $E_g\\gg k_BT$ (diamond $5.5\\ \\mathrm{eV}$, $\\mathrm{SiO_2}$ $9\\ \\mathrm{eV}$), or a semiconductor if $E_g\\lesssim2\\ \\mathrm{eV}$ (Fig. 3). The divalent Mg, Be, Ca are metals because their bands overlap."
+ },
+ {
+  "t": "li",
+  "uz": "**Effektiv massa** (effective mass). Zona ichida to'lqin paketi guruh tezligi $v_g=\\frac{1}{\\hbar}\\frac{dE}{dk}$ bilan harakatlanadi; tashqi kuch kvazi-impulsni o'zgartiradi: $\\hbar\\frac{dk}{dt}=F$. Bundan $a=\\frac{F}{m^*}$, bunda $\\frac{1}{m^*}=\\frac{1}{\\hbar^2}\\frac{d^2E}{dk^2}$ — zona egriligi. Zona tubida $m^*>0$ (Si o'tkazuvchanlik zonasi $0.26m_e$, GaAs $0.067m_e$), tepasida $m^*<0$. Tor zona — og'ir elektron: kuchli bog'lanishda $m^*=\\frac{\\hbar^2}{2ta^2}$. Doimiy maydonda $k$ zona bo'ylab tekis o'sadi, tezlik esa davriy: Blox tebranishlari, davri $T_B=\\frac{h}{eEa}$ (o'ta panjaralarda kuzatiladi).",
+  "ru": "**Эффективная масса.** Внутри зоны волновой пакет движется с групповой скоростью $v_g=\\frac{1}{\\hbar}\\frac{dE}{dk}$; внешняя сила меняет квазиимпульс: $\\hbar\\frac{dk}{dt}=F$. Отсюда $a=\\frac{F}{m^*}$, где $\\frac{1}{m^*}=\\frac{1}{\\hbar^2}\\frac{d^2E}{dk^2}$ — кривизна зоны. У дна зоны $m^*>0$ (зона проводимости Si $0.26m_e$, GaAs $0.067m_e$), у потолка $m^*<0$. Узкая зона — тяжёлый электрон: в сильной связи $m^*=\\frac{\\hbar^2}{2ta^2}$. В постоянном поле $k$ равномерно растёт по зоне, а скорость периодична: блоховские осцилляции с периодом $T_B=\\frac{h}{eEa}$ (наблюдаются в сверхрешётках).",
+  "en": "**Effective mass.** Inside a band a wave packet moves at the group velocity $v_g=\\frac{1}{\\hbar}\\frac{dE}{dk}$; an external force changes the crystal momentum: $\\hbar\\frac{dk}{dt}=F$. Hence $a=\\frac{F}{m^*}$ with $\\frac{1}{m^*}=\\frac{1}{\\hbar^2}\\frac{d^2E}{dk^2}$ — the band curvature. At the bottom of a band $m^*>0$ (Si conduction band $0.26m_e$, GaAs $0.067m_e$), at the top $m^*<0$. A narrow band means a heavy electron: in tight binding $m^*=\\frac{\\hbar^2}{2ta^2}$. In a constant field $k$ sweeps uniformly through the band while the velocity is periodic: Bloch oscillations with period $T_B=\\frac{h}{eEa}$ (observed in superlattices)."
+ },
+ {
+  "t": "m",
+  "m": "v_g=\\frac{1}{\\hbar}\\frac{dE}{dk},\\qquad \\hbar\\frac{dk}{dt}=F,\\qquad \\frac{1}{m^*}=\\frac{1}{\\hbar^2}\\frac{d^2E}{dk^2}"
+ },
+ {
+  "t": "li",
+  "uz": "**Kovaklar** (holes). Deyarli to'la zonada bitta bo'sh holatning harakatini $N-1$ elektron o'rniga bitta kvazizarra — kovak bilan tasvirlash qulay. Kovakning zaryadi $+e$, massasi $m_h^*=-m_e^*>0$ (zona tepasida elektron massasi manfiy), to'lqin vektori $-\\vec k_e$, energiyasi pastga qarab o'sadi. Maydonda kovak $+e$ zaryad kabi harakatlanadi, shuning uchun Xoll koeffitsiyenti musbat. Yarimo'tkazgichda tok elektronlar va kovaklar yig'indisi: $\\sigma=e\\left(n\\mu_n+p\\mu_p\\right)$.",
+  "ru": "**Дырки.** Движение одного пустого состояния в почти заполненной зоне удобно описывать не $N-1$ электронами, а одной квазичастицей — дыркой. Заряд дырки $+e$, масса $m_h^*=-m_e^*>0$ (у потолка зоны масса электрона отрицательна), волновой вектор $-\\vec k_e$, энергия растёт вниз. В поле дырка движется как заряд $+e$, поэтому коэффициент Холла положителен. В полупроводнике ток — сумма электронного и дырочного: $\\sigma=e\\left(n\\mu_n+p\\mu_p\\right)$.",
+  "en": "**Holes.** The motion of one empty state in an almost full band is conveniently described not by $N-1$ electrons but by one quasiparticle — the hole. The hole has charge $+e$, mass $m_h^*=-m_e^*>0$ (the electron mass is negative at the top of a band), wave vector $-\\vec k_e$, and energy increasing downwards. In a field the hole moves like a $+e$ charge, so the Hall coefficient is positive. In a semiconductor the current is the sum of electron and hole parts: $\\sigma=e\\left(n\\mu_n+p\\mu_p\\right)$."
+ },
+ {
+  "t": "fig",
+  "fig": "F03",
+  "src": {
+   "uz": "figures/B3-L26-F03.png",
+   "ru": "figures/B3-L26-F03-ru.png",
+   "en": "figures/B3-L26-F03-en.png"
+  },
+  "cap": {
+   "uz": "3-rasm",
+   "ru": "Рис. 3",
+   "en": "Fig. 3"
+  }
+ },
+ {
+  "t": "h2",
+  "uz": "7. Xususiy yarimo'tkazgichlar",
+  "ru": "7. Собственные полупроводники",
+  "en": "7. Intrinsic semiconductors"
+ },
+ {
+  "t": "li",
+  "uz": "**Tashuvchilar soni.** Toza kristallda issiqlik elektronlarni valent zonadan (valence band) o'tkazuvchanlik zonasiga (conduction band) chiqaradi: $n=p=n_i$ — xususiy o'tkazuvchanlik. Zona chetlari yaqinidagi holatlar zichligi va Fermi–Dirak taqsimotining Boltsman «dumi» (B3-L17) dan: $n=N_ce^{-\\left(E_c-E_F\\right)/kT}$, $p=N_ve^{-\\left(E_F-E_v\\right)/kT}$, samarali holatlar zichligi $N_c=2\\left(\\frac{2\\pi m_e^*kT}{h^2}\\right)^{3/2}$. Ko'paytma $E_F$ ga bog'liq emas — massalar ta'siri qonuni: $np=n_i^2=N_cN_ve^{-E_g/kT}$.",
+  "ru": "**Число носителей.** В чистом кристалле тепло перебрасывает электроны из валентной зоны в зону проводимости: $n=p=n_i$ — собственная проводимость. Из плотности состояний у краёв зон и больцмановского «хвоста» распределения Ферми–Дирака (B3-L17): $n=N_ce^{-\\left(E_c-E_F\\right)/kT}$, $p=N_ve^{-\\left(E_F-E_v\\right)/kT}$, эффективная плотность состояний $N_c=2\\left(\\frac{2\\pi m_e^*kT}{h^2}\\right)^{3/2}$. Произведение не зависит от $E_F$ — закон действующих масс: $np=n_i^2=N_cN_ve^{-E_g/kT}$.",
+  "en": "**Carrier numbers.** In a pure crystal heat lifts electrons from the valence band into the conduction band: $n=p=n_i$ — intrinsic conduction. From the density of states near the band edges and the Boltzmann «tail» of the Fermi–Dirac distribution (B3-L17): $n=N_ce^{-\\left(E_c-E_F\\right)/kT}$, $p=N_ve^{-\\left(E_F-E_v\\right)/kT}$, with the effective density of states $N_c=2\\left(\\frac{2\\pi m_e^*kT}{h^2}\\right)^{3/2}$. The product does not depend on $E_F$ — the law of mass action: $np=n_i^2=N_cN_ve^{-E_g/kT}$."
+ },
+ {
+  "t": "m",
+  "m": "n_i=\\sqrt{N_cN_v}\\,e^{-E_g/2kT}\\propto T^{3/2}e^{-E_g/2kT},\\qquad np=n_i^2"
+ },
+ {
+  "t": "li",
+  "uz": "**Raqamlar.** $300\\ \\mathrm{K}$ da ($kT=25.9\\ \\mathrm{meV}$): Si — $E_g=1.12\\ \\mathrm{eV}$, $n_i\\approx1.0\\cdot10^{10}\\ \\mathrm{cm^{-3}}$; Ge — $0.66\\ \\mathrm{eV}$, $2\\cdot10^{13}\\ \\mathrm{cm^{-3}}$; GaAs — $1.42\\ \\mathrm{eV}$, $2\\cdot10^6\\ \\mathrm{cm^{-3}}$. Taqqoslash uchun Si da atomlar $5\\cdot10^{22}\\ \\mathrm{cm^{-3}}$ — har $10^{12}$ atomdan biri ionlashgan. Ko'rsatkichda $2kT$ turibdi: har bir sakrash bitta elektron va bitta kovak beradi. $\\ln n_i$ ni $\\frac{1}{T}$ ga qarab chizsak, og'ma $-\\frac{E_g}{2k}$ (4-rasm) — tirqishni o'lchash usuli. Shuning uchun yarimo'tkazgich qarshiligi metalldan farqli o'laroq harorat bilan eksponensial kamayadi. Xususiy Fermi sathi tirqish o'rtasidan $\\frac{3}{4}kT\\ln\\frac{m_h^*}{m_e^*}$ ga siljigan — deyarli o'rtada.",
+  "ru": "**Числа.** При $300\\ \\mathrm{K}$ ($kT=25.9\\ \\mathrm{meV}$): Si — $E_g=1.12\\ \\mathrm{eV}$, $n_i\\approx1.0\\cdot10^{10}\\ \\mathrm{cm^{-3}}$; Ge — $0.66\\ \\mathrm{eV}$, $2\\cdot10^{13}\\ \\mathrm{cm^{-3}}$; GaAs — $1.42\\ \\mathrm{eV}$, $2\\cdot10^6\\ \\mathrm{cm^{-3}}$. Для сравнения, атомов в Si $5\\cdot10^{22}\\ \\mathrm{cm^{-3}}$ — ионизирован один из $10^{12}$. В показателе стоит $2kT$: каждый переход даёт один электрон и одну дырку. Если построить $\\ln n_i$ от $\\frac{1}{T}$, наклон $-\\frac{E_g}{2k}$ (рис. 4) — способ измерить щель. Поэтому сопротивление полупроводника, в отличие от металла, экспоненциально падает с температурой. Собственный уровень Ферми сдвинут от середины щели на $\\frac{3}{4}kT\\ln\\frac{m_h^*}{m_e^*}$ — почти посередине.",
+  "en": "**Numbers.** At $300\\ \\mathrm{K}$ ($kT=25.9\\ \\mathrm{meV}$): Si — $E_g=1.12\\ \\mathrm{eV}$, $n_i\\approx1.0\\cdot10^{10}\\ \\mathrm{cm^{-3}}$; Ge — $0.66\\ \\mathrm{eV}$, $2\\cdot10^{13}\\ \\mathrm{cm^{-3}}$; GaAs — $1.42\\ \\mathrm{eV}$, $2\\cdot10^6\\ \\mathrm{cm^{-3}}$. For comparison, Si has $5\\cdot10^{22}\\ \\mathrm{cm^{-3}}$ atoms — one in $10^{12}$ is ionised. The exponent contains $2kT$: each jump creates one electron and one hole. Plotting $\\ln n_i$ against $\\frac{1}{T}$ gives slope $-\\frac{E_g}{2k}$ (Fig. 4) — a way to measure the gap. That is why a semiconductor's resistance, unlike a metal's, falls exponentially with temperature. The intrinsic Fermi level is shifted from mid-gap by $\\frac{3}{4}kT\\ln\\frac{m_h^*}{m_e^*}$ — almost in the middle."
+ },
+ {
+  "t": "fig",
+  "fig": "F04",
+  "src": {
+   "uz": "figures/B3-L26-F04.png",
+   "ru": "figures/B3-L26-F04-ru.png",
+   "en": "figures/B3-L26-F04-en.png"
+  },
+  "cap": {
+   "uz": "4-rasm",
+   "ru": "Рис. 4",
+   "en": "Fig. 4"
+  }
+ },
+ {
+  "t": "h2",
+  "uz": "8. Aralashmali yarimo'tkazgichlar: legirlash",
+  "ru": "8. Примесные полупроводники: легирование",
+  "en": "8. Extrinsic semiconductors: doping"
+ },
+ {
+  "t": "li",
+  "uz": "**Donor va akseptor.** Si (IV guruh) ga V guruh atomi (P, As, Sb) kiritilsa, uning beshinchi elektroni bog'da ishtirok etmaydi va $P^+$ ionga kuchsiz bog'lanadi — donor aralashma, n-turdagi yarimo'tkazgich. III guruh atomi (B, Al, Ga) bitta elektron yetishmaydi — akseptor aralashma, bo'sh bog' kovak beradi, p-turdagi yarimo'tkazgich. Donor elektroni — muhitda ($\\varepsilon$) harakatlanuvchi effektiv massali vodorod atomi (B3-L09): bog'lanish energiyasi va radiusi",
+  "ru": "**Донор и акцептор.** Если в Si (IV группа) ввести атом V группы (P, As, Sb), его пятый электрон не участвует в связи и слабо связан с ионом $P^+$ — донорная примесь, полупроводник n-типа. Атому III группы (B, Al, Ga) не хватает одного электрона — акцепторная примесь, пустая связь даёт дырку, полупроводник p-типа. Электрон донора — атом водорода с эффективной массой в среде $\\varepsilon$ (B3-L09): энергия связи и радиус",
+  "en": "**Donors and acceptors.** Adding a group-V atom (P, As, Sb) to Si (group IV) leaves a fifth electron that does not take part in bonding and is weakly bound to the $P^+$ ion — a donor impurity, n-type semiconductor. A group-III atom (B, Al, Ga) lacks one electron — an acceptor impurity, whose empty bond provides a hole, p-type semiconductor. The donor electron is a hydrogen atom with an effective mass moving in a medium $\\varepsilon$ (B3-L09): its binding energy and radius are"
+ },
+ {
+  "t": "m",
+  "m": "E_d=13.6\\ \\mathrm{eV}\\cdot\\frac{m^*/m_e}{\\varepsilon^2},\\qquad a_d=0.0529\\ \\mathrm{nm}\\cdot\\frac{\\varepsilon}{m^*/m_e}"
+ },
+ {
+  "t": "li",
+  "uz": "**Natija:** Si da $E_d\\sim20$–$50\\ \\mathrm{meV}$, $a_d\\sim2$–$3\\ \\mathrm{nm}$ — o'nlab atom ustida yoyilgan orbita; $kT=26\\ \\mathrm{meV}$ bo'lgani uchun xona haroratida deyarli barcha donorlar ionlashgan: $n\\approx N_D$. Massalar ta'siri qonunidan asosiy bo'lmagan tashuvchilar $p=\\frac{n_i^2}{N_D}$ — juda kam. Fermi sathi o'tkazuvchanlik zonasiga yaqinlashadi: $E_F-E_i=kT\\ln\\frac{n}{n_i}$ (p-tur uchun $E_i-E_F=kT\\ln\\frac{p}{n_i}$). Ikki xil aralashma bo'lsa ular bir-birini kompensatsiya qiladi: $n\\approx N_D-N_A$. Juda kam aralashma ham ($10^{-7}$ ulush) o'tkazuvchanlikni million marta oshiradi.",
+  "ru": "**Итог:** в Si $E_d\\sim20$–$50\\ \\mathrm{meV}$, $a_d\\sim2$–$3\\ \\mathrm{nm}$ — орбита размазана по десяткам атомов; так как $kT=26\\ \\mathrm{meV}$, при комнатной температуре почти все доноры ионизированы: $n\\approx N_D$. Из закона действующих масс неосновных носителей $p=\\frac{n_i^2}{N_D}$ — очень мало. Уровень Ферми приближается к зоне проводимости: $E_F-E_i=kT\\ln\\frac{n}{n_i}$ (для p-типа $E_i-E_F=kT\\ln\\frac{p}{n_i}$). При двух типах примесей они компенсируют друг друга: $n\\approx N_D-N_A$. Даже ничтожная примесь (доля $10^{-7}$) повышает проводимость в миллион раз.",
+  "en": "**Result:** in Si $E_d\\sim20$–$50\\ \\mathrm{meV}$ and $a_d\\sim2$–$3\\ \\mathrm{nm}$ — an orbit spread over dozens of atoms; since $kT=26\\ \\mathrm{meV}$, almost all donors are ionised at room temperature: $n\\approx N_D$. The law of mass action gives the minority carriers $p=\\frac{n_i^2}{N_D}$ — very few. The Fermi level moves towards the conduction band: $E_F-E_i=kT\\ln\\frac{n}{n_i}$ (for p-type $E_i-E_F=kT\\ln\\frac{p}{n_i}$). With both kinds of impurity they compensate each other: $n\\approx N_D-N_A$. Even a tiny impurity fraction ($10^{-7}$) raises the conductivity a million times."
+ },
+ {
+  "t": "li",
+  "uz": "**Uch harorat rejimi** (4-rasm). Past haroratda donorlar elektronlarni «muzlatib» ushlab turadi: $n\\propto e^{-E_d/2kT}$. O'rta haroratda (Si uchun $\\sim100$–$500\\ \\mathrm{K}$) donorlar to'liq ionlashgan: $n=N_D$ — to'yinish (aralashmali) sohasi, asboblar shu yerda ishlaydi. Yuqori haroratda $n_i>N_D$ bo'lib, material xususiyga aylanadi — Ge asboblari shu sababli Si nikidan past haroratda ishdan chiqadi.",
+  "ru": "**Три температурных режима** (рис. 4). При низкой температуре доноры «вымораживают» электроны: $n\\propto e^{-E_d/2kT}$. При средней (для Si $\\sim100$–$500\\ \\mathrm{K}$) доноры полностью ионизированы: $n=N_D$ — область насыщения (примесная), где и работают приборы. При высокой $n_i>N_D$, и материал становится собственным — поэтому германиевые приборы отказывают при более низкой температуре, чем кремниевые.",
+  "en": "**Three temperature regimes** (Fig. 4). At low temperature the donors «freeze out» their electrons: $n\\propto e^{-E_d/2kT}$. At intermediate temperature ($\\sim100$–$500\\ \\mathrm{K}$ for Si) the donors are fully ionised: $n=N_D$ — the saturation (extrinsic) range where devices operate. At high temperature $n_i>N_D$ and the material becomes intrinsic — which is why germanium devices fail at lower temperature than silicon ones."
+ },
+ {
+  "t": "h2",
+  "uz": "9. Tashish: dreyf, diffuziya, rekombinatsiya",
+  "ru": "9. Перенос: дрейф, диффузия, рекомбинация",
+  "en": "9. Transport: drift, diffusion, recombination"
+ },
+ {
+  "t": "li",
+  "uz": "**Ikki tok.** Yarimo'tkazgichda tok maydon ta'siridagi dreyfdan va konsentratsiya gradiyentidan kelib chiquvchi diffuziyadan (diffusion) iborat: $j_n=ne\\mu_nE+eD_n\\frac{dn}{dx}$. Muvozanatda ikkalasi kompensatsiyalanadi va bundan Eynshteyn munosabati kelib chiqadi: $\\frac{D}{\\mu}=\\frac{kT}{e}=25.9\\ \\mathrm{mV}$. Si da $\\mu_n=1350$, $\\mu_p=480\\ \\mathrm{cm^2/(V\\cdot s)}$ (kovaklar og'irroq); GaAs da $\\mu_n=8500$ — yuqori chastotali tranzistorlar shundan. Kuchli legirlashda ionlashgan aralashmalarda sochilish harakatchanlikni kamaytiradi.",
+  "ru": "**Два тока.** Ток в полупроводнике складывается из дрейфа под действием поля и диффузии из-за градиента концентрации: $j_n=ne\\mu_nE+eD_n\\frac{dn}{dx}$. В равновесии они компенсируются, откуда соотношение Эйнштейна: $\\frac{D}{\\mu}=\\frac{kT}{e}=25.9\\ \\mathrm{mV}$. В Si $\\mu_n=1350$, $\\mu_p=480\\ \\mathrm{cm^2/(V\\cdot s)}$ (дырки тяжелее); в GaAs $\\mu_n=8500$ — отсюда высокочастотные транзисторы. При сильном легировании рассеяние на ионизированных примесях снижает подвижность.",
+  "en": "**Two currents.** The current in a semiconductor is the sum of drift in the field and diffusion down the concentration gradient: $j_n=ne\\mu_nE+eD_n\\frac{dn}{dx}$. In equilibrium they cancel, which yields the Einstein relation: $\\frac{D}{\\mu}=\\frac{kT}{e}=25.9\\ \\mathrm{mV}$. In Si $\\mu_n=1350$ and $\\mu_p=480\\ \\mathrm{cm^2/(V\\cdot s)}$ (holes are heavier); in GaAs $\\mu_n=8500$ — hence high-frequency transistors. Heavy doping lowers the mobility through scattering on ionised impurities."
+ },
+ {
+  "t": "m",
+  "m": "\\sigma=e\\left(n\\mu_n+p\\mu_p\\right),\\qquad \\frac{D}{\\mu}=\\frac{kT}{e},\\qquad L=\\sqrt{D\\tau}"
+ },
+ {
+  "t": "li",
+  "uz": "**Rekombinatsiya.** Ortiqcha asosiy bo'lmagan tashuvchilar (yorug'lik yoki kontakt orqali kiritilgan) $\\tau$ — yashash vaqti davomida rekombinatsiyalanadi: $\\frac{d\\Delta p}{dt}=-\\frac{\\Delta p}{\\tau}$. Shu vaqtda ular diffuziya uzunligi $L=\\sqrt{D\\tau}$ masofaga yetadi (Si da $\\tau\\sim1$–$100\\ \\mu\\mathrm{s}$, $L\\sim0.1$–$1\\ \\mathrm{mm}$). To'g'ri zonali (direct gap) materiallarda (GaAs, GaN, InP) zona minimumi va maksimumi bir $k$ da — elektron foton chiqarib tez rekombinatsiyalanadi; egri zonali (indirect gap) Si va Ge da qo'shimcha fonon kerak, shuning uchun ular yomon nurlanadi va svetodiod uchun yaroqsiz.",
+  "ru": "**Рекомбинация.** Избыточные неосновные носители (введённые светом или через контакт) рекомбинируют за время жизни $\\tau$: $\\frac{d\\Delta p}{dt}=-\\frac{\\Delta p}{\\tau}$. За это время они проходят диффузионную длину $L=\\sqrt{D\\tau}$ (в Si $\\tau\\sim1$–$100\\ \\mu\\mathrm{s}$, $L\\sim0.1$–$1\\ \\mathrm{mm}$). В прямозонных материалах (GaAs, GaN, InP) минимум и максимум зон при одном $k$ — электрон быстро рекомбинирует с испусканием фотона; в непрямозонных Si и Ge нужен ещё фонон, поэтому они плохо излучают и непригодны для светодиодов.",
+  "en": "**Recombination.** Excess minority carriers (injected by light or through a contact) recombine within the lifetime $\\tau$: $\\frac{d\\Delta p}{dt}=-\\frac{\\Delta p}{\\tau}$. During that time they cover the diffusion length $L=\\sqrt{D\\tau}$ (in Si $\\tau\\sim1$–$100\\ \\mu\\mathrm{s}$, $L\\sim0.1$–$1\\ \\mathrm{mm}$). In direct-gap materials (GaAs, GaN, InP) the band minimum and maximum are at the same $k$ — the electron recombines quickly by emitting a photon; in indirect-gap Si and Ge a phonon is also needed, so they emit poorly and are unsuitable for LEDs."
+ },
+ {
+  "t": "h2",
+  "uz": "10. p–n o'tish va diod",
+  "ru": "10. p–n-переход и диод",
+  "en": "10. The p–n junction and the diode"
+ },
+ {
+  "t": "li",
+  "uz": "**Muvozanat.** p va n sohalar tutashtirilganda elektronlar n dan p ga, kovaklar teskari diffuziyalanadi va rekombinatsiyalanadi. Chegara atrofida tashuvchilardan xoli, ionlashgan aralashmalar zaryadi qolgan kambag'allashgan soha (depletion region) hosil bo'ladi; uning maydoni diffuziyani to'xtatadi. Fermi sathi butun namunada bir xil bo'lishi kerak, shuning uchun zonalar egiladi (5-rasm) va kontakt potensiallar farqi paydo bo'ladi: $eV_{bi}=kT\\ln\\frac{N_AN_D}{n_i^2}$ (Si uchun $0.6$–$0.9\\ \\mathrm{V}$). Puasson tenglamasidan (B2-L12) maydon uchburchak shaklida, soha kengligi",
+  "ru": "**Равновесие.** При контакте p- и n-областей электроны диффундируют из n в p, дырки — обратно, и рекомбинируют. У границы образуется обеднённая область, свободная от носителей, с зарядом ионизированных примесей; её поле останавливает диффузию. Уровень Ферми должен быть одинаков во всём образце, поэтому зоны изгибаются (рис. 5) и возникает контактная разность потенциалов: $eV_{bi}=kT\\ln\\frac{N_AN_D}{n_i^2}$ (для Si $0.6$–$0.9\\ \\mathrm{V}$). Из уравнения Пуассона (B2-L12) поле имеет треугольную форму, ширина области",
+  "en": "**Equilibrium.** When p and n regions are joined, electrons diffuse from n to p and holes the other way, and they recombine. Around the boundary a depletion region forms, empty of carriers and holding the charge of the ionised impurities; its field stops the diffusion. The Fermi level must be the same throughout the sample, so the bands bend (Fig. 5) and a built-in potential appears: $eV_{bi}=kT\\ln\\frac{N_AN_D}{n_i^2}$ ($0.6$–$0.9\\ \\mathrm{V}$ for Si). From Poisson's equation (B2-L12) the field is triangular and the width of the region is"
+ },
+ {
+  "t": "m",
+  "m": "W=\\sqrt{\\frac{2\\varepsilon\\varepsilon_0\\left(V_{bi}-V\\right)}{e}\\left(\\frac{1}{N_A}+\\frac{1}{N_D}\\right)},\\qquad N_Ax_p=N_Dx_n"
+ },
+ {
+  "t": "li",
+  "uz": "**Diod** (B2-L36). To'g'ri yo'nalishda ($V>0$, p ga plyus) to'siq $e\\left(V_{bi}-V\\right)$ ga kamayadi va asosiy tashuvchilarning to'siqdan oshib o'tadigan ulushi Boltsman omili bilan $e^{eV/kT}$ marta ortadi; teskari yo'nalishda faqat kichik to'yinish toki $I_0$ qoladi (asosiy bo'lmagan tashuvchilar). Shokli tenglamasi: $I=I_0\\left(e^{eV/kT}-1\\right)$. $300\\ \\mathrm{K}$ da tok har $59.5\\ \\mathrm{mV}$ da $10$ marta oshadi; $I_0\\propto n_i^2\\propto e^{-E_g/kT}$ — tirqishi katta material «ochilish» kuchlanishi katta (Si $\\approx0.6$–$0.7$, Ge $\\approx0.3\\ \\mathrm{V}$). Teskari kuchlanish soha kengligini oshiradi, sig'im $C=\\frac{\\varepsilon\\varepsilon_0A}{W}$ kamayadi — varikap.",
+  "ru": "**Диод** (B2-L36). При прямом смещении ($V>0$, плюс на p) барьер снижается до $e\\left(V_{bi}-V\\right)$, и доля основных носителей, преодолевающих барьер, растёт по Больцману в $e^{eV/kT}$ раз; при обратном остаётся лишь малый ток насыщения $I_0$ (неосновные носители). Уравнение Шокли: $I=I_0\\left(e^{eV/kT}-1\\right)$. При $300\\ \\mathrm{K}$ ток растёт в $10$ раз на каждые $59.5\\ \\mathrm{mV}$; $I_0\\propto n_i^2\\propto e^{-E_g/kT}$ — у материала с большой щелью больше напряжение «открытия» (Si $\\approx0.6$–$0.7$, Ge $\\approx0.3\\ \\mathrm{V}$). Обратное напряжение расширяет область, ёмкость $C=\\frac{\\varepsilon\\varepsilon_0A}{W}$ падает — варикап.",
+  "en": "**The diode** (B2-L36). Under forward bias ($V>0$, plus on p) the barrier drops to $e\\left(V_{bi}-V\\right)$ and the fraction of majority carriers getting over it grows by the Boltzmann factor $e^{eV/kT}$; under reverse bias only a small saturation current $I_0$ (minority carriers) remains. The Shockley equation: $I=I_0\\left(e^{eV/kT}-1\\right)$. At $300\\ \\mathrm{K}$ the current rises by a factor of $10$ every $59.5\\ \\mathrm{mV}$; $I_0\\propto n_i^2\\propto e^{-E_g/kT}$ — a wider-gap material has a larger «turn-on» voltage (Si $\\approx0.6$–$0.7$, Ge $\\approx0.3\\ \\mathrm{V}$). Reverse bias widens the region and lowers the capacitance $C=\\frac{\\varepsilon\\varepsilon_0A}{W}$ — the varactor."
+ },
+ {
+  "t": "m",
+  "m": "eV_{bi}=kT\\ln\\frac{N_AN_D}{n_i^2},\\qquad I=I_0\\left(e^{eV/kT}-1\\right)"
+ },
+ {
+  "t": "fig",
+  "fig": "F05",
+  "src": {
+   "uz": "figures/B3-L26-F05.png",
+   "ru": "figures/B3-L26-F05-ru.png",
+   "en": "figures/B3-L26-F05-en.png"
+  },
+  "cap": {
+   "uz": "5-rasm",
+   "ru": "Рис. 5",
+   "en": "Fig. 5"
+  }
+ },
+ {
+  "t": "h2",
+  "uz": "11. Optoelektronika: yutilish, svetodiod, quyosh elementi",
+  "ru": "11. Оптоэлектроника: поглощение, светодиод, солнечный элемент",
+  "en": "11. Optoelectronics: absorption, LED, solar cell"
+ },
+ {
+  "t": "li",
+  "uz": "**Yutilish chegarasi.** Foton elektronni valent zonadan o'tkazuvchanlik zonasiga faqat $h\\nu\\geq E_g$ bo'lsa o'tkaza oladi: $\\lambda_c=\\frac{hc}{E_g}=\\frac{1240\\ \\mathrm{nm\\cdot eV}}{E_g}$. Si ($1.12\\ \\mathrm{eV}$) $1.11\\ \\mu\\mathrm{m}$ dan qisqa to'lqinlarni — butun ko'rinadigan yorug'likni yutadi, shuning uchun qora-kulrang; GaN ($3.4\\ \\mathrm{eV}$) va olmos ko'rinadigan yorug'likka shaffof. Si va Ge infraqizilda shaffof — IQ optikada linza. Foton yutilganda elektron–kovak jufti hosil bo'ladi; ular Kulon kuchi bilan bog'lanib, eksiton (exciton) — vodorodsimon holat hosil qilishi mumkin (tirqishdan bir necha meV pastda).",
+  "ru": "**Край поглощения.** Фотон может перевести электрон из валентной зоны в зону проводимости только при $h\\nu\\geq E_g$: $\\lambda_c=\\frac{hc}{E_g}=\\frac{1240\\ \\mathrm{nm\\cdot eV}}{E_g}$. Si ($1.12\\ \\mathrm{eV}$) поглощает волны короче $1.11\\ \\mu\\mathrm{m}$ — весь видимый свет, поэтому он серо-чёрный; GaN ($3.4\\ \\mathrm{eV}$) и алмаз прозрачны для видимого света. Si и Ge прозрачны в инфракрасной области — линзы ИК-оптики. При поглощении фотона рождается электронно-дырочная пара; связавшись кулоновской силой, она может образовать экситон — водородоподобное состояние (на несколько мэВ ниже щели).",
+  "en": "**The absorption edge.** A photon can lift an electron from the valence band to the conduction band only if $h\\nu\\geq E_g$: $\\lambda_c=\\frac{hc}{E_g}=\\frac{1240\\ \\mathrm{nm\\cdot eV}}{E_g}$. Si ($1.12\\ \\mathrm{eV}$) absorbs wavelengths shorter than $1.11\\ \\mu\\mathrm{m}$ — all visible light, so it looks grey-black; GaN ($3.4\\ \\mathrm{eV}$) and diamond are transparent to visible light. Si and Ge are transparent in the infrared — lenses for IR optics. Absorbing a photon creates an electron–hole pair; bound by the Coulomb force, the pair can form an exciton — a hydrogen-like state a few meV below the gap."
+ },
+ {
+  "t": "m",
+  "m": "\\lambda_c=\\frac{hc}{E_g}=\\frac{1240\\ \\mathrm{nm\\cdot eV}}{E_g}"
+ },
+ {
+  "t": "li",
+  "uz": "**Svetodiod va lazer.** To'g'ri yo'nalishdagi p–n o'tishda injeksiya qilingan elektronlar va kovaklar rekombinatsiyalanib $h\\nu\\approx E_g$ foton chiqaradi — svetodiod (light-emitting diode). Rang materialni tanlash bilan belgilanadi: GaAs — IQ ($870\\ \\mathrm{nm}$), GaAsP — qizil, InGaN — ko'k (2014 yil Nobel mukofoti; oq svetodiod — ko'k + fosfor). Ko'zguli rezonatorda inversiya bo'lsa — yarimo'tkazgich lazeri (B3-L14). **Fotodiod va quyosh elementi:** yoritilgan o'tishda kambag'allashgan sohadagi maydon juftlarni ajratadi va teskari yo'nalishda fototok $I_L$ oqadi: $I=I_0\\left(e^{eV/kT}-1\\right)-I_L$ (6-rasm). Salt yurish kuchlanishi $V_{oc}=\\frac{kT}{e}\\ln\\left(\\frac{I_L}{I_0}+1\\right)$, qisqa tutashuv toki $I_{sc}=I_L$; eng katta quvvat to'g'ri to'rtburchakli nuqtada. Bitta o'tishli elementning nazariy chegarasi (Shokli–Kveysser) $\\approx33\\%$, $E_g\\approx1.3\\ \\mathrm{eV}$ da.",
+  "ru": "**Светодиод и лазер.** В прямосмещённом p–n-переходе инжектированные электроны и дырки рекомбинируют, испуская фотоны $h\\nu\\approx E_g$ — светодиод. Цвет задаётся выбором материала: GaAs — ИК ($870\\ \\mathrm{nm}$), GaAsP — красный, InGaN — синий (Нобелевская премия 2014 года; белый светодиод — синий + люминофор). При инверсии в зеркальном резонаторе — полупроводниковый лазер (B3-L14). **Фотодиод и солнечный элемент:** в освещённом переходе поле обеднённой области разделяет пары, и в обратном направлении течёт фототок $I_L$: $I=I_0\\left(e^{eV/kT}-1\\right)-I_L$ (рис. 6). Напряжение холостого хода $V_{oc}=\\frac{kT}{e}\\ln\\left(\\frac{I_L}{I_0}+1\\right)$, ток короткого замыкания $I_{sc}=I_L$; наибольшая мощность — в точке наибольшего прямоугольника. Теоретический предел однопереходного элемента (Шокли–Квайссер) $\\approx33\\%$ при $E_g\\approx1.3\\ \\mathrm{eV}$.",
+  "en": "**LED and laser.** In a forward-biased p–n junction the injected electrons and holes recombine and emit photons with $h\\nu\\approx E_g$ — the light-emitting diode. The colour is set by the choice of material: GaAs — IR ($870\\ \\mathrm{nm}$), GaAsP — red, InGaN — blue (Nobel Prize 2014; a white LED is blue plus a phosphor). With population inversion in a mirrored cavity it becomes a semiconductor laser (B3-L14). **Photodiode and solar cell:** in an illuminated junction the field of the depletion region separates the pairs and a photocurrent $I_L$ flows in the reverse direction: $I=I_0\\left(e^{eV/kT}-1\\right)-I_L$ (Fig. 6). The open-circuit voltage is $V_{oc}=\\frac{kT}{e}\\ln\\left(\\frac{I_L}{I_0}+1\\right)$ and the short-circuit current $I_{sc}=I_L$; the maximum power is at the point of the largest rectangle. The theoretical limit for a single-junction cell (Shockley–Queisser) is $\\approx33\\%$ at $E_g\\approx1.3\\ \\mathrm{eV}$."
+ },
+ {
+  "t": "fig",
+  "fig": "F06",
+  "src": {
+   "uz": "figures/B3-L26-F06.png",
+   "ru": "figures/B3-L26-F06-ru.png",
+   "en": "figures/B3-L26-F06-en.png"
+  },
+  "cap": {
+   "uz": "6-rasm",
+   "ru": "Рис. 6",
+   "en": "Fig. 6"
+  }
+ },
+ {
+  "t": "h2",
+  "uz": "12. Tranzistorlar va nanostrukturalar",
+  "ru": "12. Транзисторы и наноструктуры",
+  "en": "12. Transistors and nanostructures"
+ },
+ {
+  "t": "li",
+  "uz": "**MOSFET.** Zamonaviy elektronikaning asosi — maydon tranzistori: p-Si ustida yupqa $\\mathrm{SiO_2}$ dielektrik va metall zatvor. Zatvorga musbat kuchlanish berilganda sirt yaqinida zonalar egilib, elektronlar to'planadi — inversiya qatlami (ikki o'lchamli elektron gazi), istok va stok orasida kanal ochiladi. Bipolyar tranzistor esa ikki p–n o'tishdan iborat (B2-L36). Bitta chipda $10^{10}$ dan ortiq tranzistor, kanal uzunligi bir necha nanometr — kvant effektlari muhim bo'lib qoladi.",
+  "ru": "**МОП-транзистор.** Основа современной электроники — полевой транзистор: на p-Si тонкий диэлектрик $\\mathrm{SiO_2}$ и металлический затвор. При положительном напряжении на затворе зоны у поверхности изгибаются и накапливаются электроны — инверсионный слой (двумерный электронный газ), и между истоком и стоком открывается канал. Биполярный транзистор состоит из двух p–n-переходов (B2-L36). На одном кристалле более $10^{10}$ транзисторов, длина канала — несколько нанометров, и квантовые эффекты становятся важными.",
+  "en": "**The MOSFET.** The basis of modern electronics is the field-effect transistor: a thin $\\mathrm{SiO_2}$ insulator and a metal gate on p-Si. A positive gate voltage bends the bands at the surface and electrons accumulate — an inversion layer (a two-dimensional electron gas), and a channel opens between source and drain. The bipolar transistor consists of two p–n junctions (B2-L36). A single chip holds over $10^{10}$ transistors with channels a few nanometres long, so quantum effects become important."
+ },
+ {
+  "t": "li",
+  "uz": "**Kvant o'ra va kvant nuqta.** Tor tirqishli qatlam (GaAs) keng tirqishli (AlGaAs) qatlamlar orasida bo'lsa, elektron bir yo'nalishda potensial o'rada qamaladi (B3-L04): $E_n=\\frac{\\hbar^2\\pi^2n^2}{2m^*L^2}$, qolgan ikki yo'nalishda erkin. O'lchamlilik kamaygan sari holatlar zichligi o'zgaradi (7-rasm): 3D da $g\\propto\\sqrt E$, 2D da zinapoya, 1D da $\\frac{1}{\\sqrt E}$ cho'qqilar, 0D (kvant nuqta) da diskret sathlar — «sun'iy atom». Kvant nuqta rangi o'lcham bilan boshqariladi: kichik nuqta ko'kroq nurlanadi, $\\Delta E\\propto\\frac{1}{R^2}$ (2023 yil Nobel mukofoti). Kvant o'rali lazerlar, yuqori harakatchanlikli tranzistorlar va kvant Xoll effekti shu tuzilmalarda.",
+  "ru": "**Квантовая яма и квантовая точка.** Если узкозонный слой (GaAs) зажат между широкозонными (AlGaAs), электрон по одному направлению заперт в потенциальной яме (B3-L04): $E_n=\\frac{\\hbar^2\\pi^2n^2}{2m^*L^2}$, по двум другим свободен. С понижением размерности меняется плотность состояний (рис. 7): в 3D $g\\propto\\sqrt E$, в 2D — ступеньки, в 1D — пики $\\frac{1}{\\sqrt E}$, в 0D (квантовая точка) — дискретные уровни, «искусственный атом». Цвет квантовой точки управляется размером: меньшая точка светит синее, $\\Delta E\\propto\\frac{1}{R^2}$ (Нобелевская премия 2023 года). Лазеры на квантовых ямах, транзисторы с высокой подвижностью и квантовый эффект Холла — в этих структурах.",
+  "en": "**Quantum wells and quantum dots.** When a narrow-gap layer (GaAs) is sandwiched between wide-gap layers (AlGaAs), the electron is confined in one direction in a potential well (B3-L04): $E_n=\\frac{\\hbar^2\\pi^2n^2}{2m^*L^2}$, free in the other two. Lowering the dimensionality changes the density of states (Fig. 7): $g\\propto\\sqrt E$ in 3D, a staircase in 2D, $\\frac{1}{\\sqrt E}$ spikes in 1D, discrete levels in 0D (the quantum dot) — an «artificial atom». A quantum dot's colour is tuned by its size: a smaller dot emits bluer, $\\Delta E\\propto\\frac{1}{R^2}$ (Nobel Prize 2023). Quantum-well lasers, high-mobility transistors and the quantum Hall effect live in these structures."
+ },
+ {
+  "t": "m",
+  "m": "E_n=E_g+\\frac{\\hbar^2\\pi^2n^2}{2L^2}\\left(\\frac{1}{m_e^*}+\\frac{1}{m_h^*}\\right),\\qquad g_{2D}=\\frac{m^*}{\\pi\\hbar^2}"
+ },
+ {
+  "t": "fig",
+  "fig": "F07",
+  "src": {
+   "uz": "figures/B3-L26-F07.png",
+   "ru": "figures/B3-L26-F07-ru.png",
+   "en": "figures/B3-L26-F07-en.png"
+  },
+  "cap": {
+   "uz": "7-rasm",
+   "ru": "Рис. 7",
+   "en": "Fig. 7"
+  }
+ },
+ {
+  "t": "h2",
+  "uz": "13. O'ta o'tkazuvchanlik",
+  "ru": "13. Сверхпроводимость",
+  "en": "13. Superconductivity"
+ },
+ {
+  "t": "li",
+  "uz": "**Ikki xossa.** 1911 yilda Kamerling-Onnes simob qarshiligi $4.2\\ \\mathrm{K}$ da keskin nolga tushishini topdi — o'ta o'tkazuvchanlik (superconductivity). Kritik harorat $T_c$ dan past: (1) qarshilik nol (o'ta o'tkazgich halqasidagi tok yillar davomida so'nmaydi); (2) Meysner effekti (Meissner effect) — magnit maydon ichkaridan siqib chiqariladi, $B=0$, ya'ni ideal diamagnetik $\\chi=-1$ (shunchaki ideal o'tkazgichda maydon «muzlab» qolardi). Maydon sirtdan London chuqurligi $\\lambda_L=\\sqrt{\\frac{m}{\\mu_0n_se^2}}\\sim50\\ \\mathrm{nm}$ ga kiradi: $B\\left(x\\right)=B_0e^{-x/\\lambda_L}$.",
+  "ru": "**Два свойства.** В 1911 году Камерлинг-Оннес обнаружил, что сопротивление ртути при $4.2\\ \\mathrm{K}$ резко падает до нуля — сверхпроводимость. Ниже критической температуры $T_c$: (1) сопротивление нулевое (ток в сверхпроводящем кольце не затухает годами); (2) эффект Мейснера — магнитное поле выталкивается изнутри, $B=0$, т. е. идеальный диамагнетик $\\chi=-1$ (в просто идеальном проводнике поле «вмёрзло» бы). Поле проникает с поверхности на лондоновскую глубину $\\lambda_L=\\sqrt{\\frac{m}{\\mu_0n_se^2}}\\sim50\\ \\mathrm{nm}$: $B\\left(x\\right)=B_0e^{-x/\\lambda_L}$.",
+  "en": "**Two properties.** In 1911 Kamerlingh Onnes found that the resistance of mercury drops abruptly to zero at $4.2\\ \\mathrm{K}$ — superconductivity. Below the critical temperature $T_c$: (1) the resistance is zero (a current in a superconducting ring persists for years); (2) the Meissner effect — the magnetic field is expelled from the interior, $B=0$, i.e. a perfect diamagnet with $\\chi=-1$ (in a merely perfect conductor the field would be «frozen in»). The field penetrates from the surface over the London depth $\\lambda_L=\\sqrt{\\frac{m}{\\mu_0n_se^2}}\\sim50\\ \\mathrm{nm}$: $B\\left(x\\right)=B_0e^{-x/\\lambda_L}$."
+ },
+ {
+  "t": "li",
+  "uz": "**Kritik maydon.** Yetarlicha kuchli maydon o'ta o'tkazuvchanlikni buzadi: $B_c\\left(T\\right)\\approx B_c\\left(0\\right)\\left[1-\\left(\\frac{T}{T_c}\\right)^2\\right]$ (8-rasm). I tur o'ta o'tkazgichlar (Hg, Pb, Sn, Al) $B_c$ da birdaniga normal holatga o'tadi ($B_c\\sim0.01$–$0.1\\ \\mathrm{T}$). II tur (Nb, NbTi, $\\mathrm{Nb_3Sn}$, kupratlar) $B_{c1}$ va $B_{c2}$ orasida aralash holatda: maydon kvantlangan uyurmalar ko'rinishida kiradi, $B_{c2}$ o'nlab teslagacha — MRT va LHC magnitlari NbTi dan. Mis oksidli kupratlar (1986) $T_c$ ni $\\mathrm{YBa_2Cu_3O_7}$ da $92\\ \\mathrm{K}$ ga — suyuq azot haroratidan yuqoriga ko'tardi.",
+  "ru": "**Критическое поле.** Достаточно сильное поле разрушает сверхпроводимость: $B_c\\left(T\\right)\\approx B_c\\left(0\\right)\\left[1-\\left(\\frac{T}{T_c}\\right)^2\\right]$ (рис. 8). Сверхпроводники I рода (Hg, Pb, Sn, Al) при $B_c$ сразу переходят в нормальное состояние ($B_c\\sim0.01$–$0.1\\ \\mathrm{T}$). II рода (Nb, NbTi, $\\mathrm{Nb_3Sn}$, купраты) между $B_{c1}$ и $B_{c2}$ находятся в смешанном состоянии: поле входит квантованными вихрями, $B_{c2}$ до десятков тесла — магниты МРТ и LHC сделаны из NbTi. Медно-оксидные купраты (1986) подняли $T_c$ у $\\mathrm{YBa_2Cu_3O_7}$ до $92\\ \\mathrm{K}$ — выше температуры жидкого азота.",
+  "en": "**Critical field.** A strong enough field destroys superconductivity: $B_c\\left(T\\right)\\approx B_c\\left(0\\right)\\left[1-\\left(\\frac{T}{T_c}\\right)^2\\right]$ (Fig. 8). Type I superconductors (Hg, Pb, Sn, Al) turn normal all at once at $B_c$ ($B_c\\sim0.01$–$0.1\\ \\mathrm{T}$). Type II (Nb, NbTi, $\\mathrm{Nb_3Sn}$, the cuprates) are in a mixed state between $B_{c1}$ and $B_{c2}$: the field enters as quantised vortices, and $B_{c2}$ reaches tens of tesla — MRI and LHC magnets are made of NbTi. The copper-oxide cuprates (1986) raised $T_c$ to $92\\ \\mathrm{K}$ in $\\mathrm{YBa_2Cu_3O_7}$ — above the temperature of liquid nitrogen."
+ },
+ {
+  "t": "li",
+  "uz": "**BKSh nazariyasi** (Barden, Kuper, Shriffer, 1957). Fonon almashinuvi Fermi sathi yaqinidagi qarama-qarshi impuls va spinli ikki elektron orasida kuchsiz tortishish hosil qiladi — Kuper jufti (Cooper pair), zaryad $2e$, spin $0$ (bozon). Juftlar yagona kogerent kvant holatiga kondensatsiyalanadi va spektrda tirqish ochiladi: $2\\Delta\\left(0\\right)=3.52kT_c$ — juftni buzish uchun eng kam energiya; shuning uchun kichik energiyali sochilish yo'q va qarshilik nol. Dalillar: izotop effekti $T_c\\propto M^{-1/2}$ (fononlar ishtirokini ko'rsatadi; B3-L19 dagi Debay chastotasi $\\propto M^{-1/2}$), magnit oqimining kvantlanishi $\\Phi_0=\\frac{h}{2e}=2.07\\cdot10^{-15}\\ \\mathrm{Wb}$ ($2e$ — juft!), Jozefson effekti: o'tishda $V$ kuchlanish $f=\\frac{2eV}{h}=483.6\\ \\mathrm{MHz}/\\mu\\mathrm{V}$ chastotali tok beradi — voltning etaloni.",
+  "ru": "**Теория БКШ** (Бардин, Купер, Шриффер, 1957). Обмен фононами создаёт слабое притяжение между двумя электронами у уровня Ферми с противоположными импульсами и спинами — куперовская пара, заряд $2e$, спин $0$ (бозон). Пары конденсируются в единое когерентное квантовое состояние, и в спектре открывается щель: $2\\Delta\\left(0\\right)=3.52kT_c$ — минимальная энергия разрыва пары; поэтому нет рассеяния с малой энергией и сопротивление нулевое. Доказательства: изотопический эффект $T_c\\propto M^{-1/2}$ (участие фононов; дебаевская частота из B3-L19 $\\propto M^{-1/2}$), квантование магнитного потока $\\Phi_0=\\frac{h}{2e}=2.07\\cdot10^{-15}\\ \\mathrm{Wb}$ ($2e$ — пара!), эффект Джозефсона: напряжение $V$ на переходе даёт ток частоты $f=\\frac{2eV}{h}=483.6\\ \\mathrm{MHz}/\\mu\\mathrm{V}$ — эталон вольта.",
+  "en": "**BCS theory** (Bardeen, Cooper, Schrieffer, 1957). Phonon exchange produces a weak attraction between two electrons near the Fermi level with opposite momenta and spins — a Cooper pair, charge $2e$, spin $0$ (a boson). The pairs condense into a single coherent quantum state and a gap opens in the spectrum: $2\\Delta\\left(0\\right)=3.52kT_c$ — the minimum energy to break a pair; hence no low-energy scattering and zero resistance. Evidence: the isotope effect $T_c\\propto M^{-1/2}$ (phonons are involved; the Debye frequency of B3-L19 is $\\propto M^{-1/2}$), flux quantisation $\\Phi_0=\\frac{h}{2e}=2.07\\cdot10^{-15}\\ \\mathrm{Wb}$ ($2e$ — a pair!), the Josephson effect: a voltage $V$ across a junction drives a current of frequency $f=\\frac{2eV}{h}=483.6\\ \\mathrm{MHz}/\\mu\\mathrm{V}$ — the volt standard."
+ },
+ {
+  "t": "m",
+  "m": "2\\Delta=3.52kT_c,\\qquad \\Phi_0=\\frac{h}{2e},\\qquad f=\\frac{2eV}{h},\\qquad T_c\\propto M^{-1/2}"
+ },
+ {
+  "t": "fig",
+  "fig": "F08",
+  "src": {
+   "uz": "figures/B3-L26-F08.png",
+   "ru": "figures/B3-L26-F08-ru.png",
+   "en": "figures/B3-L26-F08-en.png"
+  },
+  "cap": {
+   "uz": "8-rasm",
+   "ru": "Рис. 8",
+   "en": "Fig. 8"
+  }
+ },
+ {
+  "t": "h2",
+  "uz": "14. GRE tuzoqlari va tezkor usullar",
+  "ru": "14. Ловушки GRE и быстрые приёмы",
+  "en": "14. GRE traps and quick methods"
+ },
+ {
+  "t": "li",
+  "uz": "**Tuzoqlar.** (1) Yacheykadagi atomlarni uchlar va yoqlarni bo'lishsiz sanash: bcc da $9$ emas, $2$; fcc da $14$ emas, $4$. (2) bcc eng yaqin masofasini $a$ deb olish — $\\frac{\\sqrt3}{2}a$. (3) Olmos panjarasini fcc bilan adashtirish ($8$ atom, $4$ qo'shni). (4) $n_i$ ko'rsatkichida $kT$ olish — $2kT$. (5) Legirlangan namunada $n$ va $p$ ni ikkalasini $N_D$ deb olish — $p=\\frac{n_i^2}{N_D}$. (6) Donor — III guruh deb aytish: donor V guruh (P, As), akseptor III guruh (B, Ga). (7) Yarimo'tkazgich qarshiligi harorat bilan ortadi deb o'ylash — kamayadi. (8) Musbat Xoll koeffitsiyentini «musbat ionlar harakati» deb tushuntirish — kovaklar.",
+  "ru": "**Ловушки.** (1) Считать атомы в ячейке, не деля вершины и грани: в bcc не $9$, а $2$; в fcc не $14$, а $4$. (2) Брать ближайшее расстояние в bcc равным $a$ — это $\\frac{\\sqrt3}{2}a$. (3) Путать решётку алмаза с fcc ($8$ атомов, $4$ соседа). (4) Ставить в показатель $n_i$ $kT$ — нужно $2kT$. (5) В легированном образце принимать и $n$, и $p$ равными $N_D$ — $p=\\frac{n_i^2}{N_D}$. (6) Называть донор элементом III группы: донор — V группа (P, As), акцептор — III (B, Ga). (7) Думать, что сопротивление полупроводника растёт с температурой — оно падает. (8) Объяснять положительный коэффициент Холла «движением положительных ионов» — это дырки.",
+  "en": "**Traps.** (1) Counting atoms per cell without sharing corners and faces: bcc has $2$, not $9$; fcc has $4$, not $14$. (2) Taking the bcc nearest-neighbour distance as $a$ — it is $\\frac{\\sqrt3}{2}a$. (3) Confusing the diamond lattice with fcc ($8$ atoms, $4$ neighbours). (4) Putting $kT$ in the exponent of $n_i$ — it is $2kT$. (5) Setting both $n$ and $p$ to $N_D$ in a doped sample — $p=\\frac{n_i^2}{N_D}$. (6) Calling a donor a group-III element: donors are group V (P, As), acceptors group III (B, Ga). (7) Thinking a semiconductor's resistance rises with temperature — it falls. (8) Explaining a positive Hall coefficient by «moving positive ions» — it is holes."
+ },
+ {
+  "t": "li",
+  "uz": "**Yana tuzoqlar.** (9) To'lgan zona tok o'tkazadi deb o'ylash. (10) Ikki valentli metallarni «dielektrik bo'lishi kerak» deb hisoblash — zonalar qoplanadi. (11) Effektiv massani har doim musbat deb olish — zona tepasida manfiy. (12) Yutilish chegarasini $\\lambda=\\frac{hc}{E_g}$ dan uzunroq deb yozish — faqat qisqaroq to'lqinlar yutiladi. (13) Diod tokini kuchlanishga chiziqli deb olish — eksponensial. (14) Meysner effektini ideal o'tkazgichning natijasi deb aytish — u qo'shimcha xossa. (15) Oqim kvantini $\\frac{h}{e}$ deb yozish — $\\frac{h}{2e}$. (16) BKSh tirqishini $3.52kT_c$ deb olish — bu $2\\Delta$, $\\Delta=1.76kT_c$.",
+  "ru": "**Ещё ловушки.** (9) Думать, что заполненная зона проводит ток. (10) Считать, что двухвалентные металлы «должны быть диэлектриками» — зоны перекрываются. (11) Всегда считать эффективную массу положительной — у потолка зоны она отрицательна. (12) Писать, что поглощаются волны длиннее $\\lambda=\\frac{hc}{E_g}$ — поглощаются только более короткие. (13) Считать ток диода линейным по напряжению — он экспоненциален. (14) Называть эффект Мейснера следствием идеальной проводимости — это дополнительное свойство. (15) Писать квант потока $\\frac{h}{e}$ — нужно $\\frac{h}{2e}$. (16) Принимать щель БКШ равной $3.52kT_c$ — это $2\\Delta$, $\\Delta=1.76kT_c$.",
+  "en": "**More traps.** (9) Thinking a full band carries current. (10) Expecting divalent metals to be insulators — their bands overlap. (11) Always taking the effective mass as positive — it is negative at the top of a band. (12) Writing that wavelengths longer than $\\lambda=\\frac{hc}{E_g}$ are absorbed — only shorter ones are. (13) Treating the diode current as linear in voltage — it is exponential. (14) Calling the Meissner effect a consequence of perfect conductivity — it is an additional property. (15) Writing the flux quantum as $\\frac{h}{e}$ — it is $\\frac{h}{2e}$. (16) Taking the BCS gap as $3.52kT_c$ — that is $2\\Delta$; $\\Delta=1.76kT_c$."
+ },
+ {
+  "t": "li",
+  "uz": "**Tezkor usullar.** (1) Zichlik: $\\rho=\\frac{NM}{N_Aa^3}$, $N=1$, $2$, $4$, $8$. (2) $kT\\left(300\\ \\mathrm{K}\\right)=\\frac{1}{40}\\ \\mathrm{eV}$, $\\frac{kT}{e}\\ln10=60\\ \\mathrm{mV}$ — diod toki o'n marta. (3) $\\lambda\\left[\\mathrm{nm}\\right]=\\frac{1240}{E_g\\left[\\mathrm{eV}\\right]}$. (4) Vodorodsimon donor: $13.6\\ \\mathrm{eV}\\cdot\\frac{m^*}{\\varepsilon^2}$. (5) $np=n_i^2$ — asosiy bo'lmagan tashuvchilar uchun bir qadam. (6) Harorat oshganda $n_i$ asosan $e^{-E_g/2kT}$ orqali o'zgaradi; $T^{3/2}$ omili ikkinchi darajali. (7) $\\Phi_0=2\\cdot10^{-15}\\ \\mathrm{Wb}$, $\\frac{2e}{h}=484\\ \\mathrm{MHz}/\\mu\\mathrm{V}$. (8) $\\frac{\\kappa}{\\sigma T}=2.44\\cdot10^{-8}\\ \\mathrm{W}\\,\\Omega/\\mathrm{K^2}$.",
+  "ru": "**Быстрые приёмы.** (1) Плотность: $\\rho=\\frac{NM}{N_Aa^3}$, $N=1$, $2$, $4$, $8$. (2) $kT\\left(300\\ \\mathrm{K}\\right)=\\frac{1}{40}\\ \\mathrm{eV}$, $\\frac{kT}{e}\\ln10=60\\ \\mathrm{mV}$ — ток диода в десять раз. (3) $\\lambda\\left[\\mathrm{nm}\\right]=\\frac{1240}{E_g\\left[\\mathrm{eV}\\right]}$. (4) Водородоподобный донор: $13.6\\ \\mathrm{eV}\\cdot\\frac{m^*}{\\varepsilon^2}$. (5) $np=n_i^2$ — неосновные носители в один шаг. (6) С ростом температуры $n_i$ меняется в основном через $e^{-E_g/2kT}$; множитель $T^{3/2}$ второстепенен. (7) $\\Phi_0=2\\cdot10^{-15}\\ \\mathrm{Wb}$, $\\frac{2e}{h}=484\\ \\mathrm{MHz}/\\mu\\mathrm{V}$. (8) $\\frac{\\kappa}{\\sigma T}=2.44\\cdot10^{-8}\\ \\mathrm{W}\\,\\Omega/\\mathrm{K^2}$.",
+  "en": "**Quick methods.** (1) Density: $\\rho=\\frac{NM}{N_Aa^3}$ with $N=1$, $2$, $4$, $8$. (2) $kT\\left(300\\ \\mathrm{K}\\right)=\\frac{1}{40}\\ \\mathrm{eV}$, $\\frac{kT}{e}\\ln10=60\\ \\mathrm{mV}$ — a tenfold diode current. (3) $\\lambda\\left[\\mathrm{nm}\\right]=\\frac{1240}{E_g\\left[\\mathrm{eV}\\right]}$. (4) Hydrogenic donor: $13.6\\ \\mathrm{eV}\\cdot\\frac{m^*}{\\varepsilon^2}$. (5) $np=n_i^2$ — minority carriers in one step. (6) As temperature rises, $n_i$ changes mainly through $e^{-E_g/2kT}$; the $T^{3/2}$ factor is secondary. (7) $\\Phi_0=2\\cdot10^{-15}\\ \\mathrm{Wb}$, $\\frac{2e}{h}=484\\ \\mathrm{MHz}/\\mu\\mathrm{V}$. (8) $\\frac{\\kappa}{\\sigma T}=2.44\\cdot10^{-8}\\ \\mathrm{W}\\,\\Omega/\\mathrm{K^2}$."
+ },
+ {
+  "t": "h2",
+  "uz": "Asosiy formulalar",
+  "ru": "Основные формулы",
+  "en": "Key formulas"
+ },
+ {
+  "t": "tbl",
+  "rows": [
+   {
+    "uz": "Kristall zichligi",
+    "ru": "Плотность кристалла",
+    "en": "Crystal density",
+    "m": "\\rho=\\frac{NM}{N_Aa^3}"
+   },
+   {
+    "uz": "To'ldirish ulushi",
+    "ru": "Коэффициент заполнения",
+    "en": "Packing fraction",
+    "m": "\\frac{\\pi}{6},\\ \\frac{\\sqrt3\\pi}{8},\\ \\frac{\\sqrt2\\pi}{6}"
+   },
+   {
+    "uz": "Tekisliklar oralig'i",
+    "ru": "Межплоскостное расстояние",
+    "en": "Plane spacing",
+    "m": "d_{hkl}=\\frac{a}{\\sqrt{h^2+k^2+l^2}}"
+   },
+   {
+    "uz": "Laue sharti",
+    "ru": "Условие Лауэ",
+    "en": "Laue condition",
+    "m": "\\vec k'-\\vec k=\\vec G"
+   },
+   {
+    "uz": "Ion kristall energiyasi",
+    "ru": "Энергия ионного кристалла",
+    "en": "Ionic lattice energy",
+    "m": "U_0=-\\frac{\\alpha ke^2}{r_0}\\left(1-\\frac{1}{n}\\right)"
+   },
+   {
+    "uz": "Lennard-Jons potensiali",
+    "ru": "Потенциал Леннард-Джонса",
+    "en": "Lennard-Jones potential",
+    "m": "U=4\\varepsilon\\left[\\left(\\frac{\\sigma}{r}\\right)^{12}-\\left(\\frac{\\sigma}{r}\\right)^6\\right]"
+   },
+   {
+    "uz": "Drude o'tkazuvchanligi",
+    "ru": "Проводимость Друде",
+    "en": "Drude conductivity",
+    "m": "\\sigma=\\frac{ne^2\\tau}{m}=ne\\mu"
+   },
+   {
+    "uz": "Xoll kuchlanishi",
+    "ru": "Напряжение Холла",
+    "en": "Hall voltage",
+    "m": "V_H=\\frac{IB}{nqt},\\ R_H=\\frac{1}{nq}"
+   },
+   {
+    "uz": "Vidman–Frans qonuni",
+    "ru": "Закон Видемана–Франца",
+    "en": "Wiedemann–Franz law",
+    "m": "\\frac{\\kappa}{\\sigma T}=\\frac{\\pi^2}{3}\\left(\\frac{k_B}{e}\\right)^2"
+   },
+   {
+    "uz": "Blox funksiyasi",
+    "ru": "Функция Блоха",
+    "en": "Bloch function",
+    "m": "\\psi_{\\vec k}=e^{i\\vec k\\cdot\\vec r}u_{\\vec k}\\left(\\vec r\\right)"
+   },
+   {
+    "uz": "Energetik tirqish",
+    "ru": "Энергетическая щель",
+    "en": "Energy gap",
+    "m": "E_g=2\\left|U_1\\right|,\\ k=\\frac{\\pi}{a}"
+   },
+   {
+    "uz": "Kuchli bog'lanish",
+    "ru": "Сильная связь",
+    "en": "Tight binding",
+    "m": "E=E_0-2t\\cos ka"
+   },
+   {
+    "uz": "Effektiv massa",
+    "ru": "Эффективная масса",
+    "en": "Effective mass",
+    "m": "\\frac{1}{m^*}=\\frac{1}{\\hbar^2}\\frac{d^2E}{dk^2}"
+   },
+   {
+    "uz": "Xususiy konsentratsiya",
+    "ru": "Собственная концентрация",
+    "en": "Intrinsic concentration",
+    "m": "n_i=\\sqrt{N_cN_v}e^{-E_g/2kT}"
+   },
+   {
+    "uz": "Massalar ta'siri qonuni",
+    "ru": "Закон действующих масс",
+    "en": "Law of mass action",
+    "m": "np=n_i^2"
+   },
+   {
+    "uz": "Fermi sathi siljishi",
+    "ru": "Сдвиг уровня Ферми",
+    "en": "Fermi-level shift",
+    "m": "E_F-E_i=kT\\ln\\frac{n}{n_i}"
+   },
+   {
+    "uz": "Vodorodsimon donor",
+    "ru": "Водородоподобный донор",
+    "en": "Hydrogenic donor",
+    "m": "E_d=13.6\\ \\mathrm{eV}\\frac{m^*/m_e}{\\varepsilon^2}"
+   },
+   {
+    "uz": "Yarimo'tkazgich o'tkazuvchanligi",
+    "ru": "Проводимость полупроводника",
+    "en": "Semiconductor conductivity",
+    "m": "\\sigma=e\\left(n\\mu_n+p\\mu_p\\right)"
+   },
+   {
+    "uz": "Eynshteyn munosabati",
+    "ru": "Соотношение Эйнштейна",
+    "en": "Einstein relation",
+    "m": "\\frac{D}{\\mu}=\\frac{kT}{e},\\ L=\\sqrt{D\\tau}"
+   },
+   {
+    "uz": "Kontakt potensiali",
+    "ru": "Контактная разность потенциалов",
+    "en": "Built-in potential",
+    "m": "eV_{bi}=kT\\ln\\frac{N_AN_D}{n_i^2}"
+   },
+   {
+    "uz": "Kambag'allashgan soha",
+    "ru": "Обеднённая область",
+    "en": "Depletion width",
+    "m": "W=\\sqrt{\\frac{2\\varepsilon\\varepsilon_0V}{e}\\left(\\frac{1}{N_A}+\\frac{1}{N_D}\\right)}"
+   },
+   {
+    "uz": "Diod tenglamasi",
+    "ru": "Уравнение диода",
+    "en": "Diode equation",
+    "m": "I=I_0\\left(e^{eV/kT}-1\\right)-I_L"
+   },
+   {
+    "uz": "Yutilish chegarasi",
+    "ru": "Край поглощения",
+    "en": "Absorption edge",
+    "m": "\\lambda_c=\\frac{hc}{E_g}"
+   },
+   {
+    "uz": "O'ta o'tkazuvchanlik",
+    "ru": "Сверхпроводимость",
+    "en": "Superconductivity",
+    "m": "2\\Delta=3.52kT_c,\\ \\Phi_0=\\frac{h}{2e},\\ B_c=B_0\\left(1-\\frac{T^2}{T_c^2}\\right)"
+   }
+  ]
+ }
+]
