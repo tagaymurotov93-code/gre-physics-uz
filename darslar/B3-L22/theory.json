@@ -1,0 +1,665 @@
+[
+ {
+  "t": "h1",
+  "uz": "Relyativistik energiya va impuls (Relativistic energy and momentum)",
+  "ru": "Релятивистские энергия и импульс",
+  "en": "Relativistic energy and momentum"
+ },
+ {
+  "t": "p",
+  "uz": "**Maqsad.** Dars oxirida siz relyativistik impuls (relativistic momentum) va energiyani (energy) ta'riflaysiz va nima uchun Nyuton formulalari katta tezliklarda yaramasligini tushuntirasiz; tinchlikdagi energiya, to'liq va kinetik energiyani farqlaysiz; energiya–impuls bog'lanishidan tezlik, Lorens ko'paytuvchisi va impulsni bir-biri orqali topasiz; elektronvoltlarda tez hisoblaysiz; to'rt-impuls va invariant massa yordamida yemirilish (decay) va to'qnashuv (collision) masalalarini yechasiz; bo'sag'aviy energiyani (threshold energy) hisoblaysiz; Kompton effektini va juft hosil bo'lishini relyativistik kinematika orqali tahlil qilasiz; massa va energiya ekvivalentligini qo'llaysiz; magnit maydondagi tez zarrani va relyativistik kuchni tasvirlaysiz.",
+  "ru": "**Цель.** После урока вы определите релятивистские импульс и энергию и объясните, почему формулы Ньютона не годятся при больших скоростях; различите энергию покоя, полную и кинетическую энергию; из связи энергии и импульса найдёте скорость, множитель Лоренца и импульс друг через друга; научитесь быстро считать в электронвольтах; с помощью 4-импульса и инвариантной массы решите задачи о распадах и столкновениях; вычислите пороговую энергию; проанализируете эффект Комптона и рождение пар методами релятивистской кинематики; примените эквивалентность массы и энергии; опишете быструю частицу в магнитном поле и релятивистскую силу.",
+  "en": "**Goal.** After this lesson you will define relativistic momentum and energy and explain why Newton's formulas fail at high speeds; distinguish rest energy, total energy and kinetic energy; use the energy–momentum relation to get speed, Lorentz factor and momentum from one another; calculate quickly in electronvolts; solve decay and collision problems with the four-momentum and the invariant mass; compute threshold energies; analyse the Compton effect and pair production with relativistic kinematics; apply mass–energy equivalence; and describe a fast particle in a magnetic field and the relativistic force."
+ },
+ {
+  "t": "p",
+  "uz": "B3-L20 da fazo va vaqt, B3-L21 da tezliklar va chastotalar qanday almashishini ko'rdik. Endi nisbiylikning eng mashhur natijasiga — energiya va impulsga o'tamiz. GRE da bu mavzu deyarli har yili uchraydi: kinetik energiyani $\\frac{1}{2}mv^2$ deb olish, impulsni $mv$ deb hisoblash va massalarni oddiy qo'shish — eng ko'p uchraydigan uchta xato. Yaxshi xabar: deyarli barcha masalalar bitta formula $E^2=\\left(pc\\right)^2+\\left(mc^2\\right)^2$ va ikki saqlanish qonuni bilan yechiladi. **Avval takrorlang:** B3-L20 (Lorens almashtirishlari), B3-L21 (to'rt-tezlik, Doppler ko'paytuvchisi), B3-L01 (foton impulsi, de Broyl to'lqin uzunligi), B3-L18 (nurlanish yorqinligi).",
+  "ru": "В B3-L20 мы видели, как преобразуются пространство и время, в B3-L21 — скорости и частоты. Теперь переходим к самому знаменитому результату теории относительности — энергии и импульсу. На GRE эта тема встречается почти каждый год: принять кинетическую энергию за $\\frac{1}{2}mv^2$, считать импульс равным $mv$ и просто складывать массы — три самые частые ошибки. Хорошая новость: почти все задачи решаются одной формулой $E^2=\\left(pc\\right)^2+\\left(mc^2\\right)^2$ и двумя законами сохранения. **Повторите сначала:** B3-L20 (преобразования Лоренца), B3-L21 (4-скорость, множитель Доплера), B3-L01 (импульс фотона, длина волны де Бройля), B3-L18 (светимость излучения).",
+  "en": "In B3-L20 we saw how space and time transform, and in B3-L21 how velocities and frequencies transform. Now we turn to the most famous result of relativity — energy and momentum. The topic appears on the GRE almost every year: taking the kinetic energy as $\\frac{1}{2}mv^2$, computing the momentum as $mv$ and simply adding masses are the three most common mistakes. The good news: nearly every problem is solved with a single formula $E^2=\\left(pc\\right)^2+\\left(mc^2\\right)^2$ and two conservation laws. **Review first:** B3-L20 (Lorentz transformations), B3-L21 (four-velocity, the Doppler factor), B3-L01 (photon momentum, the de Broglie wavelength), B3-L18 (luminosity of radiation)."
+ },
+ {
+  "t": "h2",
+  "uz": "1. Relyativistik impuls",
+  "ru": "1. Релятивистский импульс",
+  "en": "1. Relativistic momentum"
+ },
+ {
+  "t": "li",
+  "uz": "**Nega yangi ta'rif kerak.** Ikki bir xil sharning laboratoriyada simmetrik elastik to'qnashuvini boshqa inersial sistemadan kuzatsak, ko'ndalang tezliklar B3-L21 dagi $u_y=\\frac{u'_y}{\\gamma\\left(1+\\frac{u'_xv}{c^2}\\right)}$ qoidasi bo'yicha har xil o'zgaradi va $\\sum mu_y$ saqlanmay qoladi. Saqlanish qonuni barcha sistemalarda bajarilishi uchun (birinchi postulat) impulsni qayta ta'riflash kerak. Yagona mos keladigan ta'rif — to'rt-tezlikning fazoviy qismi bilan massaning ko'paytmasi:",
+  "ru": "**Зачем новое определение.** Если наблюдать симметричное упругое столкновение двух одинаковых шаров из другой инерциальной системы, поперечные скорости меняются по правилу $u_y=\\frac{u'_y}{\\gamma\\left(1+\\frac{u'_xv}{c^2}\\right)}$ из B3-L21 по-разному, и $\\sum mu_y$ перестаёт сохраняться. Чтобы закон сохранения выполнялся во всех системах (первый постулат), импульс нужно переопределить. Единственное подходящее определение — масса, умноженная на пространственную часть 4-скорости:",
+  "en": "**Why a new definition is needed.** If we watch a symmetric elastic collision of two identical balls from another inertial frame, the transverse velocities change differently by the rule $u_y=\\frac{u'_y}{\\gamma\\left(1+\\frac{u'_xv}{c^2}\\right)}$ of B3-L21, and $\\sum mu_y$ is no longer conserved. For the conservation law to hold in every frame (the first postulate) the momentum must be redefined. The only definition that works is the mass times the spatial part of the four-velocity:"
+ },
+ {
+  "t": "m",
+  "m": "\\vec p=\\gamma m\\vec v=\\frac{m\\vec v}{\\sqrt{1-\\frac{v^2}{c^2}}},\\qquad \\frac{p}{mc}=\\gamma\\beta"
+ },
+ {
+  "t": "li",
+  "uz": "**Xossalar** (1-rasm). (1) $v\\ll c$ da $\\gamma\\to1$ va $\\vec p\\to m\\vec v$ — Nyuton impulsi qaytadi. (2) $v\\to c$ da impuls cheksiz o'sadi: massali jismni yorug'lik tezligiga yetkazish uchun cheksiz impuls (va energiya) kerak. (3) Masalan, $\\beta=0.9$ da $\\gamma=2.294$ va $p=2.065mc$ — klassik $0.9mc$ dan $2.3$ marta katta. (4) Teskari formula: $\\beta=\\frac{p}{\\sqrt{p^2+m^2c^2}}$ — impulsdan tezlikni topish uchun qulay.",
+  "ru": "**Свойства** (рис. 1). (1) При $v\\ll c$ $\\gamma\\to1$ и $\\vec p\\to m\\vec v$ — возвращается ньютоновский импульс. (2) При $v\\to c$ импульс неограниченно растёт: чтобы разогнать массивное тело до скорости света, нужен бесконечный импульс (и энергия). (3) Например, при $\\beta=0.9$ $\\gamma=2.294$ и $p=2.065mc$ — в $2.3$ раза больше классического $0.9mc$. (4) Обратная формула: $\\beta=\\frac{p}{\\sqrt{p^2+m^2c^2}}$ — удобна, чтобы найти скорость по импульсу.",
+  "en": "**Properties** (Fig. 1). (1) For $v\\ll c$, $\\gamma\\to1$ and $\\vec p\\to m\\vec v$ — Newtonian momentum returns. (2) As $v\\to c$ the momentum grows without bound: bringing a massive body to the speed of light would take infinite momentum (and energy). (3) For example, at $\\beta=0.9$ we have $\\gamma=2.294$ and $p=2.065mc$ — $2.3$ times the classical $0.9mc$. (4) The inverse formula $\\beta=\\frac{p}{\\sqrt{p^2+m^2c^2}}$ is handy for finding the speed from the momentum."
+ },
+ {
+  "t": "fig",
+  "fig": "F01",
+  "src": {
+   "uz": "figures/B3-L22-F01.png",
+   "ru": "figures/B3-L22-F01-ru.png",
+   "en": "figures/B3-L22-F01-en.png"
+  },
+  "cap": {
+   "uz": "1-rasm",
+   "ru": "Рис. 1",
+   "en": "Fig. 1"
+  }
+ },
+ {
+  "t": "li",
+  "uz": "**«Relyativistik massa» haqida.** Eski darsliklarda $\\gamma m$ ni «harakatdagi massa» deb atashgan. Zamonaviy fizikada (va GRE da) massa deganda doim invariant massa $m$ tushuniladi — u barcha sistemalarda bir xil. Shuning uchun «tezlik ortganda massa ortadi» degan ibora o'rniga «impuls va energiya $\\gamma$ marta ortadi» deyiladi. Bu nafaqat til masalasi: $\\gamma m$ ni Nyutonning $F=ma$ formulasiga qo'yish noto'g'ri natija beradi (13-bo'lim).",
+  "ru": "**О «релятивистской массе».** В старых учебниках $\\gamma m$ называли «массой движения». В современной физике (и на GRE) под массой всегда понимают инвариантную массу $m$ — она одинакова во всех системах. Поэтому вместо фразы «с ростом скорости растёт масса» говорят «импульс и энергия растут в $\\gamma$ раз». Это не только вопрос языка: подстановка $\\gamma m$ в ньютоновскую формулу $F=ma$ даёт неверный результат (раздел 13).",
+  "en": "**On «relativistic mass».** Old textbooks called $\\gamma m$ the «moving mass». In modern physics (and on the GRE) mass always means the invariant mass $m$, the same in every frame. So instead of saying «the mass grows with speed» we say «the momentum and energy grow by the factor $\\gamma$». This is not just wording: putting $\\gamma m$ into Newton's $F=ma$ gives the wrong answer (section 13)."
+ },
+ {
+  "t": "h2",
+  "uz": "2. Relyativistik energiya",
+  "ru": "2. Релятивистская энергия",
+  "en": "2. Relativistic energy"
+ },
+ {
+  "t": "li",
+  "uz": "**Keltirib chiqarish.** Kinetik energiya teoremasidan boshlaymiz: $dK=F\\,dx=\\frac{dp}{dt}dx=v\\,dp$. $p=\\gamma mv$ ni qo'yib, tinch holatdan $v$ gacha integrallasak, $K=\\left(\\gamma-1\\right)mc^2$ chiqadi. Bu ifodaning $\\gamma mc^2$ qismi to'liq energiya, $mc^2$ esa tinchlikdagi energiya (rest energy) deb ataladi:",
+  "ru": "**Вывод.** Начнём с теоремы о работе и энергии: $dK=F\\,dx=\\frac{dp}{dt}dx=v\\,dp$. Подставив $p=\\gamma mv$ и проинтегрировав от покоя до $v$, получим $K=\\left(\\gamma-1\\right)mc^2$. Часть $\\gamma mc^2$ этого выражения называют полной энергией, а $mc^2$ — энергией покоя:",
+  "en": "**Derivation.** Start from the work–energy theorem: $dK=F\\,dx=\\frac{dp}{dt}dx=v\\,dp$. Substituting $p=\\gamma mv$ and integrating from rest up to $v$ gives $K=\\left(\\gamma-1\\right)mc^2$. The part $\\gamma mc^2$ is called the total energy and $mc^2$ the rest energy:"
+ },
+ {
+  "t": "m",
+  "m": "E=\\gamma mc^2,\\qquad E_0=mc^2,\\qquad K=E-mc^2=\\left(\\gamma-1\\right)mc^2"
+ },
+ {
+  "t": "li",
+  "uz": "**Kichik tezliklar** (2-rasm). Qatorga yoyilma $\\gamma\\approx1+\\frac{\\beta^2}{2}+\\frac{3\\beta^4}{8}$ dan $K\\approx\\frac{1}{2}mv^2+\\frac{3}{8}\\frac{mv^4}{c^2}$ kelib chiqadi: birinchi had — Nyuton kinetik energiyasi, ikkinchisi — eng katta relyativistik tuzatma. $\\beta=0.1$ da tuzatma atigi $0.76$ foiz, $\\beta=0.5$ da esa relyativistik $K$ klassikdan $1.24$ marta katta. Amaliy qoida: $K\\ll mc^2$ bo'lsa klassik formula yetarli; $K$ va $mc^2$ taqqoslanadigan bo'lsa — faqat relyativistik.",
+  "ru": "**Малые скорости** (рис. 2). Из разложения $\\gamma\\approx1+\\frac{\\beta^2}{2}+\\frac{3\\beta^4}{8}$ следует $K\\approx\\frac{1}{2}mv^2+\\frac{3}{8}\\frac{mv^4}{c^2}$: первый член — кинетическая энергия Ньютона, второй — главная релятивистская поправка. При $\\beta=0.1$ поправка всего $0.76$ процента, а при $\\beta=0.5$ релятивистская $K$ в $1.24$ раза больше классической. Практическое правило: если $K\\ll mc^2$, хватает классической формулы; если $K$ и $mc^2$ сравнимы — только релятивистская.",
+  "en": "**Low speeds** (Fig. 2). The expansion $\\gamma\\approx1+\\frac{\\beta^2}{2}+\\frac{3\\beta^4}{8}$ gives $K\\approx\\frac{1}{2}mv^2+\\frac{3}{8}\\frac{mv^4}{c^2}$: the first term is Newton's kinetic energy, the second the leading relativistic correction. At $\\beta=0.1$ the correction is only $0.76$ percent, while at $\\beta=0.5$ the relativistic $K$ is $1.24$ times the classical one. Practical rule: if $K\\ll mc^2$ the classical formula suffices; if $K$ and $mc^2$ are comparable, only the relativistic one works."
+ },
+ {
+  "t": "fig",
+  "fig": "F02",
+  "src": {
+   "uz": "figures/B3-L22-F02.png",
+   "ru": "figures/B3-L22-F02-ru.png",
+   "en": "figures/B3-L22-F02-en.png"
+  },
+  "cap": {
+   "uz": "2-rasm",
+   "ru": "Рис. 2",
+   "en": "Fig. 2"
+  }
+ },
+ {
+  "t": "li",
+  "uz": "**Tinchlikdagi energiyaning ma'nosi.** $mc^2$ — jismning ichki energiyasi: zarralarning tinchlikdagi energiyalari, ularning ichki harakati va o'zaro ta'sir energiyasi yig'indisi. $1\\ \\mathrm{kg}$ massaga $8.99\\cdot10^{16}\\ \\mathrm{J}$ to'g'ri keladi — bu katta elektr stansiyasining bir necha yillik ishlab chiqarishi. Ichki energiya o'zgarsa, massa ham o'zgaradi (12-bo'lim). Muhim: massa saqlanmaydi, saqlanadigan kattalik — to'liq energiya.",
+  "ru": "**Смысл энергии покоя.** $mc^2$ — внутренняя энергия тела: сумма энергий покоя частиц, их внутреннего движения и энергии взаимодействия. Массе $1\\ \\mathrm{kg}$ соответствует $8.99\\cdot10^{16}\\ \\mathrm{J}$ — выработка крупной электростанции за несколько лет. Если меняется внутренняя энергия, меняется и масса (раздел 12). Важно: масса не сохраняется, сохраняется полная энергия.",
+  "en": "**Meaning of the rest energy.** $mc^2$ is the internal energy of a body: the rest energies of its particles plus their internal motion and interaction energy. A mass of $1\\ \\mathrm{kg}$ corresponds to $8.99\\cdot10^{16}\\ \\mathrm{J}$ — the output of a large power station over several years. If the internal energy changes, so does the mass (section 12). Important: mass is not conserved; the conserved quantity is the total energy."
+ },
+ {
+  "t": "h2",
+  "uz": "3. Energiya va impuls bog'lanishi",
+  "ru": "3. Связь энергии и импульса",
+  "en": "3. The energy–momentum relation"
+ },
+ {
+  "t": "li",
+  "uz": "**Asosiy formula.** $E=\\gamma mc^2$ va $pc=\\gamma\\beta mc^2$ ni kvadratga ko'tarib ayirsak, $\\gamma^2\\left(1-\\beta^2\\right)=1$ tufayli tezlik yo'qoladi:",
+  "ru": "**Основная формула.** Возведя в квадрат $E=\\gamma mc^2$ и $pc=\\gamma\\beta mc^2$ и вычтя, получаем, что скорость исчезает благодаря $\\gamma^2\\left(1-\\beta^2\\right)=1$:",
+  "en": "**The key formula.** Squaring $E=\\gamma mc^2$ and $pc=\\gamma\\beta mc^2$ and subtracting, the speed drops out because $\\gamma^2\\left(1-\\beta^2\\right)=1$:"
+ },
+ {
+  "t": "m",
+  "m": "E^2=\\left(pc\\right)^2+\\left(mc^2\\right)^2,\\qquad \\beta=\\frac{pc}{E},\\qquad \\gamma=\\frac{E}{mc^2},\\qquad \\gamma\\beta=\\frac{pc}{mc^2}"
+ },
+ {
+  "t": "li",
+  "uz": "**«Pifagor uchburchagi»** (3-rasm). $E$ — gipotenuza, $pc$ va $mc^2$ — katetlar. Uchburchakdan barcha kattaliklar bir zumda o'qiladi: $\\beta$ — $pc$ ning $E$ ga nisbati, $\\gamma$ — $E$ ning $mc^2$ ga nisbati. $E\\left(p\\right)$ grafigi — giperbola: $p=0$ da $E=mc^2$, katta $p$ da asimptotaga $E=pc$ yaqinlashadi. Masalan, impulsi $1\\ \\mathrm{MeV/c}$ bo'lgan elektron uchun $E=\\sqrt{1+0.261}=1.123\\ \\mathrm{MeV}$, $K=0.612\\ \\mathrm{MeV}$, $\\beta=0.890$.",
+  "ru": "**«Треугольник Пифагора»** (рис. 3). $E$ — гипотенуза, $pc$ и $mc^2$ — катеты. Из треугольника все величины читаются сразу: $\\beta$ — отношение $pc$ к $E$, $\\gamma$ — отношение $E$ к $mc^2$. График $E\\left(p\\right)$ — гипербола: при $p=0$ $E=mc^2$, при больших $p$ она приближается к асимптоте $E=pc$. Например, для электрона с импульсом $1\\ \\mathrm{MeV/c}$: $E=\\sqrt{1+0.261}=1.123\\ \\mathrm{MeV}$, $K=0.612\\ \\mathrm{MeV}$, $\\beta=0.890$.",
+  "en": "**The «Pythagorean triangle»** (Fig. 3). $E$ is the hypotenuse, $pc$ and $mc^2$ are the legs. Every quantity can be read off at once: $\\beta$ is the ratio of $pc$ to $E$, $\\gamma$ the ratio of $E$ to $mc^2$. The graph $E\\left(p\\right)$ is a hyperbola: $E=mc^2$ at $p=0$, and for large $p$ it approaches the asymptote $E=pc$. For example, for an electron with momentum $1\\ \\mathrm{MeV/c}$: $E=\\sqrt{1+0.261}=1.123\\ \\mathrm{MeV}$, $K=0.612\\ \\mathrm{MeV}$, $\\beta=0.890$."
+ },
+ {
+  "t": "fig",
+  "fig": "F03",
+  "src": {
+   "uz": "figures/B3-L22-F03.png",
+   "ru": "figures/B3-L22-F03-ru.png",
+   "en": "figures/B3-L22-F03-en.png"
+  },
+  "cap": {
+   "uz": "3-rasm",
+   "ru": "Рис. 3",
+   "en": "Fig. 3"
+  }
+ },
+ {
+  "t": "li",
+  "uz": "**Kinetik energiya orqali.** $E=K+mc^2$ ni qo'ysak, $\\left(pc\\right)^2=K^2+2Kmc^2$ — tezlatkichlarda eng ko'p ishlatiladigan formula, chunki odatda $K=qU$ (tezlatuvchi kuchlanish) ma'lum bo'ladi. Teskari masala: impuls va kinetik energiya o'lchansa, massa $mc^2=\\frac{\\left(pc\\right)^2-K^2}{2K}$ dan topiladi — zarralarni identifikatsiya qilishning klassik usuli. Tezlik uchun foydali ifoda: $\\vec v=\\frac{\\vec pc^2}{E}$.",
+  "ru": "**Через кинетическую энергию.** Подставив $E=K+mc^2$, получим $\\left(pc\\right)^2=K^2+2Kmc^2$ — самую употребительную формулу для ускорителей, ведь обычно известна $K=qU$ (ускоряющее напряжение). Обратная задача: если измерены импульс и кинетическая энергия, масса находится из $mc^2=\\frac{\\left(pc\\right)^2-K^2}{2K}$ — классический способ идентификации частиц. Полезное выражение для скорости: $\\vec v=\\frac{\\vec pc^2}{E}$.",
+  "en": "**In terms of kinetic energy.** Substituting $E=K+mc^2$ gives $\\left(pc\\right)^2=K^2+2Kmc^2$ — the formula used most at accelerators, since $K=qU$ (the accelerating voltage) is usually known. The inverse problem: if the momentum and kinetic energy are measured, the mass follows from $mc^2=\\frac{\\left(pc\\right)^2-K^2}{2K}$ — the classic way to identify particles. A useful expression for the velocity: $\\vec v=\\frac{\\vec pc^2}{E}$."
+ },
+ {
+  "t": "h2",
+  "uz": "4. Birliklar va tezkor hisob",
+  "ru": "4. Единицы и быстрый счёт",
+  "en": "4. Units and quick arithmetic"
+ },
+ {
+  "t": "li",
+  "uz": "**Elektronvoltlar.** Zarralar fizikasida energiya $\\mathrm{eV}$, $\\mathrm{MeV}$, $\\mathrm{GeV}$ larda, impuls $\\mathrm{MeV/c}$ da, massa $\\mathrm{MeV/c^2}$ da o'lchanadi. Shunda $E^2=\\left(pc\\right)^2+\\left(mc^2\\right)^2$ dagi barcha hadlar bir xil birlikda — $\\mathrm{MeV}$ da bo'ladi va $c$ ni alohida ko'paytirish kerak emas. Yodlash kerak bo'lgan sonlar: $m_ec^2=0.511\\ \\mathrm{MeV}$, $m_pc^2=938.3\\ \\mathrm{MeV}$, $m_nc^2=939.6\\ \\mathrm{MeV}$, $1\\ \\mathrm{u}=931.5\\ \\mathrm{MeV/c^2}$, $m_\\pi c^2\\approx140\\ \\mathrm{MeV}$, $m_\\mu c^2=105.7\\ \\mathrm{MeV}$.",
+  "ru": "**Электронвольты.** В физике частиц энергию измеряют в $\\mathrm{eV}$, $\\mathrm{MeV}$, $\\mathrm{GeV}$, импульс — в $\\mathrm{MeV/c}$, массу — в $\\mathrm{MeV/c^2}$. Тогда все члены в $E^2=\\left(pc\\right)^2+\\left(mc^2\\right)^2$ имеют одну единицу — $\\mathrm{MeV}$, и $c$ отдельно умножать не нужно. Числа, которые стоит помнить: $m_ec^2=0.511\\ \\mathrm{MeV}$, $m_pc^2=938.3\\ \\mathrm{MeV}$, $m_nc^2=939.6\\ \\mathrm{MeV}$, $1\\ \\mathrm{u}=931.5\\ \\mathrm{MeV/c^2}$, $m_\\pi c^2\\approx140\\ \\mathrm{MeV}$, $m_\\mu c^2=105.7\\ \\mathrm{MeV}$.",
+  "en": "**Electronvolts.** In particle physics energy is measured in $\\mathrm{eV}$, $\\mathrm{MeV}$, $\\mathrm{GeV}$, momentum in $\\mathrm{MeV/c}$ and mass in $\\mathrm{MeV/c^2}$. Then all terms of $E^2=\\left(pc\\right)^2+\\left(mc^2\\right)^2$ share one unit — $\\mathrm{MeV}$ — and there is no separate factor of $c$ to multiply. Numbers worth remembering: $m_ec^2=0.511\\ \\mathrm{MeV}$, $m_pc^2=938.3\\ \\mathrm{MeV}$, $m_nc^2=939.6\\ \\mathrm{MeV}$, $1\\ \\mathrm{u}=931.5\\ \\mathrm{MeV/c^2}$, $m_\\pi c^2\\approx140\\ \\mathrm{MeV}$, $m_\\mu c^2=105.7\\ \\mathrm{MeV}$."
+ },
+ {
+  "t": "m",
+  "m": "1\\ \\mathrm{eV}=1.602\\cdot10^{-19}\\ \\mathrm{J},\\qquad 1\\ \\frac{\\mathrm{MeV}}{c}=5.34\\cdot10^{-22}\\ \\mathrm{kg\\cdot m/s},\\qquad hc=1240\\ \\mathrm{MeV\\cdot fm}"
+ },
+ {
+  "t": "li",
+  "uz": "**Kalkulyatorsiz usullar.** (1) Avval $\\gamma=1+\\frac{K}{mc^2}$ ni toping — bu eng tez yo'l. (2) Agar $\\gamma$ «chiroyli» son bo'lsa ($\\frac{5}{4}$, $\\frac{5}{3}$, $2$), Pifagor uchliklaridan foydalaning: $\\gamma=\\frac{5}{3}$ da $\\gamma\\beta=\\frac{4}{3}$, $\\gamma=\\frac{13}{12}$ da $\\gamma\\beta=\\frac{5}{12}$. (3) $K=mc^2$ bo'lsa $\\gamma=2$, $pc=\\sqrt{3}mc^2$, $\\beta=\\frac{\\sqrt{3}}{2}$. (4) Ultrarelyativistik holda $1-\\beta\\approx\\frac{1}{2\\gamma^2}$ — tezlikning $c$ dan farqi juda kichik.",
+  "ru": "**Способы без калькулятора.** (1) Сначала найдите $\\gamma=1+\\frac{K}{mc^2}$ — это самый быстрый путь. (2) Если $\\gamma$ — «красивое» число ($\\frac{5}{4}$, $\\frac{5}{3}$, $2$), используйте пифагоровы тройки: при $\\gamma=\\frac{5}{3}$ $\\gamma\\beta=\\frac{4}{3}$, при $\\gamma=\\frac{13}{12}$ $\\gamma\\beta=\\frac{5}{12}$. (3) Если $K=mc^2$, то $\\gamma=2$, $pc=\\sqrt{3}mc^2$, $\\beta=\\frac{\\sqrt{3}}{2}$. (4) В ультрарелятивистском случае $1-\\beta\\approx\\frac{1}{2\\gamma^2}$ — отличие скорости от $c$ очень мало.",
+  "en": "**Calculator-free methods.** (1) First find $\\gamma=1+\\frac{K}{mc^2}$ — the fastest route. (2) If $\\gamma$ is a «nice» number ($\\frac{5}{4}$, $\\frac{5}{3}$, $2$), use Pythagorean triples: for $\\gamma=\\frac{5}{3}$, $\\gamma\\beta=\\frac{4}{3}$; for $\\gamma=\\frac{13}{12}$, $\\gamma\\beta=\\frac{5}{12}$. (3) If $K=mc^2$, then $\\gamma=2$, $pc=\\sqrt{3}mc^2$, $\\beta=\\frac{\\sqrt{3}}{2}$. (4) In the ultrarelativistic case $1-\\beta\\approx\\frac{1}{2\\gamma^2}$ — the speed differs from $c$ by a tiny amount."
+ },
+ {
+  "t": "h2",
+  "uz": "5. Chegaraviy hollar va de Broyl to'lqin uzunligi",
+  "ru": "5. Предельные случаи и длина волны де Бройля",
+  "en": "5. Limiting cases and the de Broglie wavelength"
+ },
+ {
+  "t": "li",
+  "uz": "**Ikki chegara.** Norelyativistik holda ($K\\ll mc^2$) $pc\\approx\\sqrt{2Kmc^2}$ va $K\\approx\\frac{p^2}{2m}$. Ultrarelyativistik holda ($K\\gg mc^2$) $E\\approx pc\\approx K$ — zarra o'zini deyarli fotondek tutadi. Qaysi chegara qo'llanishini $\\frac{K}{mc^2}$ nisbati hal qiladi: bir xil $10\\ \\mathrm{MeV}$ energiyali elektron ultrarelyativistik, proton esa norelyativistik.",
+  "ru": "**Два предела.** В нерелятивистском случае ($K\\ll mc^2$) $pc\\approx\\sqrt{2Kmc^2}$ и $K\\approx\\frac{p^2}{2m}$. В ультрарелятивистском случае ($K\\gg mc^2$) $E\\approx pc\\approx K$ — частица ведёт себя почти как фотон. Какой предел применим, решает отношение $\\frac{K}{mc^2}$: электрон с энергией $10\\ \\mathrm{MeV}$ ультрарелятивистский, а протон с той же энергией — нерелятивистский.",
+  "en": "**Two limits.** In the non-relativistic case ($K\\ll mc^2$), $pc\\approx\\sqrt{2Kmc^2}$ and $K\\approx\\frac{p^2}{2m}$. In the ultrarelativistic case ($K\\gg mc^2$), $E\\approx pc\\approx K$ — the particle behaves almost like a photon. Which limit applies is decided by the ratio $\\frac{K}{mc^2}$: an electron of $10\\ \\mathrm{MeV}$ is ultrarelativistic, a proton of the same energy is non-relativistic."
+ },
+ {
+  "t": "m",
+  "m": "\\lambda=\\frac{h}{p}=\\frac{hc}{\\sqrt{K^2+2Kmc^2}}"
+ },
+ {
+  "t": "li",
+  "uz": "**De Broyl to'lqin uzunligi** (4-rasm). B3-L01 dagi $\\lambda=\\frac{h}{p}$ formulasi relyativistik impuls bilan ham to'g'ri. Elektron mikroskopda $K=10\\ \\mathrm{keV}$ da $pc=101.6\\ \\mathrm{keV}$ va $\\lambda=12.20\\ \\mathrm{pm}$; klassik formula $12.26\\ \\mathrm{pm}$ beradi — xato $0.5$ foiz. Kuchlanish ortgan sari xato o'sadi, ultrarelyativistik chegarada esa $\\lambda\\approx\\frac{hc}{K}$: $10\\ \\mathrm{GeV}$ elektron uchun $0.124\\ \\mathrm{fm}$ — protondan kichik, shuning uchun bunday elektronlar nuklonning ichki tuzilishini «ko'radi».",
+  "ru": "**Длина волны де Бройля** (рис. 4). Формула $\\lambda=\\frac{h}{p}$ из B3-L01 верна и с релятивистским импульсом. В электронном микроскопе при $K=10\\ \\mathrm{keV}$ $pc=101.6\\ \\mathrm{keV}$ и $\\lambda=12.20\\ \\mathrm{pm}$; классическая формула даёт $12.26\\ \\mathrm{pm}$ — ошибка $0.5$ процента. С ростом напряжения ошибка растёт, а в ультрарелятивистском пределе $\\lambda\\approx\\frac{hc}{K}$: для электрона $10\\ \\mathrm{GeV}$ это $0.124\\ \\mathrm{fm}$ — меньше протона, поэтому такие электроны «видят» внутреннее строение нуклона.",
+  "en": "**The de Broglie wavelength** (Fig. 4). The formula $\\lambda=\\frac{h}{p}$ of B3-L01 remains valid with the relativistic momentum. In an electron microscope at $K=10\\ \\mathrm{keV}$, $pc=101.6\\ \\mathrm{keV}$ and $\\lambda=12.20\\ \\mathrm{pm}$; the classical formula gives $12.26\\ \\mathrm{pm}$ — a $0.5$ percent error. The error grows with the voltage, and in the ultrarelativistic limit $\\lambda\\approx\\frac{hc}{K}$: for a $10\\ \\mathrm{GeV}$ electron this is $0.124\\ \\mathrm{fm}$ — smaller than a proton, which is why such electrons «see» the inner structure of the nucleon."
+ },
+ {
+  "t": "fig",
+  "fig": "F04",
+  "src": {
+   "uz": "figures/B3-L22-F04.png",
+   "ru": "figures/B3-L22-F04-ru.png",
+   "en": "figures/B3-L22-F04-en.png"
+  },
+  "cap": {
+   "uz": "4-rasm",
+   "ru": "Рис. 4",
+   "en": "Fig. 4"
+  }
+ },
+ {
+  "t": "h2",
+  "uz": "6. Massasiz zarralar va foton",
+  "ru": "6. Безмассовые частицы и фотон",
+  "en": "6. Massless particles and the photon"
+ },
+ {
+  "t": "li",
+  "uz": "**$m=0$ bo'lsa.** Energiya–impuls bog'lanishidan $E=pc$ va $\\beta=\\frac{pc}{E}=1$: massasiz zarra har qanday sistemada faqat yorug'lik tezligida harakatlanadi va uning tinch sistemasi yo'q. Foton uchun $E=hf$ va $p=\\frac{h}{\\lambda}$; $1\\ \\mathrm{eV}$ energiyali foton $5.34\\cdot10^{-28}\\ \\mathrm{kg\\cdot m/s}$ impuls tashiydi. Aksincha, yorug'likdan sekin harakatlanadigan har qanday zarra massaga ega bo'lishi shart.",
+  "ru": "**Если $m=0$.** Из связи энергии и импульса $E=pc$ и $\\beta=\\frac{pc}{E}=1$: безмассовая частица в любой системе движется только со скоростью света, и у неё нет системы покоя. Для фотона $E=hf$ и $p=\\frac{h}{\\lambda}$; фотон с энергией $1\\ \\mathrm{eV}$ несёт импульс $5.34\\cdot10^{-28}\\ \\mathrm{kg\\cdot m/s}$. Наоборот, любая частица, движущаяся медленнее света, обязана иметь массу.",
+  "en": "**If $m=0$.** The energy–momentum relation gives $E=pc$ and $\\beta=\\frac{pc}{E}=1$: a massless particle moves only at the speed of light in every frame and has no rest frame. For a photon $E=hf$ and $p=\\frac{h}{\\lambda}$; a photon of $1\\ \\mathrm{eV}$ carries a momentum of $5.34\\cdot10^{-28}\\ \\mathrm{kg\\cdot m/s}$. Conversely, any particle slower than light must have a mass."
+ },
+ {
+  "t": "m",
+  "m": "m=0:\\qquad E=pc=hf,\\qquad p=\\frac{h}{\\lambda},\\qquad v=c"
+ },
+ {
+  "t": "li",
+  "uz": "**Nurlanish massasi.** Bitta foton massasiz, ammo fotonlar sistemasi massali bo'lishi mumkin: qarama-qarshi tomonga uchayotgan, har biri $0.511\\ \\mathrm{MeV}$ energiyali ikki fotonning invariant massasi $1.022\\ \\mathrm{MeV/c^2}$ — elektron va pozitron massalari yig'indisiga teng (annigilyatsiya). Xuddi shunday, ko'zgulari ideal qutidagi nurlanish qutining massasini $\\frac{E}{c^2}$ ga oshiradi. Bu «massa qo'shiluvchan emas» degan muhim xulosaga olib keladi (7-bo'lim).",
+  "ru": "**Масса излучения.** Отдельный фотон безмассовый, но система фотонов может иметь массу: два фотона по $0.511\\ \\mathrm{MeV}$, летящие в противоположные стороны, имеют инвариантную массу $1.022\\ \\mathrm{MeV/c^2}$ — сумму масс электрона и позитрона (аннигиляция). Точно так же излучение в ящике с идеальными зеркалами увеличивает массу ящика на $\\frac{E}{c^2}$. Отсюда важный вывод: «масса не аддитивна» (раздел 7).",
+  "en": "**The mass of radiation.** A single photon is massless, but a system of photons can have mass: two photons of $0.511\\ \\mathrm{MeV}$ each flying in opposite directions have an invariant mass of $1.022\\ \\mathrm{MeV/c^2}$ — the sum of the electron and positron masses (annihilation). Likewise, radiation trapped in a box with perfect mirrors increases the box's mass by $\\frac{E}{c^2}$. This leads to an important conclusion: «mass is not additive» (section 7)."
+ },
+ {
+  "t": "li",
+  "uz": "**Neytrinolar.** Uzoq vaqt neytrino massasiz deb hisoblangan; neytrino tebranishlari ularning massasi juda kichik, ammo noldan farqli ekanini ko'rsatdi ($mc^2<1\\ \\mathrm{eV}$ tartibida). Yemirilish masalalarida neytrinoni deyarli har doim massasiz deb olish mumkin: $E_\\nu=p_\\nu c$.",
+  "ru": "**Нейтрино.** Долгое время нейтрино считали безмассовыми; нейтринные осцилляции показали, что их масса очень мала, но отлична от нуля (порядка $mc^2<1\\ \\mathrm{eV}$). В задачах о распадах нейтрино почти всегда можно считать безмассовым: $E_\\nu=p_\\nu c$.",
+  "en": "**Neutrinos.** For a long time neutrinos were thought massless; neutrino oscillations showed that their mass is very small but non-zero (of order $mc^2<1\\ \\mathrm{eV}$). In decay problems the neutrino can almost always be treated as massless: $E_\\nu=p_\\nu c$."
+ },
+ {
+  "t": "h2",
+  "uz": "7. To'rt-impuls va invariant massa",
+  "ru": "7. 4-импульс и инвариантная масса",
+  "en": "7. Four-momentum and invariant mass"
+ },
+ {
+  "t": "li",
+  "uz": "**To'rt-impuls.** B3-L21 dagi to'rt-tezlikni $m$ ga ko'paytirsak, to'rt-impuls (four-momentum) hosil bo'ladi. Uning «uzunligi» — Lorens invarianti va u aynan massani beradi. Yopiq sistemada to'rt-impulsning barcha to'rt komponenti saqlanadi: energiya va impulsning saqlanish qonunlari bitta to'rt-vektor tenglamasiga birlashadi.",
+  "ru": "**4-импульс.** Умножив 4-скорость из B3-L21 на $m$, получаем 4-импульс. Его «длина» — инвариант Лоренца, и она даёт именно массу. В замкнутой системе сохраняются все четыре компоненты 4-импульса: законы сохранения энергии и импульса объединяются в одно 4-векторное уравнение.",
+  "en": "**Four-momentum.** Multiplying the four-velocity of B3-L21 by $m$ gives the four-momentum. Its «length» is a Lorentz invariant, and it is exactly the mass. In a closed system all four components of the four-momentum are conserved: the conservation laws of energy and momentum merge into one four-vector equation."
+ },
+ {
+  "t": "m",
+  "m": "p^\\mu=\\left(\\frac{E}{c},\\vec p\\right),\\qquad p^\\mu p_\\mu=\\frac{E^2}{c^2}-p^2=m^2c^2"
+ },
+ {
+  "t": "li",
+  "uz": "**Sistemaning invariant massasi.** Bir nechta zarra uchun to'rt-impulslar qo'shiladi va yig'indining uzunligi sistemaning invariant massasini beradi. Bu massa massa markazi sistemasidagi to'liq energiyaga teng: $Mc^2=E_{cm}$. Massa qo'shiluvchan emas: $M\\geq\\sum m_i$, tenglik faqat barcha zarralar bir xil tezlikda bo'lganda bajariladi. Zarralar fizikasida $s=\\left(Mc^2\\right)^2$ belgilanadi, $\\sqrt{s}$ esa «massa markazidagi energiya» deyiladi.",
+  "ru": "**Инвариантная масса системы.** Для нескольких частиц 4-импульсы складываются, и длина суммы даёт инвариантную массу системы. Эта масса равна полной энергии в системе центра масс: $Mc^2=E_{cm}$. Масса не аддитивна: $M\\geq\\sum m_i$, равенство — только когда все частицы движутся с одной скоростью. В физике частиц обозначают $s=\\left(Mc^2\\right)^2$, а $\\sqrt{s}$ называют «энергией в системе центра масс».",
+  "en": "**The invariant mass of a system.** For several particles the four-momenta add, and the length of the sum gives the system's invariant mass. This mass equals the total energy in the centre-of-momentum frame: $Mc^2=E_{cm}$. Mass is not additive: $M\\geq\\sum m_i$, with equality only when all particles move with the same velocity. In particle physics one writes $s=\\left(Mc^2\\right)^2$ and calls $\\sqrt{s}$ the «centre-of-mass energy»."
+ },
+ {
+  "t": "m",
+  "m": "\\left(Mc^2\\right)^2=\\left(\\sum E_i\\right)^2-\\left(\\sum\\vec p_ic\\right)^2,\\qquad M^2c^4=2E_1E_2\\left(1-\\cos\\theta\\right)"
+ },
+ {
+  "t": "li",
+  "uz": "**Ikki foton** (5-rasm). Energiyalari $E_1$ va $E_2$, orasidagi burchak $\\theta$ bo'lgan ikki fotonning invariant massasi yuqoridagi ikkinchi formuladan topiladi. Bir yo'nalishda uchsa ($\\theta=0$) massa nol, qarama-qarshi uchsa ($\\theta=180^\\circ$) eng katta: $Mc^2=2\\sqrt{E_1E_2}$. Tajribada aynan shu usul bilan neytral pion va Xiggs bozoni ikki fotonga yemirilishidan «qayta tiklanadi».",
+  "ru": "**Два фотона** (рис. 5). Инвариантная масса двух фотонов с энергиями $E_1$ и $E_2$ и углом $\\theta$ между ними находится по второй формуле выше. Если они летят в одну сторону ($\\theta=0$), масса равна нулю, если навстречу ($\\theta=180^\\circ$) — максимальна: $Mc^2=2\\sqrt{E_1E_2}$. Именно так в эксперименте «восстанавливают» нейтральный пион и бозон Хиггса по распаду на два фотона.",
+  "en": "**Two photons** (Fig. 5). The invariant mass of two photons with energies $E_1$ and $E_2$ at an angle $\\theta$ follows from the second formula above. If they travel the same way ($\\theta=0$) the mass is zero; if they fly apart ($\\theta=180^\\circ$) it is largest: $Mc^2=2\\sqrt{E_1E_2}$. This is exactly how experiments «reconstruct» the neutral pion and the Higgs boson from their decays into two photons."
+ },
+ {
+  "t": "fig",
+  "fig": "F05",
+  "src": {
+   "uz": "figures/B3-L22-F05.png",
+   "ru": "figures/B3-L22-F05-ru.png",
+   "en": "figures/B3-L22-F05-en.png"
+  },
+  "cap": {
+   "uz": "5-rasm",
+   "ru": "Рис. 5",
+   "en": "Fig. 5"
+  }
+ },
+ {
+  "t": "h2",
+  "uz": "8. Energiya va impulsning almashinuvi",
+  "ru": "8. Преобразование энергии и импульса",
+  "en": "8. Transformation of energy and momentum"
+ },
+ {
+  "t": "li",
+  "uz": "**Lorens almashtirishi.** To'rt-impuls $\\left(ct,\\vec r\\right)$ kabi almashinadi: $\\frac{E}{c}$ vaqtning, $\\vec p$ koordinataning o'rnini egallaydi. $S'$ sistema $x$ bo'ylab $v$ tezlikda harakatlansa:",
+  "ru": "**Преобразование Лоренца.** 4-импульс преобразуется как $\\left(ct,\\vec r\\right)$: $\\frac{E}{c}$ играет роль времени, $\\vec p$ — координаты. Если система $S'$ движется вдоль $x$ со скоростью $v$:",
+  "en": "**Lorentz transformation.** The four-momentum transforms like $\\left(ct,\\vec r\\right)$: $\\frac{E}{c}$ plays the role of time and $\\vec p$ that of position. If frame $S'$ moves along $x$ at speed $v$:"
+ },
+ {
+  "t": "m",
+  "m": "E'=\\gamma\\left(E-vp_x\\right),\\qquad p'_x=\\gamma\\left(p_x-\\frac{vE}{c^2}\\right),\\qquad p'_y=p_y,\\qquad p'_z=p_z"
+ },
+ {
+  "t": "li",
+  "uz": "**Tekshiruv va qo'llanish.** (1) Tinch zarra ($E=mc^2$, $p=0$) uchun $E'=\\gamma mc^2$ va $p'_x=-\\gamma mv$ — 1–2-bo'limlardagi formulalar to'g'ridan-to'g'ri chiqadi. (2) Foton uchun bu almashtirish B3-L21 dagi Doppler formulasini beradi. (3) $E'^2-\\left(p'c\\right)^2=E^2-\\left(pc\\right)^2$ — har bir almashtirishdan keyin shu bilan tekshirish foydali. (4) Energiya va impuls alohida-alohida sistemaga bog'liq, ammo saqlanish qonunlari har bir inersial sistemada bajariladi.",
+  "ru": "**Проверка и применение.** (1) Для покоящейся частицы ($E=mc^2$, $p=0$) получаем $E'=\\gamma mc^2$ и $p'_x=-\\gamma mv$ — формулы разделов 1–2 получаются напрямую. (2) Для фотона это преобразование даёт формулу Доплера из B3-L21. (3) $E'^2-\\left(p'c\\right)^2=E^2-\\left(pc\\right)^2$ — полезно проверять так после каждого преобразования. (4) Энергия и импульс по отдельности зависят от системы, но законы сохранения выполняются в каждой инерциальной системе.",
+  "en": "**Check and use.** (1) For a particle at rest ($E=mc^2$, $p=0$) we get $E'=\\gamma mc^2$ and $p'_x=-\\gamma mv$ — the formulas of sections 1–2 follow directly. (2) For a photon this transformation gives the Doppler formula of B3-L21. (3) $E'^2-\\left(p'c\\right)^2=E^2-\\left(pc\\right)^2$ — a useful check after every transformation. (4) Energy and momentum separately depend on the frame, but the conservation laws hold in every inertial frame."
+ },
+ {
+  "t": "li",
+  "uz": "**Massa markazi sistemasi.** Umumiy impuls nolga teng bo'lgan sistema massa markazi (impuls markazi) sistemasi deyiladi. Uning laboratoriyaga nisbatan tezligi butun sistemaning «zarra kabi» tezligiga teng: $\\beta_{cm}=\\frac{\\sum pc}{\\sum E}$, $\\gamma_{cm}=\\frac{\\sum E}{Mc^2}$. To'qnashuv va yemirilish masalalarini ko'pincha shu sistemada yechib, keyin laboratoriyaga qaytarish qulay.",
+  "ru": "**Система центра масс.** Систему, в которой полный импульс равен нулю, называют системой центра масс (центра импульсов). Её скорость относительно лаборатории равна скорости всей системы «как одной частицы»: $\\beta_{cm}=\\frac{\\sum pc}{\\sum E}$, $\\gamma_{cm}=\\frac{\\sum E}{Mc^2}$. Задачи о столкновениях и распадах часто удобно решать в этой системе, а затем возвращаться в лабораторию.",
+  "en": "**The centre-of-momentum frame.** The frame in which the total momentum is zero is called the centre-of-momentum (CM) frame. Its velocity relative to the lab is the velocity of the whole system «as one particle»: $\\beta_{cm}=\\frac{\\sum pc}{\\sum E}$, $\\gamma_{cm}=\\frac{\\sum E}{Mc^2}$. Collision and decay problems are often best solved in this frame and then transformed back to the lab."
+ },
+ {
+  "t": "h2",
+  "uz": "9. Ikki zarrali yemirilish",
+  "ru": "9. Двухчастичный распад",
+  "en": "9. Two-body decay"
+ },
+ {
+  "t": "li",
+  "uz": "**Tinch zarraning yemirilishi.** $M$ massali tinch zarra $m_1$ va $m_2$ massali ikki zarraga yemirilsa, ular qarama-qarshi tomonga teng impuls bilan uchadi. Energiya va impuls saqlanishidan mahsulotlarning energiyalari va impulsi bir qiymatli aniqlanadi:",
+  "ru": "**Распад покоящейся частицы.** Если покоящаяся частица массы $M$ распадается на две частицы с массами $m_1$ и $m_2$, они разлетаются в противоположные стороны с равными импульсами. Из сохранения энергии и импульса энергии и импульс продуктов определяются однозначно:",
+  "en": "**Decay of a particle at rest.** If a particle of mass $M$ at rest decays into two particles of masses $m_1$ and $m_2$, they fly apart back to back with equal momenta. Energy and momentum conservation fix the energies and momentum of the products uniquely:"
+ },
+ {
+  "t": "m",
+  "m": "E_1=\\frac{M^2+m_1^2-m_2^2}{2M}c^2,\\qquad p^*=\\frac{\\sqrt{\\left[M^2-\\left(m_1+m_2\\right)^2\\right]\\left[M^2-\\left(m_1-m_2\\right)^2\\right]}}{2M}c"
+ },
+ {
+  "t": "li",
+  "uz": "**Xossalar.** (1) Yemirilish faqat $M>m_1+m_2$ bo'lganda mumkin; ortiqcha energiya $Q=\\left(M-m_1-m_2\\right)c^2$ kinetik energiyaga aylanadi. (2) Mahsulotlarning energiyasi bitta qiymatli — spektr «chiziqli». Agar spektr uzluksiz bo'lsa, demak mahsulotlar uchta yoki ko'p (beta-yemirilishda shu tarzda neytrino bashorat qilingan). (3) Masalan, $K^+\\to\\mu^+\\nu$ da $p^*=235.5\\ \\mathrm{MeV/c}$ va myuonning kinetik energiyasi $152.5\\ \\mathrm{MeV}$.",
+  "ru": "**Свойства.** (1) Распад возможен только при $M>m_1+m_2$; избыточная энергия $Q=\\left(M-m_1-m_2\\right)c^2$ переходит в кинетическую. (2) Энергия продуктов однозначна — спектр «линейчатый». Если спектр непрерывный, значит продуктов три или больше (так было предсказано нейтрино в бета-распаде). (3) Например, в $K^+\\to\\mu^+\\nu$ $p^*=235.5\\ \\mathrm{MeV/c}$, а кинетическая энергия мюона $152.5\\ \\mathrm{MeV}$.",
+  "en": "**Properties.** (1) The decay is possible only if $M>m_1+m_2$; the excess energy $Q=\\left(M-m_1-m_2\\right)c^2$ becomes kinetic energy. (2) The products' energies are single-valued — the spectrum is a «line». If the spectrum is continuous, there must be three or more products (this is how the neutrino was predicted in beta decay). (3) For example, in $K^+\\to\\mu^+\\nu$, $p^*=235.5\\ \\mathrm{MeV/c}$ and the muon's kinetic energy is $152.5\\ \\mathrm{MeV}$."
+ },
+ {
+  "t": "li",
+  "uz": "**Uchishdagi yemirilish** (6-rasm). Agar ona zarra $\\beta$ tezlikda harakatlansa, massa markazi sistemasida izotrop chiqqan fotonlar laboratoriyada Doppler ko'paytuvchisi bilan siljiydi. Ikki fotonga yemirilishda har bir fotonning energiyasi $\\frac{E\\left(1-\\beta\\right)}{2}$ dan $\\frac{E\\left(1+\\beta\\right)}{2}$ gacha bir tekis taqsimlanadi (bu yerda $E$ — ona zarraning energiyasi) — «to'g'ri to'rtburchak» spektr. Fotonlar orasidagi eng kichik burchak $\\sin\\frac{\\theta_{min}}{2}=\\frac{1}{\\gamma}$ dan topiladi.",
+  "ru": "**Распад на лету** (рис. 6). Если материнская частица движется со скоростью $\\beta$, фотоны, вылетающие изотропно в системе центра масс, в лаборатории сдвигаются множителем Доплера. При распаде на два фотона энергия каждого равномерно распределена от $\\frac{E\\left(1-\\beta\\right)}{2}$ до $\\frac{E\\left(1+\\beta\\right)}{2}$ (здесь $E$ — энергия материнской частицы) — «прямоугольный» спектр. Наименьший угол между фотонами находится из $\\sin\\frac{\\theta_{min}}{2}=\\frac{1}{\\gamma}$.",
+  "en": "**Decay in flight** (Fig. 6). If the parent moves at speed $\\beta$, photons emitted isotropically in the CM frame are Doppler-shifted in the lab. In a decay into two photons each photon's energy is uniformly distributed from $\\frac{E\\left(1-\\beta\\right)}{2}$ to $\\frac{E\\left(1+\\beta\\right)}{2}$ (here $E$ is the parent's energy) — a «box» spectrum. The smallest angle between the photons follows from $\\sin\\frac{\\theta_{min}}{2}=\\frac{1}{\\gamma}$."
+ },
+ {
+  "t": "fig",
+  "fig": "F06",
+  "src": {
+   "uz": "figures/B3-L22-F06.png",
+   "ru": "figures/B3-L22-F06-ru.png",
+   "en": "figures/B3-L22-F06-en.png"
+  },
+  "cap": {
+   "uz": "6-rasm",
+   "ru": "Рис. 6",
+   "en": "Fig. 6"
+  }
+ },
+ {
+  "t": "h2",
+  "uz": "10. To'qnashuvlar va bo'sag'aviy energiya",
+  "ru": "10. Столкновения и пороговая энергия",
+  "en": "10. Collisions and threshold energy"
+ },
+ {
+  "t": "li",
+  "uz": "**Noelastik to'qnashuv.** Ikki jism yopishib qolsa, kinetik energiyaning bir qismi ichki energiyaga, ya'ni massaga aylanadi: hosil bo'lgan jism massasi boshlang'ich massalar yig'indisidan katta. Tezligi $\\gamma$ ga mos $m$ massali jism tinch turgan bir xil jismga urilib yopishsa, $M=\\sqrt{2\\left(\\gamma+1\\right)}m$ va oxirgi tezlik $\\beta_f=\\frac{\\gamma\\beta}{\\gamma+1}$.",
+  "ru": "**Неупругое столкновение.** Если два тела слипаются, часть кинетической энергии переходит во внутреннюю, то есть в массу: масса образовавшегося тела больше суммы исходных масс. Если тело массы $m$ с множителем $\\gamma$ налетает на такое же покоящееся тело и слипается с ним, то $M=\\sqrt{2\\left(\\gamma+1\\right)}m$, а конечная скорость $\\beta_f=\\frac{\\gamma\\beta}{\\gamma+1}$.",
+  "en": "**Inelastic collision.** If two bodies stick together, part of the kinetic energy turns into internal energy, i.e. into mass: the resulting body is heavier than the sum of the initial masses. If a body of mass $m$ with factor $\\gamma$ hits an identical body at rest and sticks, then $M=\\sqrt{2\\left(\\gamma+1\\right)}m$ and the final speed is $\\beta_f=\\frac{\\gamma\\beta}{\\gamma+1}$."
+ },
+ {
+  "t": "li",
+  "uz": "**Bo'sag'aviy energiya.** Reaksiyada yangi zarralar hosil bo'lishi uchun massa markazidagi energiya mahsulotlar massalari yig'indisidan kam bo'lmasligi kerak: $\\sqrt{s}\\geq\\sum m_fc^2$. Bo'sag'ada mahsulotlar massa markazida tinch turadi. Qo'zg'almas nishonga ($m_2$) urilgan dasta ($m_1$) uchun $s$ ni laboratoriyada hisoblab, bo'sag'aviy kinetik energiyasini topamiz:",
+  "ru": "**Пороговая энергия.** Чтобы в реакции родились новые частицы, энергия в системе центра масс должна быть не меньше суммы масс продуктов: $\\sqrt{s}\\geq\\sum m_fc^2$. На пороге продукты покоятся в системе центра масс. Вычислив $s$ в лаборатории для пучка ($m_1$), налетающего на неподвижную мишень ($m_2$), находим пороговую кинетическую энергию:",
+  "en": "**Threshold energy.** For new particles to be produced, the CM energy must be at least the sum of the product masses: $\\sqrt{s}\\geq\\sum m_fc^2$. At threshold the products are at rest in the CM frame. Computing $s$ in the lab for a beam ($m_1$) striking a fixed target ($m_2$), we find the threshold kinetic energy:"
+ },
+ {
+  "t": "m",
+  "m": "s=m_1^2c^4+m_2^2c^4+2E_1m_2c^2,\\qquad K_{th}=\\frac{\\left(\\sum m_f\\right)^2-\\left(m_1+m_2\\right)^2}{2m_2}c^2"
+ },
+ {
+  "t": "li",
+  "uz": "**Qo'zg'almas nishon va to'qnashtirgich** (7-rasm). Qo'zg'almas nishonda $\\sqrt{s}\\approx\\sqrt{2E_1m_2c^2}$ — dasta energiyasining faqat ildiziga proporsional; energiyaning katta qismi massa markazining harakatiga sarflanadi. Qarama-qarshi dastalarda (to'qnashtirgich, collider) esa $\\sqrt{s}=2E$. Masalan, $p+p\\to d+\\pi^+$ uchun bo'sag'a $K_{th}=287.5\\ \\mathrm{MeV}$. LHC da har bir proton $6.8\\ \\mathrm{TeV}$ — $\\sqrt{s}=13.6\\ \\mathrm{TeV}$; qo'zg'almas nishonda bunga erishish uchun taxminan $10^{8}\\ \\mathrm{GeV}$ dasta kerak bo'lardi.",
+  "ru": "**Неподвижная мишень и коллайдер** (рис. 7). С неподвижной мишенью $\\sqrt{s}\\approx\\sqrt{2E_1m_2c^2}$ — пропорциональна лишь корню из энергии пучка; большая часть энергии уходит на движение центра масс. Во встречных пучках (коллайдер) $\\sqrt{s}=2E$. Например, для $p+p\\to d+\\pi^+$ порог $K_{th}=287.5\\ \\mathrm{MeV}$. В LHC каждый протон имеет $6.8\\ \\mathrm{TeV}$ — $\\sqrt{s}=13.6\\ \\mathrm{TeV}$; с неподвижной мишенью для этого понадобился бы пучок примерно $10^{8}\\ \\mathrm{GeV}$.",
+  "en": "**Fixed target versus collider** (Fig. 7). With a fixed target $\\sqrt{s}\\approx\\sqrt{2E_1m_2c^2}$ — proportional only to the square root of the beam energy; most of the energy goes into the motion of the centre of mass. With colliding beams (a collider) $\\sqrt{s}=2E$. For example, for $p+p\\to d+\\pi^+$ the threshold is $K_{th}=287.5\\ \\mathrm{MeV}$. At the LHC each proton has $6.8\\ \\mathrm{TeV}$ — $\\sqrt{s}=13.6\\ \\mathrm{TeV}$; a fixed-target machine would need a beam of roughly $10^{8}\\ \\mathrm{GeV}$ for this."
+ },
+ {
+  "t": "fig",
+  "fig": "F07",
+  "src": {
+   "uz": "figures/B3-L22-F07.png",
+   "ru": "figures/B3-L22-F07-ru.png",
+   "en": "figures/B3-L22-F07-en.png"
+  },
+  "cap": {
+   "uz": "7-rasm",
+   "ru": "Рис. 7",
+   "en": "Fig. 7"
+  }
+ },
+ {
+  "t": "h2",
+  "uz": "11. Kompton effekti va juft hosil bo'lishi",
+  "ru": "11. Эффект Комптона и рождение пар",
+  "en": "11. The Compton effect and pair production"
+ },
+ {
+  "t": "li",
+  "uz": "**To'rt-impuls bilan keltirib chiqarish.** B3-L01 da Kompton formulasini saqlanish qonunlaridan olgandik; to'rt-vektorlar bilan bu ikki qatorda bajariladi. Saqlanish: $p_\\gamma+p_e=p'_\\gamma+p'_e$. Elektronning oxirgi to'rt-impulsini ajratib kvadratga ko'tarsak, $p_\\gamma^2=p_\\gamma'^2=0$ va $p_e^2=p_e'^2=m^2c^2$ tufayli faqat skalyar ko'paytmalar qoladi va natija:",
+  "ru": "**Вывод через 4-импульс.** В B3-L01 мы получили формулу Комптона из законов сохранения; с 4-векторами это делается в две строки. Сохранение: $p_\\gamma+p_e=p'_\\gamma+p'_e$. Выделив конечный 4-импульс электрона и возведя в квадрат, благодаря $p_\\gamma^2=p_\\gamma'^2=0$ и $p_e^2=p_e'^2=m^2c^2$ остаются лишь скалярные произведения, и результат:",
+  "en": "**Derivation with four-momenta.** In B3-L01 we obtained the Compton formula from the conservation laws; with four-vectors it takes two lines. Conservation: $p_\\gamma+p_e=p'_\\gamma+p'_e$. Isolating the electron's final four-momentum and squaring, because $p_\\gamma^2=p_\\gamma'^2=0$ and $p_e^2=p_e'^2=m^2c^2$ only scalar products survive, and the result is:"
+ },
+ {
+  "t": "m",
+  "m": "\\lambda'-\\lambda=\\frac{h}{mc}\\left(1-\\cos\\theta\\right),\\qquad E'=\\frac{E}{1+\\frac{E}{mc^2}\\left(1-\\cos\\theta\\right)}"
+ },
+ {
+  "t": "li",
+  "uz": "**Xossalar.** Elektronning Kompton to'lqin uzunligi $\\lambda_C=\\frac{h}{m_ec}=2.426\\ \\mathrm{pm}$; eng katta siljish orqaga sochilishda ($\\theta=180^\\circ$) $2\\lambda_C=4.85\\ \\mathrm{pm}$. Juda katta energiyali foton orqaga sochilganda $E'\\to\\frac{mc^2}{2}=0.256\\ \\mathrm{MeV}$ — boshlang'ich energiyaga bog'liq emas. Elektron oladigan eng katta kinetik energiya «Kompton qirrasi» deyiladi va gamma-spektrometrlarda yaxshi ko'rinadi.",
+  "ru": "**Свойства.** Комптоновская длина волны электрона $\\lambda_C=\\frac{h}{m_ec}=2.426\\ \\mathrm{pm}$; наибольший сдвиг при рассеянии назад ($\\theta=180^\\circ$) равен $2\\lambda_C=4.85\\ \\mathrm{pm}$. Фотон очень большой энергии, рассеянный назад, имеет $E'\\to\\frac{mc^2}{2}=0.256\\ \\mathrm{MeV}$ — независимо от начальной энергии. Наибольшая кинетическая энергия электрона называется «комптоновским краем» и хорошо видна в гамма-спектрометрах.",
+  "en": "**Properties.** The electron's Compton wavelength is $\\lambda_C=\\frac{h}{m_ec}=2.426\\ \\mathrm{pm}$; the largest shift, for backscattering ($\\theta=180^\\circ$), is $2\\lambda_C=4.85\\ \\mathrm{pm}$. A very energetic photon scattered backward has $E'\\to\\frac{mc^2}{2}=0.256\\ \\mathrm{MeV}$, independent of the initial energy. The largest kinetic energy given to the electron is called the «Compton edge» and stands out in gamma spectrometers."
+ },
+ {
+  "t": "li",
+  "uz": "**Juft hosil bo'lishi va annigilyatsiya.** Erkin foton vakuumda elektron–pozitron jufti hosil qila olmaydi: fotonning invariant massasi nol, juftniki esa kamida $2m_ec^2$. Jarayon uchun impulsni oladigan uchinchi jism — yadro yoki elektron kerak. $M$ massali tinch nishon yonida bo'sag'a $E_{th}=2m_ec^2\\left(1+\\frac{m_e}{M}\\right)$; og'ir yadro uchun deyarli $1.022\\ \\mathrm{MeV}$. Teskari jarayon — annigilyatsiya: tinch elektron va pozitron qarama-qarshi tomonga $0.511\\ \\mathrm{MeV}$ li ikki foton chiqaradi (bitta foton chiqishi impuls saqlanishini buzadi).",
+  "ru": "**Рождение пар и аннигиляция.** Свободный фотон в вакууме не может родить электрон-позитронную пару: инвариантная масса фотона равна нулю, а пары — не меньше $2m_ec^2$. Нужно третье тело, забирающее импульс, — ядро или электрон. Около покоящейся мишени массы $M$ порог $E_{th}=2m_ec^2\\left(1+\\frac{m_e}{M}\\right)$; для тяжёлого ядра почти $1.022\\ \\mathrm{MeV}$. Обратный процесс — аннигиляция: покоящиеся электрон и позитрон испускают в противоположные стороны два фотона по $0.511\\ \\mathrm{MeV}$ (испускание одного фотона нарушило бы сохранение импульса).",
+  "en": "**Pair production and annihilation.** A free photon in vacuum cannot create an electron–positron pair: the photon's invariant mass is zero, while the pair's is at least $2m_ec^2$. A third body — a nucleus or an electron — must take up momentum. Near a target of mass $M$ at rest the threshold is $E_{th}=2m_ec^2\\left(1+\\frac{m_e}{M}\\right)$; for a heavy nucleus it is almost $1.022\\ \\mathrm{MeV}$. The reverse process is annihilation: an electron and positron at rest emit two photons of $0.511\\ \\mathrm{MeV}$ in opposite directions (a single photon would violate momentum conservation)."
+ },
+ {
+  "t": "h2",
+  "uz": "12. Massa va energiya ekvivalentligi",
+  "ru": "12. Эквивалентность массы и энергии",
+  "en": "12. Mass–energy equivalence"
+ },
+ {
+  "t": "li",
+  "uz": "**Bog'lanish energiyasi.** Bog'langan sistema massasi tarkibiy qismlar massalari yig'indisidan bog'lanish energiyasiga mos miqdorda kichik: $\\Delta mc^2=E_b$. Geliy-4 yadrosida $E_b=28.3\\ \\mathrm{MeV}$, ya'ni massa defekti $0.0304\\ \\mathrm{u}$ — bu nuklonlar massasining $0.75$ foizi. Vodorod atomida $13.6\\ \\mathrm{eV}$ — massaning atigi $1.45\\cdot10^{-8}$ qismi; kimyoviy reaksiyalarda massa o'zgarishini tarozida sezib bo'lmaydi.",
+  "ru": "**Энергия связи.** Масса связанной системы меньше суммы масс её частей на величину, соответствующую энергии связи: $\\Delta mc^2=E_b$. В ядре гелия-4 $E_b=28.3\\ \\mathrm{MeV}$, т. е. дефект массы $0.0304\\ \\mathrm{u}$ — это $0.75$ процента массы нуклонов. В атоме водорода $13.6\\ \\mathrm{eV}$ — всего $1.45\\cdot10^{-8}$ массы; в химических реакциях изменение массы на весах не заметить.",
+  "en": "**Binding energy.** A bound system is lighter than the sum of its parts by an amount matching the binding energy: $\\Delta mc^2=E_b$. In the helium-4 nucleus $E_b=28.3\\ \\mathrm{MeV}$, i.e. a mass defect of $0.0304\\ \\mathrm{u}$ — $0.75$ percent of the nucleon masses. In the hydrogen atom it is $13.6\\ \\mathrm{eV}$ — only $1.45\\cdot10^{-8}$ of the mass; in chemical reactions the mass change cannot be noticed on a balance."
+ },
+ {
+  "t": "m",
+  "m": "E_b=\\left(\\sum m_i-M\\right)c^2,\\qquad Q=\\left(\\sum m_{in}-\\sum m_{out}\\right)c^2"
+ },
+ {
+  "t": "li",
+  "uz": "**Reaksiya energiyasi.** Reaksiyaning $Q$ qiymati boshlang'ich va oxirgi tinchlikdagi energiyalar farqi: $Q>0$ — energiya ajraladi (ekzotermik), $Q<0$ — bo'sag'a kerak. Uran-235 bo'linishida taxminan $200\\ \\mathrm{MeV}$ ajraladi (massaning $0.09$ foizi), deyteriy–tritiy sintezida $17.6\\ \\mathrm{MeV}$. $1\\ \\mathrm{kg}$ ko'mir yonganda ($30\\ \\mathrm{MJ}$ atrofida) massa $3.3\\cdot10^{-10}\\ \\mathrm{kg}$ ga kamayadi — farq million marta.",
+  "ru": "**Энергия реакции.** Величина $Q$ реакции — разность начальной и конечной энергий покоя: $Q>0$ — энергия выделяется (экзотермическая), $Q<0$ — нужен порог. При делении урана-235 выделяется около $200\\ \\mathrm{MeV}$ ($0.09$ процента массы), при синтезе дейтерия с тритием — $17.6\\ \\mathrm{MeV}$. При сгорании $1\\ \\mathrm{kg}$ угля (около $30\\ \\mathrm{MJ}$) масса уменьшается на $3.3\\cdot10^{-10}\\ \\mathrm{kg}$ — разница в миллион раз.",
+  "en": "**Reaction energy.** The $Q$ value of a reaction is the difference between initial and final rest energies: $Q>0$ — energy is released (exothermic), $Q<0$ — a threshold is needed. Fission of uranium-235 releases about $200\\ \\mathrm{MeV}$ ($0.09$ percent of the mass), deuterium–tritium fusion $17.6\\ \\mathrm{MeV}$. Burning $1\\ \\mathrm{kg}$ of coal (about $30\\ \\mathrm{MJ}$) lowers the mass by $3.3\\cdot10^{-10}\\ \\mathrm{kg}$ — a factor of a million less."
+ },
+ {
+  "t": "li",
+  "uz": "**Har qanday energiya massaga ega.** Isitilgan jism, siqilgan prujina, zaryadlangan kondensator — barchasining massasi $\\frac{\\Delta E}{c^2}$ ga ortadi. Masalan, Quyosh nurlanish tufayli har soniyada millionlab tonna massa yo'qotadi (B3-L18 dagi yorqinlikdan; 3-masala). Muhim: «massa energiyaga aylanadi» degan ibora noaniq — aslida energiya bir shakldan boshqasiga o'tadi, massa esa sistemaning to'liq energiyasining tinch sistemadagi o'lchovi.",
+  "ru": "**Любая энергия обладает массой.** Нагретое тело, сжатая пружина, заряженный конденсатор — масса каждого увеличивается на $\\frac{\\Delta E}{c^2}$. Например, Солнце из-за излучения теряет каждую секунду миллионы тонн массы (по светимости из B3-L18; задача 3). Важно: выражение «масса превращается в энергию» неточно — на самом деле энергия переходит из одной формы в другую, а масса — мера полной энергии системы в её системе покоя.",
+  "en": "**Every form of energy has mass.** A heated body, a compressed spring, a charged capacitor — each gains mass $\\frac{\\Delta E}{c^2}$. For example, the Sun loses millions of tonnes of mass every second through radiation (from the luminosity of B3-L18; problem 3). Important: the phrase «mass turns into energy» is imprecise — in fact energy passes from one form to another, while mass measures the system's total energy in its rest frame."
+ },
+ {
+  "t": "h2",
+  "uz": "13. Relyativistik dinamika: kuch va magnit maydon",
+  "ru": "13. Релятивистская динамика: сила и магнитное поле",
+  "en": "13. Relativistic dynamics: force and magnetic field"
+ },
+ {
+  "t": "li",
+  "uz": "**Ikkinchi qonun.** Nisbiylikda Nyutonning ikkinchi qonuni $\\vec F=\\frac{d\\vec p}{dt}$ ko'rinishida qoladi, ammo $\\vec F=m\\vec a$ emas. $\\gamma$ ham tezlikka bog'liq bo'lgani uchun tezlanish kuch yo'nalishiga parallel bo'lmasligi mumkin. Kuch tezlikka parallel va perpendikulyar bo'lgan ikki hol:",
+  "ru": "**Второй закон.** В теории относительности второй закон Ньютона остаётся в форме $\\vec F=\\frac{d\\vec p}{dt}$, но не $\\vec F=m\\vec a$. Поскольку $\\gamma$ тоже зависит от скорости, ускорение может быть не параллельно силе. Два случая — сила параллельна и перпендикулярна скорости:",
+  "en": "**The second law.** In relativity Newton's second law survives as $\\vec F=\\frac{d\\vec p}{dt}$, but not as $\\vec F=m\\vec a$. Because $\\gamma$ also depends on the speed, the acceleration need not be parallel to the force. The two cases, force parallel and perpendicular to the velocity:"
+ },
+ {
+  "t": "m",
+  "m": "F_\\parallel=\\gamma^3ma_\\parallel,\\qquad F_\\perp=\\gamma ma_\\perp,\\qquad \\frac{dE}{dt}=\\vec F\\cdot\\vec v"
+ },
+ {
+  "t": "li",
+  "uz": "**Magnit maydondagi zarra** (8-rasm). Lorens kuchi tezlikka perpendikulyar — energiya va $\\gamma$ o'zgarmaydi, shuning uchun aylana radiusi $r=\\frac{p}{qB}$, ya'ni Nyuton formulasidagi $mv$ o'rnini relyativistik impuls egallaydi. Amaliy shakl: $p\\left[\\mathrm{GeV/c}\\right]=0.2998\\,B\\left[\\mathrm{T}\\right]\\,r\\left[\\mathrm{m}\\right]$. Masalan, $1\\ \\mathrm{GeV}$ elektron $1\\ \\mathrm{T}$ maydonda $3.34\\ \\mathrm{m}$ radiusli aylana chizadi. Aylanish chastotasi $\\omega=\\frac{qB}{\\gamma m}$ energiya ortishi bilan kamayadi.",
+  "ru": "**Частица в магнитном поле** (рис. 8). Сила Лоренца перпендикулярна скорости — энергия и $\\gamma$ не меняются, поэтому радиус окружности $r=\\frac{p}{qB}$, т. е. место $mv$ из формулы Ньютона занимает релятивистский импульс. Практическая форма: $p\\left[\\mathrm{GeV/c}\\right]=0.2998\\,B\\left[\\mathrm{T}\\right]\\,r\\left[\\mathrm{m}\\right]$. Например, электрон $1\\ \\mathrm{GeV}$ в поле $1\\ \\mathrm{T}$ описывает окружность радиуса $3.34\\ \\mathrm{m}$. Частота обращения $\\omega=\\frac{qB}{\\gamma m}$ уменьшается с ростом энергии.",
+  "en": "**A particle in a magnetic field** (Fig. 8). The Lorentz force is perpendicular to the velocity — the energy and $\\gamma$ do not change, so the radius of the circle is $r=\\frac{p}{qB}$, i.e. the relativistic momentum takes the place of $mv$ in Newton's formula. Practical form: $p\\left[\\mathrm{GeV/c}\\right]=0.2998\\,B\\left[\\mathrm{T}\\right]\\,r\\left[\\mathrm{m}\\right]$. For example, a $1\\ \\mathrm{GeV}$ electron in a $1\\ \\mathrm{T}$ field moves on a circle of radius $3.34\\ \\mathrm{m}$. The revolution frequency $\\omega=\\frac{qB}{\\gamma m}$ falls as the energy grows."
+ },
+ {
+  "t": "m",
+  "m": "r=\\frac{p}{qB}=\\frac{\\gamma mv}{qB},\\qquad \\omega=\\frac{qB}{\\gamma m}"
+ },
+ {
+  "t": "fig",
+  "fig": "F08",
+  "src": {
+   "uz": "figures/B3-L22-F08.png",
+   "ru": "figures/B3-L22-F08-ru.png",
+   "en": "figures/B3-L22-F08-en.png"
+  },
+  "cap": {
+   "uz": "8-rasm",
+   "ru": "Рис. 8",
+   "en": "Fig. 8"
+  }
+ },
+ {
+  "t": "li",
+  "uz": "**Tezlatkichlar.** Oddiy siklotron doimiy chastotada ishlaydi, shuning uchun proton bir necha o'n $\\mathrm{MeV}$ ga yetganda $\\gamma$ ning o'sishi rezonansni buzadi. Sinxrotsiklotronda chastota kamaytiriladi, sinxrotronda esa radius doimiy bo'lib, $B$ impuls bilan birga oshiriladi. Elektronlar aylana bo'ylab harakatlanganda sinxrotron nurlanish tufayli energiya yo'qotadi ($\\gamma^4$ ga proporsional) — shuning uchun eng katta energiyali elektron tezlatkichlari chiziqli.",
+  "ru": "**Ускорители.** Обычный циклотрон работает на постоянной частоте, поэтому, когда протон достигает нескольких десятков $\\mathrm{MeV}$, рост $\\gamma$ нарушает резонанс. В синхроциклотроне частоту понижают, а в синхротроне радиус постоянен и $B$ увеличивают вместе с импульсом. Электроны на круговой орбите теряют энергию на синхротронное излучение (пропорционально $\\gamma^4$) — поэтому электронные ускорители самых высоких энергий линейные.",
+  "en": "**Accelerators.** An ordinary cyclotron works at a fixed frequency, so once a proton reaches a few tens of $\\mathrm{MeV}$ the growth of $\\gamma$ spoils the resonance. A synchrocyclotron lowers the frequency, while a synchrotron keeps the radius fixed and raises $B$ together with the momentum. Electrons on a circular orbit lose energy to synchrotron radiation (proportional to $\\gamma^4$) — which is why the highest-energy electron accelerators are linear."
+ },
+ {
+  "t": "h2",
+  "uz": "14. GRE tuzoqlari va tezkor usullar",
+  "ru": "14. Ловушки GRE и быстрые приёмы",
+  "en": "14. GRE traps and quick methods"
+ },
+ {
+  "t": "li",
+  "uz": "**Tuzoqlar.** (1) $K=\\frac{1}{2}mv^2$ ni katta tezlikda qo'llash. (2) $p=mv$ deb olish. (3) $E$ (to'liq) va $K$ (kinetik) ni chalkashtirish — «$1\\ \\mathrm{GeV}$ proton» deyilganda odatda kinetik energiya nazarda tutiladi. (4) Massalarni oddiy qo'shish: sistemaning massasi $\\sum m_i$ emas. (5) Fotonga massa yoki tinch sistema berish. (6) Bo'sag'ada mahsulotlar laboratoriyada tinch deb olish — ular massa markazida tinch. (7) Bo'sag'ani $\\sum m_f-\\sum m_i$ deb hisoblash — bu faqat to'qnashtirgichda to'g'ri. (8) Bitta foton juft hosil qiladi deb o'ylash. (9) Annigilyatsiyada bitta foton chiqadi deb o'ylash. (10) $\\gamma m$ ni $F=ma$ ga qo'yish. (11) Magnit maydonda $r=\\frac{mv}{qB}$ ni ishlatish. (12) Siklotron chastotasini energiyaga bog'liq emas deb olish. (13) $\\mathrm{MeV/c}$ va $\\mathrm{MeV}$ birliklarini aralashtirish. (14) De Broyl to'lqin uzunligida klassik impulsni olish. (15) Invariant massani har bir sistemada boshqacha deb o'ylash. (16) Ikki zarrali yemirilishda mahsulotlar energiyasini massalarga teskari proporsional deb taqsimlash. (17) Energiya saqlanishini yozib, impuls saqlanishini unutish. (18) Kompton formulasida $\\theta$ ni elektron burchagi deb olish. (19) Bog'langan sistema og'irroq deb o'ylash. (20) «Massa energiyaga aylanadi» deb, energiya saqlanishini buzish.",
+  "ru": "**Ловушки.** (1) Применять $K=\\frac{1}{2}mv^2$ при больших скоростях. (2) Считать $p=mv$. (3) Путать $E$ (полную) и $K$ (кинетическую) — «протон $1\\ \\mathrm{GeV}$» обычно означает кинетическую энергию. (4) Просто складывать массы: масса системы не равна $\\sum m_i$. (5) Приписывать фотону массу или систему покоя. (6) Считать, что на пороге продукты покоятся в лаборатории — они покоятся в системе центра масс. (7) Считать порог как $\\sum m_f-\\sum m_i$ — это верно лишь в коллайдере. (8) Думать, что один фотон рождает пару. (9) Думать, что при аннигиляции рождается один фотон. (10) Подставлять $\\gamma m$ в $F=ma$. (11) Использовать в магнитном поле $r=\\frac{mv}{qB}$. (12) Считать частоту циклотрона независимой от энергии. (13) Смешивать единицы $\\mathrm{MeV/c}$ и $\\mathrm{MeV}$. (14) Брать классический импульс в длине волны де Бройля. (15) Думать, что инвариантная масса разная в разных системах. (16) Делить энергию в двухчастичном распаде обратно пропорционально массам. (17) Записать сохранение энергии и забыть сохранение импульса. (18) Принимать $\\theta$ в формуле Комптона за угол электрона. (19) Думать, что связанная система тяжелее. (20) Говоря «масса превращается в энергию», нарушать сохранение энергии.",
+  "en": "**Traps.** (1) Using $K=\\frac{1}{2}mv^2$ at high speed. (2) Taking $p=mv$. (3) Confusing $E$ (total) with $K$ (kinetic) — «a $1\\ \\mathrm{GeV}$ proton» usually means its kinetic energy. (4) Simply adding masses: the system's mass is not $\\sum m_i$. (5) Giving a photon a mass or a rest frame. (6) Assuming that at threshold the products are at rest in the lab — they are at rest in the CM frame. (7) Computing the threshold as $\\sum m_f-\\sum m_i$ — true only for a collider. (8) Thinking a single photon can create a pair. (9) Thinking annihilation gives one photon. (10) Putting $\\gamma m$ into $F=ma$. (11) Using $r=\\frac{mv}{qB}$ in a magnetic field. (12) Treating the cyclotron frequency as energy-independent. (13) Mixing the units $\\mathrm{MeV/c}$ and $\\mathrm{MeV}$. (14) Using the classical momentum in the de Broglie wavelength. (15) Thinking the invariant mass differs between frames. (16) Splitting the energy in a two-body decay in inverse proportion to the masses. (17) Writing energy conservation and forgetting momentum conservation. (18) Taking $\\theta$ in the Compton formula as the electron's angle. (19) Thinking a bound system is heavier. (20) Saying «mass turns into energy» and so violating energy conservation."
+ },
+ {
+  "t": "li",
+  "uz": "**Tezkor usullar.** (1) Avval $\\gamma=1+\\frac{K}{mc^2}$, keyin uchburchakdan $\\gamma\\beta=\\sqrt{\\gamma^2-1}$. (2) Birliklarni $\\mathrm{MeV}$ da yuriting — $c$ yo'qoladi. (3) Yemirilish va to'qnashuvda invariant massani ikki sistemada yozib tenglashtiring: laboratoriya va massa markazi. (4) Bo'sag'a uchun tayyor formula: $K_{th}=\\frac{\\left(\\sum m_f\\right)^2-\\left(m_1+m_2\\right)^2}{2m_2}c^2$. (5) Fotonlar uchun $M^2c^4=2E_1E_2\\left(1-\\cos\\theta\\right)$. (6) Javobni chegaralar bilan tekshiring: $\\beta\\to0$ da Nyuton, $m\\to0$ da foton.",
+  "ru": "**Быстрые приёмы.** (1) Сначала $\\gamma=1+\\frac{K}{mc^2}$, затем из треугольника $\\gamma\\beta=\\sqrt{\\gamma^2-1}$. (2) Ведите вычисления в $\\mathrm{MeV}$ — $c$ исчезает. (3) В распадах и столкновениях запишите инвариантную массу в двух системах и приравняйте: в лаборатории и в центре масс. (4) Готовая формула порога: $K_{th}=\\frac{\\left(\\sum m_f\\right)^2-\\left(m_1+m_2\\right)^2}{2m_2}c^2$. (5) Для фотонов $M^2c^4=2E_1E_2\\left(1-\\cos\\theta\\right)$. (6) Проверяйте ответ пределами: при $\\beta\\to0$ — Ньютон, при $m\\to0$ — фотон.",
+  "en": "**Quick methods.** (1) First $\\gamma=1+\\frac{K}{mc^2}$, then from the triangle $\\gamma\\beta=\\sqrt{\\gamma^2-1}$. (2) Work in $\\mathrm{MeV}$ — $c$ disappears. (3) In decays and collisions write the invariant mass in two frames and equate them: lab and CM. (4) Ready-made threshold formula: $K_{th}=\\frac{\\left(\\sum m_f\\right)^2-\\left(m_1+m_2\\right)^2}{2m_2}c^2$. (5) For photons $M^2c^4=2E_1E_2\\left(1-\\cos\\theta\\right)$. (6) Check the answer in the limits: Newton as $\\beta\\to0$, the photon as $m\\to0$."
+ },
+ {
+  "t": "h2",
+  "uz": "Asosiy formulalar",
+  "ru": "Основные формулы",
+  "en": "Key formulas"
+ },
+ {
+  "t": "tbl",
+  "rows": [
+   {
+    "uz": "Relyativistik impuls",
+    "ru": "Релятивистский импульс",
+    "en": "Relativistic momentum",
+    "m": "\\vec p=\\gamma m\\vec v"
+   },
+   {
+    "uz": "To'liq energiya",
+    "ru": "Полная энергия",
+    "en": "Total energy",
+    "m": "E=\\gamma mc^2"
+   },
+   {
+    "uz": "Tinchlikdagi energiya",
+    "ru": "Энергия покоя",
+    "en": "Rest energy",
+    "m": "E_0=mc^2"
+   },
+   {
+    "uz": "Kinetik energiya",
+    "ru": "Кинетическая энергия",
+    "en": "Kinetic energy",
+    "m": "K=\\left(\\gamma-1\\right)mc^2"
+   },
+   {
+    "uz": "Kichik tezliklar",
+    "ru": "Малые скорости",
+    "en": "Low speeds",
+    "m": "K\\approx\\frac{1}{2}mv^2+\\frac{3}{8}\\frac{mv^4}{c^2}"
+   },
+   {
+    "uz": "Energiya–impuls bog'lanishi",
+    "ru": "Связь энергии и импульса",
+    "en": "Energy–momentum relation",
+    "m": "E^2=\\left(pc\\right)^2+\\left(mc^2\\right)^2"
+   },
+   {
+    "uz": "Tezlik va Lorens omili",
+    "ru": "Скорость и множитель Лоренца",
+    "en": "Speed and Lorentz factor",
+    "m": "\\beta=\\frac{pc}{E},\\ \\gamma=\\frac{E}{mc^2}"
+   },
+   {
+    "uz": "Impuls va kinetik energiya",
+    "ru": "Импульс и кинетическая энергия",
+    "en": "Momentum and kinetic energy",
+    "m": "\\left(pc\\right)^2=K^2+2Kmc^2"
+   },
+   {
+    "uz": "Massa p va K dan",
+    "ru": "Масса по p и K",
+    "en": "Mass from p and K",
+    "m": "mc^2=\\frac{\\left(pc\\right)^2-K^2}{2K}"
+   },
+   {
+    "uz": "De Broyl to'lqin uzunligi",
+    "ru": "Длина волны де Бройля",
+    "en": "de Broglie wavelength",
+    "m": "\\lambda=\\frac{hc}{\\sqrt{K^2+2Kmc^2}}"
+   },
+   {
+    "uz": "Massasiz zarra",
+    "ru": "Безмассовая частица",
+    "en": "Massless particle",
+    "m": "E=pc,\\ v=c"
+   },
+   {
+    "uz": "To'rt-impuls",
+    "ru": "4-импульс",
+    "en": "Four-momentum",
+    "m": "p^\\mu p_\\mu=m^2c^2"
+   },
+   {
+    "uz": "Sistemaning invariant massasi",
+    "ru": "Инвариантная масса системы",
+    "en": "Invariant mass of a system",
+    "m": "M^2c^4=\\left(\\sum E\\right)^2-\\left(\\sum pc\\right)^2"
+   },
+   {
+    "uz": "Ikki foton",
+    "ru": "Два фотона",
+    "en": "Two photons",
+    "m": "M^2c^4=2E_1E_2\\left(1-\\cos\\theta\\right)"
+   },
+   {
+    "uz": "Energiya almashinuvi",
+    "ru": "Преобразование энергии",
+    "en": "Energy transformation",
+    "m": "E'=\\gamma\\left(E-vp_x\\right)"
+   },
+   {
+    "uz": "Impuls almashinuvi",
+    "ru": "Преобразование импульса",
+    "en": "Momentum transformation",
+    "m": "p'_x=\\gamma\\left(p_x-\\frac{vE}{c^2}\\right)"
+   },
+   {
+    "uz": "Massa markazi tezligi",
+    "ru": "Скорость центра масс",
+    "en": "CM velocity",
+    "m": "\\beta_{cm}=\\frac{\\sum pc}{\\sum E}"
+   },
+   {
+    "uz": "Ikki zarrali yemirilish",
+    "ru": "Двухчастичный распад",
+    "en": "Two-body decay",
+    "m": "E_1=\\frac{M^2+m_1^2-m_2^2}{2M}c^2"
+   },
+   {
+    "uz": "Noelastik to'qnashuv",
+    "ru": "Неупругое столкновение",
+    "en": "Inelastic collision",
+    "m": "M=\\sqrt{2\\left(\\gamma+1\\right)}m"
+   },
+   {
+    "uz": "Bo'sag'aviy energiya",
+    "ru": "Пороговая энергия",
+    "en": "Threshold energy",
+    "m": "K_{th}=\\frac{\\left(\\sum m_f\\right)^2-\\left(m_1+m_2\\right)^2}{2m_2}c^2"
+   },
+   {
+    "uz": "Kompton effekti",
+    "ru": "Эффект Комптона",
+    "en": "Compton effect",
+    "m": "\\Delta\\lambda=\\frac{h}{mc}\\left(1-\\cos\\theta\\right)"
+   },
+   {
+    "uz": "Bog'lanish energiyasi",
+    "ru": "Энергия связи",
+    "en": "Binding energy",
+    "m": "E_b=\\left(\\sum m_i-M\\right)c^2"
+   },
+   {
+    "uz": "Relyativistik kuch",
+    "ru": "Релятивистская сила",
+    "en": "Relativistic force",
+    "m": "F_\\parallel=\\gamma^3ma,\\ F_\\perp=\\gamma ma"
+   },
+   {
+    "uz": "Magnit maydondagi zarra",
+    "ru": "Частица в магнитном поле",
+    "en": "Particle in a magnetic field",
+    "m": "r=\\frac{p}{qB},\\ \\omega=\\frac{qB}{\\gamma m}"
+   }
+  ]
+ }
+]
