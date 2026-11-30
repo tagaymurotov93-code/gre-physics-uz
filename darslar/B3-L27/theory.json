@@ -1,0 +1,625 @@
+[
+ {
+  "t": "h1",
+  "uz": "Astrofizika asoslari (Basics of astrophysics)",
+  "ru": "Основы астрофизики",
+  "en": "Basics of astrophysics"
+ },
+ {
+  "t": "p",
+  "uz": "**Maqsad.** Dars oxirida siz astronomik masofalarni (parallaks, parsek, yulduz kattaliklari) hisoblaysiz; yulduzning yorqinligi, radiusi va harorati orasidagi bog'lanishni va Gershprung–Rassel diagrammasini o'qiysiz; gidrostatik muvozanat va virial teoremadan yulduz ichidagi harorat va bosimni baholaysiz; yulduz energiyasi manbalari va evolyutsiyasini, massa–yorqinlik bog'lanishini qo'llaysiz; oq mittilar, neytron yulduzlar va qora tuynuklarning asosiy kattaliklarini topasiz; qo'shaloq yulduzlar va ekzosayyoralardan massalarni aniqlaysiz; galaktikalar aylanish egri chiziqlaridan qorong'i materiya xulosasini chiqarasiz; Xabbl qonuni, Fridman tenglamasi va relikt nurlanishdan koinot tarixini tasvirlaysiz.",
+  "ru": "**Цель.** После урока вы будете вычислять астрономические расстояния (параллакс, парсек, звёздные величины); читать связь светимости, радиуса и температуры звезды и диаграмму Герцшпрунга–Рассела; оценивать температуру и давление в недрах звезды из гидростатического равновесия и теоремы о вириале; применять источники энергии и эволюцию звёзд, зависимость масса–светимость; находить основные параметры белых карликов, нейтронных звёзд и чёрных дыр; определять массы по двойным звёздам и экзопланетам; делать вывод о тёмной материи по кривым вращения галактик; описывать историю Вселенной по закону Хаббла, уравнению Фридмана и реликтовому излучению.",
+  "en": "**Goal.** After this lesson you will compute astronomical distances (parallax, parsec, stellar magnitudes); read the relation between a star's luminosity, radius and temperature and the Hertzsprung–Russell diagram; estimate the temperature and pressure inside a star from hydrostatic equilibrium and the virial theorem; apply stellar energy sources, stellar evolution and the mass–luminosity relation; find the basic parameters of white dwarfs, neutron stars and black holes; determine masses from binary stars and exoplanets; infer dark matter from galaxy rotation curves; and describe the history of the universe using Hubble's law, the Friedmann equation and the cosmic microwave background."
+ },
+ {
+  "t": "p",
+  "uz": "GRE da astrofizika «Maxsus mavzular» bo'limida 1–3 savol beradi, lekin u ko'plab boshqa mavzularning qo'llanishi: tortishish va Kepler qonunlari, qora jism nurlanishi, Doppler effekti, yadro reaksiyalari, aynigan Fermi gazi. Shuning uchun bu dars kurs uchun takrorlash vazifasini ham bajaradi. Odatda bir formulaga savol: Stefan–Boltsman qonuni, Vin qonuni, Shvarsshild radiusi, Xabbl qonuni. **Avval takrorlang:** B2-L08 (Kepler qonunlari, virial teorema), B3-L18 (Stefan–Boltsman va Vin qonunlari), B3-L21 (qizil siljish), B3-L23 (termoyadro sintezi), B3-L17 (oq mittilar va neytron yulduzlar).",
+  "ru": "На GRE астрофизика даёт 1–3 вопроса в разделе «Специальные темы», но она — приложение многих других тем: тяготения и законов Кеплера, излучения чёрного тела, эффекта Доплера, ядерных реакций, вырожденного ферми-газа. Поэтому урок служит и повторением курса. Обычно вопрос на одну формулу: закон Стефана–Больцмана, закон Вина, радиус Шварцшильда, закон Хаббла. **Сначала повторите:** B2-L08 (законы Кеплера, теорема о вириале), B3-L18 (законы Стефана–Больцмана и Вина), B3-L21 (красное смещение), B3-L23 (термоядерный синтез), B3-L17 (белые карлики и нейтронные звёзды).",
+  "en": "On the GRE astrophysics gives 1–3 questions in the «Specialized topics» part, but it applies many other topics: gravitation and Kepler's laws, blackbody radiation, the Doppler effect, nuclear reactions, the degenerate Fermi gas. So this lesson also serves as a course review. A typical question uses one formula: the Stefan–Boltzmann law, Wien's law, the Schwarzschild radius, Hubble's law. **Review first:** B2-L08 (Kepler's laws, the virial theorem), B3-L18 (the Stefan–Boltzmann and Wien laws), B3-L21 (redshift), B3-L23 (thermonuclear fusion), B3-L17 (white dwarfs and neutron stars)."
+ },
+ {
+  "t": "h2",
+  "uz": "1. Masofalar va yulduz kattaliklari",
+  "ru": "1. Расстояния и звёздные величины",
+  "en": "1. Distances and stellar magnitudes"
+ },
+ {
+  "t": "li",
+  "uz": "**Birliklar.** Astronomik birlik (astronomical unit) — Yerdan Quyoshgacha o'rtacha masofa, $1\\ \\mathrm{AU}=1.496\\cdot10^{11}\\ \\mathrm{m}$. Yorug'lik yili $1\\ \\mathrm{ly}=9.46\\cdot10^{15}\\ \\mathrm{m}$. Parsek (parsec) — $1\\ \\mathrm{AU}$ kesma $1''$ burchak ostida ko'rinadigan masofa: $1\\ \\mathrm{pc}=\\frac{1\\ \\mathrm{AU}}{1''}=206265\\ \\mathrm{AU}=3.086\\cdot10^{16}\\ \\mathrm{m}=3.26\\ \\mathrm{ly}$. Yer orbitada aylanganda yaqin yulduz uzoq fonga nisbatan kichik ellips chizadi; uning yarim katta o'qi — trigonometrik parallaks $p$, va $d\\left[\\mathrm{pc}\\right]=\\frac{1}{p\\left[''\\right]}$. Eng yaqin yulduz Proksima Sentavr: $p=0.768''$, $d=1.30\\ \\mathrm{pc}$. Gaia sun'iy yo'ldoshi parallakslarni $10\\ \\mu\\mathrm{as}$ aniqlikda o'lchaydi.",
+  "ru": "**Единицы.** Астрономическая единица — среднее расстояние от Земли до Солнца, $1\\ \\mathrm{AU}=1.496\\cdot10^{11}\\ \\mathrm{m}$. Световой год $1\\ \\mathrm{ly}=9.46\\cdot10^{15}\\ \\mathrm{m}$. Парсек — расстояние, с которого отрезок $1\\ \\mathrm{AU}$ виден под углом $1''$: $1\\ \\mathrm{pc}=\\frac{1\\ \\mathrm{AU}}{1''}=206265\\ \\mathrm{AU}=3.086\\cdot10^{16}\\ \\mathrm{m}=3.26\\ \\mathrm{ly}$. При движении Земли по орбите близкая звезда описывает на фоне далёких маленький эллипс; его большая полуось — тригонометрический параллакс $p$, и $d\\left[\\mathrm{pc}\\right]=\\frac{1}{p\\left[''\\right]}$. Ближайшая звезда Проксима Центавра: $p=0.768''$, $d=1.30\\ \\mathrm{pc}$. Спутник Gaia измеряет параллаксы с точностью $10\\ \\mu\\mathrm{as}$.",
+  "en": "**Units.** The astronomical unit is the mean Earth–Sun distance, $1\\ \\mathrm{AU}=1.496\\cdot10^{11}\\ \\mathrm{m}$. A light-year is $1\\ \\mathrm{ly}=9.46\\cdot10^{15}\\ \\mathrm{m}$. The parsec is the distance from which $1\\ \\mathrm{AU}$ subtends $1''$: $1\\ \\mathrm{pc}=\\frac{1\\ \\mathrm{AU}}{1''}=206265\\ \\mathrm{AU}=3.086\\cdot10^{16}\\ \\mathrm{m}=3.26\\ \\mathrm{ly}$. As the Earth orbits, a nearby star traces a small ellipse against the distant background; its semi-major axis is the trigonometric parallax $p$, and $d\\left[\\mathrm{pc}\\right]=\\frac{1}{p\\left[''\\right]}$. The nearest star, Proxima Centauri, has $p=0.768''$, $d=1.30\\ \\mathrm{pc}$. The Gaia satellite measures parallaxes to $10\\ \\mu\\mathrm{as}$."
+ },
+ {
+  "t": "li",
+  "uz": "**Kattaliklar.** Ko'rinma yulduz kattaligi $m$ — oqim (energiya oqimi zichligi) $F$ ning logarifmik o'lchovi; Gipparx shkalasi bo'yicha yorqinroq yulduzning kattaligi kichikroq: $m_1-m_2=-2.5\\lg\\frac{F_1}{F_2}$; $5$ kattalik farqi — oqimlar nisbati roppa-rosa $100$. Absolyut kattalik $M$ — yulduz $10\\ \\mathrm{pc}$ masofada bo'lganda ko'rinma kattaligi. Oqim masofa kvadratiga teskari kamayganidan masofa moduli $m-M=5\\lg\\frac{d}{10\\ \\mathrm{pc}}$ kelib chiqadi. Quyosh: $m=-26.7$, $M=+4.83$. Masofani bilmasdan $M$ ni topish usullari — «standart shamlar»: Sefeidlar (davr–yorqinlik bog'lanishi), Ia tur o'ta yangi yulduzlar.",
+  "ru": "**Звёздные величины.** Видимая звёздная величина $m$ — логарифмическая мера потока (плотности потока энергии) $F$; по шкале Гиппарха у более яркой звезды величина меньше: $m_1-m_2=-2.5\\lg\\frac{F_1}{F_2}$; разница в $5$ величин — отношение потоков ровно $100$. Абсолютная величина $M$ — видимая величина звезды на расстоянии $10\\ \\mathrm{pc}$. Так как поток убывает обратно квадрату расстояния, получается модуль расстояния $m-M=5\\lg\\frac{d}{10\\ \\mathrm{pc}}$. Солнце: $m=-26.7$, $M=+4.83$. Способы найти $M$, не зная расстояния, — «стандартные свечи»: цефеиды (зависимость период–светимость), сверхновые типа Ia.",
+  "en": "**Magnitudes.** The apparent magnitude $m$ is a logarithmic measure of the flux (energy flux density) $F$; on Hipparchus's scale a brighter star has a smaller magnitude: $m_1-m_2=-2.5\\lg\\frac{F_1}{F_2}$; a difference of $5$ magnitudes is a flux ratio of exactly $100$. The absolute magnitude $M$ is the apparent magnitude the star would have at $10\\ \\mathrm{pc}$. Since flux falls as the inverse square of distance, the distance modulus is $m-M=5\\lg\\frac{d}{10\\ \\mathrm{pc}}$. The Sun: $m=-26.7$, $M=+4.83$. Ways to find $M$ without knowing the distance are «standard candles»: Cepheids (the period–luminosity relation) and type Ia supernovae."
+ },
+ {
+  "t": "m",
+  "m": "d=\\frac{1}{p},\\qquad m_1-m_2=-2.5\\lg\\frac{F_1}{F_2},\\qquad m-M=5\\lg\\frac{d}{10\\ \\mathrm{pc}},\\qquad F=\\frac{L}{4\\pi d^2}"
+ },
+ {
+  "t": "h2",
+  "uz": "2. Yulduzlarning xossalari va Gershprung–Rassel diagrammasi",
+  "ru": "2. Свойства звёзд и диаграмма Герцшпрунга–Рассела",
+  "en": "2. Stellar properties and the Hertzsprung–Russell diagram"
+ },
+ {
+  "t": "li",
+  "uz": "**Yorqinlik, radius, harorat.** Yulduz deyarli qora jism (B3-L18): uning yorqinligi (luminosity) — har sekundda chiqaradigan to'liq quvvat — $L=4\\pi R^2\\sigma T^4$, bunda $T$ — samarali harorat. Quyosh: $L_\\odot=3.83\\cdot10^{26}\\ \\mathrm{W}$, $R_\\odot=6.96\\cdot10^8\\ \\mathrm{m}$, $T=5772\\ \\mathrm{K}$; Yer orbitasidagi oqim — Quyosh doimiysi $1361\\ \\mathrm{W/m^2}$. Quyosh birliklarida $\\frac{L}{L_\\odot}=\\left(\\frac{R}{R_\\odot}\\right)^2\\left(\\frac{T}{T_\\odot}\\right)^4$. Spektr cho'qqisi Vin qonuni bilan: $\\lambda_{max}T=2.898\\ \\mathrm{mm\\cdot K}$ — rang haroratni beradi.",
+  "ru": "**Светимость, радиус, температура.** Звезда — почти чёрное тело (B3-L18): её светимость — полная мощность излучения в секунду — $L=4\\pi R^2\\sigma T^4$, где $T$ — эффективная температура. Солнце: $L_\\odot=3.83\\cdot10^{26}\\ \\mathrm{W}$, $R_\\odot=6.96\\cdot10^8\\ \\mathrm{m}$, $T=5772\\ \\mathrm{K}$; поток на орбите Земли — солнечная постоянная $1361\\ \\mathrm{W/m^2}$. В солнечных единицах $\\frac{L}{L_\\odot}=\\left(\\frac{R}{R_\\odot}\\right)^2\\left(\\frac{T}{T_\\odot}\\right)^4$. Пик спектра — по закону Вина: $\\lambda_{max}T=2.898\\ \\mathrm{mm\\cdot K}$ — цвет даёт температуру.",
+  "en": "**Luminosity, radius, temperature.** A star is nearly a blackbody (B3-L18): its luminosity — the total power radiated per second — is $L=4\\pi R^2\\sigma T^4$, where $T$ is the effective temperature. The Sun: $L_\\odot=3.83\\cdot10^{26}\\ \\mathrm{W}$, $R_\\odot=6.96\\cdot10^8\\ \\mathrm{m}$, $T=5772\\ \\mathrm{K}$; the flux at the Earth's orbit is the solar constant, $1361\\ \\mathrm{W/m^2}$. In solar units $\\frac{L}{L_\\odot}=\\left(\\frac{R}{R_\\odot}\\right)^2\\left(\\frac{T}{T_\\odot}\\right)^4$. The spectral peak follows Wien's law: $\\lambda_{max}T=2.898\\ \\mathrm{mm\\cdot K}$ — the colour gives the temperature."
+ },
+ {
+  "t": "m",
+  "m": "L=4\\pi R^2\\sigma T^4,\\qquad \\lambda_{max}T=2.898\\ \\mathrm{mm\\cdot K}"
+ },
+ {
+  "t": "li",
+  "uz": "**Spektral sinflar.** Yulduz spektridagi yutilish chiziqlari haroratni ko'rsatadi: O ($>30000\\ \\mathrm{K}$, He II), B (He I), A ($\\sim10^4\\ \\mathrm{K}$, eng kuchli Balmer chiziqlari — vodorodning $n=2$ sathi eng ko'p band, B3-L16 dagi Boltsman va Saha taqsimotlari), F, G (Quyosh, $\\sim6000\\ \\mathrm{K}$), K, M ($<3700\\ \\mathrm{K}$, TiO molekulyar polosalari). Har bir sinf $0$–$9$ ga bo'lingan: Quyosh — G2.",
+  "ru": "**Спектральные классы.** Линии поглощения в спектре звезды указывают на температуру: O ($>30000\\ \\mathrm{K}$, He II), B (He I), A ($\\sim10^4\\ \\mathrm{K}$, самые сильные линии Бальмера — уровень $n=2$ водорода заселён сильнее всего, распределения Больцмана и Саха из B3-L16), F, G (Солнце, $\\sim6000\\ \\mathrm{K}$), K, M ($<3700\\ \\mathrm{K}$, молекулярные полосы TiO). Каждый класс делится на $0$–$9$: Солнце — G2.",
+  "en": "**Spectral classes.** Absorption lines in a star's spectrum reveal its temperature: O ($>30000\\ \\mathrm{K}$, He II), B (He I), A ($\\sim10^4\\ \\mathrm{K}$, the strongest Balmer lines — the $n=2$ level of hydrogen is most populated, by the Boltzmann and Saha distributions of B3-L16), F, G (the Sun, $\\sim6000\\ \\mathrm{K}$), K, M ($<3700\\ \\mathrm{K}$, TiO molecular bands). Each class is split into $0$–$9$: the Sun is G2."
+ },
+ {
+  "t": "li",
+  "uz": "**Gershprung–Rassel diagrammasi** (1-rasm): yorqinlik haroratga qarab (harorat o'qi teskari — chapda issiq). Yulduzlarning $90\\%$ i bosh ketma-ketlikda (main sequence) — yadrosida vodorod yonayotgan yulduzlar; ularning holati massaga bog'liq: issiq va yorqinlari massiv. Yuqori o'ngda — qizil gigantlar va o'ta gigantlar (sovuq, lekin ulkan radiusli), pastki chapda — oq mittilar (issiq, lekin Yer kattaligida). $L\\propto R^2T^4$ bo'lgani uchun diagrammada bir xil radius chiziqlari to'g'ri chiziq.",
+  "ru": "**Диаграмма Герцшпрунга–Рассела** (рис. 1): светимость в зависимости от температуры (ось температуры обращена — горячие слева). $90\\%$ звёзд на главной последовательности — это звёзды, сжигающие водород в ядре; их положение задаётся массой: горячие и яркие — массивные. Вверху справа — красные гиганты и сверхгиганты (холодные, но огромного радиуса), внизу слева — белые карлики (горячие, но размером с Землю). Так как $L\\propto R^2T^4$, линии равного радиуса на диаграмме прямые.",
+  "en": "**The Hertzsprung–Russell diagram** (Fig. 1): luminosity against temperature (with the temperature axis reversed — hot on the left). $90\\%$ of stars lie on the main sequence — stars burning hydrogen in their cores; their position is set by mass: the hot, bright ones are massive. Upper right are the red giants and supergiants (cool but with huge radii), lower left the white dwarfs (hot but Earth-sized). Since $L\\propto R^2T^4$, lines of constant radius are straight on the diagram."
+ },
+ {
+  "t": "fig",
+  "fig": "F01",
+  "src": {
+   "uz": "figures/B3-L27-F01.png",
+   "ru": "figures/B3-L27-F01-ru.png",
+   "en": "figures/B3-L27-F01-en.png"
+  },
+  "cap": {
+   "uz": "1-rasm",
+   "ru": "Рис. 1",
+   "en": "Fig. 1"
+  }
+ },
+ {
+  "t": "h2",
+  "uz": "3. Yulduzning ichki tuzilishi",
+  "ru": "3. Внутреннее строение звезды",
+  "en": "3. Stellar structure"
+ },
+ {
+  "t": "li",
+  "uz": "**Gidrostatik muvozanat.** Har bir qatlam tortishish va bosim farqi muvozanatida: $\\frac{dP}{dr}=-\\frac{Gm\\left(r\\right)\\rho}{r^2}$, $\\frac{dm}{dr}=4\\pi r^2\\rho$. O'lchovlar bo'yicha baho $P_c\\sim\\frac{GM^2}{R^4}$: Quyosh uchun $\\sim10^{15}\\ \\mathrm{Pa}$ (aniq hisob $2.5\\cdot10^{16}$). Holat tenglamasi kerak: ideal gaz $P=\\frac{\\rho kT}{\\mu m_p}$, ionlashgan Quyosh moddasi uchun o'rtacha molekulyar massa $\\mu\\approx0.6$. Politrop modeli $P=K\\rho^{1+1/n}$ Lein–Emden tenglamasiga olib keladi (2-rasm); $n=3$ Quyoshni yaxshi tasvirlaydi — markaziy zichlik o'rtachadan $54$ marta katta.",
+  "ru": "**Гидростатическое равновесие.** Каждый слой уравновешен тяготением и перепадом давления: $\\frac{dP}{dr}=-\\frac{Gm\\left(r\\right)\\rho}{r^2}$, $\\frac{dm}{dr}=4\\pi r^2\\rho$. Оценка по размерности $P_c\\sim\\frac{GM^2}{R^4}$: для Солнца $\\sim10^{15}\\ \\mathrm{Pa}$ (точный расчёт $2.5\\cdot10^{16}$). Нужно уравнение состояния: идеальный газ $P=\\frac{\\rho kT}{\\mu m_p}$, для ионизованного солнечного вещества средняя молекулярная масса $\\mu\\approx0.6$. Политропная модель $P=K\\rho^{1+1/n}$ приводит к уравнению Лейна–Эмдена (рис. 2); $n=3$ хорошо описывает Солнце — центральная плотность в $54$ раза больше средней.",
+  "en": "**Hydrostatic equilibrium.** Each layer is balanced by gravity and the pressure difference: $\\frac{dP}{dr}=-\\frac{Gm\\left(r\\right)\\rho}{r^2}$, $\\frac{dm}{dr}=4\\pi r^2\\rho$. A dimensional estimate gives $P_c\\sim\\frac{GM^2}{R^4}$: $\\sim10^{15}\\ \\mathrm{Pa}$ for the Sun (the exact calculation gives $2.5\\cdot10^{16}$). An equation of state is needed: the ideal gas $P=\\frac{\\rho kT}{\\mu m_p}$, with mean molecular mass $\\mu\\approx0.6$ for ionised solar matter. The polytropic model $P=K\\rho^{1+1/n}$ leads to the Lane–Emden equation (Fig. 2); $n=3$ describes the Sun well — its central density is $54$ times the mean."
+ },
+ {
+  "t": "m",
+  "m": "\\frac{dP}{dr}=-\\frac{Gm\\left(r\\right)\\rho}{r^2},\\qquad \\frac{1}{\\xi^2}\\frac{d}{d\\xi}\\left(\\xi^2\\frac{d\\theta}{d\\xi}\\right)=-\\theta^n"
+ },
+ {
+  "t": "li",
+  "uz": "**Virial teorema** (B2-L08). Muvozanatdagi o'z-o'zini tortuvchi gaz uchun $2K+U=0$: issiqlik energiyasi gravitatsion energiyaning yarmiga teng, $\\frac{3}{2}NkT\\approx\\frac{1}{2}\\cdot\\frac{3}{5}\\frac{GM^2}{R}$. Bundan o'rtacha harorat $kT\\approx\\frac{1}{5}\\frac{G M\\mu m_p}{R}$ — Quyosh uchun $\\sim3\\cdot10^6\\ \\mathrm{K}$ (markazda $1.57\\cdot10^7\\ \\mathrm{K}$). Muhim natija: yulduz energiya yo'qotib siqilganda **qiziydi** — manfiy issiqlik sig'imi. Shu sababli faqat gravitatsion energiya bilan Quyosh Kelvin–Gelmgolts vaqti $t_{KH}=\\frac{GM^2}{RL}\\approx3\\cdot10^7$ yil porlay olardi — Yer yoshidan ancha kam; demak, manba yadroviy.",
+  "ru": "**Теорема о вириале** (B2-L08). Для самогравитирующего газа в равновесии $2K+U=0$: тепловая энергия равна половине гравитационной, $\\frac{3}{2}NkT\\approx\\frac{1}{2}\\cdot\\frac{3}{5}\\frac{GM^2}{R}$. Отсюда средняя температура $kT\\approx\\frac{1}{5}\\frac{G M\\mu m_p}{R}$ — для Солнца $\\sim3\\cdot10^6\\ \\mathrm{K}$ (в центре $1.57\\cdot10^7\\ \\mathrm{K}$). Важный вывод: теряя энергию и сжимаясь, звезда **нагревается** — отрицательная теплоёмкость. Поэтому только за счёт гравитационной энергии Солнце светило бы время Кельвина–Гельмгольца $t_{KH}=\\frac{GM^2}{RL}\\approx3\\cdot10^7$ лет — гораздо меньше возраста Земли; значит, источник ядерный.",
+  "en": "**The virial theorem** (B2-L08). For a self-gravitating gas in equilibrium $2K+U=0$: the thermal energy is half the gravitational energy, $\\frac{3}{2}NkT\\approx\\frac{1}{2}\\cdot\\frac{3}{5}\\frac{GM^2}{R}$. Hence the mean temperature $kT\\approx\\frac{1}{5}\\frac{G M\\mu m_p}{R}$ — $\\sim3\\cdot10^6\\ \\mathrm{K}$ for the Sun ($1.57\\cdot10^7\\ \\mathrm{K}$ at the centre). An important consequence: a star that loses energy and contracts **heats up** — a negative heat capacity. So on gravitational energy alone the Sun could shine only for the Kelvin–Helmholtz time $t_{KH}=\\frac{GM^2}{RL}\\approx3\\cdot10^7$ years — far less than the age of the Earth; the source must be nuclear."
+ },
+ {
+  "t": "m",
+  "m": "2K+U=0,\\qquad kT\\approx\\frac{GM\\mu m_p}{5R},\\qquad t_{KH}=\\frac{GM^2}{RL}"
+ },
+ {
+  "t": "li",
+  "uz": "**Energiya tashilishi.** Markazdan sirtga energiya nurlanish diffuziyasi (foton zich plazmada tasodifiy yo'l bosadi — Quyoshdan chiqishi $\\sim10^5$ yil) yoki konveksiya bilan tashiladi. Quyoshda ichki $70\\%$ radiusda nurlanish, tashqi qismda konveksiya — sirtdagi granulalar shuning izi.",
+  "ru": "**Перенос энергии.** От центра к поверхности энергия переносится диффузией излучения (фотон совершает случайное блуждание в плотной плазме — выходит из Солнца за $\\sim10^5$ лет) или конвекцией. В Солнце во внутренних $70\\%$ радиуса — излучение, во внешней части — конвекция; грануляция на поверхности — её след.",
+  "en": "**Energy transport.** Energy moves from the centre to the surface by radiative diffusion (a photon random-walks through the dense plasma and takes $\\sim10^5$ years to leave the Sun) or by convection. In the Sun the inner $70\\%$ of the radius is radiative and the outer part convective — the surface granulation is its imprint."
+ },
+ {
+  "t": "fig",
+  "fig": "F02",
+  "src": {
+   "uz": "figures/B3-L27-F02.png",
+   "ru": "figures/B3-L27-F02-ru.png",
+   "en": "figures/B3-L27-F02-en.png"
+  },
+  "cap": {
+   "uz": "2-rasm",
+   "ru": "Рис. 2",
+   "en": "Fig. 2"
+  }
+ },
+ {
+  "t": "h2",
+  "uz": "4. Yulduzlar energiyasi: termoyadro reaksiyalari",
+  "ru": "4. Энергия звёзд: термоядерные реакции",
+  "en": "4. Stellar energy: thermonuclear reactions"
+ },
+ {
+  "t": "li",
+  "uz": "**Vodorod yonishi.** Har qanday yo'l bilan $4\\,{}^1\\mathrm{H}\\to{}^4\\mathrm{He}$ massaning $0.7\\%$ ini energiyaga aylantiradi (B3-L23). Quyosh va undan yengil yulduzlarda — proton–proton zanjiri (eng sekin bosqich $p+p\\to d+e^++\\nu_e$ kuchsiz ta'sir orqali, shuning uchun Quyosh milliardlab yil yashaydi). $1.3M_\\odot$ dan og'irlarda — CNO sikli: uglerod, azot va kislorod katalizator; tezligi $\\propto T^{17}$ atrofida, pp esa $\\propto T^4$. Kulon to'sig'idan o'tish tunnellash bilan (B3-L05): reaksiyalar Gamov cho'qqisi energiyasida ro'y beradi — $E_0=\\left(\\frac{E_GE_{th}^2}{4}\\right)^{1/3}$, $E_{th}=kT$, $E_G=2m_rc^2\\left(\\pi\\alpha Z_1Z_2\\right)^2$, ya'ni $kT$ dan ancha yuqori, lekin to'siqdan ancha past.",
+  "ru": "**Горение водорода.** Любым путём $4\\,{}^1\\mathrm{H}\\to{}^4\\mathrm{He}$ превращает в энергию $0.7\\%$ массы (B3-L23). В Солнце и более лёгких звёздах — протон-протонная цепочка (самый медленный этап $p+p\\to d+e^++\\nu_e$ идёт через слабое взаимодействие, поэтому Солнце живёт миллиарды лет). У звёзд тяжелее $1.3M_\\odot$ — CNO-цикл: углерод, азот и кислород — катализаторы; скорость $\\propto T^{17}$, у pp — $\\propto T^4$. Кулоновский барьер преодолевается туннелированием (B3-L05): реакции идут при энергии пика Гамова $E_0=\\left(\\frac{E_GE_{th}^2}{4}\\right)^{1/3}$, $E_{th}=kT$, $E_G=2m_rc^2\\left(\\pi\\alpha Z_1Z_2\\right)^2$, то есть намного выше $kT$, но намного ниже барьера.",
+  "en": "**Hydrogen burning.** By any route, $4\\,{}^1\\mathrm{H}\\to{}^4\\mathrm{He}$ turns $0.7\\%$ of the mass into energy (B3-L23). In the Sun and lighter stars this is the proton–proton chain (its slowest step, $p+p\\to d+e^++\\nu_e$, is a weak process, which is why the Sun lives billions of years). Above $1.3M_\\odot$ it is the CNO cycle, with carbon, nitrogen and oxygen as catalysts; its rate goes as $\\propto T^{17}$, the pp rate as $\\propto T^4$. The Coulomb barrier is crossed by tunnelling (B3-L05): reactions happen at the Gamow-peak energy $E_0=\\left(\\frac{E_GE_{th}^2}{4}\\right)^{1/3}$ with $E_{th}=kT$ and $E_G=2m_rc^2\\left(\\pi\\alpha Z_1Z_2\\right)^2$ — far above $kT$ but far below the barrier."
+ },
+ {
+  "t": "li",
+  "uz": "**Yadro vaqti va massa–yorqinlik.** Yulduz yadro yoqilg'isining $\\sim10\\%$ ini bosh ketma-ketlikda yoqadi: $t_{nuc}\\approx\\frac{0.007\\cdot0.1Mc^2}{L}\\approx10^{10}$ yil Quyosh uchun. Bosh ketma-ketlik yulduzlari uchun empirik $L\\propto M^{3.5}$ (3-rasm), shuning uchun $t\\propto\\frac{M}{L}\\propto M^{-2.5}$: massiv yulduzlar millionlab yil, qizil mittilar trillionlab yil yashaydi. Gidrostatik va virial bahodan nurlanish diffuziyasi uchun $L\\propto M^3$ chiqadi — empirik qonunga yaqin. Yulduz massasi $0.08M_\\odot$ (vodorod yonish chegarasi, undan kichiklari jigarrang mittilar) dan $\\sim150M_\\odot$ (Eddington chegarasi, 7-bo'lim) gacha.",
+  "ru": "**Ядерное время и масса–светимость.** На главной последовательности звезда сжигает $\\sim10\\%$ ядерного топлива: $t_{nuc}\\approx\\frac{0.007\\cdot0.1Mc^2}{L}\\approx10^{10}$ лет для Солнца. Для звёзд главной последовательности эмпирически $L\\propto M^{3.5}$ (рис. 3), поэтому $t\\propto\\frac{M}{L}\\propto M^{-2.5}$: массивные звёзды живут миллионы лет, красные карлики — триллионы. Из гидростатической и вириальной оценок для диффузии излучения получается $L\\propto M^3$ — близко к эмпирическому закону. Массы звёзд — от $0.08M_\\odot$ (порог горения водорода; меньшие — коричневые карлики) до $\\sim150M_\\odot$ (предел Эддингтона, раздел 7).",
+  "en": "**Nuclear time and mass–luminosity.** On the main sequence a star burns $\\sim10\\%$ of its nuclear fuel: $t_{nuc}\\approx\\frac{0.007\\cdot0.1Mc^2}{L}\\approx10^{10}$ years for the Sun. Main-sequence stars empirically obey $L\\propto M^{3.5}$ (Fig. 3), so $t\\propto\\frac{M}{L}\\propto M^{-2.5}$: massive stars live millions of years, red dwarfs trillions. Hydrostatic and virial estimates for radiative diffusion give $L\\propto M^3$ — close to the empirical law. Stellar masses range from $0.08M_\\odot$ (the hydrogen-burning limit; lighter objects are brown dwarfs) to $\\sim150M_\\odot$ (the Eddington limit, section 7)."
+ },
+ {
+  "t": "m",
+  "m": "L\\propto M^{3.5},\\qquad t_{MS}\\approx10^{10}\\ \\mathrm{yr}\\left(\\frac{M}{M_\\odot}\\right)^{-2.5}"
+ },
+ {
+  "t": "fig",
+  "fig": "F03",
+  "src": {
+   "uz": "figures/B3-L27-F03.png",
+   "ru": "figures/B3-L27-F03-ru.png",
+   "en": "figures/B3-L27-F03-en.png"
+  },
+  "cap": {
+   "uz": "3-rasm",
+   "ru": "Рис. 3",
+   "en": "Fig. 3"
+  }
+ },
+ {
+  "t": "h2",
+  "uz": "5. Yulduzlarning paydo bo'lishi va evolyutsiyasi",
+  "ru": "5. Рождение и эволюция звёзд",
+  "en": "5. Star formation and stellar evolution"
+ },
+ {
+  "t": "li",
+  "uz": "**Jins mezoni.** Molekulyar bulut o'z tortishishi ostida siqiladi, agar gravitatsion energiya issiqlik energiyasidan katta bo'lsa: $\\frac{3}{5}\\frac{GM^2}{R}>\\frac{3}{2}NkT$. Bu massaning Jins chegarasini beradi: $M_J=\\left(\\frac{5kT}{G\\mu m_H}\\right)^{3/2}\\left(\\frac{3}{4\\pi\\rho}\\right)^{1/2}\\propto T^{3/2}\\rho^{-1/2}$. Sovuq ($10\\ \\mathrm{K}$), zich bulutlarda $M_J$ bir necha $M_\\odot$ — bulut bo'laklanib, yulduzlar to'dalari hosil bo'ladi. Siqilish vaqti erkin tushish vaqti $t_{ff}=\\sqrt{\\frac{3\\pi}{32G\\rho}}$ bilan.",
+  "ru": "**Критерий Джинса.** Молекулярное облако сжимается под собственным тяготением, если гравитационная энергия больше тепловой: $\\frac{3}{5}\\frac{GM^2}{R}>\\frac{3}{2}NkT$. Отсюда предельная масса Джинса: $M_J=\\left(\\frac{5kT}{G\\mu m_H}\\right)^{3/2}\\left(\\frac{3}{4\\pi\\rho}\\right)^{1/2}\\propto T^{3/2}\\rho^{-1/2}$. В холодных ($10\\ \\mathrm{K}$) плотных облаках $M_J$ — несколько $M_\\odot$; облако фрагментирует, образуя звёздные скопления. Время сжатия — время свободного падения $t_{ff}=\\sqrt{\\frac{3\\pi}{32G\\rho}}$.",
+  "en": "**The Jeans criterion.** A molecular cloud collapses under its own gravity if its gravitational energy exceeds its thermal energy: $\\frac{3}{5}\\frac{GM^2}{R}>\\frac{3}{2}NkT$. This gives the Jeans mass: $M_J=\\left(\\frac{5kT}{G\\mu m_H}\\right)^{3/2}\\left(\\frac{3}{4\\pi\\rho}\\right)^{1/2}\\propto T^{3/2}\\rho^{-1/2}$. In cold ($10\\ \\mathrm{K}$), dense clouds $M_J$ is a few $M_\\odot$; the cloud fragments into star clusters. The collapse proceeds on the free-fall time $t_{ff}=\\sqrt{\\frac{3\\pi}{32G\\rho}}$."
+ },
+ {
+  "t": "li",
+  "uz": "**Evolyutsiya.** Yadroda vodorod tugaganda geliyli yadro siqiladi va qiziydi, qobiqlar kengayadi — qizil gigant. $10^8\\ \\mathrm{K}$ da geliy yonadi: uch alfa jarayoni ${}^4\\mathrm{He}+{}^4\\mathrm{He}+{}^4\\mathrm{He}\\to{}^{12}\\mathrm{C}$. Yengil yulduzlar ($M<8M_\\odot$) qobig'ini planetar tumanlik sifatida tashlaydi va uglerod–kislorodli oq mitti qoladi. Og'ir yulduzlarda yonish temirgacha davom etadi (${}^{56}\\mathrm{Fe}$ — eng yuqori bog'lanish energiyasi, B3-L23), so'ng temir yadro o'z vaznini ko'tara olmay qulaydi — II tur o'ta yangi yulduz (supernova): energiyaning $99\\%$ i neytrinolar bilan ketadi (SN 1987A da Kamiokande $11$ ta neytrino qayd etgan), qoldiq — neytron yulduz yoki qora tuynuk. Temirdan og'ir elementlar neytron tutish ($s$- va $r$-jarayonlar) bilan, xususan neytron yulduzlar qo'shilishida hosil bo'ladi.",
+  "ru": "**Эволюция.** Когда водород в ядре кончается, гелиевое ядро сжимается и нагревается, оболочки расширяются — красный гигант. При $10^8\\ \\mathrm{K}$ загорается гелий: тройной альфа-процесс ${}^4\\mathrm{He}+{}^4\\mathrm{He}+{}^4\\mathrm{He}\\to{}^{12}\\mathrm{C}$. Лёгкие звёзды ($M<8M_\\odot$) сбрасывают оболочку в виде планетарной туманности, остаётся углеродно-кислородный белый карлик. В тяжёлых звёздах горение идёт до железа (${}^{56}\\mathrm{Fe}$ — наибольшая энергия связи, B3-L23), затем железное ядро, не выдерживая собственного веса, коллапсирует — сверхновая типа II: $99\\%$ энергии уносят нейтрино (от SN 1987A Камиоканде зарегистрировал $11$ нейтрино), остаток — нейтронная звезда или чёрная дыра. Элементы тяжелее железа рождаются при захвате нейтронов ($s$- и $r$-процессы), в частности при слиянии нейтронных звёзд.",
+  "en": "**Evolution.** When hydrogen in the core runs out, the helium core contracts and heats up while the envelope expands — a red giant. At $10^8\\ \\mathrm{K}$ helium ignites: the triple-alpha process ${}^4\\mathrm{He}+{}^4\\mathrm{He}+{}^4\\mathrm{He}\\to{}^{12}\\mathrm{C}$. Light stars ($M<8M_\\odot$) shed their envelopes as planetary nebulae, leaving a carbon–oxygen white dwarf. In heavy stars burning continues up to iron (${}^{56}\\mathrm{Fe}$ — the highest binding energy, B3-L23); then the iron core, unable to support its own weight, collapses — a type II supernova: $99\\%$ of the energy leaves as neutrinos (Kamiokande recorded $11$ neutrinos from SN 1987A), and the remnant is a neutron star or a black hole. Elements heavier than iron form by neutron capture ($s$- and $r$-processes), notably in neutron-star mergers."
+ },
+ {
+  "t": "h2",
+  "uz": "6. Kompakt obyektlar: oq mittilar, neytron yulduzlar, qora tuynuklar",
+  "ru": "6. Компактные объекты: белые карлики, нейтронные звёзды, чёрные дыры",
+  "en": "6. Compact objects: white dwarfs, neutron stars, black holes"
+ },
+ {
+  "t": "li",
+  "uz": "**Oq mitti** (white dwarf). Yadro yonishi tugagan yulduz qoldig'ini aynigan elektronlar bosimi ushlab turadi (B3-L17): massa $\\sim0.6M_\\odot$, radius Yerniki kabi, zichlik $\\sim10^9\\ \\mathrm{kg/m^3}$. Norelyativistik aynigan gaz uchun $P\\propto\\rho^{5/3}$ dan $R\\propto M^{-1/3}$ — og'irroq oq mitti kichikroq (4-rasm). Elektronlar relyativistik bo'lganda $P\\propto\\rho^{4/3}$ va muvozanat faqat bitta massada mumkin — Chandrasekar chegarasi $M_{Ch}\\approx1.4M_\\odot$. Undan og'ir oq mitti qulaydi; qo'shaloq tizimda modda to'plab chegaraga yetgan oq mitti portlaydi — Ia tur o'ta yangi (deyarli bir xil yorqinlik, standart sham).",
+  "ru": "**Белый карлик.** Остаток звезды, в которой прекратилось ядерное горение, удерживается давлением вырожденных электронов (B3-L17): масса $\\sim0.6M_\\odot$, радиус как у Земли, плотность $\\sim10^9\\ \\mathrm{kg/m^3}$. Для нерелятивистского вырожденного газа $P\\propto\\rho^{5/3}$, откуда $R\\propto M^{-1/3}$ — более тяжёлый белый карлик меньше (рис. 4). Когда электроны становятся релятивистскими, $P\\propto\\rho^{4/3}$, и равновесие возможно только при одной массе — предел Чандрасекара $M_{Ch}\\approx1.4M_\\odot$. Более тяжёлый белый карлик коллапсирует; белый карлик в двойной системе, набравший вещество до предела, взрывается — сверхновая типа Ia (почти одинаковая светимость, стандартная свеча).",
+  "en": "**The white dwarf.** The remnant of a star whose nuclear burning has ended is held up by degenerate-electron pressure (B3-L17): mass $\\sim0.6M_\\odot$, Earth-sized radius, density $\\sim10^9\\ \\mathrm{kg/m^3}$. A non-relativistic degenerate gas has $P\\propto\\rho^{5/3}$, giving $R\\propto M^{-1/3}$ — a heavier white dwarf is smaller (Fig. 4). When the electrons become relativistic, $P\\propto\\rho^{4/3}$ and equilibrium is possible for only one mass — the Chandrasekhar limit $M_{Ch}\\approx1.4M_\\odot$. A heavier white dwarf collapses; a white dwarf in a binary that accretes up to the limit explodes as a type Ia supernova (nearly uniform luminosity, a standard candle)."
+ },
+ {
+  "t": "li",
+  "uz": "**Neytron yulduz va pulsar.** Qulashda elektronlar protonlar bilan birlashib ($p+e^-\\to n+\\nu_e$) neytronlarga aylanadi; aynigan neytronlar va yadro kuchlari bosimi $1.2$–$2.1M_\\odot$ massani $10$–$13\\ \\mathrm{km}$ radiusda ushlaydi — zichlik yadronikidek, $\\sim4\\cdot10^{17}\\ \\mathrm{kg/m^3}$. Impuls momenti va magnit oqimi saqlanishi tufayli neytron yulduz millisekundlardan sekundlargacha davr bilan aylanadi va kuchli maydonga ($10^8\\ \\mathrm{T}$) ega — magnit o'qi bo'ylab nurlanish dastasi Yerdan o'tganda pulsar ko'rinadi (1967, Bell). Aylanish davri $P>2\\pi\\sqrt{\\frac{R^3}{GM}}$ — aks holda ekvatorda markazdan qochma kuch tortishishdan oshadi.",
+  "ru": "**Нейтронная звезда и пульсар.** При коллапсе электроны соединяются с протонами ($p+e^-\\to n+\\nu_e$), превращаясь в нейтроны; давление вырожденных нейтронов и ядерные силы удерживают массу $1.2$–$2.1M_\\odot$ в радиусе $10$–$13\\ \\mathrm{km}$ — плотность как у ядра, $\\sim4\\cdot10^{17}\\ \\mathrm{kg/m^3}$. Из-за сохранения момента импульса и магнитного потока нейтронная звезда вращается с периодом от миллисекунд до секунд и имеет сильное поле ($10^8\\ \\mathrm{T}$) — когда пучок излучения вдоль магнитной оси проходит через Землю, виден пульсар (1967, Белл). Период вращения $P>2\\pi\\sqrt{\\frac{R^3}{GM}}$ — иначе на экваторе центробежная сила превысит тяготение.",
+  "en": "**Neutron stars and pulsars.** In the collapse electrons combine with protons ($p+e^-\\to n+\\nu_e$) to form neutrons; degenerate-neutron pressure and nuclear forces support $1.2$–$2.1M_\\odot$ within a radius of $10$–$13\\ \\mathrm{km}$ — nuclear density, $\\sim4\\cdot10^{17}\\ \\mathrm{kg/m^3}$. Conservation of angular momentum and magnetic flux makes a neutron star spin with periods from milliseconds to seconds and carry a strong field ($10^8\\ \\mathrm{T}$) — when the beam along its magnetic axis sweeps across the Earth, we see a pulsar (1967, Bell). The spin period must satisfy $P>2\\pi\\sqrt{\\frac{R^3}{GM}}$ — otherwise the centrifugal force at the equator would exceed gravity."
+ },
+ {
+  "t": "li",
+  "uz": "**Qora tuynuk.** Neytron yulduzlar uchun ham maksimal massa bor ($\\sim2$–$3M_\\odot$); undan og'ir qoldiq hech narsa bilan to'xtatilmaydi. Shvarsshild radiusida qochish tezligi $c$ ga teng: $R_s=\\frac{2GM}{c^2}$ — Quyosh uchun $2.95\\ \\mathrm{km}$, Yer uchun $8.9\\ \\mathrm{mm}$. (Nyuton bahosi $\\frac{1}{2}mc^2=\\frac{GMm}{R}$ tasodifan aniq javob beradi.) Bu sferadan — hodisalar gorizontidan — yorug'lik ham chiqmaydi. Galaktikalar markazida $10^6$–$10^{10}M_\\odot$ li o'ta massiv qora tuynuklar bor: Somon yo'lida Sgr A* ($4.3\\cdot10^6M_\\odot$, 2020 yil Nobel mukofoti), M87* va Sgr A* ning «soyasi» Event Horizon Telescope bilan suratga olingan.",
+  "ru": "**Чёрная дыра.** У нейтронных звёзд тоже есть максимальная масса ($\\sim2$–$3M_\\odot$); более тяжёлый остаток ничто не остановит. На радиусе Шварцшильда скорость убегания равна $c$: $R_s=\\frac{2GM}{c^2}$ — для Солнца $2.95\\ \\mathrm{km}$, для Земли $8.9\\ \\mathrm{mm}$. (Ньютоновская оценка $\\frac{1}{2}mc^2=\\frac{GMm}{R}$ случайно даёт точный ответ.) Из этой сферы — горизонта событий — не выходит даже свет. В центрах галактик находятся сверхмассивные чёрные дыры $10^6$–$10^{10}M_\\odot$: в Млечном Пути Sgr A* ($4.3\\cdot10^6M_\\odot$, Нобелевская премия 2020 года), «тени» M87* и Sgr A* сфотографированы Event Horizon Telescope.",
+  "en": "**The black hole.** Neutron stars also have a maximum mass ($\\sim2$–$3M_\\odot$); a heavier remnant cannot be halted by anything. At the Schwarzschild radius the escape speed equals $c$: $R_s=\\frac{2GM}{c^2}$ — $2.95\\ \\mathrm{km}$ for the Sun, $8.9\\ \\mathrm{mm}$ for the Earth. (The Newtonian estimate $\\frac{1}{2}mc^2=\\frac{GMm}{R}$ happens to give the exact answer.) Nothing escapes from this sphere — the event horizon — not even light. Galactic centres host supermassive black holes of $10^6$–$10^{10}M_\\odot$: Sgr A* in the Milky Way ($4.3\\cdot10^6M_\\odot$, Nobel Prize 2020); the «shadows» of M87* and Sgr A* were imaged by the Event Horizon Telescope."
+ },
+ {
+  "t": "m",
+  "m": "R_s=\\frac{2GM}{c^2}=2.95\\ \\mathrm{km}\\cdot\\frac{M}{M_\\odot},\\qquad R_{WD}\\propto M^{-1/3},\\qquad M_{Ch}\\approx1.4M_\\odot"
+ },
+ {
+  "t": "fig",
+  "fig": "F04",
+  "src": {
+   "uz": "figures/B3-L27-F04.png",
+   "ru": "figures/B3-L27-F04-ru.png",
+   "en": "figures/B3-L27-F04-en.png"
+  },
+  "cap": {
+   "uz": "4-rasm",
+   "ru": "Рис. 4",
+   "en": "Fig. 4"
+  }
+ },
+ {
+  "t": "h2",
+  "uz": "7. Kuchli tortishish effektlari va Eddington chegarasi",
+  "ru": "7. Эффекты сильного тяготения и предел Эддингтона",
+  "en": "7. Strong-gravity effects and the Eddington limit"
+ },
+ {
+  "t": "li",
+  "uz": "**Gravitatsion qizil siljish.** Tortishish maydonidan chiqayotgan foton energiya yo'qotadi; zaif maydonda $z\\approx\\frac{\\Delta\\Phi}{c^2}=\\frac{GM}{Rc^2}$, aniq Shvarsshild natijasi $1+z=\\left(1-\\frac{R_s}{R}\\right)^{-1/2}$. Oq mittilarda $z\\sim10^{-4}$ (Sirius B), neytron yulduzlarda $\\sim0.2$–$0.3$. Bu effekt soatlarda ham namoyon: balandroqdagi soat tezroq yuradi (Paund–Rebka, 1959, Myossbauer effekti bilan — B3-L24). GPS sun'iy yo'ldoshlarida gravitatsion effekt kuniga $+45.7\\ \\mu\\mathrm{s}$, maxsus nisbiylik effekti $-7.2\\ \\mu\\mathrm{s}$ — tuzatilmasa, joy kuniga $11\\ \\mathrm{km}$ ga xato bo'lardi.",
+  "ru": "**Гравитационное красное смещение.** Фотон, выходящий из поля тяготения, теряет энергию; в слабом поле $z\\approx\\frac{\\Delta\\Phi}{c^2}=\\frac{GM}{Rc^2}$, точный результат Шварцшильда $1+z=\\left(1-\\frac{R_s}{R}\\right)^{-1/2}$. У белых карликов $z\\sim10^{-4}$ (Сириус B), у нейтронных звёзд $\\sim0.2$–$0.3$. Эффект проявляется и в часах: часы выше идут быстрее (Паунд–Ребка, 1959, с эффектом Мёссбауэра — B3-L24). На спутниках GPS гравитационный эффект $+45.7\\ \\mu\\mathrm{s}$ в сутки, специально-релятивистский $-7.2\\ \\mu\\mathrm{s}$ — без поправки ошибка положения росла бы на $11\\ \\mathrm{km}$ в сутки.",
+  "en": "**Gravitational redshift.** A photon climbing out of a gravitational field loses energy; in a weak field $z\\approx\\frac{\\Delta\\Phi}{c^2}=\\frac{GM}{Rc^2}$, and the exact Schwarzschild result is $1+z=\\left(1-\\frac{R_s}{R}\\right)^{-1/2}$. White dwarfs have $z\\sim10^{-4}$ (Sirius B), neutron stars $\\sim0.2$–$0.3$. The effect shows up in clocks too: a higher clock runs faster (Pound–Rebka, 1959, using the Mössbauer effect — B3-L24). On GPS satellites the gravitational effect is $+45.7\\ \\mu\\mathrm{s}$ per day and the special-relativistic one $-7.2\\ \\mu\\mathrm{s}$ — uncorrected, positions would drift by $11\\ \\mathrm{km}$ per day."
+ },
+ {
+  "t": "li",
+  "uz": "**Yorug'likning og'ishi va gravitatsion to'lqinlar.** Massa yonidan o'tgan nur $\\delta=\\frac{4GM}{c^2b}$ burchakka og'adi — Nyuton bahosidan ikki marta katta; Quyosh chetida $1.75''$ (Eddington, 1919 yil tutilish). Shuning uchun galaktikalar va to'dalar gravitatsion linza bo'lib, uzoq obyektlarni yoylar va Eynshteyn halqalariga aylantiradi — qorong'i materiyani «tortish» usuli. Merkuriy perigeliyining qo'shimcha siljishi asrda $43''$. Bir-biri atrofida aylanuvchi zich jismlar gravitatsion to'lqinlar chiqaradi; 2015 yilda LIGO ikki qora tuynuk ($36$ va $29M_\\odot$) qo'shilishidan to'lqinni qayd etdi — $3M_\\odot c^2$ energiya $0.2\\ \\mathrm{s}$ da (2017 yil Nobel mukofoti).",
+  "ru": "**Отклонение света и гравитационные волны.** Луч, проходящий мимо массы, отклоняется на угол $\\delta=\\frac{4GM}{c^2b}$ — вдвое больше ньютоновской оценки; у края Солнца $1.75''$ (Эддингтон, затмение 1919 года). Поэтому галактики и скопления служат гравитационными линзами, превращая далёкие объекты в дуги и кольца Эйнштейна — способ «взвесить» тёмную материю. Дополнительный сдвиг перигелия Меркурия — $43''$ за столетие. Обращающиеся друг вокруг друга плотные тела излучают гравитационные волны; в 2015 году LIGO зарегистрировал волну от слияния двух чёрных дыр ($36$ и $29M_\\odot$) — энергия $3M_\\odot c^2$ за $0.2\\ \\mathrm{s}$ (Нобелевская премия 2017 года).",
+  "en": "**Light bending and gravitational waves.** A ray passing a mass is deflected by $\\delta=\\frac{4GM}{c^2b}$ — twice the Newtonian estimate; $1.75''$ at the Sun's limb (Eddington, the 1919 eclipse). Galaxies and clusters therefore act as gravitational lenses, turning distant objects into arcs and Einstein rings — a way to «weigh» dark matter. Mercury's extra perihelion advance is $43''$ per century. Dense bodies orbiting each other emit gravitational waves; in 2015 LIGO detected a wave from the merger of two black holes ($36$ and $29M_\\odot$) — an energy of $3M_\\odot c^2$ released in $0.2\\ \\mathrm{s}$ (Nobel Prize 2017)."
+ },
+ {
+  "t": "m",
+  "m": "z\\approx\\frac{GM}{Rc^2},\\qquad \\delta=\\frac{4GM}{c^2b},\\qquad L_E=\\frac{4\\pi GMm_pc}{\\sigma_T}"
+ },
+ {
+  "t": "li",
+  "uz": "**Eddington chegarasi.** Nurlanish bosimi elektronlardagi Tomson sochilishi ($\\sigma_T=6.65\\cdot10^{-29}\\ \\mathrm{m^2}$) orqali moddaga ta'sir qiladi: $\\frac{L\\sigma_T}{4\\pi r^2c}$. U protonga ta'sir etuvchi tortishish $\\frac{GMm_p}{r^2}$ dan oshsa, modda uchib ketadi. Ikkalasi $\\propto\\frac{1}{r^2}$ — chegara masofaga bog'liq emas: $L_E=\\frac{4\\pi GMm_pc}{\\sigma_T}=3.3\\cdot10^4L_\\odot\\frac{M}{M_\\odot}$. Bu juda massiv yulduzlarni cheklaydi va kvazarlar yorqinligidan qora tuynukning eng kichik massasini beradi.",
+  "ru": "**Предел Эддингтона.** Давление излучения действует на вещество через томсоновское рассеяние на электронах ($\\sigma_T=6.65\\cdot10^{-29}\\ \\mathrm{m^2}$): $\\frac{L\\sigma_T}{4\\pi r^2c}$. Если оно превышает тяготение, действующее на протон, $\\frac{GMm_p}{r^2}$, вещество сдувается. Оба $\\propto\\frac{1}{r^2}$ — предел не зависит от расстояния: $L_E=\\frac{4\\pi GMm_pc}{\\sigma_T}=3.3\\cdot10^4L_\\odot\\frac{M}{M_\\odot}$. Он ограничивает очень массивные звёзды и по светимости квазаров даёт минимальную массу чёрной дыры.",
+  "en": "**The Eddington limit.** Radiation pressure acts on matter through Thomson scattering on electrons ($\\sigma_T=6.65\\cdot10^{-29}\\ \\mathrm{m^2}$): $\\frac{L\\sigma_T}{4\\pi r^2c}$. If this exceeds the gravity on a proton, $\\frac{GMm_p}{r^2}$, the matter is blown away. Both are $\\propto\\frac{1}{r^2}$, so the limit is independent of distance: $L_E=\\frac{4\\pi GMm_pc}{\\sigma_T}=3.3\\cdot10^4L_\\odot\\frac{M}{M_\\odot}$. It caps very massive stars and, from quasar luminosities, gives a minimum black-hole mass."
+ },
+ {
+  "t": "h2",
+  "uz": "8. Qo'shaloq yulduzlar va ekzosayyoralar",
+  "ru": "8. Двойные звёзды и экзопланеты",
+  "en": "8. Binary stars and exoplanets"
+ },
+ {
+  "t": "li",
+  "uz": "**Massani o'lchash.** Yulduz massasini bevosita faqat tortishish orqali bilamiz. Qo'shaloq yulduz (binary star) uchun Keplerning 3-qonuni (B2-L08): $T^2=\\frac{4\\pi^2a^3}{G\\left(M_1+M_2\\right)}$; astronomik birliklarda $M_1+M_2\\left[M_\\odot\\right]=\\frac{a^3\\left[\\mathrm{AU}\\right]}{T^2\\left[\\mathrm{yr}\\right]}$. Massa markazi atrofida $M_1a_1=M_2a_2$ — orbitalar nisbatidan alohida massalar topiladi. Spektroskopik qo'shaloqlarda faqat radial tezlik (B3-L21 dagi Doppler) o'lchanadi va massalar $\\sin i$ aniqligida.",
+  "ru": "**Измерение массы.** Массу звезды напрямую узнают только через тяготение. Для двойной звезды третий закон Кеплера (B2-L08): $T^2=\\frac{4\\pi^2a^3}{G\\left(M_1+M_2\\right)}$; в астрономических единицах $M_1+M_2\\left[M_\\odot\\right]=\\frac{a^3\\left[\\mathrm{AU}\\right]}{T^2\\left[\\mathrm{yr}\\right]}$. Около центра масс $M_1a_1=M_2a_2$ — из отношения орбит находят отдельные массы. У спектрально-двойных измеряется только лучевая скорость (доплеровский сдвиг из B3-L21), и массы известны с точностью до $\\sin i$.",
+  "en": "**Measuring mass.** A star's mass can be measured directly only through gravity. For a binary star Kepler's third law (B2-L08) gives $T^2=\\frac{4\\pi^2a^3}{G\\left(M_1+M_2\\right)}$; in astronomical units $M_1+M_2\\left[M_\\odot\\right]=\\frac{a^3\\left[\\mathrm{AU}\\right]}{T^2\\left[\\mathrm{yr}\\right]}$. About the centre of mass $M_1a_1=M_2a_2$, so the orbit ratio gives the individual masses. For spectroscopic binaries only the radial velocity (the Doppler shift of B3-L21) is measured, and masses are known up to $\\sin i$."
+ },
+ {
+  "t": "m",
+  "m": "M_1+M_2=\\frac{4\\pi^2a^3}{GT^2},\\qquad M_1a_1=M_2a_2"
+ },
+ {
+  "t": "li",
+  "uz": "**Ekzosayyoralar** (5-rasm). Radial tezlik usuli: sayyora yulduzni amplitudasi $K$ bo'lgan tebranishga majbur qiladi; $m\\ll M_*$ va doiraviy orbitada $m\\sin i=K\\left(\\frac{T}{2\\pi G}\\right)^{1/3}M_*^{2/3}$. Yupiter Quyoshni $12.5\\ \\mathrm{m/s}$ ga, Yer atigi $0.09\\ \\mathrm{m/s}$ ga tebratadi. Birinchi Quyoshsimon yulduz sayyorasi 51 Peg b (1995, Mayor va Kelo, 2019 yil Nobel mukofoti) — «issiq Yupiter». Tranzit usuli: sayyora yulduz diskidan o'tganda yorug'lik $\\frac{\\Delta F}{F}=\\left(\\frac{R_p}{R_*}\\right)^2$ ga kamayadi — Yupiter uchun $1\\%$, Yer uchun $0.008\\%$ (Kepler, TESS missiyalari). Ikkala usul birga massa va radiusni, demak sayyora zichligini beradi.",
+  "ru": "**Экзопланеты** (рис. 5). Метод лучевых скоростей: планета заставляет звезду колебаться с амплитудой $K$; при $m\\ll M_*$ и круговой орбите $m\\sin i=K\\left(\\frac{T}{2\\pi G}\\right)^{1/3}M_*^{2/3}$. Юпитер раскачивает Солнце на $12.5\\ \\mathrm{m/s}$, Земля — всего на $0.09\\ \\mathrm{m/s}$. Первая планета у солнцеподобной звезды — 51 Peg b (1995, Майор и Кело, Нобелевская премия 2019 года) — «горячий юпитер». Транзитный метод: при прохождении планеты по диску звезды свет ослабевает на $\\frac{\\Delta F}{F}=\\left(\\frac{R_p}{R_*}\\right)^2$ — для Юпитера $1\\%$, для Земли $0.008\\%$ (миссии Kepler, TESS). Вместе два метода дают массу и радиус, а значит, плотность планеты.",
+  "en": "**Exoplanets** (Fig. 5). The radial-velocity method: a planet makes its star wobble with amplitude $K$; for $m\\ll M_*$ and a circular orbit $m\\sin i=K\\left(\\frac{T}{2\\pi G}\\right)^{1/3}M_*^{2/3}$. Jupiter moves the Sun by $12.5\\ \\mathrm{m/s}$, the Earth by only $0.09\\ \\mathrm{m/s}$. The first planet around a Sun-like star was 51 Peg b (1995, Mayor and Queloz, Nobel Prize 2019) — a «hot Jupiter». The transit method: when a planet crosses the stellar disc the light dips by $\\frac{\\Delta F}{F}=\\left(\\frac{R_p}{R_*}\\right)^2$ — $1\\%$ for Jupiter, $0.008\\%$ for the Earth (the Kepler and TESS missions). Together the two methods give the mass and the radius, hence the planet's density."
+ },
+ {
+  "t": "fig",
+  "fig": "F05",
+  "src": {
+   "uz": "figures/B3-L27-F05.png",
+   "ru": "figures/B3-L27-F05-ru.png",
+   "en": "figures/B3-L27-F05-en.png"
+  },
+  "cap": {
+   "uz": "5-rasm",
+   "ru": "Рис. 5",
+   "en": "Fig. 5"
+  }
+ },
+ {
+  "t": "h2",
+  "uz": "9. Galaktikalar va qorong'i materiya",
+  "ru": "9. Галактики и тёмная материя",
+  "en": "9. Galaxies and dark matter"
+ },
+ {
+  "t": "li",
+  "uz": "**Somon yo'li.** Bizning galaktika — $\\sim10^{11}$ yulduzli spiral disk, diametri $\\sim30\\ \\mathrm{kpc}$, Quyosh markazdan $8.2\\ \\mathrm{kpc}$ uzoqlikda $220\\ \\mathrm{km/s}$ tezlik bilan $230$ mln yilda bir aylanadi. Disk yulduzlararo gaz va chang bilan to'la; neytral vodorodning $21\\ \\mathrm{cm}$ chizig'i ($1420\\ \\mathrm{MHz}$, protona va elektron spinlarining o'ta nozik o'tishi) chang orqali o'tib, gaz tezligini Doppler siljishidan beradi. Galaktikalar shakli bo'yicha spiral, elliptik va noto'g'ri turlarga bo'linadi; ular to'dalar va katta tuzilmalarni hosil qiladi.",
+  "ru": "**Млечный Путь.** Наша Галактика — спиральный диск из $\\sim10^{11}$ звёзд диаметром $\\sim30\\ \\mathrm{kpc}$; Солнце находится в $8.2\\ \\mathrm{kpc}$ от центра и обращается со скоростью $220\\ \\mathrm{km/s}$ за $230$ млн лет. Диск заполнен межзвёздным газом и пылью; линия $21\\ \\mathrm{cm}$ нейтрального водорода ($1420\\ \\mathrm{MHz}$, сверхтонкий переход спинов протона и электрона) проходит сквозь пыль и даёт скорость газа по доплеровскому сдвигу. По форме галактики делятся на спиральные, эллиптические и неправильные; они образуют скопления и крупномасштабную структуру.",
+  "en": "**The Milky Way.** Our Galaxy is a spiral disc of $\\sim10^{11}$ stars, $\\sim30\\ \\mathrm{kpc}$ across; the Sun lies $8.2\\ \\mathrm{kpc}$ from the centre and orbits at $220\\ \\mathrm{km/s}$, once every $230$ million years. The disc is full of interstellar gas and dust; the $21\\ \\mathrm{cm}$ line of neutral hydrogen ($1420\\ \\mathrm{MHz}$, the hyperfine flip of the proton and electron spins) passes through dust and gives the gas velocity from its Doppler shift. Galaxies are classified by shape as spiral, elliptical and irregular; they form clusters and the large-scale structure."
+ },
+ {
+  "t": "li",
+  "uz": "**Aylanish egri chiziqlari.** Doiraviy orbitada $\\frac{v^2}{r}=\\frac{GM\\left(r\\right)}{r^2}$, demak ichkaridagi massa $M\\left(r\\right)=\\frac{v^2r}{G}$. Agar massa ko'rinadigan yulduzlar kabi markazda to'plangan bo'lsa, tashqarida $v\\propto r^{-1/2}$ (Kepler) bo'lardi. Kuzatuvda esa (Rubin, 1970-lar) tezlik katta masofalarda deyarli o'zgarmaydi — $M\\left(r\\right)\\propto r$, ya'ni ko'rinmas massali gardish (6-rasm). Galaktika to'dalarida ham (Svikki, 1933, virial teorema), gravitatsion linzalashda va relikt nurlanishda xuddi shu xulosa: materiyaning $\\sim85\\%$ i — nurlanmaydigan qorong'i materiya (dark matter). Uning tabiati noma'lum.",
+  "ru": "**Кривые вращения.** На круговой орбите $\\frac{v^2}{r}=\\frac{GM\\left(r\\right)}{r^2}$, поэтому масса внутри $M\\left(r\\right)=\\frac{v^2r}{G}$. Если бы масса была сосредоточена в центре, как видимые звёзды, снаружи было бы $v\\propto r^{-1/2}$ (по Кеплеру). На деле (Рубин, 1970-е) скорость на больших расстояниях почти постоянна — $M\\left(r\\right)\\propto r$, то есть есть гало невидимой массы (рис. 6). То же следует из скоплений галактик (Цвикки, 1933, теорема о вириале), гравитационного линзирования и реликтового излучения: $\\sim85\\%$ вещества — неизлучающая тёмная материя. Её природа неизвестна.",
+  "en": "**Rotation curves.** On a circular orbit $\\frac{v^2}{r}=\\frac{GM\\left(r\\right)}{r^2}$, so the enclosed mass is $M\\left(r\\right)=\\frac{v^2r}{G}$. If the mass were concentrated at the centre like the visible stars, the outer speed would fall as $v\\propto r^{-1/2}$ (Keplerian). Instead (Rubin, 1970s) the speed stays nearly constant at large radii — $M\\left(r\\right)\\propto r$, i.e. a halo of invisible mass (Fig. 6). Galaxy clusters (Zwicky, 1933, virial theorem), gravitational lensing and the CMB all point the same way: $\\sim85\\%$ of matter is non-luminous dark matter. Its nature is unknown."
+ },
+ {
+  "t": "m",
+  "m": "M\\left(r\\right)=\\frac{v^2r}{G},\\qquad v_K\\propto r^{-1/2},\\qquad v=\\mathrm{const}\\ \\Rightarrow\\ M\\propto r"
+ },
+ {
+  "t": "fig",
+  "fig": "F06",
+  "src": {
+   "uz": "figures/B3-L27-F06.png",
+   "ru": "figures/B3-L27-F06-ru.png",
+   "en": "figures/B3-L27-F06-en.png"
+  },
+  "cap": {
+   "uz": "6-rasm",
+   "ru": "Рис. 6",
+   "en": "Fig. 6"
+  }
+ },
+ {
+  "t": "h2",
+  "uz": "10. Kengayayotgan koinot: Xabbl qonuni",
+  "ru": "10. Расширяющаяся Вселенная: закон Хаббла",
+  "en": "10. The expanding universe: Hubble's law"
+ },
+ {
+  "t": "li",
+  "uz": "**Xabbl qonuni.** 1929 yilda Xabbl uzoq galaktikalar spektrlari qizilga siljiganini va siljish masofaga proporsional ekanini ko'rsatdi: $v=H_0d$ (7-rasm). Xabbl doimiysi $H_0\\approx70\\ \\mathrm{km/(s\\cdot Mpc)}$ (turli usullar $67$–$73$ oralig'ida — «Xabbl ziddiyati»). Qizil siljish (redshift) $z=\\frac{\\lambda_{obs}-\\lambda_{em}}{\\lambda_{em}}$; kichik $z$ da $v\\approx cz$. Bu galaktikalarning bizdan qochishi emas — fazoning o'zi kengayadi, har qanday kuzatuvchi bir xil manzarani ko'radi (kosmologik prinsip: bir jinslilik va izotropiya).",
+  "ru": "**Закон Хаббла.** В 1929 году Хаббл показал, что спектры далёких галактик смещены в красную сторону и смещение пропорционально расстоянию: $v=H_0d$ (рис. 7). Постоянная Хаббла $H_0\\approx70\\ \\mathrm{km/(s\\cdot Mpc)}$ (разные методы дают $67$–$73$ — «напряжение Хаббла»). Красное смещение $z=\\frac{\\lambda_{obs}-\\lambda_{em}}{\\lambda_{em}}$; при малых $z$ $v\\approx cz$. Это не бегство галактик от нас — расширяется само пространство, и любой наблюдатель видит одну и ту же картину (космологический принцип: однородность и изотропность).",
+  "en": "**Hubble's law.** In 1929 Hubble showed that the spectra of distant galaxies are redshifted and that the shift is proportional to distance: $v=H_0d$ (Fig. 7). The Hubble constant is $H_0\\approx70\\ \\mathrm{km/(s\\cdot Mpc)}$ (different methods give $67$–$73$ — the «Hubble tension»). The redshift is $z=\\frac{\\lambda_{obs}-\\lambda_{em}}{\\lambda_{em}}$; for small $z$, $v\\approx cz$. This is not galaxies fleeing from us — space itself expands, and every observer sees the same picture (the cosmological principle: homogeneity and isotropy)."
+ },
+ {
+  "t": "m",
+  "m": "v=H_0d,\\qquad z=\\frac{\\lambda_{obs}-\\lambda_{em}}{\\lambda_{em}}\\approx\\frac{v}{c},\\qquad t_H=\\frac{1}{H_0}\\approx14\\ \\mathrm{Gyr}"
+ },
+ {
+  "t": "li",
+  "uz": "**Masshtab omili.** Kengayishni $a\\left(t\\right)$ — masshtab omili bilan tasvirlaymiz: barcha kosmologik masofalar $\\propto a$, bugun $a_0=1$; $H=\\frac{\\dot a}{a}$. Yorug'lik to'lqin uzunligi ham fazo bilan cho'ziladi: $1+z=\\frac{a_0}{a_{em}}$ — kosmologik qizil siljish Doppler effekti emas va $z>1$ bo'lishi mumkin (eng uzoq galaktikalar $z\\approx14$, JWST). Agar kengayish tezligi doimiy bo'lsa, koinot yoshi Xabbl vaqti $t_H=\\frac{1}{H_0}\\approx14\\ \\mathrm{Gyr}$ bo'lardi; aniq yosh $13.8\\ \\mathrm{Gyr}$.",
+  "ru": "**Масштабный фактор.** Расширение описывают масштабным фактором $a\\left(t\\right)$: все космологические расстояния $\\propto a$, сегодня $a_0=1$; $H=\\frac{\\dot a}{a}$. Длина волны света растягивается вместе с пространством: $1+z=\\frac{a_0}{a_{em}}$ — космологическое красное смещение не доплеровское и может быть $z>1$ (самые далёкие галактики $z\\approx14$, JWST). При постоянной скорости расширения возраст Вселенной был бы равен хаббловскому времени $t_H=\\frac{1}{H_0}\\approx14\\ \\mathrm{Gyr}$; точный возраст $13.8\\ \\mathrm{Gyr}$.",
+  "en": "**The scale factor.** The expansion is described by the scale factor $a\\left(t\\right)$: all cosmological distances scale as $\\propto a$, with $a_0=1$ today; $H=\\frac{\\dot a}{a}$. The wavelength of light stretches with space: $1+z=\\frac{a_0}{a_{em}}$ — the cosmological redshift is not a Doppler shift and can exceed $z>1$ (the farthest galaxies have $z\\approx14$, JWST). If the expansion rate were constant, the age of the universe would be the Hubble time $t_H=\\frac{1}{H_0}\\approx14\\ \\mathrm{Gyr}$; the precise age is $13.8\\ \\mathrm{Gyr}$."
+ },
+ {
+  "t": "fig",
+  "fig": "F07",
+  "src": {
+   "uz": "figures/B3-L27-F07.png",
+   "ru": "figures/B3-L27-F07-ru.png",
+   "en": "figures/B3-L27-F07-en.png"
+  },
+  "cap": {
+   "uz": "7-rasm",
+   "ru": "Рис. 7",
+   "en": "Fig. 7"
+  }
+ },
+ {
+  "t": "h2",
+  "uz": "11. Fridman tenglamasi va koinot tarkibi",
+  "ru": "11. Уравнение Фридмана и состав Вселенной",
+  "en": "11. The Friedmann equation and the content of the universe"
+ },
+ {
+  "t": "li",
+  "uz": "**Nyuton hosilasi.** Radiusi $R=ar$ bo'lgan bir jinsli shar sirtidagi galaktika uchun energiya saqlanishi: $\\frac{1}{2}\\dot R^2-\\frac{GM}{R}=\\mathrm{const}$, $M=\\frac{4}{3}\\pi R^3\\rho$. $a$ ga o'tsak — Fridman tenglamasi: $H^2=\\left(\\frac{\\dot a}{a}\\right)^2=\\frac{8\\pi G}{3}\\rho-\\frac{kc^2}{a^2}$ (umumiy nisbiylik ham aynan shuni beradi, $k$ — fazoning egriligi). Tekis koinot ($k=0$) uchun zichlik kritik qiymatga teng: $\\rho_c=\\frac{3H^2}{8\\pi G}$; $H_0=70$ da $9.2\\cdot10^{-27}\\ \\mathrm{kg/m^3}$ — kub metrga $5.5$ proton. Zichlik parametri $\\Omega=\\frac{\\rho}{\\rho_c}$.",
+  "ru": "**Ньютоновский вывод.** Для галактики на поверхности однородного шара радиуса $R=ar$ сохранение энергии: $\\frac{1}{2}\\dot R^2-\\frac{GM}{R}=\\mathrm{const}$, $M=\\frac{4}{3}\\pi R^3\\rho$. Переходя к $a$, получаем уравнение Фридмана: $H^2=\\left(\\frac{\\dot a}{a}\\right)^2=\\frac{8\\pi G}{3}\\rho-\\frac{kc^2}{a^2}$ (общая теория относительности даёт ровно то же, $k$ — кривизна пространства). Для плоской Вселенной ($k=0$) плотность равна критической: $\\rho_c=\\frac{3H^2}{8\\pi G}$; при $H_0=70$ это $9.2\\cdot10^{-27}\\ \\mathrm{kg/m^3}$ — $5.5$ протона на кубометр. Параметр плотности $\\Omega=\\frac{\\rho}{\\rho_c}$.",
+  "en": "**A Newtonian derivation.** For a galaxy on the surface of a uniform sphere of radius $R=ar$, energy conservation reads $\\frac{1}{2}\\dot R^2-\\frac{GM}{R}=\\mathrm{const}$ with $M=\\frac{4}{3}\\pi R^3\\rho$. Rewriting in terms of $a$ gives the Friedmann equation: $H^2=\\left(\\frac{\\dot a}{a}\\right)^2=\\frac{8\\pi G}{3}\\rho-\\frac{kc^2}{a^2}$ (general relativity gives exactly the same; $k$ is the spatial curvature). A flat universe ($k=0$) has the critical density $\\rho_c=\\frac{3H^2}{8\\pi G}$; for $H_0=70$ this is $9.2\\cdot10^{-27}\\ \\mathrm{kg/m^3}$ — $5.5$ protons per cubic metre. The density parameter is $\\Omega=\\frac{\\rho}{\\rho_c}$."
+ },
+ {
+  "t": "m",
+  "m": "H^2=\\frac{8\\pi G}{3}\\rho-\\frac{kc^2}{a^2},\\qquad \\rho_c=\\frac{3H^2}{8\\pi G},\\qquad \\Omega=\\frac{\\rho}{\\rho_c}"
+ },
+ {
+  "t": "li",
+  "uz": "**Komponentlar.** Har xil «suyuqlik» kengayishda turlicha suyultiriladi: modda $\\rho_m\\propto a^{-3}$ (zarralar soni saqlanadi), nurlanish $\\rho_r\\propto a^{-4}$ (qo'shimcha qizil siljish), qorong'i energiya (kosmologik doimiy) $\\rho_\\Lambda=\\mathrm{const}$. Mos yechimlar: nurlanish davrida $a\\propto t^{1/2}$, modda davrida $a\\propto t^{2/3}$ (yosh $\\frac{2}{3H_0}$), $\\Lambda$ davrida $a\\propto e^{Ht}$ (8-rasm). Planck (2018) o'lchovlari: $\\Omega_\\Lambda\\approx0.69$, $\\Omega_m\\approx0.31$ (shundan barionlar $0.049$), $\\Omega_r\\approx9\\cdot10^{-5}$, egrilik nolga yaqin. 1998 yilda Ia o'ta yangilar kengayish **tezlashayotganini** ko'rsatdi (2011 yil Nobel mukofoti) — bu qorong'i energiyaning dalili. Tezlanish tenglamasi $\\frac{\\ddot a}{a}=-\\frac{4\\pi G}{3}\\left(\\rho+\\frac{3p}{c^2}\\right)$: manfiy bosim ($p=-\\rho c^2$) tezlashtiradi.",
+  "ru": "**Компоненты.** Разные «жидкости» разбавляются при расширении по-разному: вещество $\\rho_m\\propto a^{-3}$ (число частиц сохраняется), излучение $\\rho_r\\propto a^{-4}$ (добавочное красное смещение), тёмная энергия (космологическая постоянная) $\\rho_\\Lambda=\\mathrm{const}$. Соответствующие решения: в эпоху излучения $a\\propto t^{1/2}$, в эпоху вещества $a\\propto t^{2/3}$ (возраст $\\frac{2}{3H_0}$), в эпоху $\\Lambda$ $a\\propto e^{Ht}$ (рис. 8). Измерения Planck (2018): $\\Omega_\\Lambda\\approx0.69$, $\\Omega_m\\approx0.31$ (из них барионы $0.049$), $\\Omega_r\\approx9\\cdot10^{-5}$, кривизна близка к нулю. В 1998 году сверхновые Ia показали, что расширение **ускоряется** (Нобелевская премия 2011 года), — доказательство тёмной энергии. Уравнение ускорения $\\frac{\\ddot a}{a}=-\\frac{4\\pi G}{3}\\left(\\rho+\\frac{3p}{c^2}\\right)$: отрицательное давление ($p=-\\rho c^2$) ускоряет.",
+  "en": "**Components.** Different «fluids» dilute differently as space expands: matter $\\rho_m\\propto a^{-3}$ (particle number is conserved), radiation $\\rho_r\\propto a^{-4}$ (an extra redshift), dark energy (a cosmological constant) $\\rho_\\Lambda=\\mathrm{const}$. The corresponding solutions: $a\\propto t^{1/2}$ in the radiation era, $a\\propto t^{2/3}$ in the matter era (age $\\frac{2}{3H_0}$), $a\\propto e^{Ht}$ in the $\\Lambda$ era (Fig. 8). Planck (2018) measures $\\Omega_\\Lambda\\approx0.69$ and $\\Omega_m\\approx0.31$ (baryons $0.049$ of that), $\\Omega_r\\approx9\\cdot10^{-5}$, curvature near zero. In 1998 type Ia supernovae showed that the expansion is **accelerating** (Nobel Prize 2011) — the evidence for dark energy. The acceleration equation $\\frac{\\ddot a}{a}=-\\frac{4\\pi G}{3}\\left(\\rho+\\frac{3p}{c^2}\\right)$ shows that negative pressure ($p=-\\rho c^2$) accelerates."
+ },
+ {
+  "t": "m",
+  "m": "\\rho_m\\propto a^{-3},\\quad \\rho_r\\propto a^{-4},\\quad \\rho_\\Lambda=\\mathrm{const};\\qquad a\\propto t^{1/2},\\ t^{2/3},\\ e^{Ht}"
+ },
+ {
+  "t": "fig",
+  "fig": "F08",
+  "src": {
+   "uz": "figures/B3-L27-F08.png",
+   "ru": "figures/B3-L27-F08-ru.png",
+   "en": "figures/B3-L27-F08-en.png"
+  },
+  "cap": {
+   "uz": "8-rasm",
+   "ru": "Рис. 8",
+   "en": "Fig. 8"
+  }
+ },
+ {
+  "t": "h2",
+  "uz": "12. Relikt nurlanish va erta koinot",
+  "ru": "12. Реликтовое излучение и ранняя Вселенная",
+  "en": "12. The cosmic microwave background and the early universe"
+ },
+ {
+  "t": "li",
+  "uz": "**Katta portlash izlari.** Koinot o'tmishda issiq va zich bo'lgan: nurlanish harorati $T=T_0\\left(1+z\\right)$, $T_0=2.7255\\ \\mathrm{K}$. $T\\approx3000\\ \\mathrm{K}$ da ($z\\approx1090$, $380$ ming yil) elektronlar protonlar bilan birlashib vodorod atomlarini hosil qildi — rekombinatsiya; koinot shaffof bo'ldi va o'sha fotonlar bugun relikt nurlanish (CMB) sifatida keladi (B3-L18, Penzias va Uilson, 1965). Rekombinatsiya $13.6\\ \\mathrm{eV}$ ga mos $1.6\\cdot10^5\\ \\mathrm{K}$ da emas, ancha past haroratda bo'ladi: har barionga $\\sim1.6\\cdot10^9$ foton to'g'ri keladi va Plank dumidagi fotonlar ham ionlash uchun yetarli. Nurlanish spektri — eng aniq o'lchangan qora jism (COBE), anizotropiyasi $\\frac{\\Delta T}{T}\\sim10^{-5}$ — galaktikalar urug'lari.",
+  "ru": "**Следы Большого взрыва.** В прошлом Вселенная была горячей и плотной: температура излучения $T=T_0\\left(1+z\\right)$, $T_0=2.7255\\ \\mathrm{K}$. При $T\\approx3000\\ \\mathrm{K}$ ($z\\approx1090$, $380$ тыс. лет) электроны соединились с протонами в атомы водорода — рекомбинация; Вселенная стала прозрачной, и те фотоны сегодня приходят как реликтовое излучение (CMB) (B3-L18, Пензиас и Вильсон, 1965). Рекомбинация происходит не при $1.6\\cdot10^5\\ \\mathrm{K}$, соответствующих $13.6\\ \\mathrm{eV}$, а гораздо ниже: на каждый барион приходится $\\sim1.6\\cdot10^9$ фотонов, и фотонов планковского хвоста хватает для ионизации. Спектр излучения — самое точно измеренное чёрное тело (COBE), анизотропия $\\frac{\\Delta T}{T}\\sim10^{-5}$ — зародыши галактик.",
+  "en": "**Traces of the Big Bang.** The universe was once hot and dense: the radiation temperature is $T=T_0\\left(1+z\\right)$ with $T_0=2.7255\\ \\mathrm{K}$. At $T\\approx3000\\ \\mathrm{K}$ ($z\\approx1090$, $380$ thousand years) electrons combined with protons into hydrogen atoms — recombination; the universe became transparent, and those photons arrive today as the cosmic microwave background (CMB) (B3-L18, Penzias and Wilson, 1965). Recombination happens not at the $1.6\\cdot10^5\\ \\mathrm{K}$ corresponding to $13.6\\ \\mathrm{eV}$ but far lower: there are $\\sim1.6\\cdot10^9$ photons per baryon, and the photons in the Planck tail suffice to ionise. The spectrum is the most precisely measured blackbody (COBE); its anisotropy $\\frac{\\Delta T}{T}\\sim10^{-5}$ holds the seeds of galaxies."
+ },
+ {
+  "t": "m",
+  "m": "T=T_0\\left(1+z\\right),\\qquad T_0=2.7255\\ \\mathrm{K},\\qquad n_\\gamma=411\\ \\mathrm{cm^{-3}},\\qquad \\eta=\\frac{n_b}{n_\\gamma}\\approx6\\cdot10^{-10}"
+ },
+ {
+  "t": "li",
+  "uz": "**Birlamchi nukleosintez.** Birinchi sekundlarda neytronlar va protonlar kuchsiz reaksiyalar bilan muvozanatda: $\\frac{n}{p}=e^{-\\Delta mc^2/kT}$, $\\Delta mc^2=1.29\\ \\mathrm{MeV}$. $kT\\approx0.8\\ \\mathrm{MeV}$ da reaksiyalar «muzlaydi» ($\\frac{n}{p}\\approx\\frac{1}{6}$), so'ng neytronlarning bir qismi yemiriladi ($\\frac{n}{p}\\approx\\frac{1}{7}$) va $3$ minutdan keyin deyarli hammasi ${}^4\\mathrm{He}$ ga kiradi. Geliyning massa ulushi $Y=\\frac{2\\left(n/p\\right)}{1+n/p}=\\frac{2/7}{8/7}=0.25$ — kuzatuvga aynan mos; deyteriy, ${}^3\\mathrm{He}$, ${}^7\\mathrm{Li}$ miqdori $\\eta$ ni beradi. Uchala dalil — Xabbl kengayishi, relikt nurlanish va engil elementlar — Katta portlash modelining asosi.",
+  "ru": "**Первичный нуклеосинтез.** В первые секунды нейтроны и протоны находятся в равновесии через слабые реакции: $\\frac{n}{p}=e^{-\\Delta mc^2/kT}$, $\\Delta mc^2=1.29\\ \\mathrm{MeV}$. При $kT\\approx0.8\\ \\mathrm{MeV}$ реакции «замерзают» ($\\frac{n}{p}\\approx\\frac{1}{6}$), затем часть нейтронов распадается ($\\frac{n}{p}\\approx\\frac{1}{7}$), и через $3$ минуты почти все они попадают в ${}^4\\mathrm{He}$. Массовая доля гелия $Y=\\frac{2\\left(n/p\\right)}{1+n/p}=\\frac{2/7}{8/7}=0.25$ — ровно как наблюдается; содержание дейтерия, ${}^3\\mathrm{He}$, ${}^7\\mathrm{Li}$ даёт $\\eta$. Три довода — хаббловское расширение, реликтовое излучение и лёгкие элементы — основа модели Большого взрыва.",
+  "en": "**Big Bang nucleosynthesis.** In the first seconds neutrons and protons stay in equilibrium through weak reactions: $\\frac{n}{p}=e^{-\\Delta mc^2/kT}$ with $\\Delta mc^2=1.29\\ \\mathrm{MeV}$. At $kT\\approx0.8\\ \\mathrm{MeV}$ the reactions «freeze out» ($\\frac{n}{p}\\approx\\frac{1}{6}$); then some neutrons decay ($\\frac{n}{p}\\approx\\frac{1}{7}$), and after $3$ minutes nearly all of them end up in ${}^4\\mathrm{He}$. The helium mass fraction $Y=\\frac{2\\left(n/p\\right)}{1+n/p}=\\frac{2/7}{8/7}=0.25$ matches observation exactly; the abundances of deuterium, ${}^3\\mathrm{He}$ and ${}^7\\mathrm{Li}$ give $\\eta$. These three pillars — Hubble expansion, the CMB and the light elements — underpin the Big Bang model."
+ },
+ {
+  "t": "h2",
+  "uz": "13. Kuzatish usullari",
+  "ru": "13. Методы наблюдений",
+  "en": "13. Observational methods"
+ },
+ {
+  "t": "li",
+  "uz": "**Teleskoplar.** Teleskopning ikki vazifasi: yorug'lik yig'ish (yuzaga $\\propto D^2$ proporsional) va burchak ajrata olishi — difraksiya chegarasi $\\theta=1.22\\frac{\\lambda}{D}$ (B2-L26). Hubble teleskopi ($D=2.4\\ \\mathrm{m}$) ko'rinadigan yorug'likda $0.05''$; yerdagi teleskoplarni atmosfera turbulentligi $\\sim1''$ bilan cheklaydi — adaptiv optika tuzatadi. Radioteleskoplar to'lqin uzun bo'lgani uchun katta bo'lishi yoki interferometr sifatida birlashishi kerak: Event Horizon Telescope Yer o'lchamidagi baza bilan $1.3\\ \\mathrm{mm}$ da $\\sim25\\ \\mu\\mathrm{as}$ ga erishadi.",
+  "ru": "**Телескопы.** У телескопа две задачи: собирать свет (пропорционально площади $\\propto D^2$) и разрешать — дифракционный предел $\\theta=1.22\\frac{\\lambda}{D}$ (B2-L26). Телескоп Хаббл ($D=2.4\\ \\mathrm{m}$) в видимом свете даёт $0.05''$; наземные телескопы ограничены турбулентностью атмосферы $\\sim1''$ — исправляет адаптивная оптика. Радиотелескопы из-за длинных волн должны быть большими или объединяться в интерферометр: Event Horizon Telescope с базой размером с Землю на $1.3\\ \\mathrm{mm}$ достигает $\\sim25\\ \\mu\\mathrm{as}$.",
+  "en": "**Telescopes.** A telescope has two jobs: collecting light (proportional to area, $\\propto D^2$) and resolving — the diffraction limit $\\theta=1.22\\frac{\\lambda}{D}$ (B2-L26). The Hubble telescope ($D=2.4\\ \\mathrm{m}$) reaches $0.05''$ in visible light; ground-based telescopes are limited by atmospheric turbulence to $\\sim1''$ — adaptive optics corrects this. Radio telescopes, because of the long wavelengths, must be large or combined into interferometers: the Event Horizon Telescope, with an Earth-sized baseline, reaches $\\sim25\\ \\mu\\mathrm{as}$ at $1.3\\ \\mathrm{mm}$."
+ },
+ {
+  "t": "li",
+  "uz": "**Ko'p kanalli astronomiya.** Atmosfera faqat ko'rinadigan va radio «derazalari»ni o'tkazadi; rentgen, ultrabinafsha va IQ kuzatuvlar uchun kosmik teleskoplar kerak (Chandra, JWST). Spektroskopiya kimyoviy tarkib, harorat (chiziqlar nisbati), tezlik (Doppler) va magnit maydonni (Zeeman effekti, B3-L13) beradi. Neytrino teleskoplari (Super-Kamiokande, IceCube) Quyosh yadrosi va o'ta yangilarni, gravitatsion to'lqin detektorlari (LIGO, Virgo) qora tuynuk va neytron yulduz qo'shilishlarini «eshitadi»; 2017 yilda neytron yulduzlar qo'shilishi bir vaqtda gravitatsion to'lqin va yorug'likda kuzatildi — gravitatsiya tezligi $c$ ga $10^{-15}$ aniqlikda teng.",
+  "ru": "**Многоканальная астрономия.** Атмосфера пропускает только видимое и радио «окна»; для рентгеновских, ультрафиолетовых и ИК-наблюдений нужны космические телескопы (Chandra, JWST). Спектроскопия даёт химический состав, температуру (по отношению линий), скорость (Доплер) и магнитное поле (эффект Зеемана, B3-L13). Нейтринные телескопы (Super-Kamiokande, IceCube) видят ядро Солнца и сверхновые, детекторы гравитационных волн (LIGO, Virgo) «слышат» слияния чёрных дыр и нейтронных звёзд; в 2017 году слияние нейтронных звёзд наблюдали одновременно в гравитационных волнах и в свете — скорость гравитации равна $c$ с точностью $10^{-15}$.",
+  "en": "**Multi-messenger astronomy.** The atmosphere passes only the visible and radio «windows»; X-ray, ultraviolet and IR observations require space telescopes (Chandra, JWST). Spectroscopy gives chemical composition, temperature (from line ratios), velocity (Doppler) and magnetic field (the Zeeman effect, B3-L13). Neutrino telescopes (Super-Kamiokande, IceCube) see the Sun's core and supernovae, and gravitational-wave detectors (LIGO, Virgo) «hear» black-hole and neutron-star mergers; in 2017 a neutron-star merger was observed simultaneously in gravitational waves and in light — the speed of gravity equals $c$ to $10^{-15}$."
+ },
+ {
+  "t": "m",
+  "m": "\\theta=1.22\\frac{\\lambda}{D},\\qquad \\nu_{21}=1420\\ \\mathrm{MHz}"
+ },
+ {
+  "t": "h2",
+  "uz": "14. GRE tuzoqlari va tezkor usullar",
+  "ru": "14. Ловушки GRE и быстрые приёмы",
+  "en": "14. GRE traps and quick methods"
+ },
+ {
+  "t": "li",
+  "uz": "**Tuzoqlar.** (1) Kattalik shkalasi teskari: kichik $m$ — yorqinroq; $1$ kattalik — $2.512$ marta, $5$ — $100$ marta. (2) Parallaks burchakning yarmi emas, butun ellips o'lchami deb olish; $d=\\frac{1}{p}$ faqat parsek va yoy sekundida. (3) $L\\propto R^2T^4$ da harorat to'rtinchi darajada ekanini unutish. (4) Massiv yulduz ko'proq yoqilg'iga ega, shuning uchun uzoq yashaydi deb o'ylash — $t\\propto M^{-2.5}$, aksincha. (5) Og'irroq oq mitti kattaroq deb o'ylash — $R\\propto M^{-1/3}$, kichikroq. (6) Shvarsshild radiusini $\\frac{GM}{c^2}$ deb yozish — $\\frac{2GM}{c^2}$. (7) Yorug'lik og'ishini Nyuton bahosi $\\frac{2GM}{c^2b}$ deb olish — $\\frac{4GM}{c^2b}$. (8) Qora tuynuk atrofida tortishish har doim cheksiz kuchli deb o'ylash — $R_s$ dan uzoqda Nyuton qonuni.",
+  "ru": "**Ловушки.** (1) Шкала величин обратная: меньшая $m$ — ярче; $1$ величина — в $2.512$ раза, $5$ — в $100$ раз. (2) Считать параллаксом весь размер эллипса, а не полуось; $d=\\frac{1}{p}$ — только в парсеках и угловых секундах. (3) Забыть, что в $L\\propto R^2T^4$ температура в четвёртой степени. (4) Думать, что массивная звезда, имея больше топлива, живёт дольше — наоборот, $t\\propto M^{-2.5}$. (5) Думать, что более тяжёлый белый карлик больше — $R\\propto M^{-1/3}$, он меньше. (6) Писать радиус Шварцшильда $\\frac{GM}{c^2}$ — нужно $\\frac{2GM}{c^2}$. (7) Брать отклонение света по Ньютону $\\frac{2GM}{c^2b}$ — нужно $\\frac{4GM}{c^2b}$. (8) Считать, что у чёрной дыры тяготение всюду бесконечно сильное — вдали от $R_s$ действует закон Ньютона.",
+  "en": "**Traps.** (1) The magnitude scale is inverted: smaller $m$ is brighter; $1$ magnitude is a factor $2.512$, $5$ magnitudes $100$. (2) Taking the parallax as the whole ellipse rather than its semi-axis; $d=\\frac{1}{p}$ holds only in parsecs and arcseconds. (3) Forgetting that temperature enters $L\\propto R^2T^4$ to the fourth power. (4) Thinking a massive star, having more fuel, lives longer — the opposite, $t\\propto M^{-2.5}$. (5) Thinking a heavier white dwarf is larger — $R\\propto M^{-1/3}$, it is smaller. (6) Writing the Schwarzschild radius as $\\frac{GM}{c^2}$ — it is $\\frac{2GM}{c^2}$. (7) Using the Newtonian light bending $\\frac{2GM}{c^2b}$ — it is $\\frac{4GM}{c^2b}$. (8) Thinking gravity near a black hole is infinitely strong everywhere — far from $R_s$ Newton's law holds."
+ },
+ {
+  "t": "li",
+  "uz": "**Yana tuzoqlar.** (9) Xabbl qonunini «galaktikalar markazdan, ya'ni bizdan qochadi» deb tushuntirish — markaz yo'q, fazo kengayadi. (10) $z>1$ da $v=cz$ ni qo'llash — tezlik $c$ dan oshmaydi, $1+z=\\frac{a_0}{a}$. (11) Xabbl vaqtini koinotning aniq yoshi deb olish. (12) Nurlanish va modda zichligi bir xil kamayadi deb o'ylash — $a^{-4}$ va $a^{-3}$. (13) Relikt nurlanish harorati vaqt o'tishi bilan ortadi deb o'ylash — $T\\propto\\frac{1}{a}$ kamayadi. (14) Qorong'i materiya va qorong'i energiyani adashtirish: birinchisi tortadi (aylanish egri chiziqlari), ikkinchisi tezlashtiradi. (15) Gravitatsion qizil siljishni Doppler siljishi bilan adashtirish. (16) Teleskop ajrata olishi $D^2$ ga bog'liq deb olish — $\\frac{1}{D}$.",
+  "ru": "**Ещё ловушки.** (9) Объяснять закон Хаббла тем, что «галактики убегают от центра, то есть от нас» — центра нет, расширяется пространство. (10) Применять $v=cz$ при $z>1$ — скорость не превышает $c$, $1+z=\\frac{a_0}{a}$. (11) Считать хаббловское время точным возрастом Вселенной. (12) Думать, что плотности излучения и вещества убывают одинаково — $a^{-4}$ и $a^{-3}$. (13) Думать, что температура реликтового излучения со временем растёт — $T\\propto\\frac{1}{a}$ падает. (14) Путать тёмную материю и тёмную энергию: первая притягивает (кривые вращения), вторая ускоряет. (15) Путать гравитационное красное смещение с доплеровским. (16) Считать, что разрешение телескопа зависит от $D^2$ — от $\\frac{1}{D}$.",
+  "en": "**More traps.** (9) Explaining Hubble's law by «galaxies fleeing from the centre, i.e. from us» — there is no centre; space expands. (10) Using $v=cz$ for $z>1$ — speeds do not exceed $c$; $1+z=\\frac{a_0}{a}$. (11) Taking the Hubble time as the exact age of the universe. (12) Thinking radiation and matter densities fall alike — $a^{-4}$ versus $a^{-3}$. (13) Thinking the CMB temperature rises with time — $T\\propto\\frac{1}{a}$ falls. (14) Confusing dark matter with dark energy: the first attracts (rotation curves), the second accelerates. (15) Confusing gravitational redshift with Doppler shift. (16) Taking telescope resolution to depend on $D^2$ — it goes as $\\frac{1}{D}$."
+ },
+ {
+  "t": "li",
+  "uz": "**Tezkor usullar.** (1) $1\\ \\mathrm{pc}=3.26\\ \\mathrm{ly}=2\\cdot10^5\\ \\mathrm{AU}$. (2) $\\frac{L}{L_\\odot}=\\left(\\frac{R}{R_\\odot}\\right)^2\\left(\\frac{T}{5800}\\right)^4$. (3) $R_s=3\\ \\mathrm{km}\\cdot\\frac{M}{M_\\odot}$. (4) $M_1+M_2=\\frac{a^3}{T^2}$ ($M_\\odot$, AU, yil). (5) $\\frac{1}{H_0}\\approx\\frac{978}{H_0}\\ \\mathrm{Gyr}$, $H_0$ — km/(s·Mpc) da: $70$ da $14\\ \\mathrm{Gyr}$. (6) $T_{CMB}\\left(z\\right)=2.73\\left(1+z\\right)\\ \\mathrm{K}$. (7) $\\lambda_{max}\\left[\\mu\\mathrm{m}\\right]=\\frac{2898}{T\\left[\\mathrm{K}\\right]}$. (8) Bosh ketma-ketlik: $L\\propto M^{3.5}$, $t\\propto M^{-2.5}$.",
+  "ru": "**Быстрые приёмы.** (1) $1\\ \\mathrm{pc}=3.26\\ \\mathrm{ly}=2\\cdot10^5\\ \\mathrm{AU}$. (2) $\\frac{L}{L_\\odot}=\\left(\\frac{R}{R_\\odot}\\right)^2\\left(\\frac{T}{5800}\\right)^4$. (3) $R_s=3\\ \\mathrm{km}\\cdot\\frac{M}{M_\\odot}$. (4) $M_1+M_2=\\frac{a^3}{T^2}$ ($M_\\odot$, а. е., годы). (5) $\\frac{1}{H_0}\\approx\\frac{978}{H_0}\\ \\mathrm{Gyr}$ при $H_0$ в км/(с·Мпк): при $70$ — $14\\ \\mathrm{Gyr}$. (6) $T_{CMB}\\left(z\\right)=2.73\\left(1+z\\right)\\ \\mathrm{K}$. (7) $\\lambda_{max}\\left[\\mu\\mathrm{m}\\right]=\\frac{2898}{T\\left[\\mathrm{K}\\right]}$. (8) Главная последовательность: $L\\propto M^{3.5}$, $t\\propto M^{-2.5}$.",
+  "en": "**Quick methods.** (1) $1\\ \\mathrm{pc}=3.26\\ \\mathrm{ly}=2\\cdot10^5\\ \\mathrm{AU}$. (2) $\\frac{L}{L_\\odot}=\\left(\\frac{R}{R_\\odot}\\right)^2\\left(\\frac{T}{5800}\\right)^4$. (3) $R_s=3\\ \\mathrm{km}\\cdot\\frac{M}{M_\\odot}$. (4) $M_1+M_2=\\frac{a^3}{T^2}$ ($M_\\odot$, AU, years). (5) $\\frac{1}{H_0}\\approx\\frac{978}{H_0}\\ \\mathrm{Gyr}$ for $H_0$ in km/(s·Mpc): $14\\ \\mathrm{Gyr}$ at $70$. (6) $T_{CMB}\\left(z\\right)=2.73\\left(1+z\\right)\\ \\mathrm{K}$. (7) $\\lambda_{max}\\left[\\mu\\mathrm{m}\\right]=\\frac{2898}{T\\left[\\mathrm{K}\\right]}$. (8) Main sequence: $L\\propto M^{3.5}$, $t\\propto M^{-2.5}$."
+ },
+ {
+  "t": "h2",
+  "uz": "Asosiy formulalar",
+  "ru": "Основные формулы",
+  "en": "Key formulas"
+ },
+ {
+  "t": "tbl",
+  "rows": [
+   {
+    "uz": "Parallaks",
+    "ru": "Параллакс",
+    "en": "Parallax",
+    "m": "d=\\frac{1}{p}\\quad\\left(\\mathrm{pc},\\ ''\\right)"
+   },
+   {
+    "uz": "Yulduz kattaliklari",
+    "ru": "Звёздные величины",
+    "en": "Magnitudes",
+    "m": "m_1-m_2=-2.5\\lg\\frac{F_1}{F_2}"
+   },
+   {
+    "uz": "Masofa moduli",
+    "ru": "Модуль расстояния",
+    "en": "Distance modulus",
+    "m": "m-M=5\\lg\\frac{d}{10\\ \\mathrm{pc}}"
+   },
+   {
+    "uz": "Oqim",
+    "ru": "Поток",
+    "en": "Flux",
+    "m": "F=\\frac{L}{4\\pi d^2}"
+   },
+   {
+    "uz": "Yorqinlik",
+    "ru": "Светимость",
+    "en": "Luminosity",
+    "m": "L=4\\pi R^2\\sigma T^4"
+   },
+   {
+    "uz": "Vin qonuni",
+    "ru": "Закон Вина",
+    "en": "Wien's law",
+    "m": "\\lambda_{max}T=2.898\\ \\mathrm{mm\\cdot K}"
+   },
+   {
+    "uz": "Gidrostatik muvozanat",
+    "ru": "Гидростатическое равновесие",
+    "en": "Hydrostatic equilibrium",
+    "m": "\\frac{dP}{dr}=-\\frac{Gm\\rho}{r^2}"
+   },
+   {
+    "uz": "Virial harorat",
+    "ru": "Вириальная температура",
+    "en": "Virial temperature",
+    "m": "kT\\approx\\frac{GM\\mu m_p}{5R}"
+   },
+   {
+    "uz": "Kelvin–Gelmgolts vaqti",
+    "ru": "Время Кельвина–Гельмгольца",
+    "en": "Kelvin–Helmholtz time",
+    "m": "t_{KH}=\\frac{GM^2}{RL}"
+   },
+   {
+    "uz": "Yadro vaqti",
+    "ru": "Ядерное время",
+    "en": "Nuclear time",
+    "m": "t_{nuc}\\approx\\frac{0.007\\cdot0.1Mc^2}{L}"
+   },
+   {
+    "uz": "Massa–yorqinlik",
+    "ru": "Масса–светимость",
+    "en": "Mass–luminosity",
+    "m": "L\\propto M^{3.5},\\ t\\propto M^{-2.5}"
+   },
+   {
+    "uz": "Gamov cho'qqisi",
+    "ru": "Пик Гамова",
+    "en": "Gamow peak",
+    "m": "E_0=\\left(\\frac{E_G\\left(kT\\right)^2}{4}\\right)^{1/3}"
+   },
+   {
+    "uz": "Jins massasi",
+    "ru": "Масса Джинса",
+    "en": "Jeans mass",
+    "m": "M_J=\\left(\\frac{5kT}{G\\mu m_H}\\right)^{3/2}\\left(\\frac{3}{4\\pi\\rho}\\right)^{1/2}"
+   },
+   {
+    "uz": "Shvarsshild radiusi",
+    "ru": "Радиус Шварцшильда",
+    "en": "Schwarzschild radius",
+    "m": "R_s=\\frac{2GM}{c^2}"
+   },
+   {
+    "uz": "Gravitatsion qizil siljish",
+    "ru": "Гравитационное красное смещение",
+    "en": "Gravitational redshift",
+    "m": "1+z=\\left(1-\\frac{R_s}{R}\\right)^{-1/2}\\approx1+\\frac{GM}{Rc^2}"
+   },
+   {
+    "uz": "Yorug'likning og'ishi",
+    "ru": "Отклонение света",
+    "en": "Light deflection",
+    "m": "\\delta=\\frac{4GM}{c^2b}"
+   },
+   {
+    "uz": "Eddington yorqinligi",
+    "ru": "Светимость Эддингтона",
+    "en": "Eddington luminosity",
+    "m": "L_E=\\frac{4\\pi GMm_pc}{\\sigma_T}"
+   },
+   {
+    "uz": "Keplerning 3-qonuni",
+    "ru": "Третий закон Кеплера",
+    "en": "Kepler's third law",
+    "m": "M_1+M_2=\\frac{4\\pi^2a^3}{GT^2}"
+   },
+   {
+    "uz": "Radial tezlik usuli",
+    "ru": "Метод лучевых скоростей",
+    "en": "Radial-velocity method",
+    "m": "m\\sin i=K\\left(\\frac{T}{2\\pi G}\\right)^{1/3}M_*^{2/3}"
+   },
+   {
+    "uz": "Tranzit chuqurligi",
+    "ru": "Глубина транзита",
+    "en": "Transit depth",
+    "m": "\\frac{\\Delta F}{F}=\\left(\\frac{R_p}{R_*}\\right)^2"
+   },
+   {
+    "uz": "Aylanish egri chizig'i",
+    "ru": "Кривая вращения",
+    "en": "Rotation curve",
+    "m": "M\\left(r\\right)=\\frac{v^2r}{G}"
+   },
+   {
+    "uz": "Xabbl qonuni",
+    "ru": "Закон Хаббла",
+    "en": "Hubble's law",
+    "m": "v=H_0d,\\ 1+z=\\frac{a_0}{a}"
+   },
+   {
+    "uz": "Fridman tenglamasi",
+    "ru": "Уравнение Фридмана",
+    "en": "Friedmann equation",
+    "m": "H^2=\\frac{8\\pi G}{3}\\rho-\\frac{kc^2}{a^2},\\ \\rho_c=\\frac{3H^2}{8\\pi G}"
+   },
+   {
+    "uz": "Relikt nurlanish",
+    "ru": "Реликтовое излучение",
+    "en": "CMB",
+    "m": "T=T_0\\left(1+z\\right),\\ T_0=2.7255\\ \\mathrm{K}"
+   }
+  ]
+ }
+]
