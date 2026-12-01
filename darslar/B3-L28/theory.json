@@ -1,0 +1,593 @@
+[
+ {
+  "t": "h1",
+  "uz": "Takrorlash: B3 aralash testlar (Review: B3 mixed tests)",
+  "ru": "Повторение: смешанные тесты B3",
+  "en": "Review: B3 mixed tests"
+ },
+ {
+  "t": "p",
+  "uz": "**Maqsad.** Bu dars 3-bosqichning (B3-L01…L27) beshta katta bo'limini — kvant mexanikasi, atom fizikasi, statistik fizika, maxsus nisbiylik va maxsus mavzular (yadro, zarralar, qattiq jism, astrofizika) — bitta tizimga keltiradi. Dars oxirida siz har bir mavzuning asosiy formulalari va ularning qo'llanish shartlarini eslaysiz; kalkulyatorsiz hisob uchun kerakli sonlarni ($hc$, $\\hbar c$, $m_ec^2$, $kT$) erkin ishlatasiz; javob variantlarini o'lchamlar, limit holatlar va masshtablash bilan saralaysiz; bir nechta mavzu kesishgan GRE masalalarini (kvant va statistika, nisbiylik va zarralar, yadro va radioaktivlik, nurlanish va yarimo'tkazgich) yechasiz.",
+  "ru": "**Цель.** Этот урок сводит в одну систему пять больших разделов 3-го этапа (B3-L01…L27): квантовую механику, атомную физику, статистическую физику, специальную теорию относительности и специальные темы (ядро, частицы, твёрдое тело, астрофизика). После урока вы будете помнить основные формулы каждой темы и условия их применимости; свободно пользоваться числами для счёта без калькулятора ($hc$, $\\hbar c$, $m_ec^2$, $kT$); отсеивать варианты ответов по размерностям, предельным случаям и масштабированию; решать задачи GRE на стыке нескольких тем (квантовая механика и статистика, относительность и частицы, ядро и радиоактивность, излучение и полупроводники).",
+  "en": "**Goal.** This lesson brings the five large parts of stage 3 (B3-L01…L27) — quantum mechanics, atomic physics, statistical physics, special relativity and special topics (nuclei, particles, solids, astrophysics) — into one system. After it you will remember the key formulas of each topic and the conditions under which they hold; use the numbers needed for calculator-free work ($hc$, $\\hbar c$, $m_ec^2$, $kT$) with ease; screen answer choices by dimensions, limiting cases and scaling; and solve GRE problems where several topics meet (quantum mechanics and statistics, relativity and particles, nuclei and radioactivity, radiation and semiconductors)."
+ },
+ {
+  "t": "p",
+  "uz": "**Avval takrorlang:** B3-L01 (fotoeffekt, Kompton), B3-L04–L06 (o'ra, to'siq, ossilyator), B3-L09 (vodorod atomi), B3-L16–L18 (Boltsman, Fermi–Dirak, qora jism), B3-L20–L22 (nisbiylik), B3-L23–L24 (yadro, radioaktivlik). GRE da bu bo'limlar birgalikda testlarning taxminan yarmini beradi: kvant mexanikasi $13\\%$, atom fizikasi $10\\%$, termodinamika va statistik fizika $10\\%$, maxsus mavzular $9\\%$, maxsus nisbiylik $6\\%$. Savollarning ko'pchiligi bir-ikki qadamli: to'g'ri formulani tanlash va uni masshtablash. Shuning uchun takrorlash formulalar ro'yxati emas, balki «qachon nima ishlatiladi» degan savolga javob sifatida qurilgan; batafsil keltirib chiqarishlar tegishli darslarda (havolalar qavs ichida).",
+  "ru": "**Сначала повторите:** B3-L01 (фотоэффект, Комптон), B3-L04–L06 (яма, барьер, осциллятор), B3-L09 (атом водорода), B3-L16–L18 (Больцман, Ферми–Дирак, чёрное тело), B3-L20–L22 (относительность), B3-L23–L24 (ядро, радиоактивность). На GRE эти разделы вместе дают около половины заданий: квантовая механика $13\\%$, атомная физика $10\\%$, термодинамика и статистическая физика $10\\%$, специальные темы $9\\%$, специальная теория относительности $6\\%$. Большинство вопросов — в один-два шага: выбрать нужную формулу и отмасштабировать её. Поэтому повторение построено не как список формул, а как ответ на вопрос «что и когда применять»; подробные выводы — в соответствующих уроках (ссылки в скобках).",
+  "en": "**Review first:** B3-L01 (photoelectric effect, Compton), B3-L04–L06 (well, barrier, oscillator), B3-L09 (hydrogen atom), B3-L16–L18 (Boltzmann, Fermi–Dirac, black body), B3-L20–L22 (relativity), B3-L23–L24 (nuclei, radioactivity). On the GRE these parts together make up about half of the questions: quantum mechanics $13\\%$, atomic physics $10\\%$, thermodynamics and statistical physics $10\\%$, special topics $9\\%$, special relativity $6\\%$. Most questions take one or two steps: choose the right formula and scale it. So the review is built not as a list of formulas but as an answer to the question «what to use when»; detailed derivations are in the corresponding lessons (references in brackets)."
+ },
+ {
+  "t": "h2",
+  "uz": "1. GRE strategiyasi: energiya shkalalari va kalkulyatorsiz sonlar",
+  "ru": "1. Стратегия GRE: энергетические шкалы и числа без калькулятора",
+  "en": "1. GRE strategy: energy scales and calculator-free numbers"
+ },
+ {
+  "t": "li",
+  "uz": "**Eslab qolinadigan sonlar.** $hc=1240\\ \\mathrm{eV\\cdot nm}$ (yoki $\\mathrm{MeV\\cdot fm}$), $\\hbar c=197.3\\ \\mathrm{eV\\cdot nm}$, $m_ec^2=511\\ \\mathrm{keV}$, $m_pc^2=938\\ \\mathrm{MeV}$, $1\\ \\mathrm{u}=931.5\\ \\mathrm{MeV}$, $kT\\left(300\\ \\mathrm{K}\\right)=0.0259\\approx\\frac{1}{40}\\ \\mathrm{eV}$, $\\alpha=\\frac{1}{137}$, $13.6\\ \\mathrm{eV}$, $a_0=0.0529\\ \\mathrm{nm}$, $\\mu_B=5.79\\cdot10^{-5}\\ \\mathrm{eV/T}$, $ke^2=1.44\\ \\mathrm{MeV\\cdot fm}$, $\\lambda_C=2.43\\ \\mathrm{pm}$, $b=2.898\\ \\mathrm{mm\\cdot K}$. Ular bilan deyarli har qanday mikrodunyo hisobini $10\\%$ aniqlikda bir qatorda bajarish mumkin: SI birliklariga o'tish shart emas.",
+  "ru": "**Числа, которые нужно помнить.** $hc=1240\\ \\mathrm{eV\\cdot nm}$ (или $\\mathrm{MeV\\cdot fm}$), $\\hbar c=197.3\\ \\mathrm{eV\\cdot nm}$, $m_ec^2=511\\ \\mathrm{keV}$, $m_pc^2=938\\ \\mathrm{MeV}$, $1\\ \\mathrm{u}=931.5\\ \\mathrm{MeV}$, $kT\\left(300\\ \\mathrm{K}\\right)=0.0259\\approx\\frac{1}{40}\\ \\mathrm{eV}$, $\\alpha=\\frac{1}{137}$, $13.6\\ \\mathrm{eV}$, $a_0=0.0529\\ \\mathrm{nm}$, $\\mu_B=5.79\\cdot10^{-5}\\ \\mathrm{eV/T}$, $ke^2=1.44\\ \\mathrm{MeV\\cdot fm}$, $\\lambda_C=2.43\\ \\mathrm{pm}$, $b=2.898\\ \\mathrm{mm\\cdot K}$. С ними почти любой расчёт микромира делается в одну строку с точностью $10\\%$: переходить в единицы СИ не нужно.",
+  "en": "**Numbers to remember.** $hc=1240\\ \\mathrm{eV\\cdot nm}$ (or $\\mathrm{MeV\\cdot fm}$), $\\hbar c=197.3\\ \\mathrm{eV\\cdot nm}$, $m_ec^2=511\\ \\mathrm{keV}$, $m_pc^2=938\\ \\mathrm{MeV}$, $1\\ \\mathrm{u}=931.5\\ \\mathrm{MeV}$, $kT\\left(300\\ \\mathrm{K}\\right)=0.0259\\approx\\frac{1}{40}\\ \\mathrm{eV}$, $\\alpha=\\frac{1}{137}$, $13.6\\ \\mathrm{eV}$, $a_0=0.0529\\ \\mathrm{nm}$, $\\mu_B=5.79\\cdot10^{-5}\\ \\mathrm{eV/T}$, $ke^2=1.44\\ \\mathrm{MeV\\cdot fm}$, $\\lambda_C=2.43\\ \\mathrm{pm}$, $b=2.898\\ \\mathrm{mm\\cdot K}$. With these almost any microscopic calculation can be done in one line to $10\\%$: there is no need to convert to SI units."
+ },
+ {
+  "t": "li",
+  "uz": "**Energiya shkalalari** (1-rasm). Xona haroratidagi issiqlik energiyasi $\\sim0.03\\ \\mathrm{eV}$, molekulalar tebranishi $\\sim0.1$–$0.3\\ \\mathrm{eV}$, ko'rinadigan foton $1.7$–$3.3\\ \\mathrm{eV}$, atom ionlanishi $\\sim10\\ \\mathrm{eV}$, ichki qobiqlar va rentgen $\\sim\\mathrm{keV}$, yadro bog'lanishi $\\sim8\\ \\mathrm{MeV}$ nuklonga, adronlar massasi $\\sim\\mathrm{GeV}$. Javob variantlari ko'pincha bir-biridan $10^3$ marta farq qiladi — to'g'ri shkalani bilish yarim javobdir. Masalan, atom o'tishi uchun «$5\\ \\mathrm{MeV}$» yoki yadro sathi uchun «$5\\ \\mathrm{eV}$» darhol chiqarib tashlanadi.",
+  "ru": "**Энергетические шкалы** (рис. 1). Тепловая энергия при комнатной температуре $\\sim0.03\\ \\mathrm{eV}$, колебания молекул $\\sim0.1$–$0.3\\ \\mathrm{eV}$, видимый фотон $1.7$–$3.3\\ \\mathrm{eV}$, ионизация атома $\\sim10\\ \\mathrm{eV}$, внутренние оболочки и рентген $\\sim\\mathrm{keV}$, ядерная связь $\\sim8\\ \\mathrm{MeV}$ на нуклон, массы адронов $\\sim\\mathrm{GeV}$. Варианты ответа часто отличаются в $10^3$ раз — знать правильную шкалу значит наполовину ответить. Например, «$5\\ \\mathrm{MeV}$» для атомного перехода или «$5\\ \\mathrm{eV}$» для ядерного уровня отбрасываются сразу.",
+  "en": "**Energy scales** (Fig. 1). Thermal energy at room temperature is $\\sim0.03\\ \\mathrm{eV}$, molecular vibrations $\\sim0.1$–$0.3\\ \\mathrm{eV}$, a visible photon $1.7$–$3.3\\ \\mathrm{eV}$, atomic ionisation $\\sim10\\ \\mathrm{eV}$, inner shells and X-rays $\\sim\\mathrm{keV}$, nuclear binding $\\sim8\\ \\mathrm{MeV}$ per nucleon, hadron masses $\\sim\\mathrm{GeV}$. Answer choices often differ by factors of $10^3$ — knowing the right scale is half the answer. For instance, «$5\\ \\mathrm{MeV}$» for an atomic transition or «$5\\ \\mathrm{eV}$» for a nuclear level can be discarded at once."
+ },
+ {
+  "t": "li",
+  "uz": "**Tekshirish usullari.** O'lchamlar: $\\frac{\\hbar^2}{mL^2}$ — energiya, $\\frac{\\hbar}{mc}$ — uzunlik, $\\frac{kT}{hc}$ — teskari uzunlik. Limitlar: $\\hbar\\to0$ da kvant natija klassikaga, $v\\ll c$ da relyativistik natija Nyutonga, $kT\\gg\\Delta E$ da Boltsman ulushlari aynish nisbatiga o'tishi kerak. Masshtablash: $E_n\\propto\\frac{n^2}{L^2}$ (o'ra), $\\propto\\frac{Z^2}{n^2}$ (atom), $E_F\\propto n^{2/3}$, $C\\propto T^3$, $M\\propto T^4$, $R\\propto A^{1/3}$, $R_s\\propto M$. Variantlarni chiqarib tashlash: noto'g'ri ishora, noto'g'ri o'lcham, chegarada cheksizlik.",
+  "ru": "**Методы проверки.** Размерности: $\\frac{\\hbar^2}{mL^2}$ — энергия, $\\frac{\\hbar}{mc}$ — длина, $\\frac{kT}{hc}$ — обратная длина. Пределы: при $\\hbar\\to0$ квантовый результат должен переходить в классический, при $v\\ll c$ релятивистский — в ньютоновский, при $kT\\gg\\Delta E$ больцмановские доли — в отношение кратностей вырождения. Масштабирование: $E_n\\propto\\frac{n^2}{L^2}$ (яма), $\\propto\\frac{Z^2}{n^2}$ (атом), $E_F\\propto n^{2/3}$, $C\\propto T^3$, $M\\propto T^4$, $R\\propto A^{1/3}$, $R_s\\propto M$. Отсев вариантов: неверный знак, неверная размерность, бесконечность в пределе.",
+  "en": "**Checking methods.** Dimensions: $\\frac{\\hbar^2}{mL^2}$ is an energy, $\\frac{\\hbar}{mc}$ a length, $\\frac{kT}{hc}$ an inverse length. Limits: as $\\hbar\\to0$ a quantum result must go over to the classical one, for $v\\ll c$ a relativistic result to Newton's, and for $kT\\gg\\Delta E$ Boltzmann fractions to the ratio of degeneracies. Scaling: $E_n\\propto\\frac{n^2}{L^2}$ (well), $\\propto\\frac{Z^2}{n^2}$ (atom), $E_F\\propto n^{2/3}$, $C\\propto T^3$, $M\\propto T^4$, $R\\propto A^{1/3}$, $R_s\\propto M$. Eliminating choices: wrong sign, wrong dimensions, a blow-up in a limit."
+ },
+ {
+  "t": "fig",
+  "fig": "F01",
+  "src": {
+   "uz": "figures/B3-L28-F01.png",
+   "ru": "figures/B3-L28-F01-ru.png",
+   "en": "figures/B3-L28-F01-en.png"
+  },
+  "cap": {
+   "uz": "1-rasm",
+   "ru": "Рис. 1",
+   "en": "Fig. 1"
+  }
+ },
+ {
+  "t": "h2",
+  "uz": "2. Kvant nazariyasining boshlanishi (B3-L01)",
+  "ru": "2. Начала квантовой теории (B3-L01)",
+  "en": "2. The beginnings of quantum theory (B3-L01)"
+ },
+ {
+  "t": "li",
+  "uz": "**Fotoeffekt.** Elektron bitta fotonni yutadi: $K_{max}=hf-\\varphi=eV_0$. To'xtatuvchi kuchlanish chastotaga chiziqli bog'liq, og'ma $\\frac{h}{e}=4.14\\cdot10^{-15}\\ \\mathrm{V\\cdot s}$ — materialga bog'liq emas; qizil chegara $f_0=\\frac{\\varphi}{h}$. Yorug'lik intensivligi faqat elektronlar sonini (tokni) o'zgartiradi, ularning energiyasini emas; kechikish yo'q. GRE tuzog'i: «intensivlikni oshirsak, $V_0$ oshadi» — noto'g'ri.",
+  "ru": "**Фотоэффект.** Электрон поглощает один фотон: $K_{max}=hf-\\varphi=eV_0$. Задерживающее напряжение линейно по частоте с наклоном $\\frac{h}{e}=4.14\\cdot10^{-15}\\ \\mathrm{V\\cdot s}$, не зависящим от материала; красная граница $f_0=\\frac{\\varphi}{h}$. Интенсивность света меняет лишь число электронов (ток), но не их энергию; запаздывания нет. Ловушка GRE: «при росте интенсивности растёт $V_0$» — неверно.",
+  "en": "**Photoelectric effect.** An electron absorbs a single photon: $K_{max}=hf-\\varphi=eV_0$. The stopping voltage is linear in frequency with slope $\\frac{h}{e}=4.14\\cdot10^{-15}\\ \\mathrm{V\\cdot s}$, independent of the material; the threshold is $f_0=\\frac{\\varphi}{h}$. The light intensity changes only the number of electrons (the current), not their energy; there is no time delay. GRE trap: «higher intensity raises $V_0$» — false."
+ },
+ {
+  "t": "li",
+  "uz": "**Kompton effekti.** Foton erkin elektron bilan zarra kabi to'qnashadi: $\\lambda'-\\lambda=\\lambda_C\\left(1-\\cos\\theta\\right)$, $\\lambda_C=\\frac{h}{m_ec}=2.43\\ \\mathrm{pm}$. Siljish to'lqin uzunligiga bog'liq emas, shuning uchun faqat rentgen va gamma nurlarda sezilarli; eng katta siljish $\\theta=180^\\circ$ da $2\\lambda_C$. Energiya ko'rinishida $E'=\\frac{E}{1+\\frac{E}{mc^2}\\left(1-\\cos\\theta\\right)}$. Erkin protonda siljish $1836$ marta kichik.",
+  "ru": "**Эффект Комптона.** Фотон сталкивается со свободным электроном как частица: $\\lambda'-\\lambda=\\lambda_C\\left(1-\\cos\\theta\\right)$, $\\lambda_C=\\frac{h}{m_ec}=2.43\\ \\mathrm{pm}$. Сдвиг не зависит от длины волны, поэтому заметен лишь для рентгеновских и гамма-лучей; наибольший сдвиг при $\\theta=180^\\circ$ равен $2\\lambda_C$. В энергиях $E'=\\frac{E}{1+\\frac{E}{mc^2}\\left(1-\\cos\\theta\\right)}$. На свободном протоне сдвиг в $1836$ раз меньше.",
+  "en": "**Compton effect.** A photon collides with a free electron like a particle: $\\lambda'-\\lambda=\\lambda_C\\left(1-\\cos\\theta\\right)$, $\\lambda_C=\\frac{h}{m_ec}=2.43\\ \\mathrm{pm}$. The shift does not depend on the wavelength, so it is noticeable only for X-rays and gamma rays; the largest shift, at $\\theta=180^\\circ$, is $2\\lambda_C$. In energies, $E'=\\frac{E}{1+\\frac{E}{mc^2}\\left(1-\\cos\\theta\\right)}$. On a free proton the shift is $1836$ times smaller."
+ },
+ {
+  "t": "li",
+  "uz": "**De Broyl to'lqinlari.** Har qanday zarra uchun $\\lambda=\\frac{h}{p}$. Norelyativistik elektron uchun $\\lambda=\\frac{1.226\\ \\mathrm{nm}}{\\sqrt{K\\left[\\mathrm{eV}\\right]}}$; umumiy holda $pc=\\sqrt{K\\left(K+2mc^2\\right)}$. Bir xil energiyada $\\lambda\\propto\\frac{1}{\\sqrt{m}}$, bir xil tezlikda $\\lambda\\propto\\frac{1}{m}$. Difraksiya kristallarda ($d\\sim0.1\\ \\mathrm{nm}$) elektronlar uchun $\\sim100\\ \\mathrm{eV}$ da, neytronlar uchun issiqlik energiyalarida kuzatiladi (Devisson–Jermer). Fotonlar uchun ham $p=\\frac{E}{c}=\\frac{h}{\\lambda}$ — bu yorug'lik bosimining manbai.",
+  "ru": "**Волны де Бройля.** Для любой частицы $\\lambda=\\frac{h}{p}$. Для нерелятивистского электрона $\\lambda=\\frac{1.226\\ \\mathrm{nm}}{\\sqrt{K\\left[\\mathrm{eV}\\right]}}$; в общем случае $pc=\\sqrt{K\\left(K+2mc^2\\right)}$. При одинаковой энергии $\\lambda\\propto\\frac{1}{\\sqrt{m}}$, при одинаковой скорости $\\lambda\\propto\\frac{1}{m}$. Дифракция на кристаллах ($d\\sim0.1\\ \\mathrm{nm}$) наблюдается для электронов при $\\sim100\\ \\mathrm{eV}$, для нейтронов — при тепловых энергиях (Дэвиссон–Джермер). Для фотонов тоже $p=\\frac{E}{c}=\\frac{h}{\\lambda}$ — это источник давления света.",
+  "en": "**De Broglie waves.** For any particle $\\lambda=\\frac{h}{p}$. For a non-relativistic electron $\\lambda=\\frac{1.226\\ \\mathrm{nm}}{\\sqrt{K\\left[\\mathrm{eV}\\right]}}$; in general $pc=\\sqrt{K\\left(K+2mc^2\\right)}$. At equal energy $\\lambda\\propto\\frac{1}{\\sqrt{m}}$; at equal speed $\\lambda\\propto\\frac{1}{m}$. Diffraction from crystals ($d\\sim0.1\\ \\mathrm{nm}$) is seen for electrons at $\\sim100\\ \\mathrm{eV}$ and for neutrons at thermal energies (Davisson–Germer). For photons too $p=\\frac{E}{c}=\\frac{h}{\\lambda}$ — the origin of radiation pressure."
+ },
+ {
+  "t": "m",
+  "m": "K_{max}=hf-\\varphi,\\qquad\\lambda'-\\lambda=\\frac{h}{mc}\\left(1-\\cos\\theta\\right),\\qquad\\lambda=\\frac{h}{p}"
+ },
+ {
+  "t": "h2",
+  "uz": "3. Shredinger tenglamasi: o'ra, to'siq, ossilyator (B3-L02–L06)",
+  "ru": "3. Уравнение Шрёдингера: яма, барьер, осциллятор (B3-L02–L06)",
+  "en": "3. The Schrödinger equation: well, barrier, oscillator (B3-L02–L06)"
+ },
+ {
+  "t": "li",
+  "uz": "**Asosiy g'oyalar.** $\\hat H\\psi=E\\psi$, $\\left|\\psi\\right|^2$ — ehtimollik zichligi, $\\int\\left|\\psi\\right|^2dx=1$. Chegaraviy shartlar: $\\psi$ uzluksiz; chekli potensialda $\\psi'$ ham uzluksiz; cheksiz devorda $\\psi=0$. Bog'langan holatlar diskret; $n$-holatda $n-1$ ta tugun bor; asosiy holat tugunsiz. Simmetrik potensialda holatlar navbatma-navbat juft va toq. Kutilma qiymat $\\left\\langle A\\right\\rangle=\\int\\psi^*\\hat A\\psi\\,dx$; statsionar holatda $\\left\\langle x\\right\\rangle$ vaqtga bog'liq emas.",
+  "ru": "**Основные идеи.** $\\hat H\\psi=E\\psi$, $\\left|\\psi\\right|^2$ — плотность вероятности, $\\int\\left|\\psi\\right|^2dx=1$. Граничные условия: $\\psi$ непрерывна; при конечном потенциале непрерывна и $\\psi'$; на бесконечной стенке $\\psi=0$. Связанные состояния дискретны; у $n$-го состояния $n-1$ узел; основное состояние без узлов. В симметричном потенциале состояния поочерёдно чётные и нечётные. Среднее $\\left\\langle A\\right\\rangle=\\int\\psi^*\\hat A\\psi\\,dx$; в стационарном состоянии $\\left\\langle x\\right\\rangle$ от времени не зависит.",
+  "en": "**Key ideas.** $\\hat H\\psi=E\\psi$, $\\left|\\psi\\right|^2$ is the probability density, $\\int\\left|\\psi\\right|^2dx=1$. Boundary conditions: $\\psi$ is continuous; for a finite potential $\\psi'$ is continuous too; at an infinite wall $\\psi=0$. Bound states are discrete; the $n$-th state has $n-1$ nodes; the ground state has none. In a symmetric potential the states alternate even and odd. The expectation value is $\\left\\langle A\\right\\rangle=\\int\\psi^*\\hat A\\psi\\,dx$; in a stationary state $\\left\\langle x\\right\\rangle$ does not depend on time."
+ },
+ {
+  "t": "li",
+  "uz": "**Cheksiz o'ra** (2-rasm). $E_n=\\frac{n^2h^2}{8mL^2}=\\frac{n^2\\pi^2\\hbar^2}{2mL^2}$, $\\psi_n=\\sqrt{\\frac{2}{L}}\\sin\\frac{n\\pi x}{L}$; o'raga $n$ ta yarim to'lqin sig'adi. Elektron uchun $L=1\\ \\mathrm{nm}$ da $E_1=0.376\\ \\mathrm{eV}$ — buni eslab qolsangiz, boshqa $L$ va massalar uchun masshtablash oson: $E\\propto\\frac{1}{mL^2}$. Chekli o'rada sathlar pastroq (to'lqin devordan «sizib chiqadi»), bog'langan holatlar soni chekli, lekin kamida bitta holat doim bor (1D). Uch o'lchamli quti: $E=\\frac{\\pi^2\\hbar^2}{2mL^2}\\left(n_x^2+n_y^2+n_z^2\\right)$ — aynish paydo bo'ladi.",
+  "ru": "**Бесконечная яма** (рис. 2). $E_n=\\frac{n^2h^2}{8mL^2}=\\frac{n^2\\pi^2\\hbar^2}{2mL^2}$, $\\psi_n=\\sqrt{\\frac{2}{L}}\\sin\\frac{n\\pi x}{L}$; в яму укладывается $n$ полуволн. Для электрона при $L=1\\ \\mathrm{nm}$ $E_1=0.376\\ \\mathrm{eV}$ — запомнив это, легко масштабировать на другие $L$ и массы: $E\\propto\\frac{1}{mL^2}$. В конечной яме уровни ниже (волна «просачивается» за стенку), число связанных состояний конечно, но хотя бы одно есть всегда (1D). Трёхмерный ящик: $E=\\frac{\\pi^2\\hbar^2}{2mL^2}\\left(n_x^2+n_y^2+n_z^2\\right)$ — появляется вырождение.",
+  "en": "**Infinite well** (Fig. 2). $E_n=\\frac{n^2h^2}{8mL^2}=\\frac{n^2\\pi^2\\hbar^2}{2mL^2}$, $\\psi_n=\\sqrt{\\frac{2}{L}}\\sin\\frac{n\\pi x}{L}$; $n$ half-waves fit in the well. For an electron with $L=1\\ \\mathrm{nm}$, $E_1=0.376\\ \\mathrm{eV}$ — remember this and scaling to other $L$ and masses is easy: $E\\propto\\frac{1}{mL^2}$. In a finite well the levels are lower (the wave «leaks» past the wall), the number of bound states is finite, but in 1D there is always at least one. A 3D box: $E=\\frac{\\pi^2\\hbar^2}{2mL^2}\\left(n_x^2+n_y^2+n_z^2\\right)$ — degeneracy appears."
+ },
+ {
+  "t": "li",
+  "uz": "**To'siq va tunnel effekti.** $E<U$ da to'siq ichida $\\psi\\propto e^{-\\kappa x}$, $\\kappa=\\frac{\\sqrt{2m\\left(U-E\\right)}}{\\hbar}$; qalin to'siq uchun $T\\approx16\\frac{E}{U}\\left(1-\\frac{E}{U}\\right)e^{-2\\kappa a}$ — o'tish ehtimolligi kenglik va $\\sqrt{m}$ ga eksponensial bog'liq. $E>U$ da ham qaytish bor (klassikada yo'q). Qo'llanishlar: alfa-yemirilish (Gamov), skanerlovchi tunnel mikroskop, tunnel diod, Yulduzlardagi termoyadro reaksiyalari, maydon emissiyasi.",
+  "ru": "**Барьер и туннельный эффект.** При $E<U$ внутри барьера $\\psi\\propto e^{-\\kappa x}$, $\\kappa=\\frac{\\sqrt{2m\\left(U-E\\right)}}{\\hbar}$; для толстого барьера $T\\approx16\\frac{E}{U}\\left(1-\\frac{E}{U}\\right)e^{-2\\kappa a}$ — вероятность прохождения экспоненциально зависит от ширины и от $\\sqrt{m}$. При $E>U$ тоже есть отражение (в классике его нет). Применения: альфа-распад (Гамов), сканирующий туннельный микроскоп, туннельный диод, термоядерные реакции в звёздах, автоэлектронная эмиссия.",
+  "en": "**Barrier and tunnelling.** For $E<U$, inside the barrier $\\psi\\propto e^{-\\kappa x}$ with $\\kappa=\\frac{\\sqrt{2m\\left(U-E\\right)}}{\\hbar}$; for a thick barrier $T\\approx16\\frac{E}{U}\\left(1-\\frac{E}{U}\\right)e^{-2\\kappa a}$ — the transmission depends exponentially on the width and on $\\sqrt{m}$. For $E>U$ there is reflection too (absent classically). Applications: alpha decay (Gamow), the scanning tunnelling microscope, the tunnel diode, thermonuclear reactions in stars, field emission."
+ },
+ {
+  "t": "li",
+  "uz": "**Garmonik ossilyator.** $E_n=\\left(n+\\frac{1}{2}\\right)\\hbar\\omega$ — sathlar teng oraliqli, nol tebranishlar energiyasi $\\frac{1}{2}\\hbar\\omega$ noaniqlik munosabatining natijasi. Asosiy holat — Gauss funksiyasi $e^{-x^2/2a^2}$, $a=\\sqrt{\\frac{\\hbar}{m\\omega}}$; birinchi uyg'ongan holat toq. Narvon operatorlari: $a^\\dagger\\left|n\\right\\rangle=\\sqrt{n+1}\\left|n+1\\right\\rangle$, $a\\left|n\\right\\rangle=\\sqrt{n}\\left|n-1\\right\\rangle$. Dipol o'tishlari faqat $\\Delta n=\\pm1$ — molekulalar IQ spektri bitta chiziq. Kvant sonlari katta bo'lsa, ehtimollik klassik taqsimotga yaqinlashadi (moslik prinsipi).",
+  "ru": "**Гармонический осциллятор.** $E_n=\\left(n+\\frac{1}{2}\\right)\\hbar\\omega$ — уровни эквидистантны, энергия нулевых колебаний $\\frac{1}{2}\\hbar\\omega$ — следствие соотношения неопределённостей. Основное состояние — гауссиана $e^{-x^2/2a^2}$, $a=\\sqrt{\\frac{\\hbar}{m\\omega}}$; первое возбуждённое нечётно. Лестничные операторы: $a^\\dagger\\left|n\\right\\rangle=\\sqrt{n+1}\\left|n+1\\right\\rangle$, $a\\left|n\\right\\rangle=\\sqrt{n}\\left|n-1\\right\\rangle$. Дипольные переходы только $\\Delta n=\\pm1$ — ИК-спектр молекулы одна линия. При больших квантовых числах вероятность приближается к классическому распределению (принцип соответствия).",
+  "en": "**Harmonic oscillator.** $E_n=\\left(n+\\frac{1}{2}\\right)\\hbar\\omega$ — equally spaced levels; the zero-point energy $\\frac{1}{2}\\hbar\\omega$ follows from the uncertainty relation. The ground state is a Gaussian $e^{-x^2/2a^2}$ with $a=\\sqrt{\\frac{\\hbar}{m\\omega}}$; the first excited state is odd. Ladder operators: $a^\\dagger\\left|n\\right\\rangle=\\sqrt{n+1}\\left|n+1\\right\\rangle$, $a\\left|n\\right\\rangle=\\sqrt{n}\\left|n-1\\right\\rangle$. Dipole transitions only have $\\Delta n=\\pm1$ — a molecule's IR spectrum is one line. At large quantum numbers the probability approaches the classical distribution (correspondence principle)."
+ },
+ {
+  "t": "fig",
+  "fig": "F02",
+  "src": {
+   "uz": "figures/B3-L28-F02.png",
+   "ru": "figures/B3-L28-F02-ru.png",
+   "en": "figures/B3-L28-F02-en.png"
+  },
+  "cap": {
+   "uz": "2-rasm",
+   "ru": "Рис. 2",
+   "en": "Fig. 2"
+  }
+ },
+ {
+  "t": "h2",
+  "uz": "4. Operatorlar, noaniqlik, impuls momenti va spin (B3-L07, B3-L08)",
+  "ru": "4. Операторы, неопределённость, момент импульса и спин (B3-L07, B3-L08)",
+  "en": "4. Operators, uncertainty, angular momentum and spin (B3-L07, B3-L08)"
+ },
+ {
+  "t": "li",
+  "uz": "**Kommutatorlar va noaniqlik.** $\\left[\\hat x,\\hat p\\right]=i\\hbar$, umumiy holda $\\Delta A\\Delta B\\geq\\frac{1}{2}\\left|\\left\\langle\\left[\\hat A,\\hat B\\right]\\right\\rangle\\right|$, xususan $\\Delta x\\Delta p\\geq\\frac{\\hbar}{2}$. Hisoblash qoidasi: $\\left[A,BC\\right]=\\left[A,B\\right]C+B\\left[A,C\\right]$, $\\left[\\hat x,f\\left(\\hat p\\right)\\right]=i\\hbar f'\\left(\\hat p\\right)$. Kommutatsiyalanuvchi operatorlar umumiy xos funksiyalarga ega va bir vaqtda o'lchanadi. Baholash: lokalizatsiya $\\Delta x$ kinetik energiyani $\\sim\\frac{\\hbar^2}{2m\\Delta x^2}$ ga oshiradi — atom o'lchami va yadroda elektron yo'qligi shundan.",
+  "ru": "**Коммутаторы и неопределённость.** $\\left[\\hat x,\\hat p\\right]=i\\hbar$, в общем случае $\\Delta A\\Delta B\\geq\\frac{1}{2}\\left|\\left\\langle\\left[\\hat A,\\hat B\\right]\\right\\rangle\\right|$, в частности $\\Delta x\\Delta p\\geq\\frac{\\hbar}{2}$. Правило вычисления: $\\left[A,BC\\right]=\\left[A,B\\right]C+B\\left[A,C\\right]$, $\\left[\\hat x,f\\left(\\hat p\\right)\\right]=i\\hbar f'\\left(\\hat p\\right)$. Коммутирующие операторы имеют общие собственные функции и измеряются одновременно. Оценка: локализация $\\Delta x$ повышает кинетическую энергию на $\\sim\\frac{\\hbar^2}{2m\\Delta x^2}$ — отсюда размер атома и отсутствие электронов в ядре.",
+  "en": "**Commutators and uncertainty.** $\\left[\\hat x,\\hat p\\right]=i\\hbar$; in general $\\Delta A\\Delta B\\geq\\frac{1}{2}\\left|\\left\\langle\\left[\\hat A,\\hat B\\right]\\right\\rangle\\right|$, in particular $\\Delta x\\Delta p\\geq\\frac{\\hbar}{2}$. Rules: $\\left[A,BC\\right]=\\left[A,B\\right]C+B\\left[A,C\\right]$, $\\left[\\hat x,f\\left(\\hat p\\right)\\right]=i\\hbar f'\\left(\\hat p\\right)$. Commuting operators share eigenfunctions and can be measured together. Estimate: localisation $\\Delta x$ raises the kinetic energy by $\\sim\\frac{\\hbar^2}{2m\\Delta x^2}$ — hence the size of atoms and the absence of electrons in nuclei."
+ },
+ {
+  "t": "li",
+  "uz": "**Impuls momenti.** $\\left|\\vec L\\right|=\\sqrt{l\\left(l+1\\right)}\\hbar$, $L_z=m_l\\hbar$, $m_l=-l,\\ldots,l$ — $2l+1$ ta qiymat; $\\left[\\hat L_x,\\hat L_y\\right]=i\\hbar\\hat L_z$, shuning uchun bir vaqtda faqat $L^2$ va bitta proyeksiya aniq. Spin $s=\\frac{1}{2}$: $\\left|\\vec S\\right|=\\frac{\\sqrt{3}}{2}\\hbar$, $S_z=\\pm\\frac{\\hbar}{2}$, Pauli matritsalari. Momentlarni qo'shish: $j=\\left|j_1-j_2\\right|,\\ldots,j_1+j_2$, holatlar soni saqlanadi: $\\left(2j_1+1\\right)\\left(2j_2+1\\right)$. Ikki spin $\\frac{1}{2}$: triplet ($S=1$, simmetrik) va singlet ($S=0$, antisimmetrik).",
+  "ru": "**Момент импульса.** $\\left|\\vec L\\right|=\\sqrt{l\\left(l+1\\right)}\\hbar$, $L_z=m_l\\hbar$, $m_l=-l,\\ldots,l$ — $2l+1$ значений; $\\left[\\hat L_x,\\hat L_y\\right]=i\\hbar\\hat L_z$, поэтому одновременно определены лишь $L^2$ и одна проекция. Спин $s=\\frac{1}{2}$: $\\left|\\vec S\\right|=\\frac{\\sqrt{3}}{2}\\hbar$, $S_z=\\pm\\frac{\\hbar}{2}$, матрицы Паули. Сложение моментов: $j=\\left|j_1-j_2\\right|,\\ldots,j_1+j_2$, число состояний сохраняется: $\\left(2j_1+1\\right)\\left(2j_2+1\\right)$. Два спина $\\frac{1}{2}$: триплет ($S=1$, симметричный) и синглет ($S=0$, антисимметричный).",
+  "en": "**Angular momentum.** $\\left|\\vec L\\right|=\\sqrt{l\\left(l+1\\right)}\\hbar$, $L_z=m_l\\hbar$, $m_l=-l,\\ldots,l$ — $2l+1$ values; $\\left[\\hat L_x,\\hat L_y\\right]=i\\hbar\\hat L_z$, so only $L^2$ and one component are definite together. Spin $s=\\frac{1}{2}$: $\\left|\\vec S\\right|=\\frac{\\sqrt{3}}{2}\\hbar$, $S_z=\\pm\\frac{\\hbar}{2}$, Pauli matrices. Adding angular momenta: $j=\\left|j_1-j_2\\right|,\\ldots,j_1+j_2$, and the number of states is conserved: $\\left(2j_1+1\\right)\\left(2j_2+1\\right)$. Two spins $\\frac{1}{2}$: a triplet ($S=1$, symmetric) and a singlet ($S=0$, antisymmetric)."
+ },
+ {
+  "t": "li",
+  "uz": "**Magnit moment va o'lchash.** $\\vec\\mu=-g\\frac{\\mu_B}{\\hbar}\\vec S$, elektron uchun $g\\approx2$; maydonda energiya $-\\vec\\mu\\cdot\\vec B$, Larmor (spin-rezonans) chastotasi $\\frac{g\\mu_BB}{h}$. Shtern–Gerlax tajribasi: $s=\\frac{1}{2}$ dasta $2$ ga ajraladi. O'lchash postulati: natija — xos qiymat, ehtimollik $\\left|\\left\\langle a_n\\middle|\\psi\\right\\rangle\\right|^2$; ketma-ket $S_z$, $S_x$, $S_z$ o'lchashlar natijani «unutadi». Vaqt evolyutsiyasi $e^{-iEt/\\hbar}$; ikki holat superpozitsiyasida ehtimollik $\\omega=\\frac{E_2-E_1}{\\hbar}$ chastota bilan tebranadi.",
+  "ru": "**Магнитный момент и измерение.** $\\vec\\mu=-g\\frac{\\mu_B}{\\hbar}\\vec S$, для электрона $g\\approx2$; в поле энергия $-\\vec\\mu\\cdot\\vec B$, ларморова (спин-резонансная) частота $\\frac{g\\mu_BB}{h}$. Опыт Штерна–Герлаха: пучок с $s=\\frac{1}{2}$ расщепляется на $2$. Постулат измерения: результат — собственное значение, вероятность $\\left|\\left\\langle a_n\\middle|\\psi\\right\\rangle\\right|^2$; последовательные измерения $S_z$, $S_x$, $S_z$ «забывают» результат. Эволюция во времени $e^{-iEt/\\hbar}$; в суперпозиции двух состояний вероятность осциллирует с частотой $\\omega=\\frac{E_2-E_1}{\\hbar}$.",
+  "en": "**Magnetic moment and measurement.** $\\vec\\mu=-g\\frac{\\mu_B}{\\hbar}\\vec S$, with $g\\approx2$ for the electron; in a field the energy is $-\\vec\\mu\\cdot\\vec B$, and the Larmor (spin-resonance) frequency is $\\frac{g\\mu_BB}{h}$. Stern–Gerlach: an $s=\\frac{1}{2}$ beam splits into $2$. Measurement postulate: the result is an eigenvalue with probability $\\left|\\left\\langle a_n\\middle|\\psi\\right\\rangle\\right|^2$; successive $S_z$, $S_x$, $S_z$ measurements «forget» the result. Time evolution is $e^{-iEt/\\hbar}$; in a superposition of two states the probability oscillates at $\\omega=\\frac{E_2-E_1}{\\hbar}$."
+ },
+ {
+  "t": "m",
+  "m": "\\Delta x\\Delta p\\geq\\frac{\\hbar}{2},\\qquad\\left[\\hat L_x,\\hat L_y\\right]=i\\hbar\\hat L_z,\\qquad L^2=l\\left(l+1\\right)\\hbar^2"
+ },
+ {
+  "t": "h2",
+  "uz": "5. Vodorod atomi, aynan bir xil zarralar, g'alayonlar (B3-L09–L11)",
+  "ru": "5. Атом водорода, тождественные частицы, возмущения (B3-L09–L11)",
+  "en": "5. The hydrogen atom, identical particles, perturbations (B3-L09–L11)"
+ },
+ {
+  "t": "li",
+  "uz": "**Vodorod va vodorodsimon ionlar** (3-rasm). $E_n=-\\frac{13.6\\ \\mathrm{eV}\\,Z^2}{n^2}$, $r_n=\\frac{n^2a_0}{Z}$, $v_n=\\frac{Z\\alpha c}{n}$; aynish (spinsiz) $n^2$. Seriyalar: Layman ($n\\to1$, UB, $\\frac{1}{R_H}=91.2\\ \\mathrm{nm}$ chegara), Balmer ($n\\to2$, ko'rinadigan, $\\mathrm{H}\\alpha$ $656\\ \\mathrm{nm}$), Pashen ($n\\to3$, IQ). To'lqin funksiyasi $\\psi_{nlm}=R_{nl}\\left(r\\right)Y_{lm}$; radial tugunlar soni $n-l-1$; $1s$ holatda eng ehtimolli radius $a_0$, o'rtacha $\\frac{3}{2}a_0$. Keltirilgan massa $\\mu=\\frac{mM}{m+M}$ energiyalarni $\\frac{\\mu}{m}$ marta kamaytiradi: deyteriy chiziqlari biroz qisqaroq, pozitroniy energiyalari yarmi.",
+  "ru": "**Водород и водородоподобные ионы** (рис. 3). $E_n=-\\frac{13.6\\ \\mathrm{eV}\\,Z^2}{n^2}$, $r_n=\\frac{n^2a_0}{Z}$, $v_n=\\frac{Z\\alpha c}{n}$; вырождение (без спина) $n^2$. Серии: Лаймана ($n\\to1$, УФ, граница $\\frac{1}{R_H}=91.2\\ \\mathrm{nm}$), Бальмера ($n\\to2$, видимая, $\\mathrm{H}\\alpha$ $656\\ \\mathrm{nm}$), Пашена ($n\\to3$, ИК). Волновая функция $\\psi_{nlm}=R_{nl}\\left(r\\right)Y_{lm}$; число радиальных узлов $n-l-1$; в состоянии $1s$ наиболее вероятный радиус $a_0$, средний $\\frac{3}{2}a_0$. Приведённая масса $\\mu=\\frac{mM}{m+M}$ уменьшает энергии в $\\frac{\\mu}{m}$ раз: линии дейтерия чуть короче, энергии позитрония вдвое меньше.",
+  "en": "**Hydrogen and hydrogen-like ions** (Fig. 3). $E_n=-\\frac{13.6\\ \\mathrm{eV}\\,Z^2}{n^2}$, $r_n=\\frac{n^2a_0}{Z}$, $v_n=\\frac{Z\\alpha c}{n}$; degeneracy (without spin) $n^2$. Series: Lyman ($n\\to1$, UV, limit $\\frac{1}{R_H}=91.2\\ \\mathrm{nm}$), Balmer ($n\\to2$, visible, $\\mathrm{H}\\alpha$ $656\\ \\mathrm{nm}$), Paschen ($n\\to3$, IR). The wave function is $\\psi_{nlm}=R_{nl}\\left(r\\right)Y_{lm}$; there are $n-l-1$ radial nodes; in the $1s$ state the most probable radius is $a_0$ and the mean $\\frac{3}{2}a_0$. The reduced mass $\\mu=\\frac{mM}{m+M}$ lowers energies by $\\frac{\\mu}{m}$: deuterium lines are slightly shorter, positronium energies are halved."
+ },
+ {
+  "t": "li",
+  "uz": "**Aynan bir xil zarralar.** Bozonlar (butun spin) uchun to'lqin funksiyasi simmetrik, fermionlar (yarim butun spin) uchun antisimmetrik; Pauli prinsipi — bitta holatda bittadan ortiq fermion bo'lmaydi. Ikki elektronda: spin singlet — fazoviy simmetrik (elektronlar yaqin), triplet — fazoviy antisimmetrik (uzoq, Kulon itarilishi kichik) — shuning uchun geliyning triplet (orto) sathlari pastroq va almashinuv energiyasi paydo bo'ladi. Geliy asosiy holati $1s^2$, $E_0=-79.0\\ \\mathrm{eV}$. Ko'p zarrali asosiy holat: fermionlar sathlarni pastdan ikkitadan to'ldiradi, bozonlar hammasi eng pastki sathda.",
+  "ru": "**Тождественные частицы.** Для бозонов (целый спин) волновая функция симметрична, для фермионов (полуцелый спин) антисимметрична; принцип Паули — в одном состоянии не больше одного фермиона. Для двух электронов: спиновый синглет — пространственно симметричен (электроны близко), триплет — пространственно антисимметричен (далеко, кулоновское отталкивание меньше) — поэтому триплетные (орто) уровни гелия ниже и появляется обменная энергия. Основное состояние гелия $1s^2$, $E_0=-79.0\\ \\mathrm{eV}$. Многочастичное основное состояние: фермионы заполняют уровни снизу по два, бозоны все на нижнем уровне.",
+  "en": "**Identical particles.** For bosons (integer spin) the wave function is symmetric, for fermions (half-integer spin) antisymmetric; the Pauli principle allows at most one fermion per state. For two electrons: the spin singlet is spatially symmetric (electrons close together), the triplet spatially antisymmetric (far apart, smaller Coulomb repulsion) — so helium's triplet (ortho) levels lie lower and an exchange energy appears. The helium ground state is $1s^2$ with $E_0=-79.0\\ \\mathrm{eV}$. A many-particle ground state: fermions fill the levels from the bottom two at a time, bosons all sit in the lowest level."
+ },
+ {
+  "t": "li",
+  "uz": "**G'alayonlar nazariyasi.** Birinchi tartib: $E_n^{\\left(1\\right)}=\\left\\langle n\\right|V\\left|n\\right\\rangle$ — g'alayonning holat bo'yicha o'rtachasi; ikkinchi tartib $E_n^{\\left(2\\right)}=\\sum_{k\\neq n}\\frac{\\left|V_{kn}\\right|^2}{E_n-E_k}$ asosiy holat uchun doim manfiy. Shart: $\\left|V_{kn}\\right|\\ll\\left|E_n-E_k\\right|$. Simmetriya yordam beradi: toq g'alayon juft holat uchun birinchi tartibda nol (masalan, maydondagi atomning chiziqli Shtark effekti asosiy holatda yo'q, faqat kvadratik). Aynigan sathlarda avval g'alayon matritsasini diagonallash kerak. O'tishlar: Fermi oltin qoidasi $W=\\frac{2\\pi}{\\hbar}\\left|V_{fi}\\right|^2\\rho\\left(E_f\\right)$.",
+  "ru": "**Теория возмущений.** Первый порядок: $E_n^{\\left(1\\right)}=\\left\\langle n\\right|V\\left|n\\right\\rangle$ — возмущение, усреднённое по состоянию; второй порядок $E_n^{\\left(2\\right)}=\\sum_{k\\neq n}\\frac{\\left|V_{kn}\\right|^2}{E_n-E_k}$ для основного состояния всегда отрицателен. Условие: $\\left|V_{kn}\\right|\\ll\\left|E_n-E_k\\right|$. Помогает симметрия: нечётное возмущение для чётного состояния в первом порядке даёт нуль (например, линейного эффекта Штарка в основном состоянии атома нет, только квадратичный). Для вырожденных уровней сначала диагонализуют матрицу возмущения. Переходы: золотое правило Ферми $W=\\frac{2\\pi}{\\hbar}\\left|V_{fi}\\right|^2\\rho\\left(E_f\\right)$.",
+  "en": "**Perturbation theory.** First order: $E_n^{\\left(1\\right)}=\\left\\langle n\\right|V\\left|n\\right\\rangle$ — the perturbation averaged over the state; the second order $E_n^{\\left(2\\right)}=\\sum_{k\\neq n}\\frac{\\left|V_{kn}\\right|^2}{E_n-E_k}$ is always negative for the ground state. Condition: $\\left|V_{kn}\\right|\\ll\\left|E_n-E_k\\right|$. Symmetry helps: an odd perturbation gives zero in first order for an even state (e.g. there is no linear Stark effect in an atom's ground state, only a quadratic one). For degenerate levels first diagonalise the perturbation matrix. Transitions: Fermi's golden rule $W=\\frac{2\\pi}{\\hbar}\\left|V_{fi}\\right|^2\\rho\\left(E_f\\right)$."
+ },
+ {
+  "t": "fig",
+  "fig": "F03",
+  "src": {
+   "uz": "figures/B3-L28-F03.png",
+   "ru": "figures/B3-L28-F03-ru.png",
+   "en": "figures/B3-L28-F03-en.png"
+  },
+  "cap": {
+   "uz": "3-rasm",
+   "ru": "Рис. 3",
+   "en": "Fig. 3"
+  }
+ },
+ {
+  "t": "h2",
+  "uz": "6. Atom fizikasi: ko'p elektronli atomlar, Zeeman, lazerlar, rentgen (B3-L12–L15)",
+  "ru": "6. Атомная физика: многоэлектронные атомы, Зееман, лазеры, рентген (B3-L12–L15)",
+  "en": "6. Atomic physics: many-electron atoms, Zeeman, lasers, X-rays (B3-L12–L15)"
+ },
+ {
+  "t": "li",
+  "uz": "**Konfiguratsiyalar va termlar.** Qobiqchalar $1s$, $2s$, $2p$, $3s$, $3p$, $4s$, $3d$, $4p$… tartibida to'ladi ($n+l$ qoidasi), qobiqchada $2\\left(2l+1\\right)$ elektron. Spektroskopik belgi $^{2S+1}L_J$. Xund qoidalari (asosiy holat): eng katta $S$; so'ng eng katta $L$; qobiqcha yarmidan kam to'lgan bo'lsa $J=\\left|L-S\\right|$, ko'p bo'lsa $J=L+S$. To'lgan qobiqcha $^1S_0$; yarim to'lgan qobiqcha $L=0$. Tanlash qoidalari (elektr dipol): $\\Delta l=\\pm1$, $\\Delta S=0$, $\\Delta L=0,\\pm1$, $\\Delta J=0,\\pm1$ ($0\\to0$ taqiqlangan); paritet o'zgaradi. Ishqoriy metallarda kvant defekti: $s$ sathlar ichki qobiqlarga kirib boradi va pastroq.",
+  "ru": "**Конфигурации и термы.** Подоболочки заполняются в порядке $1s$, $2s$, $2p$, $3s$, $3p$, $4s$, $3d$, $4p$… (правило $n+l$), в подоболочке $2\\left(2l+1\\right)$ электронов. Спектроскопический символ $^{2S+1}L_J$. Правила Хунда (основное состояние): наибольшее $S$; затем наибольшее $L$; если подоболочка заполнена меньше чем наполовину, $J=\\left|L-S\\right|$, если больше — $J=L+S$. Заполненная подоболочка — $^1S_0$; наполовину заполненная — $L=0$. Правила отбора (электрический диполь): $\\Delta l=\\pm1$, $\\Delta S=0$, $\\Delta L=0,\\pm1$, $\\Delta J=0,\\pm1$ ($0\\to0$ запрещён); чётность меняется. В щелочных металлах квантовый дефект: $s$-уровни проникают во внутренние оболочки и лежат ниже.",
+  "en": "**Configurations and terms.** Subshells fill in the order $1s$, $2s$, $2p$, $3s$, $3p$, $4s$, $3d$, $4p$… (the $n+l$ rule), with $2\\left(2l+1\\right)$ electrons per subshell. The spectroscopic term is $^{2S+1}L_J$. Hund's rules (ground state): largest $S$; then largest $L$; if the subshell is less than half full $J=\\left|L-S\\right|$, if more than half full $J=L+S$. A filled subshell is $^1S_0$; a half-filled one has $L=0$. Selection rules (electric dipole): $\\Delta l=\\pm1$, $\\Delta S=0$, $\\Delta L=0,\\pm1$, $\\Delta J=0,\\pm1$ ($0\\to0$ forbidden); parity changes. In alkali metals there is a quantum defect: $s$ levels penetrate the inner shells and lie lower."
+ },
+ {
+  "t": "li",
+  "uz": "**Nozik struktura va Zeeman effekti.** Spin-orbital o'zaro ta'sir $\\propto\\vec L\\cdot\\vec S$ sathni $j=l\\pm\\frac{1}{2}$ ga ajratadi, nisbiy kattalik $\\sim\\left(Z\\alpha\\right)^2$ (natriy D-dubleti $589.0$ va $589.6\\ \\mathrm{nm}$). Zaif maydonda $\\Delta E=g_J\\mu_BBm_J$, $g_J=1+\\frac{j\\left(j+1\\right)+s\\left(s+1\\right)-l\\left(l+1\\right)}{2j\\left(j+1\\right)}$; $S=0$ da $g=1$ va normal Zeeman effekti — uchta chiziq, oraliq $\\mu_BB$. Kuchli maydonda (Pashen–Bak) $L$ va $S$ alohida: $\\Delta E=\\mu_BB\\left(m_l+2m_s\\right)$. Giperfin struktura ($\\mu_N\\ll\\mu_B$) — vodorodning $21\\ \\mathrm{cm}$ chizig'i.",
+  "ru": "**Тонкая структура и эффект Зеемана.** Спин-орбитальное взаимодействие $\\propto\\vec L\\cdot\\vec S$ расщепляет уровень на $j=l\\pm\\frac{1}{2}$, относительная величина $\\sim\\left(Z\\alpha\\right)^2$ (D-дублет натрия $589.0$ и $589.6\\ \\mathrm{nm}$). В слабом поле $\\Delta E=g_J\\mu_BBm_J$, $g_J=1+\\frac{j\\left(j+1\\right)+s\\left(s+1\\right)-l\\left(l+1\\right)}{2j\\left(j+1\\right)}$; при $S=0$ $g=1$ и нормальный эффект Зеемана — три линии с интервалом $\\mu_BB$. В сильном поле (Пашен–Бак) $L$ и $S$ по отдельности: $\\Delta E=\\mu_BB\\left(m_l+2m_s\\right)$. Сверхтонкая структура ($\\mu_N\\ll\\mu_B$) — линия водорода $21\\ \\mathrm{cm}$.",
+  "en": "**Fine structure and the Zeeman effect.** Spin–orbit coupling $\\propto\\vec L\\cdot\\vec S$ splits a level into $j=l\\pm\\frac{1}{2}$, with relative size $\\sim\\left(Z\\alpha\\right)^2$ (the sodium D doublet at $589.0$ and $589.6\\ \\mathrm{nm}$). In a weak field $\\Delta E=g_J\\mu_BBm_J$ with $g_J=1+\\frac{j\\left(j+1\\right)+s\\left(s+1\\right)-l\\left(l+1\\right)}{2j\\left(j+1\\right)}$; for $S=0$, $g=1$ and the normal Zeeman effect gives three lines spaced by $\\mu_BB$. In a strong field (Paschen–Back) $L$ and $S$ act separately: $\\Delta E=\\mu_BB\\left(m_l+2m_s\\right)$. Hyperfine structure ($\\mu_N\\ll\\mu_B$) gives hydrogen's $21\\ \\mathrm{cm}$ line."
+ },
+ {
+  "t": "li",
+  "uz": "**Lazerlar.** Eynshteyn koeffitsiyentlari: $\\frac{A}{B}=\\frac{8\\pi hf^3}{c^3}$; majburiy nurlanishning spontanga nisbati modadagi fotonlar soni $\\bar n=\\frac{1}{e^{hf/kT}-1}$. Kuchaytirish uchun bandliklar inversiyasi kerak — issiqlik muvozanatida mumkin emas, shuning uchun uch yoki to'rt sathli sxema va damlash. Rezonator bo'ylama modalari oralig'i $\\frac{c}{2L}$; chiziq kengligi tabiiy ($\\Delta f=\\frac{1}{2\\pi\\tau}$), Doppler va to'qnashuv kengayishidan iborat. Lazer nuri kogerent, monoxromatik va kam tarqaluvchi (difraksiya chegarasi $\\theta\\sim\\frac{\\lambda}{D}$).",
+  "ru": "**Лазеры.** Коэффициенты Эйнштейна: $\\frac{A}{B}=\\frac{8\\pi hf^3}{c^3}$; отношение вынужденного излучения к спонтанному равно числу фотонов в моде $\\bar n=\\frac{1}{e^{hf/kT}-1}$. Для усиления нужна инверсия заселённостей — в тепловом равновесии невозможна, поэтому трёх- или четырёхуровневая схема и накачка. Интервал продольных мод резонатора $\\frac{c}{2L}$; ширина линии складывается из естественной ($\\Delta f=\\frac{1}{2\\pi\\tau}$), доплеровской и столкновительной. Лазерный луч когерентен, монохроматичен и слабо расходится (дифракционный предел $\\theta\\sim\\frac{\\lambda}{D}$).",
+  "en": "**Lasers.** Einstein coefficients: $\\frac{A}{B}=\\frac{8\\pi hf^3}{c^3}$; the ratio of stimulated to spontaneous emission equals the photon number per mode $\\bar n=\\frac{1}{e^{hf/kT}-1}$. Gain needs population inversion — impossible in thermal equilibrium, hence three- or four-level schemes and pumping. The longitudinal mode spacing of the cavity is $\\frac{c}{2L}$; the linewidth comes from natural ($\\Delta f=\\frac{1}{2\\pi\\tau}$), Doppler and collisional broadening. Laser light is coherent, monochromatic and weakly divergent (diffraction limit $\\theta\\sim\\frac{\\lambda}{D}$)."
+ },
+ {
+  "t": "li",
+  "uz": "**Rentgen nurlari** (4-rasm). Uzluksiz spektr (tormozlanish) qisqa to'lqinli chegarasi Duan–Xant qonuni $\\lambda_{min}=\\frac{hc}{eV}$ — anodga bog'liq emas. Xarakteristik chiziqlar ichki qobiqdagi bo'sh joyni to'ldirishda: Mozli qonuni $E_{K\\alpha}\\approx10.2\\left(Z-1\\right)^2\\ \\mathrm{eV}$, $\\sqrt{f}\\propto Z-1$ — elementlarni $Z$ bo'yicha tartiblash shu bilan isbotlangan. Yutish chegaralari (K-sakrash), Oje elektronlari (yengil atomlarda ustun), Vulf–Bregg sharti $2d\\sin\\theta=n\\lambda$ — kristall tuzilishini aniqlash.",
+  "ru": "**Рентгеновские лучи** (рис. 4). Коротковолновая граница сплошного (тормозного) спектра — закон Дуана–Ханта $\\lambda_{min}=\\frac{hc}{eV}$ — не зависит от анода. Характеристические линии — при заполнении вакансии во внутренней оболочке: закон Мозли $E_{K\\alpha}\\approx10.2\\left(Z-1\\right)^2\\ \\mathrm{eV}$, $\\sqrt{f}\\propto Z-1$ — им доказано упорядочение элементов по $Z$. Края поглощения (K-скачок), оже-электроны (преобладают у лёгких атомов), условие Вульфа–Брэгга $2d\\sin\\theta=n\\lambda$ — определение структуры кристаллов.",
+  "en": "**X-rays** (Fig. 4). The short-wavelength limit of the continuous (bremsstrahlung) spectrum follows the Duane–Hunt law $\\lambda_{min}=\\frac{hc}{eV}$ — independent of the anode. Characteristic lines appear when an inner-shell vacancy is filled: Moseley's law $E_{K\\alpha}\\approx10.2\\left(Z-1\\right)^2\\ \\mathrm{eV}$, $\\sqrt{f}\\propto Z-1$ — which proved that elements are ordered by $Z$. Absorption edges (the K jump), Auger electrons (dominant in light atoms) and the Bragg condition $2d\\sin\\theta=n\\lambda$ — used to determine crystal structures."
+ },
+ {
+  "t": "fig",
+  "fig": "F04",
+  "src": {
+   "uz": "figures/B3-L28-F04.png",
+   "ru": "figures/B3-L28-F04-ru.png",
+   "en": "figures/B3-L28-F04-en.png"
+  },
+  "cap": {
+   "uz": "4-rasm",
+   "ru": "Рис. 4",
+   "en": "Fig. 4"
+  }
+ },
+ {
+  "t": "h2",
+  "uz": "7. Statistik fizika: Boltsman, Fermi–Dirak, Boze–Eynshteyn (B3-L16, B3-L17)",
+  "ru": "7. Статистическая физика: Больцман, Ферми–Дирак, Бозе–Эйнштейн (B3-L16, B3-L17)",
+  "en": "7. Statistical physics: Boltzmann, Fermi–Dirac, Bose–Einstein (B3-L16, B3-L17)"
+ },
+ {
+  "t": "li",
+  "uz": "**Boltsman taqsimoti va statistik yig'indi.** $P_i=\\frac{g_ie^{-E_i/kT}}{Z}$, $Z=\\sum g_ie^{-E_i/kT}$; $U=kT^2\\frac{\\partial\\ln Z}{\\partial T}$, $F=-kT\\ln Z$, $S=\\frac{U-F}{T}$. Ikki sathli sistema: past haroratda hamma pastda, yuqori haroratda bandliklar aynish nisbatiga yaqinlashadi (inversiya hech qachon bo'lmaydi); issiqlik sig'imida Shottki cho'qqisi $kT\\approx0.42\\Delta$. Teng taqsimlanish teoremasi: har bir kvadratik erkinlik darajasi $\\frac{1}{2}kT$ — faqat $kT\\gg\\hbar\\omega$ da; ikki atomli gaz xona haroratida $C_V=\\frac{5}{2}R$, tebranishlar muzlagan.",
+  "ru": "**Распределение Больцмана и статистическая сумма.** $P_i=\\frac{g_ie^{-E_i/kT}}{Z}$, $Z=\\sum g_ie^{-E_i/kT}$; $U=kT^2\\frac{\\partial\\ln Z}{\\partial T}$, $F=-kT\\ln Z$, $S=\\frac{U-F}{T}$. Двухуровневая система: при низкой температуре все внизу, при высокой заселённости стремятся к отношению кратностей (инверсии не бывает никогда); в теплоёмкости — пик Шоттки при $kT\\approx0.42\\Delta$. Теорема о равнораспределении: каждая квадратичная степень свободы — $\\frac{1}{2}kT$, но лишь при $kT\\gg\\hbar\\omega$; у двухатомного газа при комнатной температуре $C_V=\\frac{5}{2}R$, колебания заморожены.",
+  "en": "**Boltzmann distribution and partition function.** $P_i=\\frac{g_ie^{-E_i/kT}}{Z}$, $Z=\\sum g_ie^{-E_i/kT}$; $U=kT^2\\frac{\\partial\\ln Z}{\\partial T}$, $F=-kT\\ln Z$, $S=\\frac{U-F}{T}$. A two-level system: at low temperature everything is in the lower level; at high temperature the populations approach the ratio of degeneracies (never an inversion); the heat capacity shows a Schottky peak at $kT\\approx0.42\\Delta$. Equipartition: each quadratic degree of freedom gets $\\frac{1}{2}kT$ — but only for $kT\\gg\\hbar\\omega$; a diatomic gas at room temperature has $C_V=\\frac{5}{2}R$, with vibrations frozen."
+ },
+ {
+  "t": "li",
+  "uz": "**Kvant statistikalari** (5-rasm). O'rtacha to'ldirish soni $\\bar n=\\frac{1}{e^{\\left(E-\\mu\\right)/kT}\\pm1}$: plyus — fermionlar ($\\bar n\\leq1$), minus — bozonlar ($\\mu\\leq0$ va $\\bar n$ istalgancha katta). $E-\\mu\\gg kT$ da ikkalasi ham Boltsmanga o'tadi; klassik chegara sharti $n\\lambda_{th}^3\\ll1$, $\\lambda_{th}=\\frac{h}{\\sqrt{2\\pi mkT}}$. Fotonlar va fononlar uchun $\\mu=0$ — Plank taqsimoti. Fermi–Dirak funksiyasi $E=\\mu$ da $\\frac{1}{2}$ ga teng va $\\mu$ atrofida simmetrik: $f\\left(\\mu+\\varepsilon\\right)=1-f\\left(\\mu-\\varepsilon\\right)$; uning «yoyilish» kengligi $\\sim4kT$.",
+  "ru": "**Квантовые статистики** (рис. 5). Среднее число заполнения $\\bar n=\\frac{1}{e^{\\left(E-\\mu\\right)/kT}\\pm1}$: плюс — фермионы ($\\bar n\\leq1$), минус — бозоны ($\\mu\\leq0$, $\\bar n$ сколь угодно велико). При $E-\\mu\\gg kT$ обе переходят в больцмановскую; условие классического предела $n\\lambda_{th}^3\\ll1$, $\\lambda_{th}=\\frac{h}{\\sqrt{2\\pi mkT}}$. Для фотонов и фононов $\\mu=0$ — распределение Планка. Функция Ферми–Дирака при $E=\\mu$ равна $\\frac{1}{2}$ и симметрична относительно $\\mu$: $f\\left(\\mu+\\varepsilon\\right)=1-f\\left(\\mu-\\varepsilon\\right)$; ширина её «размытия» $\\sim4kT$.",
+  "en": "**Quantum statistics** (Fig. 5). The mean occupation number is $\\bar n=\\frac{1}{e^{\\left(E-\\mu\\right)/kT}\\pm1}$: plus for fermions ($\\bar n\\leq1$), minus for bosons ($\\mu\\leq0$ and $\\bar n$ can be arbitrarily large). For $E-\\mu\\gg kT$ both reduce to Boltzmann; the classical limit requires $n\\lambda_{th}^3\\ll1$ with $\\lambda_{th}=\\frac{h}{\\sqrt{2\\pi mkT}}$. For photons and phonons $\\mu=0$ — the Planck distribution. The Fermi–Dirac function equals $\\frac{1}{2}$ at $E=\\mu$ and is symmetric about $\\mu$: $f\\left(\\mu+\\varepsilon\\right)=1-f\\left(\\mu-\\varepsilon\\right)$; its «smearing» width is $\\sim4kT$."
+ },
+ {
+  "t": "li",
+  "uz": "**Fermi gazi va Boze kondensatsiyasi.** $E_F=\\frac{\\hbar^2}{2m}\\left(3\\pi^2n\\right)^{2/3}$ (spin $\\frac{1}{2}$), metallarda $2$–$12\\ \\mathrm{eV}$, $T_F\\sim10^4$–$10^5\\ \\mathrm{K}$ — elektron gaz xona haroratida kuchli aynigan; o'rtacha energiya $\\frac{3}{5}E_F$, bosim $\\frac{2}{5}nE_F$ — oq mittilarni ushlab turadi. Elektron issiqlik sig'imi $C_e=\\frac{\\pi^2}{2}Nk\\frac{T}{T_F}$. Bozonlar $T_c$ dan pastda eng pastki holatga «kondensatsiyalanadi»: $\\frac{N_0}{N}=1-\\left(\\frac{T}{T_c}\\right)^{3/2}$ (3D quti); $^4\\mathrm{He}$ o'ta oquvchanligi, sovuq atomlar (nK).",
+  "ru": "**Ферми-газ и бозе-конденсация.** $E_F=\\frac{\\hbar^2}{2m}\\left(3\\pi^2n\\right)^{2/3}$ (спин $\\frac{1}{2}$), в металлах $2$–$12\\ \\mathrm{eV}$, $T_F\\sim10^4$–$10^5\\ \\mathrm{K}$ — электронный газ при комнатной температуре сильно вырожден; средняя энергия $\\frac{3}{5}E_F$, давление $\\frac{2}{5}nE_F$ — оно удерживает белые карлики. Электронная теплоёмкость $C_e=\\frac{\\pi^2}{2}Nk\\frac{T}{T_F}$. Бозоны ниже $T_c$ «конденсируются» в нижнее состояние: $\\frac{N_0}{N}=1-\\left(\\frac{T}{T_c}\\right)^{3/2}$ (3D ящик); сверхтекучесть $^4\\mathrm{He}$, холодные атомы (нК).",
+  "en": "**Fermi gas and Bose condensation.** $E_F=\\frac{\\hbar^2}{2m}\\left(3\\pi^2n\\right)^{2/3}$ (spin $\\frac{1}{2}$), $2$–$12\\ \\mathrm{eV}$ in metals, $T_F\\sim10^4$–$10^5\\ \\mathrm{K}$ — the electron gas is strongly degenerate at room temperature; the mean energy is $\\frac{3}{5}E_F$ and the pressure $\\frac{2}{5}nE_F$ — it holds up white dwarfs. The electronic heat capacity is $C_e=\\frac{\\pi^2}{2}Nk\\frac{T}{T_F}$. Below $T_c$ bosons «condense» into the lowest state: $\\frac{N_0}{N}=1-\\left(\\frac{T}{T_c}\\right)^{3/2}$ (3D box); $^4\\mathrm{He}$ superfluidity, cold atoms (nK)."
+ },
+ {
+  "t": "fig",
+  "fig": "F05",
+  "src": {
+   "uz": "figures/B3-L28-F05.png",
+   "ru": "figures/B3-L28-F05-ru.png",
+   "en": "figures/B3-L28-F05-en.png"
+  },
+  "cap": {
+   "uz": "5-rasm",
+   "ru": "Рис. 5",
+   "en": "Fig. 5"
+  }
+ },
+ {
+  "t": "h2",
+  "uz": "8. Qora jism nurlanishi va qattiq jism issiqlik sig'imi (B3-L18, B3-L19)",
+  "ru": "8. Излучение чёрного тела и теплоёмкость твёрдых тел (B3-L18, B3-L19)",
+  "en": "8. Black-body radiation and heat capacity of solids (B3-L18, B3-L19)"
+ },
+ {
+  "t": "li",
+  "uz": "**Plank qonuni** (6-rasm, chapda). Spektral energiya zichligi $u_\\nu=\\frac{8\\pi h\\nu^3}{c^3}\\frac{1}{e^{h\\nu/kT}-1}$; past chastotada Reley–Jins ($\\propto\\nu^2kT$, «ultrabinafsha halokat»), yuqorida Vin ($\\propto e^{-h\\nu/kT}$). Vinning siljish qonuni $\\lambda_{max}T=2.898\\ \\mathrm{mm\\cdot K}$ (chastota shkalasida $h\\nu_{max}=2.82kT$ — boshqa nuqta!). Stefan–Boltsman $M=\\sigma T^4$, energiya zichligi $u=aT^4$, $a=\\frac{4\\sigma}{c}$, bosim $\\frac{u}{3}$, fotonlar soni $\\propto T^3$, o'rtacha foton energiyasi $2.70kT$. Kirxgof: yaxshi yutuvchi — yaxshi nurlantiruvchi, $\\varepsilon=\\alpha$.",
+  "ru": "**Закон Планка** (рис. 6, слева). Спектральная плотность энергии $u_\\nu=\\frac{8\\pi h\\nu^3}{c^3}\\frac{1}{e^{h\\nu/kT}-1}$; на низких частотах — Рэлей–Джинс ($\\propto\\nu^2kT$, «ультрафиолетовая катастрофа»), на высоких — Вин ($\\propto e^{-h\\nu/kT}$). Закон смещения Вина $\\lambda_{max}T=2.898\\ \\mathrm{mm\\cdot K}$ (в шкале частот $h\\nu_{max}=2.82kT$ — другая точка!). Стефан–Больцман $M=\\sigma T^4$, плотность энергии $u=aT^4$, $a=\\frac{4\\sigma}{c}$, давление $\\frac{u}{3}$, число фотонов $\\propto T^3$, средняя энергия фотона $2.70kT$. Кирхгоф: хороший поглотитель — хороший излучатель, $\\varepsilon=\\alpha$.",
+  "en": "**Planck's law** (Fig. 6, left). The spectral energy density is $u_\\nu=\\frac{8\\pi h\\nu^3}{c^3}\\frac{1}{e^{h\\nu/kT}-1}$; at low frequencies it becomes Rayleigh–Jeans ($\\propto\\nu^2kT$, the «ultraviolet catastrophe»), at high frequencies Wien ($\\propto e^{-h\\nu/kT}$). Wien's displacement law $\\lambda_{max}T=2.898\\ \\mathrm{mm\\cdot K}$ (on a frequency scale $h\\nu_{max}=2.82kT$ — a different point!). Stefan–Boltzmann $M=\\sigma T^4$, energy density $u=aT^4$ with $a=\\frac{4\\sigma}{c}$, pressure $\\frac{u}{3}$, photon number $\\propto T^3$, mean photon energy $2.70kT$. Kirchhoff: a good absorber is a good emitter, $\\varepsilon=\\alpha$."
+ },
+ {
+  "t": "li",
+  "uz": "**Issiqlik sig'imi** (6-rasm, o'ngda). Yuqori haroratda Dyulong–Pti $C=3R=24.9\\ \\mathrm{J/\\left(mol\\cdot K\\right)}$. Eynshteyn modeli (barcha atomlar bir chastotada) past haroratda eksponensial kamayadi — tajribaga mos emas. Debay modeli (fononlar, $\\omega=vk$, chegara $\\theta_D$) past haroratda $C=\\frac{12\\pi^4}{5}R\\left(\\frac{T}{\\theta_D}\\right)^3=1944\\left(\\frac{T}{\\theta_D}\\right)^3$; $\\theta_D$ qattiq va yengil kristallarda yuqori (olmos $2230\\ \\mathrm{K}$), yumshoq va og'irlarda past (qo'rg'oshin $105\\ \\mathrm{K}$). Metallarda $C=\\gamma T+\\beta T^3$ — $\\frac{C}{T}$ ni $T^2$ ga qarab chizish ikki hissani ajratadi.",
+  "ru": "**Теплоёмкость** (рис. 6, справа). При высокой температуре — Дюлонг–Пти $C=3R=24.9\\ \\mathrm{J/\\left(mol\\cdot K\\right)}$. Модель Эйнштейна (все атомы на одной частоте) при низкой температуре убывает экспоненциально — с опытом не согласуется. Модель Дебая (фононы, $\\omega=vk$, граница $\\theta_D$) при низкой температуре даёт $C=\\frac{12\\pi^4}{5}R\\left(\\frac{T}{\\theta_D}\\right)^3=1944\\left(\\frac{T}{\\theta_D}\\right)^3$; $\\theta_D$ высока у жёстких и лёгких кристаллов (алмаз $2230\\ \\mathrm{K}$), низка у мягких и тяжёлых (свинец $105\\ \\mathrm{K}$). В металлах $C=\\gamma T+\\beta T^3$ — график $\\frac{C}{T}$ от $T^2$ разделяет оба вклада.",
+  "en": "**Heat capacity** (Fig. 6, right). At high temperature the Dulong–Petit law $C=3R=24.9\\ \\mathrm{J/\\left(mol\\cdot K\\right)}$. The Einstein model (all atoms at one frequency) falls exponentially at low temperature — at odds with experiment. The Debye model (phonons, $\\omega=vk$, cutoff $\\theta_D$) gives at low temperature $C=\\frac{12\\pi^4}{5}R\\left(\\frac{T}{\\theta_D}\\right)^3=1944\\left(\\frac{T}{\\theta_D}\\right)^3$; $\\theta_D$ is high for stiff, light crystals (diamond $2230\\ \\mathrm{K}$) and low for soft, heavy ones (lead $105\\ \\mathrm{K}$). In metals $C=\\gamma T+\\beta T^3$ — plotting $\\frac{C}{T}$ against $T^2$ separates the two parts."
+ },
+ {
+  "t": "m",
+  "m": "u_\\nu=\\frac{8\\pi h\\nu^3}{c^3}\\frac{1}{e^{h\\nu/kT}-1},\\qquad M=\\sigma T^4,\\qquad C=1944\\left(\\frac{T}{\\theta_D}\\right)^3\\ \\mathrm{\\frac{J}{mol\\cdot K}}"
+ },
+ {
+  "t": "fig",
+  "fig": "F06",
+  "src": {
+   "uz": "figures/B3-L28-F06.png",
+   "ru": "figures/B3-L28-F06-ru.png",
+   "en": "figures/B3-L28-F06-en.png"
+  },
+  "cap": {
+   "uz": "6-rasm",
+   "ru": "Рис. 6",
+   "en": "Fig. 6"
+  }
+ },
+ {
+  "t": "h2",
+  "uz": "9. Maxsus nisbiylik nazariyasi (B3-L20–L22)",
+  "ru": "9. Специальная теория относительности (B3-L20–L22)",
+  "en": "9. Special relativity (B3-L20–L22)"
+ },
+ {
+  "t": "li",
+  "uz": "**Kinematika.** $\\gamma=\\frac{1}{\\sqrt{1-\\beta^2}}$; foydali juftliklar: $\\beta=0.6\\to\\gamma=1.25$, $0.8\\to\\frac{5}{3}$, $\\frac{\\sqrt{3}}{2}\\to2$. Vaqt sekinlashishi $\\Delta t=\\gamma\\Delta\\tau$ (xususiy vaqt — bitta joyda turgan soatda), uzunlik qisqarishi $L=\\frac{L_0}{\\gamma}$ (faqat harakat yo'nalishida), bir vaqtlilik nisbiyligi $\\Delta t'=-\\gamma\\frac{v\\Delta x}{c^2}$. Interval $s^2=\\left(c\\Delta t\\right)^2-\\Delta x^2$ invariant: vaqtsimon ($s^2>0$) hodisalar sababiy bog'lanishi mumkin. Tezliklarni qo'shish $u=\\frac{u'+v}{1+\\frac{u'v}{c^2}}$; tezkorlik $\\varphi=\\mathrm{artanh}\\,\\beta$ oddiy qo'shiladi.",
+  "ru": "**Кинематика.** $\\gamma=\\frac{1}{\\sqrt{1-\\beta^2}}$; полезные пары: $\\beta=0.6\\to\\gamma=1.25$, $0.8\\to\\frac{5}{3}$, $\\frac{\\sqrt{3}}{2}\\to2$. Замедление времени $\\Delta t=\\gamma\\Delta\\tau$ (собственное время — по часам, покоящимся в одной точке), сокращение длины $L=\\frac{L_0}{\\gamma}$ (только вдоль движения), относительность одновременности $\\Delta t'=-\\gamma\\frac{v\\Delta x}{c^2}$. Интервал $s^2=\\left(c\\Delta t\\right)^2-\\Delta x^2$ инвариантен: времениподобные ($s^2>0$) события могут быть причинно связаны. Сложение скоростей $u=\\frac{u'+v}{1+\\frac{u'v}{c^2}}$; быстроты $\\varphi=\\mathrm{artanh}\\,\\beta$ просто складываются.",
+  "en": "**Kinematics.** $\\gamma=\\frac{1}{\\sqrt{1-\\beta^2}}$; useful pairs: $\\beta=0.6\\to\\gamma=1.25$, $0.8\\to\\frac{5}{3}$, $\\frac{\\sqrt{3}}{2}\\to2$. Time dilation $\\Delta t=\\gamma\\Delta\\tau$ (proper time is read on a clock at rest at one place), length contraction $L=\\frac{L_0}{\\gamma}$ (only along the motion), relativity of simultaneity $\\Delta t'=-\\gamma\\frac{v\\Delta x}{c^2}$. The interval $s^2=\\left(c\\Delta t\\right)^2-\\Delta x^2$ is invariant: timelike ($s^2>0$) events can be causally connected. Velocity addition $u=\\frac{u'+v}{1+\\frac{u'v}{c^2}}$; rapidities $\\varphi=\\mathrm{artanh}\\,\\beta$ simply add."
+ },
+ {
+  "t": "li",
+  "uz": "**Doppler va aberratsiya.** Bo'ylama Doppler $\\frac{f'}{f}=\\sqrt{\\frac{1+\\beta}{1-\\beta}}$ (yaqinlashish), uzoqlashishda teskari; ko'ndalang Doppler $f'=\\frac{f}{\\gamma}$ — sof vaqt sekinlashishi. Kosmologik qizil siljish $1+z=\\frac{\\lambda'}{\\lambda}$. Harakatlanayotgan qora jism spektri yana Plank spektri, harorati Doppler ko'paytuvchisiga ko'paytirilgan. Aberratsiya: manba nurlanishi harakat yo'nalishida $\\sim\\frac{1}{\\gamma}$ konusga yig'iladi (sinxrotron nurlanish).",
+  "ru": "**Доплер и аберрация.** Продольный Доплер $\\frac{f'}{f}=\\sqrt{\\frac{1+\\beta}{1-\\beta}}$ (сближение), при удалении — обратно; поперечный Доплер $f'=\\frac{f}{\\gamma}$ — чистое замедление времени. Космологическое красное смещение $1+z=\\frac{\\lambda'}{\\lambda}$. Спектр движущегося чёрного тела — снова планковский, температура умножена на доплеровский множитель. Аберрация: излучение источника собирается в конус $\\sim\\frac{1}{\\gamma}$ по направлению движения (синхротронное излучение).",
+  "en": "**Doppler and aberration.** The longitudinal Doppler shift is $\\frac{f'}{f}=\\sqrt{\\frac{1+\\beta}{1-\\beta}}$ (approaching) and the inverse when receding; the transverse Doppler shift $f'=\\frac{f}{\\gamma}$ is pure time dilation. Cosmological redshift: $1+z=\\frac{\\lambda'}{\\lambda}$. A moving black body still shows a Planck spectrum, with its temperature multiplied by the Doppler factor. Aberration: a source's radiation is beamed into a cone $\\sim\\frac{1}{\\gamma}$ along the motion (synchrotron radiation)."
+ },
+ {
+  "t": "li",
+  "uz": "**Energiya va impuls** (7-rasm). $E=\\gamma mc^2$, $\\vec p=\\gamma m\\vec v$, $K=\\left(\\gamma-1\\right)mc^2$, $E^2=\\left(pc\\right)^2+\\left(mc^2\\right)^2$, $\\beta=\\frac{pc}{E}$; massasiz zarra uchun $E=pc$. To'rt-impulsning kvadrati invariant: $s=\\left(\\sum E\\right)^2-\\left(\\sum\\vec pc\\right)^2$ — bo'sag'aviy energiya $E_{th}=\\frac{\\left(\\sum m_f\\right)^2-m_a^2-m_b^2}{2m_b}c^2$ (nishon tinch). Yemirilishda ikki jismli holatda impulslar aniq: $p^*=\\frac{\\sqrt{\\left[M^2-\\left(m_1+m_2\\right)^2\\right]\\left[M^2-\\left(m_1-m_2\\right)^2\\right]}}{2M}c$. Bitta foton erkin elektron yoki bo'shliqda juft tug'dira olmaydi — uchinchi jism kerak.",
+  "ru": "**Энергия и импульс** (рис. 7). $E=\\gamma mc^2$, $\\vec p=\\gamma m\\vec v$, $K=\\left(\\gamma-1\\right)mc^2$, $E^2=\\left(pc\\right)^2+\\left(mc^2\\right)^2$, $\\beta=\\frac{pc}{E}$; для безмассовой частицы $E=pc$. Квадрат четырёхимпульса инвариантен: $s=\\left(\\sum E\\right)^2-\\left(\\sum\\vec pc\\right)^2$ — пороговая энергия $E_{th}=\\frac{\\left(\\sum m_f\\right)^2-m_a^2-m_b^2}{2m_b}c^2$ (мишень покоится). В двухчастичном распаде импульсы фиксированы: $p^*=\\frac{\\sqrt{\\left[M^2-\\left(m_1+m_2\\right)^2\\right]\\left[M^2-\\left(m_1-m_2\\right)^2\\right]}}{2M}c$. Один фотон не может родить пару на свободном электроне или в пустоте — нужно третье тело.",
+  "en": "**Energy and momentum** (Fig. 7). $E=\\gamma mc^2$, $\\vec p=\\gamma m\\vec v$, $K=\\left(\\gamma-1\\right)mc^2$, $E^2=\\left(pc\\right)^2+\\left(mc^2\\right)^2$, $\\beta=\\frac{pc}{E}$; for a massless particle $E=pc$. The square of the four-momentum is invariant: $s=\\left(\\sum E\\right)^2-\\left(\\sum\\vec pc\\right)^2$ — giving the threshold energy $E_{th}=\\frac{\\left(\\sum m_f\\right)^2-m_a^2-m_b^2}{2m_b}c^2$ (target at rest). In a two-body decay the momenta are fixed: $p^*=\\frac{\\sqrt{\\left[M^2-\\left(m_1+m_2\\right)^2\\right]\\left[M^2-\\left(m_1-m_2\\right)^2\\right]}}{2M}c$. A single photon cannot create a pair on a free electron or in vacuum — a third body is needed."
+ },
+ {
+  "t": "fig",
+  "fig": "F07",
+  "src": {
+   "uz": "figures/B3-L28-F07.png",
+   "ru": "figures/B3-L28-F07-ru.png",
+   "en": "figures/B3-L28-F07-en.png"
+  },
+  "cap": {
+   "uz": "7-rasm",
+   "ru": "Рис. 7",
+   "en": "Fig. 7"
+  }
+ },
+ {
+  "t": "h2",
+  "uz": "10. Yadro fizikasi va radioaktivlik (B3-L23, B3-L24)",
+  "ru": "10. Ядерная физика и радиоактивность (B3-L23, B3-L24)",
+  "en": "10. Nuclear physics and radioactivity (B3-L23, B3-L24)"
+ },
+ {
+  "t": "li",
+  "uz": "**Yadro xossalari** (8-rasm). Radius $R=r_0A^{1/3}$, $r_0\\approx1.2\\ \\mathrm{fm}$ — zichlik $\\sim2.3\\cdot10^{17}\\ \\mathrm{kg/m^3}$, $A$ ga bog'liq emas. Bog'lanish energiyasi $B=\\left(Zm_H+Nm_n-M_{atom}\\right)c^2$; $\\frac{B}{A}$ $^{56}\\mathrm{Fe}$ atrofida eng katta ($\\approx8.8\\ \\mathrm{MeV}$) — yengillar sintezi va og'irlar bo'linishi energiya beradi. Yarim empirik (Vaytszekker) formula: hajm, sirt, Kulon, simmetriya, juftlik hadlari. Qobiqlar modeli: sehrli sonlar $2,\\ 8,\\ 20,\\ 28,\\ 50,\\ 82,\\ 126$, kuchli spin-orbital bog'lanish. Yadro kuchlari qisqa masofali ($\\sim1\\ \\mathrm{fm}$, pion almashinuvi), zaryadga bog'liq emas.",
+  "ru": "**Свойства ядер** (рис. 8). Радиус $R=r_0A^{1/3}$, $r_0\\approx1.2\\ \\mathrm{fm}$ — плотность $\\sim2.3\\cdot10^{17}\\ \\mathrm{kg/m^3}$ не зависит от $A$. Энергия связи $B=\\left(Zm_H+Nm_n-M_{atom}\\right)c^2$; $\\frac{B}{A}$ максимальна около $^{56}\\mathrm{Fe}$ ($\\approx8.8\\ \\mathrm{MeV}$) — синтез лёгких и деление тяжёлых ядер выделяют энергию. Полуэмпирическая формула (Вайцзеккер): объёмный, поверхностный, кулоновский, симметрийный и парный члены. Оболочечная модель: магические числа $2,\\ 8,\\ 20,\\ 28,\\ 50,\\ 82,\\ 126$, сильная спин-орбитальная связь. Ядерные силы короткодействующие ($\\sim1\\ \\mathrm{fm}$, обмен пионами), зарядово независимы.",
+  "en": "**Nuclear properties** (Fig. 8). Radius $R=r_0A^{1/3}$ with $r_0\\approx1.2\\ \\mathrm{fm}$ — the density $\\sim2.3\\cdot10^{17}\\ \\mathrm{kg/m^3}$ is independent of $A$. Binding energy $B=\\left(Zm_H+Nm_n-M_{atom}\\right)c^2$; $\\frac{B}{A}$ peaks near $^{56}\\mathrm{Fe}$ ($\\approx8.8\\ \\mathrm{MeV}$) — fusion of light and fission of heavy nuclei release energy. The semi-empirical (Weizsäcker) formula: volume, surface, Coulomb, symmetry and pairing terms. Shell model: magic numbers $2,\\ 8,\\ 20,\\ 28,\\ 50,\\ 82,\\ 126$, strong spin–orbit coupling. Nuclear forces are short-range ($\\sim1\\ \\mathrm{fm}$, pion exchange) and charge-independent."
+ },
+ {
+  "t": "li",
+  "uz": "**Radioaktiv yemirilish.** $N=N_0e^{-\\lambda t}=N_02^{-t/T_{1/2}}$, $T_{1/2}=\\tau\\ln2$, aktivlik $A=\\lambda N$ (Bq). Alfa-yemirilish — ikki jismli, energiya chiziqli, $K_\\alpha=Q\\frac{A-4}{A}$; yashash vaqti Kulon to'sig'idan tunnellash bilan belgilanadi (Geyger–Nettol: $Q$ ozgina oshsa, $T_{1/2}$ juda keskin kamayadi). Beta yemirilish — uch jismli, spektr uzluksiz (neytrino!). Gamma — uyg'ongan yadro sathlari orasida, MeV. Zanjirlar: dunyoviy muvozanatda $\\lambda_1N_1=\\lambda_2N_2$. Radiouglerod usuli, dozimetriya (Gy, Sv) — amaliy masalalar.",
+  "ru": "**Радиоактивный распад.** $N=N_0e^{-\\lambda t}=N_02^{-t/T_{1/2}}$, $T_{1/2}=\\tau\\ln2$, активность $A=\\lambda N$ (Бк). Альфа-распад — двухчастичный, энергия линейчатая, $K_\\alpha=Q\\frac{A-4}{A}$; время жизни задаётся туннелированием через кулоновский барьер (Гейгер–Нэттол: при небольшом росте $Q$ $T_{1/2}$ падает очень резко). Бета-распад — трёхчастичный, спектр сплошной (нейтрино!). Гамма — между возбуждёнными уровнями ядра, МэВ. Цепочки: в вековом равновесии $\\lambda_1N_1=\\lambda_2N_2$. Радиоуглеродный метод, дозиметрия (Гр, Зв) — прикладные задачи.",
+  "en": "**Radioactive decay.** $N=N_0e^{-\\lambda t}=N_02^{-t/T_{1/2}}$, $T_{1/2}=\\tau\\ln2$, activity $A=\\lambda N$ (Bq). Alpha decay is two-body, with a line spectrum, $K_\\alpha=Q\\frac{A-4}{A}$; the lifetime is set by tunnelling through the Coulomb barrier (Geiger–Nuttall: a small increase of $Q$ shortens $T_{1/2}$ dramatically). Beta decay is three-body, with a continuous spectrum (the neutrino!). Gamma rays come from transitions between excited nuclear levels, at MeV. Chains: in secular equilibrium $\\lambda_1N_1=\\lambda_2N_2$. Radiocarbon dating and dosimetry (Gy, Sv) are practical problems."
+ },
+ {
+  "t": "li",
+  "uz": "**Yadro reaksiyalari.** $Q=\\left(\\sum m_i-\\sum m_f\\right)c^2$; $Q<0$ bo'lsa bo'sag'a $K_{th}=-Q\\left(1+\\frac{m_a}{M_X}\\right)$ (norelyativistik). Saqlanadi: zaryad, nuklonlar soni, energiya, impuls, impuls momenti, paritet (kuchli). Bo'linish: $^{235}\\mathrm{U}$ + sekin neytron $\\to\\approx200\\ \\mathrm{MeV}$, $2$–$3$ neytron, zanjir reaksiyasi. Sintez: Kulon to'sig'ini tunnellab o'tish, Gamov cho'qqisi; Quyoshda pp zanjiri, massivroq yulduzlarda CNO sikli.",
+  "ru": "**Ядерные реакции.** $Q=\\left(\\sum m_i-\\sum m_f\\right)c^2$; при $Q<0$ порог $K_{th}=-Q\\left(1+\\frac{m_a}{M_X}\\right)$ (нерелятивистски). Сохраняются: заряд, число нуклонов, энергия, импульс, момент импульса, чётность (сильное). Деление: $^{235}\\mathrm{U}$ + медленный нейтрон $\\to\\approx200\\ \\mathrm{MeV}$, $2$–$3$ нейтрона, цепная реакция. Синтез: туннелирование через кулоновский барьер, пик Гамова; в Солнце — pp-цепочка, в более массивных звёздах — CNO-цикл.",
+  "en": "**Nuclear reactions.** $Q=\\left(\\sum m_i-\\sum m_f\\right)c^2$; for $Q<0$ the threshold is $K_{th}=-Q\\left(1+\\frac{m_a}{M_X}\\right)$ (non-relativistically). Conserved: charge, nucleon number, energy, momentum, angular momentum, parity (strong). Fission: $^{235}\\mathrm{U}$ + a slow neutron $\\to\\approx200\\ \\mathrm{MeV}$, $2$–$3$ neutrons, a chain reaction. Fusion: tunnelling through the Coulomb barrier, the Gamow peak; the pp chain in the Sun, the CNO cycle in more massive stars."
+ },
+ {
+  "t": "fig",
+  "fig": "F08",
+  "src": {
+   "uz": "figures/B3-L28-F08.png",
+   "ru": "figures/B3-L28-F08-ru.png",
+   "en": "figures/B3-L28-F08-en.png"
+  },
+  "cap": {
+   "uz": "8-rasm",
+   "ru": "Рис. 8",
+   "en": "Fig. 8"
+  }
+ },
+ {
+  "t": "h2",
+  "uz": "11. Elementar zarralar, qattiq jism, astrofizika (B3-L25–L27)",
+  "ru": "11. Элементарные частицы, твёрдое тело, астрофизика (B3-L25–L27)",
+  "en": "11. Elementary particles, solids, astrophysics (B3-L25–L27)"
+ },
+ {
+  "t": "li",
+  "uz": "**Standart model.** Fermionlar: $6$ kvark ($u$, $d$, $s$, $c$, $b$, $t$; zaryad $+\\frac{2}{3}$ yoki $-\\frac{1}{3}$) va $6$ lepton ($e$, $\\mu$, $\\tau$ va ularning neytrinolari). Bozonlar: foton (EM), $W^\\pm$, $Z^0$ (kuchsiz), glyuonlar (kuchli), Xiggs. Adronlar: barionlar $qqq$ ($B=1$), mezonlar $q\\bar q$. Saqlanish: zaryad, barion soni va lepton sonlari $L_e$, $L_\\mu$, $L_\\tau$ — har doim; g'alatilik, paritet — faqat kuchli va EM o'zaro ta'sirda (kuchsiz buzadi). Yashash vaqtlari: kuchli $\\sim10^{-23}\\ \\mathrm{s}$, EM $\\sim10^{-16}$–$10^{-20}\\ \\mathrm{s}$, kuchsiz $\\gtrsim10^{-13}\\ \\mathrm{s}$. Gell-Mann–Nishijima: $Q=I_3+\\frac{B+S}{2}$.",
+  "ru": "**Стандартная модель.** Фермионы: $6$ кварков ($u$, $d$, $s$, $c$, $b$, $t$; заряд $+\\frac{2}{3}$ или $-\\frac{1}{3}$) и $6$ лептонов ($e$, $\\mu$, $\\tau$ и их нейтрино). Бозоны: фотон (ЭМ), $W^\\pm$, $Z^0$ (слабое), глюоны (сильное), Хиггс. Адроны: барионы $qqq$ ($B=1$), мезоны $q\\bar q$. Сохраняются: заряд, барионное число и лептонные числа $L_e$, $L_\\mu$, $L_\\tau$ — всегда; странность, чётность — только в сильном и ЭМ взаимодействиях (слабое нарушает). Времена жизни: сильное $\\sim10^{-23}\\ \\mathrm{s}$, ЭМ $\\sim10^{-16}$–$10^{-20}\\ \\mathrm{s}$, слабое $\\gtrsim10^{-13}\\ \\mathrm{s}$. Гелл-Ман–Нишиджима: $Q=I_3+\\frac{B+S}{2}$.",
+  "en": "**The Standard Model.** Fermions: $6$ quarks ($u$, $d$, $s$, $c$, $b$, $t$; charge $+\\frac{2}{3}$ or $-\\frac{1}{3}$) and $6$ leptons ($e$, $\\mu$, $\\tau$ and their neutrinos). Bosons: the photon (EM), $W^\\pm$, $Z^0$ (weak), gluons (strong), the Higgs. Hadrons: baryons $qqq$ ($B=1$), mesons $q\\bar q$. Always conserved: charge, baryon number and the lepton numbers $L_e$, $L_\\mu$, $L_\\tau$; strangeness and parity only in the strong and EM interactions (the weak one violates them). Lifetimes: strong $\\sim10^{-23}\\ \\mathrm{s}$, EM $\\sim10^{-16}$–$10^{-20}\\ \\mathrm{s}$, weak $\\gtrsim10^{-13}\\ \\mathrm{s}$. Gell-Mann–Nishijima: $Q=I_3+\\frac{B+S}{2}$."
+ },
+ {
+  "t": "li",
+  "uz": "**Qattiq jism.** Kristall panjaralar (sc, bcc, fcc), Vulf–Bregg difraksiyasi. Davriy potensialda energetik zonalar va tirqishlar; to'liq to'lgan zona tok o'tkazmaydi: metall — Fermi sathi zona ichida, yarimo'tkazgich va dielektrik — tirqishda. Xususiy yarimo'tkazgichda $n_i\\propto T^{3/2}e^{-E_g/2kT}$ (ko'rsatkichda $2kT$!), legirlash donor ($n$-tur) va akseptor ($p$-tur) beradi, $np=n_i^2$. Optik yutilish chegarasi $\\lambda_c=\\frac{hc}{E_g}$; p–n o'tish — diod, svetodiod, quyosh elementi. O'ta o'tkazuvchanlik: $R=0$, Meysner effekti, Kuper juftlari, oqim kvanti $\\frac{h}{2e}$.",
+  "ru": "**Твёрдое тело.** Кристаллические решётки (sc, bcc, fcc), дифракция Вульфа–Брэгга. В периодическом потенциале — энергетические зоны и щели; полностью заполненная зона ток не проводит: металл — уровень Ферми внутри зоны, полупроводник и диэлектрик — в щели. В собственном полупроводнике $n_i\\propto T^{3/2}e^{-E_g/2kT}$ (в показателе $2kT$!), легирование даёт донорный ($n$-тип) и акцепторный ($p$-тип) полупроводник, $np=n_i^2$. Край оптического поглощения $\\lambda_c=\\frac{hc}{E_g}$; p–n-переход — диод, светодиод, солнечный элемент. Сверхпроводимость: $R=0$, эффект Мейснера, куперовские пары, квант потока $\\frac{h}{2e}$.",
+  "en": "**Solids.** Crystal lattices (sc, bcc, fcc) and Bragg diffraction. A periodic potential produces energy bands and gaps; a completely filled band carries no current: a metal has its Fermi level inside a band, a semiconductor or insulator in a gap. In an intrinsic semiconductor $n_i\\propto T^{3/2}e^{-E_g/2kT}$ ($2kT$ in the exponent!); doping gives donor ($n$-type) and acceptor ($p$-type) material, with $np=n_i^2$. The optical absorption edge is $\\lambda_c=\\frac{hc}{E_g}$; the p–n junction gives the diode, LED and solar cell. Superconductivity: $R=0$, the Meissner effect, Cooper pairs, flux quantum $\\frac{h}{2e}$."
+ },
+ {
+  "t": "li",
+  "uz": "**Astrofizika.** Yulduz yorqinligi $L=4\\pi R^2\\sigma T^4$, Vin qonunidan harorat, parallaks $d=\\frac{1}{p}$ (pc). Bosh ketma-ketlikda $L\\propto M^{3.5}$, umr $\\propto M^{-2.5}$. Kompakt obyektlar: oq mitti (aynigan elektronlar bosimi, $M<1.4M_\\odot$), neytron yulduz ($\\sim10\\ \\mathrm{km}$), qora tuynuk ($R_s=\\frac{2GM}{c^2}$). Kosmologiya: Xabbl qonuni $v=H_0d$, $\\frac{1}{H_0}\\approx14\\ \\mathrm{Gyr}$, relikt nurlanish $2.725\\ \\mathrm{K}$, $T\\propto1+z$; galaktikalarning tekis aylanish egri chiziqlari — qorong'i materiya.",
+  "ru": "**Астрофизика.** Светимость звезды $L=4\\pi R^2\\sigma T^4$, температура по закону Вина, параллакс $d=\\frac{1}{p}$ (пк). На главной последовательности $L\\propto M^{3.5}$, время жизни $\\propto M^{-2.5}$. Компактные объекты: белый карлик (давление вырожденных электронов, $M<1.4M_\\odot$), нейтронная звезда ($\\sim10\\ \\mathrm{km}$), чёрная дыра ($R_s=\\frac{2GM}{c^2}$). Космология: закон Хаббла $v=H_0d$, $\\frac{1}{H_0}\\approx14\\ \\mathrm{Gyr}$, реликтовое излучение $2.725\\ \\mathrm{K}$, $T\\propto1+z$; плоские кривые вращения галактик — тёмная материя.",
+  "en": "**Astrophysics.** Stellar luminosity $L=4\\pi R^2\\sigma T^4$, temperature from Wien's law, parallax $d=\\frac{1}{p}$ (pc). On the main sequence $L\\propto M^{3.5}$ and the lifetime $\\propto M^{-2.5}$. Compact objects: white dwarfs (degenerate-electron pressure, $M<1.4M_\\odot$), neutron stars ($\\sim10\\ \\mathrm{km}$), black holes ($R_s=\\frac{2GM}{c^2}$). Cosmology: Hubble's law $v=H_0d$, $\\frac{1}{H_0}\\approx14\\ \\mathrm{Gyr}$, the CMB at $2.725\\ \\mathrm{K}$ with $T\\propto1+z$; flat galaxy rotation curves point to dark matter."
+ },
+ {
+  "t": "h2",
+  "uz": "12. Tipik tuzoqlar (B3)",
+  "ru": "12. Типичные ловушки (B3)",
+  "en": "12. Typical traps (B3)"
+ },
+ {
+  "t": "li",
+  "uz": "**Kvant va atom.** (1) Fotoeffektda intensivlik $K_{max}$ ni o'zgartirmaydi. (2) $\\lambda=\\frac{h}{p}$ — relyativistik zarrada $p\\neq\\sqrt{2mK}$. (3) O'ra kengligi ikki marta — energiya to'rt marta (ikki emas). (4) Ossilyatorda nol energiya $\\frac{1}{2}\\hbar\\omega$ unutiladi. (5) $\\left|\\vec L\\right|=\\sqrt{l\\left(l+1\\right)}\\hbar$, $l\\hbar$ emas. (6) Vodorodsimon ionda energiya $Z^2$, radius $\\frac{1}{Z}$. (7) Mozli qonunida $Z-1$, $Z$ emas. (8) Tanlash qoidasi $\\Delta l=\\pm1$ — $\\Delta l=0$ o'tishlar taqiqlangan.",
+  "ru": "**Квантовая и атомная физика.** (1) В фотоэффекте интенсивность не меняет $K_{max}$. (2) $\\lambda=\\frac{h}{p}$ — для релятивистской частицы $p\\neq\\sqrt{2mK}$. (3) Ширина ямы вдвое больше — энергия вчетверо меньше (а не вдвое). (4) У осциллятора забывают нулевую энергию $\\frac{1}{2}\\hbar\\omega$. (5) $\\left|\\vec L\\right|=\\sqrt{l\\left(l+1\\right)}\\hbar$, а не $l\\hbar$. (6) У водородоподобного иона энергия растёт как $Z^2$, радиус — как $\\frac{1}{Z}$. (7) В законе Мозли $Z-1$, а не $Z$. (8) Правило отбора $\\Delta l=\\pm1$ — переходы с $\\Delta l=0$ запрещены.",
+  "en": "**Quantum and atomic.** (1) In the photoelectric effect intensity does not change $K_{max}$. (2) $\\lambda=\\frac{h}{p}$ — for a relativistic particle $p\\neq\\sqrt{2mK}$. (3) Doubling the well width quarters the energy (not halves it). (4) The oscillator's zero-point energy $\\frac{1}{2}\\hbar\\omega$ gets forgotten. (5) $\\left|\\vec L\\right|=\\sqrt{l\\left(l+1\\right)}\\hbar$, not $l\\hbar$. (6) In hydrogen-like ions energy goes as $Z^2$ and radius as $\\frac{1}{Z}$. (7) Moseley's law has $Z-1$, not $Z$. (8) The selection rule is $\\Delta l=\\pm1$ — $\\Delta l=0$ transitions are forbidden."
+ },
+ {
+  "t": "li",
+  "uz": "**Statistika va nisbiylik.** (9) Boltsman ulushida aynish $g$ unutiladi. (10) Vin maksimumi $\\lambda$ va $\\nu$ shkalalarida turli nuqtalar. (11) Stefan–Boltsman $T^4$, fotonlar soni $T^3$, Debay $C\\propto T^3$ — adashtirmang. (12) Yarimo'tkazgichda $e^{-E_g/2kT}$, $e^{-E_g/kT}$ emas. (13) Xususiy vaqt — harakatlanayotgan soatda; uzunlik faqat harakat yo'nalishida qisqaradi. (14) Tezliklar oddiy qo'shilmaydi. (15) Relyativistik kinetik energiya $\\frac{1}{2}mv^2$ emas. (16) Bo'sag'aviy energiya massalar farqidan katta — tepki uchun energiya kerak.",
+  "ru": "**Статистика и относительность.** (9) В больцмановской доле забывают кратность вырождения $g$. (10) Максимум Вина в шкалах $\\lambda$ и $\\nu$ — разные точки. (11) Стефан–Больцман $T^4$, число фотонов $T^3$, Дебай $C\\propto T^3$ — не путайте. (12) В полупроводнике $e^{-E_g/2kT}$, а не $e^{-E_g/kT}$. (13) Собственное время — по движущимся часам; длина сокращается только вдоль движения. (14) Скорости не складываются просто. (15) Релятивистская кинетическая энергия — не $\\frac{1}{2}mv^2$. (16) Пороговая энергия больше разности масс — энергия нужна на отдачу.",
+  "en": "**Statistics and relativity.** (9) The degeneracy $g$ is forgotten in Boltzmann fractions. (10) Wien's maximum differs on the $\\lambda$ and $\\nu$ scales. (11) Stefan–Boltzmann goes as $T^4$, photon number as $T^3$, Debye $C\\propto T^3$ — do not mix them up. (12) In semiconductors it is $e^{-E_g/2kT}$, not $e^{-E_g/kT}$. (13) Proper time is read on the moving clock; length contracts only along the motion. (14) Velocities do not simply add. (15) Relativistic kinetic energy is not $\\frac{1}{2}mv^2$. (16) The threshold energy exceeds the mass difference — energy is needed for recoil."
+ },
+ {
+  "t": "li",
+  "uz": "**Yadro, zarralar, astro.** (17) Yadro radiusi $A^{1/3}$ ga, hajmi $A$ ga proporsional. (18) Yarim yemirilishlar soni $n$ dan keyin qoladi $2^{-n}$, yemiriladi $1-2^{-n}$. (19) Alfa energiyasi $Q$ dan biroz kichik (tepki). (20) Kuchsiz o'zaro ta'sir g'alatilik va paritetni buzadi, lekin zaryad, barion va lepton sonlarini saqlaydi. (21) Shvarsshild radiusi massaga chiziqli. **Tezkor usullar:** birliklarni $\\mathrm{eV}$, $\\mathrm{nm}$, $\\mathrm{MeV}$, $\\mathrm{fm}$ da saqlash; javobni avval masshtab bilan baholab, keyin variantlarni tanlash; uzun hisobdan oldin limit va o'lchamni tekshirish.",
+  "ru": "**Ядро, частицы, астро.** (17) Радиус ядра растёт как $A^{1/3}$, объём — как $A$. (18) После $n$ периодов полураспада остаётся $2^{-n}$, распадается $1-2^{-n}$. (19) Энергия альфа-частицы чуть меньше $Q$ (отдача). (20) Слабое взаимодействие нарушает странность и чётность, но сохраняет заряд, барионное и лептонные числа. (21) Радиус Шварцшильда линеен по массе. **Быстрые приёмы:** держать единицы в $\\mathrm{eV}$, $\\mathrm{nm}$, $\\mathrm{MeV}$, $\\mathrm{fm}$; сначала оценить ответ масштабированием, затем выбирать вариант; до длинного расчёта проверить предел и размерность.",
+  "en": "**Nuclei, particles, astro.** (17) Nuclear radius goes as $A^{1/3}$, volume as $A$. (18) After $n$ half-lives $2^{-n}$ remains and $1-2^{-n}$ has decayed. (19) The alpha energy is slightly less than $Q$ (recoil). (20) The weak interaction violates strangeness and parity but conserves charge, baryon and lepton numbers. (21) The Schwarzschild radius is linear in mass. **Shortcuts:** keep units in $\\mathrm{eV}$, $\\mathrm{nm}$, $\\mathrm{MeV}$, $\\mathrm{fm}$; estimate the answer by scaling first, then pick a choice; check limits and dimensions before any long calculation."
+ },
+ {
+  "t": "h2",
+  "uz": "Asosiy formulalar (Key formulas)",
+  "ru": "Основные формулы",
+  "en": "Key formulas"
+ },
+ {
+  "t": "tbl",
+  "rows": [
+   {
+    "uz": "Fotoeffekt",
+    "ru": "Фотоэффект",
+    "en": "Photoelectric effect",
+    "m": "K_{max}=hf-\\varphi=eV_0"
+   },
+   {
+    "uz": "Kompton effekti",
+    "ru": "Эффект Комптона",
+    "en": "Compton effect",
+    "m": "\\lambda'-\\lambda=\\frac{h}{mc}\\left(1-\\cos\\theta\\right)"
+   },
+   {
+    "uz": "De Broyl to'lqini",
+    "ru": "Волна де Бройля",
+    "en": "De Broglie wave",
+    "m": "\\lambda=\\frac{h}{p}"
+   },
+   {
+    "uz": "Cheksiz o'ra",
+    "ru": "Бесконечная яма",
+    "en": "Infinite well",
+    "m": "E_n=\\frac{n^2h^2}{8mL^2}"
+   },
+   {
+    "uz": "Tunnel effekti",
+    "ru": "Туннельный эффект",
+    "en": "Tunnelling",
+    "m": "T\\sim e^{-2\\kappa a},\\ \\kappa=\\frac{\\sqrt{2m\\left(U-E\\right)}}{\\hbar}"
+   },
+   {
+    "uz": "Kvant ossilyatori",
+    "ru": "Квантовый осциллятор",
+    "en": "Quantum oscillator",
+    "m": "E_n=\\left(n+\\frac{1}{2}\\right)\\hbar\\omega"
+   },
+   {
+    "uz": "Noaniqlik munosabati",
+    "ru": "Соотношение неопределённостей",
+    "en": "Uncertainty relation",
+    "m": "\\Delta x\\Delta p\\geq\\frac{\\hbar}{2}"
+   },
+   {
+    "uz": "Impuls momenti",
+    "ru": "Момент импульса",
+    "en": "Angular momentum",
+    "m": "L^2=l\\left(l+1\\right)\\hbar^2,\\ L_z=m\\hbar"
+   },
+   {
+    "uz": "Vodorodsimon ion",
+    "ru": "Водородоподобный ион",
+    "en": "Hydrogen-like ion",
+    "m": "E_n=-\\frac{13.6Z^2}{n^2}\\ \\mathrm{eV},\\ r_n=\\frac{n^2a_0}{Z}"
+   },
+   {
+    "uz": "G'alayon, 1-tartib",
+    "ru": "Возмущение, 1-й порядок",
+    "en": "Perturbation, 1st order",
+    "m": "E^{\\left(1\\right)}=\\left\\langle n\\right|V\\left|n\\right\\rangle"
+   },
+   {
+    "uz": "Zeeman effekti",
+    "ru": "Эффект Зеемана",
+    "en": "Zeeman effect",
+    "m": "\\Delta E=g_J\\mu_BBm_J"
+   },
+   {
+    "uz": "Mozli qonuni",
+    "ru": "Закон Мозли",
+    "en": "Moseley's law",
+    "m": "E_{K\\alpha}\\approx10.2\\left(Z-1\\right)^2\\ \\mathrm{eV}"
+   },
+   {
+    "uz": "Boltsman taqsimoti",
+    "ru": "Распределение Больцмана",
+    "en": "Boltzmann distribution",
+    "m": "\\frac{N_2}{N_1}=\\frac{g_2}{g_1}e^{-\\Delta E/kT}"
+   },
+   {
+    "uz": "Kvant statistikalari",
+    "ru": "Квантовые статистики",
+    "en": "Quantum statistics",
+    "m": "\\bar n=\\frac{1}{e^{\\left(E-\\mu\\right)/kT}\\pm1}"
+   },
+   {
+    "uz": "Fermi energiyasi",
+    "ru": "Энергия Ферми",
+    "en": "Fermi energy",
+    "m": "E_F=\\frac{\\hbar^2}{2m}\\left(3\\pi^2n\\right)^{2/3}"
+   },
+   {
+    "uz": "Vin va Stefan–Boltsman",
+    "ru": "Вин и Стефан–Больцман",
+    "en": "Wien and Stefan–Boltzmann",
+    "m": "\\lambda_{max}T=2.898\\ \\mathrm{mm\\cdot K},\\ M=\\sigma T^4"
+   },
+   {
+    "uz": "Debay qonuni",
+    "ru": "Закон Дебая",
+    "en": "Debye law",
+    "m": "C=1944\\left(\\frac{T}{\\theta_D}\\right)^3\\ \\mathrm{\\frac{J}{mol\\cdot K}}"
+   },
+   {
+    "uz": "Lorents almashtirishlari",
+    "ru": "Преобразования Лоренца",
+    "en": "Lorentz transformations",
+    "m": "x'=\\gamma\\left(x-vt\\right),\\ t'=\\gamma\\left(t-\\frac{vx}{c^2}\\right)"
+   },
+   {
+    "uz": "Relyativistik Doppler",
+    "ru": "Релятивистский Доплер",
+    "en": "Relativistic Doppler",
+    "m": "\\frac{f'}{f}=\\sqrt{\\frac{1+\\beta}{1-\\beta}}"
+   },
+   {
+    "uz": "Energiya va impuls",
+    "ru": "Энергия и импульс",
+    "en": "Energy and momentum",
+    "m": "E^2=\\left(pc\\right)^2+\\left(mc^2\\right)^2,\\ E=\\gamma mc^2"
+   },
+   {
+    "uz": "Yadro radiusi va bog'lanish",
+    "ru": "Радиус ядра и связь",
+    "en": "Nuclear radius and binding",
+    "m": "R=1.2A^{1/3}\\ \\mathrm{fm},\\ B=\\Delta mc^2"
+   },
+   {
+    "uz": "Radioaktiv yemirilish",
+    "ru": "Радиоактивный распад",
+    "en": "Radioactive decay",
+    "m": "N=N_02^{-t/T_{1/2}},\\ A=\\lambda N"
+   },
+   {
+    "uz": "Bo'sag'aviy energiya",
+    "ru": "Пороговая энергия",
+    "en": "Threshold energy",
+    "m": "E_{th}=\\frac{\\left(\\sum m_f\\right)^2-m_a^2-m_b^2}{2m_b}c^2"
+   },
+   {
+    "uz": "Shvarsshild radiusi, Xabbl",
+    "ru": "Радиус Шварцшильда, Хаббл",
+    "en": "Schwarzschild radius, Hubble",
+    "m": "R_s=\\frac{2GM}{c^2},\\ v=H_0d"
+   }
+  ]
+ }
+]
