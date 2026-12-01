@@ -413,6 +413,10 @@
     const jm = state.joy && state.joy.match(/^Q\d+/);
     if (jm) { const k = Q.findIndex((q) => sid(q.id) === jm[0]); if (k >= 0) { st.i = k; peek = Q[k].id; } }
     window.GRE.emit("quizload", id, Q, st);
+    // sinov testi (≥50 savol, mavzu belgilari bilan): imtihon rejimi alohida (exam), mashq rejimi — quyidagi oddiy oqim
+    const isExam = Q.length >= 50 && Q.some((q) => q.topic);
+    stopExamTimer();
+    if (isExam && !peek && store.get(`${id}:exam`, {}).mode !== "practice") return exam(id, Q);
 
     const paint = () => {
       if (st.i >= Q.length) return results();
@@ -423,7 +427,7 @@
       const pct = Math.round(100 * st.i / Q.length);
       if (peek === q.id && chosen === undefined) window.GRE.emit("peek", id, st.i, Q.length);
       const dist = q.distractors ? Object.keys(q.distractors).map((k) => `<li data-a="${a}d${k}"><b>(${k})</b> ${bi({ uz: q.distractors[k], ru: (q.distractors_ru || {})[k], en: (q.distractors_en || {})[k] }, "span")}</li>`).join("") : "";
-      view.innerHTML = `<div class="muted">${esc(t(T.question))} ${st.i + 1} / ${Q.length}</div>
+      view.innerHTML = `${isExam ? `<p><button class="btn ghost wide" id="toExam">⏱ ${esc(t(XT.backExam))}</button></p>` : ""}<div class="muted">${esc(t(T.question))} ${st.i + 1} / ${Q.length}</div>
         <div class="progress"><i style="width:${pct}%"></i></div>
         <section class="card" data-a="${a}">${A(bi(qObj(q), "p"), a + "s")}
           ${q.figure ? `<img class="fig" data-a="${a}f" src="${base(id)}${q.figure}?v=${VER}" alt="${q.id}">` : ""}
@@ -439,6 +443,8 @@
             <p><button class="btn wide" id="nx">${esc(t(st.i === Q.length - 1 ? T.results : T.next))}</button></p></div>` : ""}
         </section>`;
       zoomable(view);
+      const te = $("#toExam");
+      if (te) te.addEventListener("click", () => { const e = store.get(`${id}:exam`, {}); e.mode = null; store.set(`${id}:exam`, e); quiz(id); });
       view.querySelectorAll(".opt:not([disabled])").forEach((b) => b.addEventListener("click", () => {
         st.a[q.id] = +b.dataset.k; store.set(key, st);
         window.GRE.emit("answer", id, st.i, +b.dataset.k, +b.dataset.k === q.correct, Q.length);
@@ -463,6 +469,211 @@
     };
     let drawn = 0;
     paint();
+  }
+
+  // ------------------------------------------------------------------ sinov testi: imtihon rejimi (B4-L03…L07)
+  // 120 daqiqalik taymer, javoblar oxirida tekshiriladi, savollar orasida erkin o'tish, belgilash, natija: xom ball, taxminiy shkala bali
+  // (ETS GR1775 jadvali), mavzular va subballar, so'ng har bir savolning yechimi. Holat: localStorage gre:<ID>:exam.
+  const EXAM_MIN = 120;
+  const CONV = [280, 300, 310, 320, 330, 340, 350, 360, 370, 380, 390, 400, 410, 420, 430, 440, 450, 460, 470, 480, 490, 500, 510, 520, 530,
+    540, 550, 560, 570, 580, 590, 600, 610, 620, 630, 640, 650, 660, 680, 690, 700, 710, 720, 740, 750, 760, 780, 790, 800, 820, 830, 840,
+    860, 870, 880, 900, 910, 930, 940, 950, 970, 980, 990, 990, 990, 990, 990, 990, 990, 990, 990];
+  const TOPORD = ["CM", "EM", "QM", "TS", "AT", "SP", "OW", "SR", "LAB"];
+  const TOPN = {
+    CM: { uz: "Klassik mexanika", ru: "Классическая механика", en: "Classical mechanics" },
+    EM: { uz: "Elektromagnetizm", ru: "Электромагнетизм", en: "Electromagnetism" },
+    QM: { uz: "Kvant mexanikasi", ru: "Квантовая механика", en: "Quantum mechanics" },
+    TS: { uz: "Termodinamika, stat. fizika", ru: "Термодинамика, статфизика", en: "Thermodynamics, stat. physics" },
+    AT: { uz: "Atom fizikasi", ru: "Атомная физика", en: "Atomic physics" },
+    SP: { uz: "Maxsus mavzular", ru: "Специальные темы", en: "Special topics" },
+    OW: { uz: "Optika va to'lqinlar", ru: "Оптика и волны", en: "Optics and waves" },
+    SR: { uz: "Maxsus nisbiylik", ru: "Специальная относительность", en: "Special relativity" },
+    LAB: { uz: "Laboratoriya metodlari", ru: "Лабораторные методы", en: "Laboratory methods" },
+  };
+  const XT = {
+    title: { uz: "To'liq sinov testi", ru: "Полный пробный тест", en: "Full practice test" },
+    intro: { uz: "70 savol, 120 daqiqa, kalkulyatorsiz. Noto'g'ri javob uchun ball ayirilmaydi — hech bir savolni bo'sh qoldirmang.",
+             ru: "70 вопросов, 120 минут, без калькулятора. За неверный ответ баллы не снимаются — не оставляйте вопросов без ответа.",
+             en: "70 questions, 120 minutes, no calculator. No penalty for wrong answers — leave no question blank." },
+    exam: { uz: "Imtihon rejimi", ru: "Экзаменационный режим", en: "Exam mode" },
+    examSub: { uz: "Taymer, belgilash, javoblar oxirida tekshiriladi", ru: "Таймер, отметки, проверка в конце", en: "Timer, marking, checked at the end" },
+    practice: { uz: "Mashq rejimi", ru: "Тренировочный режим", en: "Practice mode" },
+    practiceSub: { uz: "Har savoldan keyin darhol yechim (testdan keyin)", ru: "Решение сразу после вопроса (после теста)", en: "Solution after each question (after the test)" },
+    cont: { uz: "Davom etish", ru: "Продолжить", en: "Continue" },
+    left: { uz: "qoldi", ru: "осталось", en: "left" },
+    answered: { uz: "javob berilgan", ru: "отвечено", en: "answered" },
+    flag: { uz: "Belgilash", ru: "Отметить", en: "Mark" },
+    unflag: { uz: "Belgini olish", ru: "Снять отметку", en: "Unmark" },
+    prev: { uz: "‹ Oldingi", ru: "‹ Назад", en: "‹ Previous" },
+    next: { uz: "Keyingi ›", ru: "Далее ›", en: "Next ›" },
+    finish: { uz: "Yakunlash", ru: "Завершить", en: "Finish" },
+    sure: { uz: "Tasdiqlang: testni yakunlash", ru: "Подтвердите: завершить тест", en: "Confirm: finish the test" },
+    blank: { uz: "javobsiz", ru: "без ответа", en: "blank" },
+    timeUp: { uz: "Vaqt tugadi — test yakunlandi.", ru: "Время вышло — тест завершён.", en: "Time is up — the test is finished." },
+    raw: { uz: "to'g'ri javob", ru: "верных ответов", en: "correct answers" },
+    scaled: { uz: "Taxminiy shkala bali", ru: "Ориентировочный шкальный балл", en: "Estimated scaled score" },
+    scaledNote: { uz: "ETS GR1775 jadvali bo'yicha; bu test uchun ±30–50 ball aniqlikda.", ru: "По таблице ETS GR1775; для этого теста точность ±30–50 баллов.", en: "From the ETS GR1775 table; about ±30–50 points for this test." },
+    used: { uz: "Sarflangan vaqt", ru: "Затраченное время", en: "Time used" },
+    subs: { uz: "Subballar (to'g'ri javoblar foizi)", ru: "Подбаллы (процент верных)", en: "Subscores (percent correct)" },
+    qmat: { uz: "Kvant mexanikasi va atom fizikasi", ru: "Квантовая механика и атомная физика", en: "Quantum mechanics and atomic physics" },
+    byTopic: { uz: "Mavzular bo'yicha", ru: "По темам", en: "By topic" },
+    tapQ: { uz: "Savolni bosing — javobingiz va to'liq yechim.", ru: "Нажмите на вопрос — ваш ответ и полное решение.", en: "Tap a question for your answer and the full solution." },
+    toRes: { uz: "Natijalarga qaytish", ru: "К результатам", en: "Back to results" },
+    again: { uz: "Testni qaytadan boshlash", ru: "Начать тест заново", en: "Restart the test" },
+    yours: { uz: "Sizning javobingiz:", ru: "Ваш ответ:", en: "Your answer:" },
+    backExam: { uz: "Imtihon rejimiga qaytish", ru: "Вернуться в экзаменационный режим", en: "Back to exam mode" },
+  };
+  let examTimer = null;
+  function stopExamTimer() { if (examTimer) { clearInterval(examTimer); examTimer = null; } }
+  (function examCss() {
+    if (document.getElementById("examCss")) return;
+    const st = document.createElement("style"); st.id = "examCss";
+    st.textContent = `.exbar{position:sticky;top:0;z-index:5;display:flex;gap:8px;align-items:center;justify-content:space-between;background:var(--bg);border-radius:12px;padding:8px 12px;margin:0 0 10px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.exbar .tm{font-variant-numeric:tabular-nums;font-weight:800;font-size:20px;color:var(--primary)}.exbar .tm.low{color:var(--bad)}
+.opt.sel{border-color:var(--primary);background:color-mix(in srgb,var(--primary) 9%,var(--card))}.opt.sel .l{background:var(--primary);color:#fff}
+.exnav{display:flex;gap:8px;margin-top:12px}.exnav .btn{flex:1}.exgrid{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin-top:10px}
+.exgrid button{border:1px solid var(--line);background:var(--card);border-radius:7px;font-size:12px;font-weight:700;padding:6px 0;color:var(--hint);cursor:pointer;position:relative}
+.exgrid button.a{background:color-mix(in srgb,var(--primary) 14%,var(--card));color:var(--primary)}.exgrid button.cur{outline:2px solid var(--accent)}
+.exgrid button.f::after{content:"";position:absolute;top:2px;right:2px;width:6px;height:6px;border-radius:50%;background:var(--accent)}
+.exgrid button.ok{background:var(--ok);color:#fff;border-color:var(--ok)}.exgrid button.bad{background:var(--bad);color:#fff;border-color:var(--bad)}
+.exgrid button.nil{background:var(--bg2);color:var(--hint)}.extop{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center;margin:6px 0}
+.extop .bar{grid-column:1/3;height:6px;border-radius:99px;background:var(--bg2);overflow:hidden}.extop .bar>i{display:block;height:100%}
+.exmode{display:block;text-align:left;width:100%;margin:8px 0;padding:14px}.exmode b{display:block;font-size:16px}.exmode span{font-size:13px;opacity:.85}
+.exscale{font-size:30px;font-weight:800;color:var(--accent)}`;
+    document.head.appendChild(st);
+  })();
+
+  function exam(id, Q) {
+    const key = `${id}:exam`;
+    const ex = store.get(key, { mode: null, a: {}, f: {}, i: 0 });
+    ex.a = ex.a || {}; ex.f = ex.f || {}; ex.i = ex.i || 0;
+    const save = () => store.set(key, ex);
+    const tt = (k) => esc(t(XT[k]));
+    const total = EXAM_MIN * 60000;
+    const left = () => Math.max(0, ex.t0 + total - Date.now());
+    const fmt = (ms) => { const s = Math.ceil(ms / 1000), h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), x = s % 60;
+      return `${h}:${String(m).padStart(2, "0")}:${String(x).padStart(2, "0")}`; };
+    const nAns = () => Q.filter((q) => ex.a[q.id] !== undefined).length;
+    stopExamTimer();
+
+    const startCard = () => {
+      const going = ex.mode === "exam" && ex.t0 && !ex.fin;
+      view.innerHTML = `<section class="card"><h2>${tt("title")}</h2><p class="muted">${tt("intro")}</p>
+        <button class="btn wide exmode" id="mExam"><b>⏱ ${going ? tt("cont") : tt("exam")}</b><span>${tt("examSub")}</span></button>
+        <button class="btn ghost wide exmode" id="mPractice"><b>📘 ${tt("practice")}</b><span>${tt("practiceSub")}</span></button></section>`;
+      $("#mExam").addEventListener("click", () => {
+        if (!going) { ex.mode = "exam"; ex.t0 = Date.now(); ex.a = {}; ex.f = {}; ex.i = 0; ex.fin = false; save(); }
+        paint(); window.scrollTo(0, 0);
+      });
+      $("#mPractice").addEventListener("click", () => { ex.mode = "practice"; save(); quiz(id); window.scrollTo(0, 0); });
+      if (drawn++) window.GRE.emit("render", state);
+    };
+
+    const tick = () => {
+      const el = document.getElementById("exTm");
+      if (!el) { stopExamTimer(); return; }
+      const l = left(); el.textContent = fmt(l); el.classList.toggle("low", l < 10 * 60000);
+      if (l <= 0) { stopExamTimer(); finish(true); }
+    };
+
+    const paint = () => {
+      if (left() <= 0) return finish(true);
+      const k = Math.min(Math.max(ex.i, 0), Q.length - 1), q = Q[k], a = sid(q.id), ch = ex.a[q.id];
+      const grid = Q.map((x, j) => `<button data-j="${j}" class="${ex.a[x.id] !== undefined ? "a" : ""} ${ex.f[x.id] ? "f" : ""} ${j === k ? "cur" : ""}">${j + 1}</button>`).join("");
+      view.innerHTML = `<div class="exbar"><span class="tm" id="exTm">${fmt(left())}</span>
+          <span class="muted">${nAns()}/${Q.length} ${tt("answered")}</span>
+          <button class="btn" id="exFin">${tt("finish")}</button></div>
+        <section class="card" data-a="${a}"><div class="muted">${esc(t(T.question))} ${k + 1} / ${Q.length}${ex.f[q.id] ? " · 🚩" : ""}</div>
+          ${A(bi({ uz: q.question_uz, ru: q.question_ru, en: q.question_en }, "p"), a + "s")}
+          ${q.figure ? `<img class="fig" data-a="${a}f" src="${base(id)}${q.figure}?v=${VER}" alt="${q.id}">` : ""}
+          <div class="opts">${q.options.map((o, j) => `<button class="opt ${ch === j ? "sel" : ""}" data-k="${j}"><span class="l">${LETTERS[j]}</span><span class="ot">${bi(biLoc(o.replace(/^\([A-E]\)\s*/, "")), "span")}</span></button>`).join("")}</div>
+          <div class="exnav"><button class="btn ghost" id="exPrev" ${k === 0 ? "disabled" : ""}>${tt("prev")}</button>
+            <button class="btn ghost" id="exFlag">🚩 ${ex.f[q.id] ? tt("unflag") : tt("flag")}</button>
+            <button class="btn ghost" id="exNext" ${k === Q.length - 1 ? "disabled" : ""}>${tt("next")}</button></div>
+        </section><section class="card"><div class="exgrid">${grid}</div></section>`;
+      zoomable(view);
+      const go_ = (j) => { ex.i = j; save(); paint(); window.scrollTo(0, 0); };
+      view.querySelectorAll(".opt").forEach((b) => b.addEventListener("click", () => {
+        const j = +b.dataset.k;
+        if (ex.a[q.id] === j) delete ex.a[q.id]; else ex.a[q.id] = j;
+        save(); paint();
+      }));
+      $("#exPrev").addEventListener("click", () => go_(k - 1));
+      $("#exNext").addEventListener("click", () => go_(k + 1));
+      $("#exFlag").addEventListener("click", () => { if (ex.f[q.id]) delete ex.f[q.id]; else ex.f[q.id] = 1; save(); paint(); });
+      view.querySelectorAll(".exgrid button").forEach((b) => b.addEventListener("click", () => go_(+b.dataset.j)));
+      const fb = $("#exFin");
+      fb.addEventListener("click", () => {
+        if (fb.dataset.sure) return finish(false);
+        fb.dataset.sure = "1"; fb.textContent = t(XT.sure) + ` (${Q.length - nAns()} ${t(XT.blank)})`;
+        setTimeout(() => { if (fb.isConnected) { delete fb.dataset.sure; fb.textContent = t(XT.finish); } }, 4000);
+      });
+      stopExamTimer(); examTimer = setInterval(tick, 1000);
+      if (drawn++) window.GRE.emit("render", state);
+    };
+
+    const finish = (timeUp) => {
+      stopExamTimer();
+      if (!ex.fin) {
+        ex.fin = true; ex.tf = Math.min(Date.now(), ex.t0 + total); ex.timeUp = !!timeUp; save();
+        // progress.js: har bir javob «birinchi javob» sifatida
+        Q.forEach((q, j) => { const c = ex.a[q.id]; if (c !== undefined) window.GRE.emit("answer", id, j, c, c === q.correct, Q.length); });
+      }
+      results(); window.scrollTo(0, 0);
+    };
+
+    const results = () => {
+      const ok = Q.filter((q) => ex.a[q.id] === q.correct).length;
+      const per = {}; TOPORD.forEach((k) => { per[k] = [0, 0]; });
+      Q.forEach((q) => { const k = q.topic; if (!per[k]) per[k] = [0, 0]; per[k][1]++; if (ex.a[q.id] === q.correct) per[k][0]++; });
+      const pc = (x) => (x[1] ? Math.round(100 * x[0] / x[1]) : 0);
+      const qa = [per.QM[0] + per.AT[0], per.QM[1] + per.AT[1]];
+      const row = (name, x, col) => `<div class="extop"><span>${esc(name)}</span><b>${x[0]}/${x[1]} · ${pc(x)}%</b>
+          <div class="bar"><i style="width:${pc(x)}%;background:${col}"></i></div></div>`;
+      const used = Math.round(((ex.tf || Date.now()) - ex.t0) / 60000);
+      view.innerHTML = `<section class="card score">${ex.timeUp ? `<div class="verdict bad">${tt("timeUp")}</div>` : ""}
+          <div class="n">${ok} / ${Q.length}</div><div class="muted">${tt("raw")}</div>
+          <div style="margin-top:10px">${tt("scaled")}</div><div class="exscale">≈ ${CONV[Math.min(ok, 70)]}</div>
+          <div class="muted">${tt("scaledNote")}</div><div class="muted" style="margin-top:6px">${tt("used")}: ${used} min</div></section>
+        <section class="card"><h3 style="margin-top:0">${tt("subs")}</h3>
+          ${row(t(TOPN.CM), per.CM, "var(--primary)")}${row(t(TOPN.EM), per.EM, "var(--ok)")}${row(t(XT.qmat), qa, "#6a1b9a")}
+          <h3>${tt("byTopic")}</h3>${TOPORD.map((k) => row(t(TOPN[k]), per[k], "var(--accent)")).join("")}</section>
+        <section class="card"><div class="muted">${tt("tapQ")}</div>
+          <div class="exgrid">${Q.map((q, j) => { const c = ex.a[q.id]; return `<button data-j="${j}" class="${c === undefined ? "nil" : c === q.correct ? "ok" : "bad"}">${j + 1}</button>`; }).join("")}</div>
+          <p><button class="btn ghost wide" id="exAgain">${tt("again")}</button></p></section>`;
+      view.querySelectorAll(".exgrid button").forEach((b) => b.addEventListener("click", () => review(+b.dataset.j)));
+      const ag = $("#exAgain");
+      ag.addEventListener("click", () => {
+        if (ag.dataset.sure) { ex.mode = null; ex.fin = false; ex.t0 = 0; ex.a = {}; ex.f = {}; ex.i = 0; save(); startCard(); return; }
+        ag.dataset.sure = "1"; ag.textContent = "↺ " + t(XT.again) + "?";
+      });
+      if (drawn++) window.GRE.emit("render", state);
+    };
+
+    const review = (k) => {
+      const q = Q[k], a = sid(q.id), ch = ex.a[q.id];
+      const dist = q.distractors ? Object.keys(q.distractors).map((L) => `<li data-a="${a}d${L}"><b>(${L})</b> ${bi({ uz: q.distractors[L], ru: (q.distractors_ru || {})[L], en: (q.distractors_en || {})[L] }, "span")}</li>`).join("") : "";
+      view.innerHTML = `<p><button class="btn ghost wide" id="exRes">‹ ${tt("toRes")}</button></p>
+        <section class="card" data-a="${a}"><div class="muted">${esc(t(T.question))} ${k + 1} / ${Q.length} · ${esc(t(TOPN[q.topic] || {}))}</div>
+          ${A(bi({ uz: q.question_uz, ru: q.question_ru, en: q.question_en }, "p"), a + "s")}
+          ${q.figure ? `<img class="fig" data-a="${a}f" src="${base(id)}${q.figure}?v=${VER}" alt="${q.id}">` : ""}
+          <div class="opts">${q.options.map((o, j) => `<button class="opt ${j === q.correct ? "ok" : j === ch ? "bad" : ""}" data-k="${j}" disabled><span class="l">${LETTERS[j]}</span><span class="ot">${bi(biLoc(o.replace(/^\([A-E]\)\s*/, "")), "span")}</span></button>`).join("")}</div>
+          <div class="sol"><div class="verdict ${ch === q.correct ? "ok" : "bad"}">${ch === undefined ? `${tt("yours")} — · ${esc(t(T.rightIs))} ${LETTERS[q.correct]}` : ch === q.correct ? esc(t(T.correct)) : `${tt("yours")} ${LETTERS[ch]} · ${esc(t(T.rightIs))} ${LETTERS[q.correct]}`}</div>
+            ${steps(q.full_solution, "ul", q.rules, a)}
+            ${dist ? `<div class="distr"><b>${esc(t(T.distr))}:</b><ul>${dist}</ul></div>` : ""}</div>
+          <div class="exnav"><button class="btn ghost" id="rvPrev" ${k === 0 ? "disabled" : ""}>${tt("prev")}</button>
+            <button class="btn ghost" id="rvNext" ${k === Q.length - 1 ? "disabled" : ""}>${tt("next")}</button></div></section>`;
+      zoomable(view);
+      $("#exRes").addEventListener("click", () => { results(); window.scrollTo(0, 0); });
+      $("#rvPrev").addEventListener("click", () => { review(k - 1); window.scrollTo(0, 0); });
+      $("#rvNext").addEventListener("click", () => { review(k + 1); window.scrollTo(0, 0); });
+      if (drawn++) window.GRE.emit("render", state);
+    };
+
+    let drawn = 0;
+    if (ex.fin) results();
+    else if (ex.mode === "exam" && ex.t0) { if (left() <= 0) finish(true); else paint(); }
+    else startCard();
   }
 
   async function homework(id) {
