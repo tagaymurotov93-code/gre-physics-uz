@@ -17,6 +17,17 @@ darslar/B0-L01/                  — dars ma'lumotlari: theory_uz/ru/en.md, *.js
 tools/eksport.py                 — dars papkasidan shu yerga ko'chiruvchi skript
 ```
 
+## GRE Practice Tests (`testlar/`)
+Alohida modul (faqat ingliz tilida): 70 savollik, 2 soatlik to'liq sinov testlari.
+```
+testlar.js, testlar.css          — modulning o'zi (ro'yxat, imtihon, natijalar, yechimlar)
+testlar/index.json               — 20 ta test ro'yxati ("ready": true — tayyor)
+testlar/T01/test.json            — savollar, javoblar, yechimlar
+testlar/T01/figures/             — chizmalar
+```
+Havolalar: `index.html?sahifa=testlar`, `index.html?test=T01`; Telegram: `?startapp=testlar`, `?startapp=testlar__T01`.
+Testlarning manba kodi kompyuterda: `05-gre-testlar/T01/` (build.py, figures.py, dedup.py).
+
 ## Yangi dars qo'shish
 ```
 cd C:\Users\User\Hujjatlar_GRE_Physics

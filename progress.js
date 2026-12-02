@@ -579,7 +579,7 @@
     const user = w && w.initDataUnsafe && w.initDataUnsafe.user;
     const ids = order();
 
-    const mods = MODS.modules.filter((m) => !m.about).map((m) => {
+    const mods = MODS.modules.filter((m) => !m.about && !m.tests).map((m) => {
       const mi = IDX.filter((x) => x.module === m.id).map((x) => x.id);
       const dn = mi.filter((id) => parts(id).frac >= 1).length;
       const f = mi.length ? mi.reduce((s, id) => s + parts(id).frac, 0) / mi.length : 0;
@@ -594,7 +594,7 @@
         <div class="lnum pg-part" ${ring(p.frac)}></div><div class="lbody"><div class="lhead"><span class="code">${id}</span>
         <span class="chip">${pct(p.frac)}%</span></div><div class="lt">${esc(t(info(id).title))}</div>
         <div class="muted pg-sub">${partsLine(id)}</div></div><div class="chev">›</div></button>`; };
-    const progHtml = prog.length ? MODS.modules.filter((m) => !m.about).map((m) => {
+    const progHtml = prog.length ? MODS.modules.filter((m) => !m.about && !m.tests).map((m) => {
       const g = prog.filter((id) => info(id).module === m.id);
       if (!g.length) return "";
       const avg = g.reduce((s, id) => s + parts(id).frac, 0) / g.length;

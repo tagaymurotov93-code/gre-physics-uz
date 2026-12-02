@@ -102,10 +102,13 @@
     const p = sp.split("__");
     if (p[0] === "izoh") return { izoh: p[1] };
     if (p[0] === "admin") return { view: "admin" };
+    if (p[0] === "testlar") return p[1] ? { view: "ptest", tid: p[1].toUpperCase() } : { view: "tests" };   // GRE Practice Tests (testlar.js)
     return { view: "lesson", id: p[0].toUpperCase().replace(/_/g, "-"), tab: p[1] || "nazariya", joy: p[2] || null };
   }
   if (qs.get("izoh")) state.izoh = qs.get("izoh");
   if (qs.get("sahifa") === "admin") state.view = "admin";
+  if (qs.get("sahifa") === "testlar") state.view = "tests";
+  if (qs.get("test")) Object.assign(state, { view: "ptest", tid: qs.get("test").toUpperCase() });
 
   // ------------------------------------------------------------------ Telegram
   let tg = null;
@@ -260,8 +263,17 @@
     $("#tabs").hidden = true;
     header("GRE PHYSICS · UZ", t(T.modules));
     const [M, idx] = await Promise.all([getJSON("moduller.json"), getJSON("darslar/index.json")]);
+    // GRE Practice Tests module (testlar.js): English only, its own index
+    const tix = M.modules.some((m) => m.tests) ? await getJSON("testlar/index.json").catch(() => null) : null;
     view.innerHTML = `<div class="hero">${bi(M.hero.title, "div", "ht")}${bi(M.hero.sub, "div", "hs")}</div><div class="mods">` +
       M.modules.map((m) => {
+        if (m.tests) {
+          const ready = tix ? tix.tests.filter((x) => x.ready).length : 0;
+          return `<button class="card mod" data-id="${m.id}" lang="en">
+            <div class="mtop"><div class="mnum">${m.icon}</div><div class="mk">Module ${m.n}</div></div>
+            <div class="mbody"><div class="mt">${esc(m.title.en)}</div><div class="mmeta"><span class="chip ${ready ? "ok" : ""}">${ready} ready</span>
+            <span class="muted">${m.planned} tests planned</span></div></div></button>`;
+        }
         const ready = idx.filter((L) => L.module === m.id).length;
         const meta = m.about ? "" : `<div class="mmeta"><span class="chip ${ready ? "ok" : ""}">${ready} ${esc(t(T.ready))}</span>
             <span class="muted">${m.planned} ${esc(t(T.lessons))} ${esc(t(T.planned))}</span></div>`;
@@ -271,7 +283,7 @@
       }).join("") + `</div>`;
     view.querySelectorAll(".mod").forEach((b) => b.addEventListener("click", () => {
       const m = M.modules.find((x) => x.id === b.dataset.id);
-      go(m.about ? { view: "about" } : { view: "module", mod: m.id });
+      go(m.about ? { view: "about" } : m.tests ? { view: "tests" } : { view: "module", mod: m.id });
     }));
   }
 
