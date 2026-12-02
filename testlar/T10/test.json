@@ -1261,31 +1261,31 @@
    "topic": "QM",
    "level": "hard",
    "lead": null,
-   "stem": "A small perturbation $\\lambda x^4$ is added to a harmonic oscillator of mass $m$ and angular frequency $\\omega$. What is the first-order shift of the ground-state energy?",
+   "stem": "A particle has the normalized wave function $\\psi(x)=\\dfrac1{\\sqrt a}e^{-|x|/a}$, which has a kink at $x=0$. What is $\\langle p^2\\rangle$?",
    "figure": null,
    "options": [
-    "$\\dfrac{\\lambda\\hbar^2}{4m^2\\omega^2}$",
-    "$\\dfrac{3\\lambda\\hbar^2}{4m^2\\omega^2}$",
-    "$\\dfrac{3\\lambda\\hbar^2}{2m^2\\omega^2}$",
-    "$\\dfrac{\\lambda\\hbar}{2m\\omega}$",
-    "$0$"
+    "$\\dfrac{\\hbar^2}{2a^2}$",
+    "$\\dfrac{\\hbar^2}{a^2}$",
+    "$\\dfrac{2\\hbar^2}{a^2}$",
+    "$-\\dfrac{\\hbar^2}{a^2}$",
+    "Infinite, because of the kink"
    ],
    "correct": 1,
    "steps": [
-    "First order: $\\Delta E=\\lambda\\langle x^4\\rangle_0$.",
-    "For a Gaussian, $\\langle x^4\\rangle=3\\langle x^2\\rangle^2=3\\left(\\dfrac\\hbar{2m\\omega}\\right)^2$.",
-    "$\\Delta E=\\dfrac{3\\lambda\\hbar^2}{4m^2\\omega^2}$."
+    "Use $\\langle p^2\\rangle=\\hbar^2\\displaystyle\\int|\\psi'|^2dx$ (integration by parts; safe for a continuous $\\psi$).",
+    "$|\\psi'|^2=\\dfrac1{a^2}|\\psi|^2$ everywhere except at $x=0$, so $\\langle p^2\\rangle=\\dfrac{\\hbar^2}{a^2}$.",
+    "Using $-\\hbar^2\\int\\psi\\psi''dx$ instead, one must include the delta function in $\\psi''$ at the kink ($-\\tfrac2a\\psi(0)\\delta(x)$); omitting it gives the impossible negative value $-\\hbar^2/a^2$."
    ],
    "key": [
-    "First-order perturbation $\\Delta E=\\langle0|H'|0\\rangle$",
-    "Gaussian moments: $\\langle x^4\\rangle=3\\sigma^4$"
+    "$\\langle p^2\\rangle=\\hbar^2\\int|\\psi'|^2dx\\ge0$",
+    "Second derivative of $e^{-|x|/a}$ contains $\\delta(x)$"
    ],
-   "fast": "$\\langle x^4\\rangle\\neq\\langle x^2\\rangle^2$ — the factor $3$.",
+   "fast": "$\\langle p^2\\rangle$ can never be negative.",
    "why": {
-    "A": "Uses $\\langle x^4\\rangle=\\langle x^2\\rangle^2$.",
-    "C": "Uses $\\langle x^2\\rangle=\\hbar/m\\omega$.",
-    "D": "Uses $\\langle x^2\\rangle$ instead of $\\langle x^4\\rangle$; wrong dimensions for $\\lambda x^4$.",
-    "E": "$x^4$ is even, so its expectation value does not vanish."
+    "A": "Introduces a spurious factor $\\tfrac12$.",
+    "C": "Counts the slope on each side twice.",
+    "D": "Uses $\\psi''=\\psi/a^2$ and forgets the delta function at the kink.",
+    "E": "A kink (finite jump in $\\psi'$) gives a finite $\\langle p^2\\rangle$; only a jump in $\\psi$ itself would make it infinite."
    },
    "source": "original",
    "verified": "symbolic"
@@ -2145,30 +2145,30 @@
    "topic": "TS",
    "level": "medium",
    "lead": null,
-   "stem": "Blackbody radiation fills a cavity of fixed volume; its total energy is $U$ at temperature $T$. What is its entropy?",
+   "stem": "An ideal gas at room temperature has a measured ratio of specific heats $\\gamma=C_p/C_V=1.40$. What does this indicate about its molecules?",
    "figure": null,
    "options": [
-    "$\\dfrac UT$",
-    "$\\dfrac U{3T}$",
-    "$\\dfrac{3U}{4T}$",
-    "$0$, since photons are massless",
-    "$\\dfrac{4U}{3T}$"
+    "They are single atoms with only translational motion",
+    "They are diatomic molecules with their vibrations fully active",
+    "They are nonlinear molecules rotating about three axes",
+    "They have $7$ quadratic degrees of freedom in all",
+    "They are rigid diatomic molecules (vibrations frozen out)"
    ],
    "correct": 4,
    "steps": [
-    "At constant volume $dS=\\dfrac{dU}T$ with $U=aVT^4$: $dS=\\dfrac{4aVT^3dT}T=4aVT^2dT$, so $S=\\tfrac43aVT^3$.",
-    "$S=\\dfrac43\\dfrac{U}{T}$. (Equivalently, from $TS=U+pV-\\mu N$ with $\\mu=0$: $TS=U+\\tfrac13U$.)"
+    "With $f$ active quadratic degrees of freedom, $C_V=\\tfrac f2R$ and $C_p=C_V+R$, so $\\gamma=1+\\dfrac2f$.",
+    "$\\gamma=1.40\\Rightarrow f=5$: three translations plus two rotations — a diatomic (e.g. N$_2$, O$_2$) whose vibration is frozen out at room temperature."
    ],
    "key": [
-    "$dS=dU/T$ at fixed $V$",
-    "Photon gas: $\\mu=0$, $TS=U+pV$"
+    "Equipartition: $C_V=\\tfrac f2R$",
+    "$\\gamma=1+2/f$"
    ],
-   "fast": "$G=0$ for photons: $TS=U+pV$.",
+   "fast": "$\\gamma=7/5$ ↔ $f=5$.",
    "why": {
-    "A": "Omits the $pV$ term (valid only if $\\mu=0$ and $p=0$).",
-    "B": "Uses only the $pV/T$ term.",
-    "C": "Inverts the factor $\\tfrac43$.",
-    "D": "Radiation in a cavity has a definite, nonzero entropy."
+    "A": "A monatomic gas has $f=3$ and $\\gamma=5/3\\approx1.67$.",
+    "B": "Active vibrations add two more degrees of freedom: $f=7$, $\\gamma\\approx1.29$.",
+    "C": "Three rotations give $f=6$ and $\\gamma\\approx1.33$.",
+    "D": "$f=7$ gives $\\gamma=9/7\\approx1.29$."
    },
    "source": "original",
    "verified": "symbolic"
