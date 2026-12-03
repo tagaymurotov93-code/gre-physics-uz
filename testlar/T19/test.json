@@ -1,0 +1,2392 @@
+{
+ "id": "T19",
+ "n": 19,
+ "title": "Practice Test 19",
+ "minutes": 120,
+ "counts": {
+  "questions": 70
+ },
+ "questions": [
+  {
+   "id": "T19-Q01",
+   "n": 1,
+   "topic": "QM",
+   "level": "medium",
+   "lead": null,
+   "stem": "A spin-$\\tfrac12$ particle with a magnetic moment is placed in a uniform magnetic field along $z$. At $t=0$ its spin points along $+x$. How does the expectation value $\\langle\\vec S\\rangle$ evolve, ignoring any relaxation?",
+   "figure": null,
+   "options": [
+    "It turns gradually until it is aligned with the field along $z$",
+    "It precesses about the $z$-axis at the Larmor frequency",
+    "It oscillates back and forth along the $x$-axis between $+\\tfrac{\\hbar}{2}$ and $-\\tfrac{\\hbar}{2}$",
+    "It flips back and forth between $+z$ and $-z$",
+    "It stays along $+x$, since $\\langle S_z\\rangle$ is conserved"
+   ],
+   "correct": 1,
+   "steps": [
+    "$H=\\omega S_z$ (with $\\omega$ the Larmor frequency), so the $|\\pm z\\rangle$ components acquire phases $e^{\\mp i\\omega t/2}$.",
+    "Starting from $|+x\\rangle=(|+\\rangle+|-\\rangle)/\\sqrt2$: $\\langle S_x\\rangle=\\tfrac\\hbar2\\cos\\omega t$, $\\langle S_y\\rangle=\\tfrac\\hbar2\\sin\\omega t$, $\\langle S_z\\rangle=0$.",
+    "The spin vector precesses about the field at the Larmor frequency, just like a classical magnetic moment (Ehrenfest)."
+   ],
+   "key": [
+    "$d\\langle\\vec S\\rangle/dt=\\gamma\\langle\\vec S\\rangle\\times\\vec B$",
+    "Energy eigenstates along the field acquire relative phase"
+   ],
+   "fast": "Classical precession of a magnetic moment.",
+   "why": {
+    "A": "Alignment requires energy loss (relaxation); a pure Hamiltonian evolution conserves $\\langle S_z\\rangle$.",
+    "C": "$\\langle S_x\\rangle$ does oscillate, but $\\langle S_y\\rangle$ oscillates too, a quarter period out of step: the vector rotates rather than shrinking through zero.",
+    "D": "$\\langle S_z\\rangle$ is conserved because $S_z$ commutes with $H$; it stays zero.",
+    "E": "$\\langle S_z\\rangle$ is conserved, but $|+x\\rangle$ is not an eigenstate of $H=\\omega S_z$, so the transverse components rotate."
+   },
+   "source": "original",
+   "verified": "symbolic"
+  },
+  {
+   "id": "T19-Q02",
+   "n": 2,
+   "topic": "OW",
+   "level": "easy",
+   "lead": null,
+   "stem": "On a hot sunny day, a dry road far ahead appears to be covered with water that reflects the sky. What causes this mirage?",
+   "figure": null,
+   "options": [
+    "Water vapor evaporating from the road reflects the sky",
+    "The road's surface becomes shiny when hot and reflects like a mirror",
+    "Light from the sky is diffracted by the rising hot air",
+    "Upward refraction of sky light in the hot, lower-index air near the road",
+    "Total internal reflection of light inside the hot surface layer of the asphalt"
+   ],
+   "correct": 3,
+   "steps": [
+    "The air just above a hot road is hotter and less dense, so its refractive index is slightly lower than that of the air above.",
+    "Rays from the sky heading down at a grazing angle bend gradually upward (toward the higher index) and reach the eye from below the horizon, looking like a reflection of the sky in water."
+   ],
+   "key": [
+    "Refraction in a medium with a gradient of index",
+    "Index of air decreases with temperature"
+   ],
+   "fast": "Rays curve toward higher index: upward.",
+   "why": {
+    "A": "The road is dry; the effect is purely optical.",
+    "B": "The effect occurs over dry, rough roads; it is caused by refraction in the air.",
+    "C": "Diffraction effects are negligible on these scales; the bending is refraction.",
+    "E": "Asphalt is opaque; the bending happens gradually in the air above the road, where the index varies with temperature."
+   },
+   "source": "original",
+   "verified": "reasoning"
+  },
+  {
+   "id": "T19-Q03",
+   "n": 3,
+   "topic": "CM",
+   "level": "easy",
+   "lead": null,
+   "stem": "A car brakes to a stop on a level road with a constant braking force, covering a distance $d$ from a speed $v$. With the same braking force, how far does it travel when braking from a speed $2v$?",
+   "figure": null,
+   "options": [
+    "$\\sqrt2\\,d$",
+    "$2d$",
+    "$4d$",
+    "$8d$",
+    "$16d$"
+   ],
+   "correct": 2,
+   "steps": [
+    "The work done by the braking force removes the kinetic energy: $Fd=\\tfrac12mv^2$.",
+    "Doubling the speed quadruples the kinetic energy, so the stopping distance is $4d$."
+   ],
+   "key": [
+    "Work–energy theorem $Fd=\\Delta K$"
+   ],
+   "fast": "$d\\propto v^2$.",
+   "why": {
+    "A": "Uses $d\\propto\\sqrt v$.",
+    "B": "Assumes the distance is proportional to the speed; the stopping time is, but the distance goes as $v^2$.",
+    "D": "Uses $d\\propto v^3$.",
+    "E": "Uses $d\\propto v^4$."
+   },
+   "source": "original",
+   "verified": "numeric"
+  },
+  {
+   "id": "T19-Q04",
+   "n": 4,
+   "topic": "CM",
+   "level": "easy",
+   "lead": null,
+   "stem": "In the Northern Hemisphere, an object moves horizontally over the Earth's surface. Ignoring air resistance, which way does the Coriolis force deflect it, as seen by an observer on the ground?",
+   "figure": null,
+   "options": [
+    "To the left of its velocity",
+    "Always toward the equator",
+    "To the right of its velocity",
+    "It is not deflected, since its motion is horizontal",
+    "Always toward the east"
+   ],
+   "correct": 2,
+   "steps": [
+    "The Coriolis force is $-2m\\vec\\Omega\\times\\vec v$. In the Northern Hemisphere $\\vec\\Omega$ has an upward component $\\Omega\\sin\\lambda$.",
+    "For horizontal $\\vec v$, the horizontal part of the force is $-2m\\Omega\\sin\\lambda\\,\\hat z\\times\\vec v$, which points to the right of the velocity (this is why cyclones in the Northern Hemisphere circulate counterclockwise)."
+   ],
+   "key": [
+    "Coriolis force $-2m\\vec\\Omega\\times\\vec v$",
+    "Vertical component of $\\vec\\Omega$ is $\\Omega\\sin\\lambda$"
+   ],
+   "fast": "North of the equator: to the right.",
+   "why": {
+    "A": "Deflection to the left happens in the Southern Hemisphere.",
+    "B": "An object moving east or west is deflected toward or away from the equator depending on direction; the rule is relative to the velocity.",
+    "D": "Only at the equator, where $\\Omega$ has no vertical component, does horizontal motion escape horizontal deflection.",
+    "E": "An object moving east is deflected south (to its right), not further east."
+   },
+   "source": "original",
+   "verified": "reasoning"
+  },
+  {
+   "id": "T19-Q05",
+   "n": 5,
+   "topic": "SR",
+   "level": "easy",
+   "lead": null,
+   "stem": "One kilogram of water (specific heat $4186\\ \\mathrm{J/(kg\\,K)}$) is heated from $0^\\circ\\mathrm C$ to $100^\\circ\\mathrm C$. By how much does its mass increase, in kilograms?",
+   "figure": null,
+   "options": [
+    "$4.7\\times10^{-12}$",
+    "$9.3\\times10^{-12}$",
+    "$4.7\\times10^{-9}$",
+    "$4.7\\times10^{-6}$",
+    "$1.4\\times10^{-3}$"
+   ],
+   "correct": 0,
+   "steps": [
+    "The added energy is $Q=mc\\Delta T=1.0\\times4186\\times100\\approx4.2\\times10^5\\ \\mathrm J$.",
+    "The rest mass increases by $\\Delta m=Q/c^2=\\dfrac{4.2\\times10^5}{9.0\\times10^{16}}\\approx4.7\\times10^{-12}\\ \\mathrm{kg}$: real, but far too small to measure on a balance."
+   ],
+   "key": [
+    "$\\Delta m=\\Delta E/c^2$ for any form of internal energy"
+   ],
+   "fast": "$4.2\\times10^5/9\\times10^{16}$.",
+   "why": {
+    "B": "Uses $2\\Delta E/c^2$.",
+    "C": "Uses $4186\\ \\mathrm J$ per gram instead of per kilogram.",
+    "D": "Uses $c$ in $\\mathrm{km/s}$.",
+    "E": "Divides by $c$ instead of $c^2$."
+   },
+   "source": "original",
+   "verified": "numeric"
+  },
+  {
+   "id": "T19-Q06",
+   "n": 6,
+   "topic": "QM",
+   "level": "easy",
+   "lead": null,
+   "stem": "The probability density of a hydrogen $2p$ electron is zero at the nucleus, while that of an $s$ electron is not. Why?",
+   "figure": null,
+   "options": [
+    "The $2p$ radial function has a radial node at the origin, as required by the node count $n-l-1$",
+    "Near the origin the radial wave function behaves as $r^l$, because of the centrifugal barrier",
+    "A $2p$ electron has a higher energy, so it stays farther from the nucleus",
+    "Spin–orbit coupling pushes $p$ electrons away from the nucleus",
+    "The angular function of a $p$ state averages to zero over all directions"
+   ],
+   "correct": 1,
+   "steps": [
+    "Near $r=0$ the radial equation is dominated by the centrifugal term $\\dfrac{l(l+1)\\hbar^2}{2mr^2}$, which forces $R(r)\\propto r^l$.",
+    "For $l=0$, $R(0)\\ne0$; for $l\\ge1$, $R(0)=0$, so every $p$, $d$, … electron has zero density at the nucleus."
+   ],
+   "key": [
+    "Small-$r$ behavior $R\\sim r^l$",
+    "Centrifugal barrier $l(l+1)\\hbar^2/2mr^2$"
+   ],
+   "fast": "$R_{nl}\\propto r^l$ near $0$.",
+   "why": {
+    "A": "$n-l-1$ counts radial nodes at $r>0$; for $2p$ it is zero. The vanishing at the origin comes from the $r^l$ factor.",
+    "C": "The $2s$ electron has the same energy (in the nonrelativistic atom) yet has a nonzero density at the nucleus.",
+    "D": "Spin–orbit coupling is a small correction and does not set the behavior at the origin.",
+    "E": "The probability density $|Y_{1m}|^2$ is not zero on average; the vanishing comes from the radial part."
+   },
+   "source": "original",
+   "verified": "reasoning"
+  },
+  {
+   "id": "T19-Q07",
+   "n": 7,
+   "topic": "LAB",
+   "level": "medium",
+   "lead": null,
+   "stem": "A NaI(Tl) scintillation detector records the energy spectrum of $662\\ \\mathrm{keV}$ gamma rays from cesium-137. What produces the sharp peak at $662\\ \\mathrm{keV}$ (the photopeak)?",
+   "figure": null,
+   "options": [
+    "Gamma rays Compton-scattered through $180^\\circ$ in the crystal",
+    "Gamma rays backscattered into the crystal from surrounding material",
+    "Electron–positron pair production followed by escape of both annihilation photons",
+    "Characteristic X-rays of iodine excited by the gamma rays",
+    "Full absorption of the gamma-ray energy in the crystal"
+   ],
+   "correct": 4,
+   "steps": [
+    "The scintillation light is proportional to the energy deposited in the crystal.",
+    "When the full $662\\ \\mathrm{keV}$ is absorbed (photoelectric effect, alone or after Compton scatterings that stay in the crystal), the pulse height corresponds to the full energy, forming the photopeak. Single Compton scatters that escape give the continuum below the Compton edge ($477\\ \\mathrm{keV}$)."
+   ],
+   "key": [
+    "Pulse height $\\propto$ deposited energy",
+    "Photoelectric absorption deposits the full energy"
+   ],
+   "fast": "Full-energy deposition.",
+   "why": {
+    "A": "A $180^\\circ$ Compton scatter with the photon escaping deposits $477\\ \\mathrm{keV}$: the Compton edge, not the photopeak.",
+    "B": "Backscattered photons produce a peak near $184\\ \\mathrm{keV}$.",
+    "C": "$662\\ \\mathrm{keV}$ is below the $1.022\\ \\mathrm{MeV}$ threshold for pair production.",
+    "D": "Iodine X-rays appear at about $28\\ \\mathrm{keV}$ (and cause an escape peak about $28\\ \\mathrm{keV}$ below the photopeak)."
+   },
+   "source": "original",
+   "verified": "reasoning"
+  },
+  {
+   "id": "T19-Q08",
+   "n": 8,
+   "topic": "QM",
+   "level": "medium",
+   "lead": null,
+   "stem": "A particle of mass $m$ is confined inside a sphere of radius $a$ with impenetrable walls ($V=0$ inside, $V=\\infty$ outside). What is its ground-state energy?",
+   "figure": null,
+   "options": [
+    "$\\dfrac{\\hbar^2}{2ma^2}$",
+    "$\\dfrac{\\pi^2\\hbar^2}{8ma^2}$",
+    "$\\dfrac{\\pi^2\\hbar^2}{2ma^2}$",
+    "$\\dfrac{(4.49)^2\\hbar^2}{2ma^2}$",
+    "$\\dfrac{3\\pi^2\\hbar^2}{2ma^2}$"
+   ],
+   "correct": 2,
+   "steps": [
+    "For $l=0$, write $\\psi=u(r)/r$; then $-\\dfrac{\\hbar^2}{2m}u''=Eu$, with $u(0)=0$ (so $\\psi$ stays finite) and $u(a)=0$.",
+    "So $u=\\sin kr$ with $ka=\\pi$: $E=\\dfrac{\\hbar^2k^2}{2m}=\\dfrac{\\pi^2\\hbar^2}{2ma^2}$, the same as the ground state of a one-dimensional well of width $a$ (not $2a$)."
+   ],
+   "key": [
+    "Radial equation with $u=rR$",
+    "Boundary conditions $u(0)=u(a)=0$"
+   ],
+   "fast": "$u(r)$ behaves like a 1D box of width $a$.",
+   "why": {
+    "B": "Treats the diameter $2a$ as the width of a one-dimensional box; the condition $u(0)=0$ makes the effective width $a$.",
+    "E": "Adds three equal one-dimensional energies as for a cube; the sphere's ground state is not separable that way.",
+    "A": "Sets $ka=1$, ignoring the boundary condition.",
+    "D": "$4.49$ is the first zero of the $l=1$ spherical Bessel function: it gives the lowest $p$ state, not the ground state."
+   },
+   "source": "original",
+   "verified": "numeric"
+  },
+  {
+   "id": "T19-Q09",
+   "n": 9,
+   "topic": "CM",
+   "level": "hard",
+   "lead": null,
+   "stem": "An open cylindrical tank of cross-sectional area $A$ is filled with water to a height $H$, as shown. Water drains through a small hole of area $a\\ll A$ in the bottom; the efflux speed is given by Torricelli's law. How long does the tank take to empty completely?",
+   "figure": "figures/T19-Q09.png",
+   "options": [
+    "$\\sqrt{\\dfrac{2H}{g}}$",
+    "$\\dfrac Aa\\sqrt{\\dfrac{H}{2g}}$",
+    "$\\dfrac Aa\\sqrt{\\dfrac{2H}{g}}$",
+    "$\\dfrac Aa\\sqrt{\\dfrac{8H}{g}}$",
+    "$\\dfrac aA\\sqrt{\\dfrac{2H}{g}}$"
+   ],
+   "correct": 2,
+   "steps": [
+    "When the depth is $h$, water leaves at $v=\\sqrt{2gh}$, so $A\\,\\dfrac{dh}{dt}=-a\\sqrt{2gh}$.",
+    "Separate and integrate: $\\displaystyle t=\\frac Aa\\int_0^H\\frac{dh}{\\sqrt{2gh}}=\\frac Aa\\cdot\\frac{2\\sqrt H}{\\sqrt{2g}}=\\frac Aa\\sqrt{\\frac{2H}{g}}$.",
+    "This is twice as long as if the outflow kept its initial speed $\\sqrt{2gH}$."
+   ],
+   "key": [
+    "Torricelli's law $v=\\sqrt{2gh}$",
+    "Continuity: $A\\,dh/dt=-av$"
+   ],
+   "fast": "Equal to the free-fall time from $H$ times $A/a$.",
+   "why": {
+    "A": "This is the free-fall time from height $H$; the level drops much more slowly because $a\\ll A$.",
+    "B": "Assumes the outflow speed stays at its initial value $\\sqrt{2gH}$; it decreases as the level falls, so draining takes twice as long.",
+    "D": "Twice the correct time.",
+    "E": "Inverts the area ratio; a smaller hole must take longer."
+   },
+   "source": "original",
+   "verified": "numeric"
+  },
+  {
+   "id": "T19-Q10",
+   "n": 10,
+   "topic": "CM",
+   "level": "easy",
+   "lead": null,
+   "stem": "A uniform rope of mass $M$ and length $L$ hangs vertically from a hook. What is the tension in the rope at a height $y$ above its lower end?",
+   "figure": null,
+   "options": [
+    "$Mg$",
+    "$Mg\\left(1-\\dfrac yL\\right)$",
+    "$\\dfrac{Mgy^2}{L^2}$",
+    "$\\dfrac{Mgy}{L}$",
+    "$\\tfrac12Mg$"
+   ],
+   "correct": 3,
+   "steps": [
+    "The rope below the point considered has length $y$ and mass $My/L$.",
+    "That piece is in equilibrium, so the tension above it supports its weight: $T=\\dfrac{My}{L}g$. It grows from $0$ at the bottom to $Mg$ at the hook."
+   ],
+   "key": [
+    "Free-body diagram of the hanging segment below the point"
+   ],
+   "fast": "Tension = weight of the rope below.",
+   "why": {
+    "A": "$Mg$ is the tension only at the hook.",
+    "B": "Measures $y$ from the top: this is the weight of the rope below a point a distance $y$ below the hook.",
+    "C": "The mass below grows linearly with $y$, not quadratically.",
+    "E": "This is the tension only at the midpoint."
+   },
+   "source": "original",
+   "verified": "symbolic"
+  },
+  {
+   "id": "T19-Q11",
+   "n": 11,
+   "topic": "QM",
+   "level": "medium",
+   "lead": null,
+   "stem": "A particle of charge $q$ is confined to a thin ring that encircles a long solenoid, as shown, so the magnetic field is zero everywhere on the ring. How does the magnetic flux $\\Phi$ through the solenoid affect the particle's energy levels?",
+   "figure": "figures/T19-Q11.png",
+   "options": [
+    "Not at all, since the particle never experiences a magnetic field",
+    "It shifts every level upward in proportion to $\\Phi$, without limit",
+    "It splits each level into a Zeeman triplet",
+    "It shifts them, and the whole spectrum repeats each time $\\Phi$ increases by $h/q$",
+    "It changes the degeneracy of the ground state only"
+   ],
+   "correct": 3,
+   "steps": [
+    "On the ring the vector potential is $A_\\varphi=\\Phi/2\\pi R$, so the energy is $E_n=\\dfrac{(p-qA)^2}{2m}$ with $p=n\\hbar/R$: $E_n=\\dfrac{\\hbar^2}{2mR^2}\\left(n-\\dfrac{q\\Phi}{h}\\right)^2$.",
+    "The levels shift with $\\Phi$, but increasing $\\Phi$ by $h/q$ maps level $n$ onto level $n+1$, so the spectrum is periodic in $\\Phi$ with period $h/q$ (an Aharonov–Bohm effect on bound states)."
+   ],
+   "key": [
+    "Canonical momentum $\\vec p=m\\vec v+q\\vec A$",
+    "Single-valued wave function on a ring: $p=n\\hbar/R$"
+   ],
+   "fast": "Energy $\\propto(n-q\\Phi/h)^2$.",
+   "why": {
+    "A": "The vector potential on the ring is not zero, and it changes the phase winding of the wave function and hence the energies.",
+    "B": "The shift is periodic: after $\\Phi$ grows by $h/q$ the set of levels is the same as before.",
+    "C": "There is no field at the particle to interact with a magnetic moment; the effect comes through the vector potential.",
+    "E": "All levels move; the ground-state degeneracy is just one of the features that change with $\\Phi$."
+   },
+   "source": "original",
+   "verified": "symbolic"
+  },
+  {
+   "id": "T19-Q12",
+   "n": 12,
+   "topic": "AT",
+   "level": "medium",
+   "lead": null,
+   "stem": "The vibrational energy levels of a real diatomic molecule are not equally spaced like those of a harmonic oscillator: they get closer together as the vibrational quantum number increases, up to the dissociation limit. Why?",
+   "figure": null,
+   "options": [
+    "Centrifugal stretching from rotation lowers the higher vibrational levels",
+    "Spin–orbit coupling splits the higher levels",
+    "Relativistic effects become important at high vibrational energies",
+    "The Pauli principle forbids two vibrational quanta in the same level",
+    "The potential is anharmonic, flattening out toward dissociation"
+   ],
+   "correct": 4,
+   "steps": [
+    "A realistic potential (for example the Morse potential) rises steeply at small separation but levels off toward the dissociation energy at large separation.",
+    "The wider, flatter well at high energy gives a lower local vibration frequency, so the spacing $\\hbar\\omega$ shrinks: $E_v\\approx\\hbar\\omega(v+\\tfrac12)-\\hbar\\omega x_e(v+\\tfrac12)^2$, with a finite number of bound levels."
+   ],
+   "key": [
+    "Anharmonic (Morse) potential",
+    "$E_v=\\hbar\\omega(v+\\tfrac12)-\\hbar\\omega x_e(v+\\tfrac12)^2$"
+   ],
+   "fast": "Flatter well at high energy $\\Rightarrow$ smaller spacing.",
+   "why": {
+    "A": "Rotation adds a separate small correction; the convergence occurs even for non-rotating molecules.",
+    "B": "Spin–orbit coupling concerns electronic levels and does not cause vibrational convergence.",
+    "C": "Nuclear speeds in molecular vibrations are far from relativistic.",
+    "D": "Vibrational quanta are not fermions; the Pauli principle does not restrict them."
+   },
+   "source": "original",
+   "verified": "reasoning"
+  },
+  {
+   "id": "T19-Q13",
+   "n": 13,
+   "topic": "AT",
+   "level": "easy",
+   "lead": null,
+   "stem": "Laser light is highly monochromatic, directional and coherent. Which process is chiefly responsible for these properties?",
+   "figure": null,
+   "options": [
+    "Stimulated emission",
+    "Spontaneous emission",
+    "Thermal (blackbody) emission",
+    "Absorption",
+    "Fluorescence after ultraviolet excitation"
+   ],
+   "correct": 0,
+   "steps": [
+    "In stimulated emission an incoming photon induces an excited atom to emit a second photon with the same frequency, direction, phase and polarization.",
+    "In a medium with population inversion inside a resonant cavity, this process repeats, building up a coherent beam."
+   ],
+   "key": [
+    "Stimulated emission produces identical photons",
+    "Population inversion and optical feedback"
+   ],
+   "fast": "LASER: light amplification by stimulated emission of radiation.",
+   "why": {
+    "B": "Spontaneous emission goes in random directions with random phases.",
+    "C": "Thermal emission is broadband and incoherent.",
+    "D": "Absorption removes photons; amplification requires stimulated emission to dominate.",
+    "E": "Fluorescence is spontaneous emission, which is incoherent."
+   },
+   "source": "original",
+   "verified": "reasoning"
+  },
+  {
+   "id": "T19-Q14",
+   "n": 14,
+   "topic": "AT",
+   "level": "easy",
+   "lead": null,
+   "stem": "A fluorescent lamp contains low-pressure mercury vapor excited by an electric discharge, and the inside of its glass tube is coated with a phosphor. What does the phosphor do?",
+   "figure": null,
+   "options": [
+    "It absorbs the mercury's ultraviolet light and re-emits visible light",
+    "It emits electrons that sustain the discharge",
+    "It reflects the visible mercury light back into the tube to make it brighter",
+    "It absorbs the heat of the discharge and glows because it is hot",
+    "It converts the visible mercury lines into ultraviolet light"
+   ],
+   "correct": 0,
+   "steps": [
+    "Most of the radiation from a low-pressure mercury discharge is ultraviolet, chiefly the $254\\ \\mathrm{nm}$ resonance line, which is invisible.",
+    "The phosphor absorbs these ultraviolet photons and fluoresces at longer, visible wavelengths, producing the lamp's light."
+   ],
+   "key": [
+    "Fluorescence: absorbed photon energy $\\ge$ emitted photon energy"
+   ],
+   "fast": "UV in, visible out.",
+   "why": {
+    "B": "Electrons for the discharge come from the heated electrodes at the ends, not the phosphor coating.",
+    "C": "The phosphor is not a mirror; the useful mercury radiation is ultraviolet, which it converts.",
+    "D": "The lamp runs cool; its light is fluorescence, not thermal glow.",
+    "E": "Fluorescence shifts light to longer wavelengths, not from visible to ultraviolet."
+   },
+   "source": "original",
+   "verified": "reasoning"
+  },
+  {
+   "id": "T19-Q15",
+   "n": 15,
+   "topic": "QM",
+   "level": "easy",
+   "lead": null,
+   "stem": "Helium is the only substance that remains liquid down to absolute zero at atmospheric pressure; a pressure of about $25$ atmospheres is needed to solidify it. What is the main reason?",
+   "figure": null,
+   "options": [
+    "Helium atoms are fermions and cannot occupy lattice sites",
+    "Helium atoms carry a net electric charge that keeps them apart",
+    "Thermal motion persists at absolute zero in a classical liquid",
+    "Helium atoms are too large to fit into a crystal lattice",
+    "Large zero-point motion of the light atoms beats their weak attraction"
+   ],
+   "correct": 4,
+   "steps": [
+    "Confining a light atom to a lattice site of size $\\Delta x$ costs a zero-point kinetic energy $\\sim\\hbar^2/(2m\\Delta x^2)$, which is especially large for helium's small mass.",
+    "The van der Waals attraction between closed-shell helium atoms is extremely weak, so at low pressure the zero-point motion prevents a stable solid; extra pressure is needed."
+   ],
+   "key": [
+    "Uncertainty principle: zero-point energy $\\sim\\hbar^2/m\\Delta x^2$",
+    "Weak van der Waals binding of closed shells"
+   ],
+   "fast": "Light + weakly bound $\\Rightarrow$ quantum liquid.",
+   "why": {
+    "A": "Helium-4 atoms are bosons, and fermionic helium-3 also solidifies under pressure; statistics is not the reason.",
+    "B": "Helium atoms are neutral.",
+    "C": "Classically all motion stops at $T=0$; the motion that remains is quantum zero-point motion.",
+    "D": "Helium atoms are the smallest of all atoms."
+   },
+   "source": "original",
+   "verified": "reasoning"
+  },
+  {
+   "id": "T19-Q16",
+   "n": 16,
+   "topic": "QM",
+   "level": "hard",
+   "lead": null,
+   "stem": "In a neutron interferometer, a beam is split into two paths that are later recombined to produce interference fringes. A magnetic field in one path makes the neutron spins in that path precess through exactly one full turn ($2\\pi$) about the field before recombination. How does the interference pattern change?",
+   "figure": null,
+   "options": [
+    "It does not change, since a rotation by $2\\pi$ is the identity",
+    "The fringes disappear, because the two paths are now distinguishable by spin",
+    "The intensity from that path is halved",
+    "The fringe spacing doubles",
+    "The maxima and minima interchange, because the spinor in that path changes sign"
+   ],
+   "correct": 4,
+   "steps": [
+    "A rotation by angle $\\theta$ acts on a spin-$\\tfrac12$ state as $e^{-i\\theta\\,\\hat n\\cdot\\vec\\sigma/2}$. For $\\theta=2\\pi$ this equals $-1$.",
+    "So the wave function in that path is multiplied by $-1$: the relative phase of the two paths shifts by $\\pi$, and bright and dark fringes interchange. A $4\\pi$ rotation is needed to restore the original pattern (observed in 1975)."
+   ],
+   "key": [
+    "Spin-$\\tfrac12$ rotation operator $e^{-i\\theta\\hat n\\cdot\\vec S/\\hbar}$",
+    "A $2\\pi$ rotation gives a factor $-1$"
+   ],
+   "fast": "Spinors need $4\\pi$ to come back.",
+   "why": {
+    "A": "For integer spin a $2\\pi$ rotation is the identity; for spin $\\tfrac12$ it gives a factor $-1$, which interference reveals.",
+    "B": "After a full turn the spin state is the same up to sign, so the paths remain indistinguishable and the fringes stay sharp.",
+    "C": "A rotation changes only the phase, not the amplitude.",
+    "D": "The fringe spacing is set by the geometry; only the phase shifts."
+   },
+   "source": "original",
+   "verified": "symbolic"
+  },
+  {
+   "id": "T19-Q17",
+   "n": 17,
+   "topic": "TS",
+   "level": "medium",
+   "lead": null,
+   "stem": "A block of constant heat capacity $C$ at temperature $T_1$ is put in contact with a very large heat reservoir at temperature $T_2$ and reaches equilibrium. What is the total entropy change of the block and the reservoir together?",
+   "figure": null,
+   "options": [
+    "$0$, since the energy lost by one is gained by the other",
+    "$C\\ln\\dfrac{T_2}{T_1}$",
+    "$\\dfrac{C(T_1-T_2)}{T_2}$",
+    "$C\\ln\\dfrac{T_2}{T_1}+\\dfrac{C(T_1-T_2)}{T_2}$",
+    "$C\\ln\\dfrac{T_1}{T_2}+\\dfrac{C(T_2-T_1)}{T_1}$"
+   ],
+   "correct": 3,
+   "steps": [
+    "Block: $\\Delta S_{\\rm block}=\\displaystyle\\int_{T_1}^{T_2}\\frac{C\\,dT}{T}=C\\ln\\frac{T_2}{T_1}$.",
+    "Reservoir: it receives heat $C(T_1-T_2)$ at the fixed temperature $T_2$, so $\\Delta S_{\\rm res}=\\dfrac{C(T_1-T_2)}{T_2}$.",
+    "Total: $C\\left[\\ln x^{-1}+x-1\\right]$ with $x=T_1/T_2$, which is positive for every $x\\ne1$, whether the block was hotter or colder: the process is irreversible."
+   ],
+   "key": [
+    "$\\Delta S=\\int dQ_{\\rm rev}/T$",
+    "Reservoir at fixed $T$: $\\Delta S=Q/T$"
+   ],
+   "fast": "$\\ln(1/x)+x-1\\ge0$.",
+   "why": {
+    "A": "Energy is conserved, but entropy is not: heat flowing across a finite temperature difference generates entropy.",
+    "B": "This is the block's change alone; the reservoir's entropy changes too.",
+    "C": "This is the reservoir's change alone.",
+    "E": "Interchanges the roles of the block and the reservoir; the reservoir's temperature, $T_2$, stays fixed."
+   },
+   "source": "original",
+   "verified": "symbolic"
+  },
+  {
+   "id": "T19-Q18",
+   "n": 18,
+   "topic": "CM",
+   "level": "medium",
+   "lead": null,
+   "stem": "A bead slides without friction on a wire bent into an inverted cycloid (the curve traced by a point on the rim of a wheel rolling along the underside of a horizontal line), with the lowest point at the middle. How does the period of the bead's oscillation depend on its amplitude?",
+   "figure": null,
+   "options": [
+    "It increases with amplitude, as for a simple pendulum",
+    "It is independent of amplitude, even for large amplitudes",
+    "It decreases with amplitude",
+    "It is proportional to the square root of the amplitude",
+    "It is proportional to the amplitude"
+   ],
+   "correct": 1,
+   "steps": [
+    "Along a cycloid, the height above the bottom is proportional to the square of the arc length $s$ measured from the bottom: $h=s^2/8a$.",
+    "So $U=\\dfrac{mg}{8a}s^2$ exactly, and the motion in $s$ is exactly simple harmonic with $\\omega^2=g/4a$, whatever the amplitude (the tautochrone property)."
+   ],
+   "key": [
+    "Potential quadratic in the arc length $\\Rightarrow$ isochronous",
+    "Cycloid: $h\\propto s^2$"
+   ],
+   "fast": "Exactly harmonic in arc length.",
+   "why": {
+    "A": "A circular arc gives a weaker-than-linear restoring force at large amplitude; the cycloid is steeper at the sides and compensates exactly.",
+    "C": "The cycloid compensates exactly; the period does not decrease either.",
+    "D": "$T\\propto\\sqrt A$ is the behavior of a V-shaped (constant-force) potential, not of the cycloid.",
+    "E": "That would need a potential that flattens out strongly at large amplitude; the cycloid's potential is exactly quadratic in arc length."
+   },
+   "source": "original",
+   "verified": "symbolic"
+  },
+  {
+   "id": "T19-Q19",
+   "n": 19,
+   "topic": "EM",
+   "level": "medium",
+   "lead": null,
+   "stem": "Two fixed coils of different sizes and numbers of turns are near each other. A current $I$ in coil 1 produces a total flux linkage $\\Lambda$ through coil 2 (flux times the number of turns of coil 2). If instead the same current $I$ flows in coil 2, what is the total flux linkage through coil 1?",
+   "figure": null,
+   "options": [
+    "$\\Lambda N_1/N_2$, where $N_1$ and $N_2$ are the numbers of turns",
+    "$\\Lambda A_1/A_2$, where $A_1$ and $A_2$ are the coil areas",
+    "$\\Lambda$",
+    "$\\Lambda L_1/L_2$, where $L_1$ and $L_2$ are the self-inductances",
+    "It cannot be determined without knowing the geometry"
+   ],
+   "correct": 2,
+   "steps": [
+    "The flux linkage through coil 2 due to a current in coil 1 is $M_{21}I$, and vice versa $M_{12}I$.",
+    "From the Neumann formula, $M_{12}=\\dfrac{\\mu_0}{4\\pi}\\oint\\oint\\dfrac{d\\vec l_1\\cdot d\\vec l_2}{|\\vec r_1-\\vec r_2|}$, which is symmetric in the two coils: $M_{12}=M_{21}$. So the linkage is again $\\Lambda$, whatever the shapes."
+   ],
+   "key": [
+    "Neumann formula",
+    "Reciprocity $M_{12}=M_{21}$"
+   ],
+   "fast": "Mutual inductance is symmetric.",
+   "why": {
+    "A": "The turns of both coils are already included symmetrically in the mutual inductance.",
+    "B": "The areas enter the Neumann integral symmetrically; they do not appear as a ratio.",
+    "D": "Self-inductances do not determine the mutual inductance (only bound it: $M\\le\\sqrt{L_1L_2}$).",
+    "E": "The geometry is needed to compute $\\Lambda$ itself, but not to relate the two linkages."
+   },
+   "source": "original",
+   "verified": "reasoning"
+  },
+  {
+   "id": "T19-Q20",
+   "n": 20,
+   "topic": "AT",
+   "level": "easy",
+   "lead": null,
+   "stem": "An atomic level is labeled $^2D_{5/2}$. What are its total spin quantum number $S$, total orbital quantum number $L$ and total angular momentum quantum number $J$?",
+   "figure": null,
+   "options": [
+    "$S=2$, $L=2$, $J=\\tfrac52$",
+    "$S=\\tfrac12$, $L=2$, $J=\\tfrac52$",
+    "$S=1$, $L=2$, $J=\\tfrac52$",
+    "$S=\\tfrac12$, $L=3$, $J=\\tfrac52$",
+    "$S=\\tfrac12$, $L=2$, $J=2$"
+   ],
+   "correct": 1,
+   "steps": [
+    "In the notation $^{2S+1}L_J$, the superscript is the multiplicity $2S+1$: here $2S+1=2$, so $S=\\tfrac12$.",
+    "The letter gives $L$ ($S,P,D,F\\leftrightarrow0,1,2,3$): $D$ means $L=2$. The subscript is $J=\\tfrac52$, allowed since $J$ ranges from $|L-S|=\\tfrac32$ to $L+S=\\tfrac52$."
+   ],
+   "key": [
+    "Term symbol $^{2S+1}L_J$"
+   ],
+   "fast": "Superscript = $2S+1$.",
+   "why": {
+    "A": "The superscript is the multiplicity $2S+1$, not $S$.",
+    "C": "A multiplicity of $2$ means $S=\\tfrac12$; $S=1$ would give a triplet.",
+    "D": "$D$ stands for $L=2$; $F$ would be $L=3$.",
+    "E": "The subscript is $J$ itself, here $\\tfrac52$."
+   },
+   "source": "original",
+   "verified": "reasoning"
+  },
+  {
+   "id": "T19-Q21",
+   "n": 21,
+   "topic": "CM",
+   "level": "medium",
+   "lead": null,
+   "stem": "A beaker of water stands on a scale. A metal block hanging from a string is lowered into the water until it is completely submerged, without touching the bottom or sides, while the string still supports it. How does the scale reading change?",
+   "figure": null,
+   "options": [
+    "It increases by the weight of the water displaced by the block",
+    "It does not change, since the string supports the block",
+    "It increases by the weight of the block",
+    "It decreases by the buoyant force on the block",
+    "It increases by the weight of the block minus the weight of the displaced water"
+   ],
+   "correct": 0,
+   "steps": [
+    "The water pushes up on the block with the buoyant force $B=\\rho_wVg$ (the weight of displaced water).",
+    "By Newton's third law the block pushes down on the water with force $B$, and this is transmitted to the scale (the water level rises, increasing the pressure on the bottom). The reading increases by $B$; the string tension decreases by the same amount."
+   ],
+   "key": [
+    "Archimedes' principle",
+    "Newton's third law"
+   ],
+   "fast": "Reaction to the buoyant force acts on the water.",
+   "why": {
+    "B": "The string carries less tension once the block is submerged; the difference is borne by the water and the scale.",
+    "C": "The string still holds most of the block's weight; only the buoyant force is transferred to the beaker.",
+    "D": "The buoyant force acts upward on the block, so its reaction acts downward on the water: the reading increases.",
+    "E": "Weight minus buoyancy is the force the string supports, not the force passed to the beaker."
+   },
+   "source": "original",
+   "verified": "reasoning"
+  },
+  {
+   "id": "T19-Q22",
+   "n": 22,
+   "topic": "OW",
+   "level": "medium",
+   "lead": null,
+   "stem": "In the primary rainbow, which color appears on the outer edge of the bow (farthest from the antisolar point), and why?",
+   "figure": null,
+   "options": [
+    "Violet, because violet light is refracted most and is therefore bent farthest out",
+    "Red, because red light is reflected more strongly inside the drop",
+    "Violet, because violet light is scattered most by the air",
+    "Red: it is refracted least, so it emerges at the largest angle from the antisolar point",
+    "Neither: all colors reach the same angle, and the colors are separated only by the eye"
+   ],
+   "correct": 3,
+   "steps": [
+    "Light forming the primary bow is refracted into a drop, reflected once inside, and refracted out. The total deviation has a minimum, around which light concentrates.",
+    "The deviation increases with the refractive index. Red ($n$ smallest) has the smallest minimum deviation, so it emerges at the largest angle from the antisolar point (about $42.3^\\circ$, versus $40.6^\\circ$ for violet): red is outside."
+   ],
+   "key": [
+    "Minimum deviation of rays in a drop",
+    "Normal dispersion of water"
+   ],
+   "fast": "Smaller $n$ $\\Rightarrow$ smaller deviation $\\Rightarrow$ larger rainbow angle.",
+   "why": {
+    "A": "Violet is deviated more, which puts it closer to the antisolar point, on the inside of the primary bow.",
+    "B": "Internal reflection is nearly the same for all colors; the separation comes from refraction.",
+    "C": "Rayleigh scattering colors the sky blue but does not order the rainbow's colors.",
+    "E": "Dispersion in the drop really does send different colors to different angles."
+   },
+   "source": "original",
+   "verified": "reasoning"
+  },
+  {
+   "id": "T19-Q23",
+   "n": 23,
+   "topic": "EM",
+   "level": "easy",
+   "lead": null,
+   "stem": "A galvanometer gives full-scale deflection for a small current. How is it converted into a voltmeter that reads up to a much larger voltage?",
+   "figure": null,
+   "options": [
+    "By connecting a small resistance in parallel with it",
+    "By connecting a large resistance in parallel with it",
+    "By connecting a small resistance in series with it",
+    "By connecting a large resistance in series with it",
+    "By connecting a capacitor in series with it"
+   ],
+   "correct": 3,
+   "steps": [
+    "A voltmeter must draw little current from the circuit and reach full scale at the desired voltage $V$.",
+    "A large series resistance $R$ limits the current to the galvanometer's full-scale value $I_g$ when $V=I_g(R+R_g)$, and gives the meter a high resistance."
+   ],
+   "key": [
+    "Voltmeter: high resistance, connected in parallel with the element",
+    "Ammeter: small shunt resistance"
+   ],
+   "fast": "Series multiplier resistor.",
+   "why": {
+    "A": "A small parallel (shunt) resistance turns a galvanometer into an ammeter.",
+    "B": "A parallel resistance only diverts current; it does not raise the voltage range much and lowers the meter's resistance.",
+    "C": "A small series resistance barely extends the voltage range.",
+    "E": "A series capacitor blocks steady (DC) current entirely."
+   },
+   "source": "original",
+   "verified": "reasoning"
+  },
+  {
+   "id": "T19-Q24",
+   "n": 24,
+   "topic": "QM",
+   "level": "hard",
+   "lead": null,
+   "stem": "Suppose an electron were bound to a proton by the usual Coulomb attraction $-e^2/4\\pi\\varepsilon_0r$ but could move only in a plane containing the proton (a two-dimensional hydrogen atom). What would the ground-state binding energy be, in electron volts?",
+   "figure": null,
+   "options": [
+    "$3.4$",
+    "$6.8$",
+    "$13.6$",
+    "$27.2$",
+    "$54.4$"
+   ],
+   "correct": 4,
+   "steps": [
+    "In atomic units the 2D radial equation for $m=0$ is $-\\tfrac12\\left(R''+\\dfrac{R'}{r}\\right)-\\dfrac Rr=ER$.",
+    "Try $R=e^{-\\kappa r}$: $-\\tfrac12\\kappa^2+\\dfrac{\\kappa}{2r}-\\dfrac1r=E$. The $1/r$ terms cancel if $\\kappa=2$ (twice the 3D value), giving $E=-2$ hartree $=-54.4\\ \\mathrm{eV}$.",
+    "In general $E_n=-\\dfrac{13.6\\ \\mathrm{eV}}{(n-\\frac12)^2}$: the electron is held closer, at half the 3D radius, and is four times more tightly bound."
+   ],
+   "key": [
+    "2D Laplacian $\\dfrac{1}{r}\\dfrac{d}{dr}\\left(r\\dfrac{dR}{dr}\\right)$",
+    "Trial exponential solves the ground state exactly"
+   ],
+   "fast": "$E_n=-\\mathrm{Ry}/(n-\\tfrac12)^2$.",
+   "why": {
+    "A": "$3.4\\ \\mathrm{eV}$ is the $n=2$ binding energy of ordinary hydrogen.",
+    "B": "$6.8\\ \\mathrm{eV}$ is the binding energy of positronium, a reduced-mass effect unrelated to dimension.",
+    "C": "Assumes the dimension does not matter; the 2D Laplacian lacks the $2R'/r$ term and binds more strongly.",
+    "D": "Takes $(n-\\tfrac12)$ in place of $(n-\\tfrac12)^2$, a factor of $2$ instead of $4$."
+   },
+   "source": "original",
+   "verified": "numeric"
+  },
+  {
+   "id": "T19-Q25",
+   "n": 25,
+   "topic": "EM",
+   "level": "hard",
+   "lead": null,
+   "stem": "A short dipole antenna (length much less than the wavelength) is driven by a current of fixed amplitude. If its length is doubled, the frequency and current amplitude staying the same and the antenna still short, by what factor does its radiation resistance change?",
+   "figure": null,
+   "options": [
+    "$1$ (unchanged)",
+    "$2$",
+    "$4$",
+    "$8$",
+    "$16$"
+   ],
+   "correct": 2,
+   "steps": [
+    "A short dipole with current amplitude $I_0$ has dipole moment amplitude $p_0=I_0l/\\omega$ and radiates $P=\\dfrac{\\mu_0p_0^2\\omega^4}{12\\pi c}\\propto I_0^2l^2\\omega^2$.",
+    "With $P=\\tfrac12I_0^2R_{\\rm rad}$, the radiation resistance is $R_{\\rm rad}\\propto(l/\\lambda)^2$ (about $80\\pi^2(l/\\lambda)^2\\ \\Omega$ for uniform current).",
+    "Doubling $l$ multiplies $R_{\\rm rad}$ by $4$."
+   ],
+   "key": [
+    "Dipole radiation $P\\propto p_0^2\\omega^4$",
+    "$P=\\tfrac12I_0^2R_{\\rm rad}$"
+   ],
+   "fast": "$R_{\\rm rad}\\propto(l/\\lambda)^2$.",
+   "why": {
+    "A": "The radiated power depends on the dipole moment, which grows with the antenna's length.",
+    "B": "The power goes as the square of the dipole moment, hence as $l^2$, not $l$.",
+    "D": "Mixes in an extra power of $l$; only $p_0\\propto l$ enters, squared.",
+    "E": "$l^4$ would follow from confusing the $\\omega^4$ dependence with a length dependence."
+   },
+   "source": "original",
+   "verified": "numeric"
+  },
+  {
+   "id": "T19-Q26",
+   "n": 26,
+   "topic": "TS",
+   "level": "medium",
+   "lead": null,
+   "stem": "According to Kirchhoff's law of thermal radiation, how is the emissivity $\\varepsilon(\\lambda)$ of a surface in thermal equilibrium related to its absorptivity $a(\\lambda)$ at the same wavelength?",
+   "figure": null,
+   "options": [
+    "$\\varepsilon(\\lambda)=1-a(\\lambda)$",
+    "$\\varepsilon(\\lambda)=a(\\lambda)^2$",
+    "$\\varepsilon(\\lambda)$ equals the surface's reflectivity",
+    "$\\varepsilon(\\lambda)=a(\\lambda)$",
+    "They are unrelated; each depends on the material independently"
+   ],
+   "correct": 3,
+   "steps": [
+    "Put the surface in a cavity filled with blackbody radiation at its own temperature. In equilibrium it must emit at each wavelength exactly as much as it absorbs, or the radiation spectrum (and the second law) would be violated.",
+    "So $\\varepsilon(\\lambda)=a(\\lambda)$: good absorbers are good emitters (a black body, $a=1$, emits the maximum), while a shiny surface, with low absorptivity, radiates poorly."
+   ],
+   "key": [
+    "Detailed balance with blackbody radiation",
+    "Second law of thermodynamics"
+   ],
+   "fast": "Good absorbers are good emitters.",
+   "why": {
+    "A": "$1-a$ is the reflectivity of an opaque surface, which is small for good emitters.",
+    "B": "Detailed balance gives a linear relation, wavelength by wavelength.",
+    "C": "A highly reflective surface is a poor emitter; emissivity equals absorptivity, which is one minus the reflectivity for an opaque body.",
+    "E": "Equilibrium with blackbody radiation forces the two to be equal."
+   },
+   "source": "original",
+   "verified": "reasoning"
+  },
+  {
+   "id": "T19-Q27",
+   "n": 27,
+   "topic": "SR",
+   "level": "medium",
+   "lead": null,
+   "stem": "In a distant binary star system, the two stars alternately approach and recede from the Earth as they orbit. Astronomers observe their orbits as regular Keplerian motion. Why does this observation argue that the speed of light does not depend on the speed of its source?",
+   "figure": null,
+   "options": [
+    "The observed Doppler shifts of the spectral lines would vanish if the speed of light depended on the source",
+    "Light emitted at different orbital positions would arrive out of order, scrambling the orbits",
+    "The stars would then appear to move across the sky faster than light itself",
+    "The light from the two stars would not reach the Earth at all",
+    "Elliptical orbits would then appear perfectly circular to distant observers"
+   ],
+   "correct": 1,
+   "steps": [
+    "Suppose light left a source moving toward us at speed $v$ with speed $c+v$. Over the huge distance $D$, the arrival times $D/(c\\pm v)$ would differ by $\\approx2Dv/c^2$, which can exceed the orbital period.",
+    "Light from different parts of the orbit would then arrive scrambled, making the stars seem to be in several places at once or to move erratically (de Sitter's argument). Regular orbits mean $c$ is independent of the source's motion."
+   ],
+   "key": [
+    "Second postulate of special relativity",
+    "Arrival time $D/(c+v)$ under an emission theory"
+   ],
+   "fast": "Emission theory $\\Rightarrow$ scrambled images.",
+   "why": {
+    "A": "Doppler shifts of frequency occur in either case; the argument concerns arrival times.",
+    "C": "The argument is about light emitted at different times overtaking each other, not apparent superluminal motion.",
+    "D": "Light would still arrive; it would arrive in a scrambled order.",
+    "E": "There is no such effect; the distortions would be severe and irregular."
+   },
+   "source": "original",
+   "verified": "reasoning"
+  },
+  {
+   "id": "T19-Q28",
+   "n": 28,
+   "topic": "CM",
+   "level": "medium",
+   "lead": null,
+   "stem": "A lightly damped oscillator obeys $\\ddot x+\\gamma\\dot x+\\omega_0^2x=(F_0/m)\\cos\\omega t$, with $\\gamma\\ll\\omega_0$. As the driving frequency $\\omega$ is varied, what is the full width at half maximum of the curve of average power absorbed from the drive?",
+   "figure": null,
+   "options": [
+    "$\\gamma$",
+    "$\\gamma/2$",
+    "$\\sqrt3\\,\\gamma$",
+    "$2\\gamma$",
+    "$\\omega_0/\\gamma$"
+   ],
+   "correct": 0,
+   "steps": [
+    "Near resonance, write $\\omega_0^2-\\omega^2\\approx2\\omega_0(\\omega_0-\\omega)$. The absorbed power is $\\propto\\dfrac{\\gamma\\omega^2}{(\\omega_0^2-\\omega^2)^2+\\gamma^2\\omega^2}\\approx\\dfrac{\\gamma/4}{(\\omega_0-\\omega)^2+(\\gamma/2)^2}$, a Lorentzian.",
+    "It falls to half its peak when $|\\omega-\\omega_0|=\\gamma/2$, so the full width is $\\gamma$ (equivalently $\\omega_0/Q$)."
+   ],
+   "key": [
+    "Resonance curve near $\\omega_0$ is Lorentzian",
+    "$Q=\\omega_0/\\Delta\\omega$"
+   ],
+   "fast": "Power FWHM $=\\gamma=\\omega_0/Q$.",
+   "why": {
+    "B": "$\\gamma/2$ is the half width, from the center to a half-power point.",
+    "C": "$\\sqrt3\\gamma$ is the full width at half maximum of the amplitude curve, not of the power curve.",
+    "D": "Doubles the correct width, as if the half-power points were at $\\omega_0\\pm\\gamma$.",
+    "E": "$\\omega_0/\\gamma$ is the quality factor, a pure number, not a frequency width."
+   },
+   "source": "original",
+   "verified": "symbolic"
+  },
+  {
+   "id": "T19-Q29",
+   "n": 29,
+   "topic": "OW",
+   "level": "hard",
+   "lead": null,
+   "stem": "An electromagnetic wave propagates in a hollow metal waveguide in a single mode above its cutoff frequency. How are its phase velocity $v_p$ and group velocity $v_g$ related?",
+   "figure": null,
+   "options": [
+    "$v_p=v_g=c$",
+    "$v_p+v_g=2c$",
+    "$v_pv_g=c^2$, with $v_p<c$ and $v_g>c$",
+    "$v_p=v_g<c$",
+    "$v_pv_g=c^2$, with $v_p>c$ and $v_g<c$"
+   ],
+   "correct": 4,
+   "steps": [
+    "In a waveguide the dispersion relation is $\\omega^2=\\omega_c^2+c^2k^2$, where $\\omega_c$ is the cutoff frequency.",
+    "Then $v_p=\\dfrac\\omega k=\\dfrac{c}{\\sqrt{1-\\omega_c^2/\\omega^2}}>c$ and $v_g=\\dfrac{d\\omega}{dk}=\\dfrac{c^2k}{\\omega}=c\\sqrt{1-\\omega_c^2/\\omega^2}<c$, so $v_pv_g=c^2$. Energy and signals travel at $v_g<c$."
+   ],
+   "key": [
+    "Waveguide dispersion $\\omega^2=\\omega_c^2+c^2k^2$",
+    "$v_p=\\omega/k$, $v_g=d\\omega/dk$"
+   ],
+   "fast": "Same dispersion as a massive particle.",
+   "why": {
+    "A": "In free space both equal $c$; the guide's walls impose a cutoff and dispersion.",
+    "B": "The relation is a product, not a sum.",
+    "C": "Reversed: the group velocity, which carries energy, cannot exceed $c$.",
+    "D": "A dispersive mode has different phase and group velocities."
+   },
+   "source": "original",
+   "verified": "symbolic"
+  },
+  {
+   "id": "T19-Q30",
+   "n": 30,
+   "topic": "CM",
+   "level": "hard",
+   "lead": null,
+   "stem": "A rigid pendulum is balanced upside down, with its bob directly above the pivot. The pivot is then made to oscillate vertically with a small amplitude at a very high frequency. What can happen?",
+   "figure": null,
+   "options": [
+    "Nothing can stabilize it: the inverted position is a maximum of the gravitational potential",
+    "It becomes stable only if the pivot's peak acceleration is less than $g$",
+    "It becomes stable only if the pivot oscillates at exactly twice the pendulum's natural frequency",
+    "It can become stable: the fast shaking creates an effective potential minimum there",
+    "It becomes stable because the pivot's average acceleration points downward"
+   ],
+   "correct": 3,
+   "steps": [
+    "Averaging over the fast oscillation (amplitude $A$, frequency $\\Omega$) gives an effective potential for the slow motion: $U_{\\rm eff}(\\theta)=-mgl\\cos\\theta+\\dfrac{mA^2\\Omega^2}{4}\\sin^2\\theta$.",
+    "At $\\theta=\\pi$ (inverted), $U_{\\rm eff}''=-mgl+\\dfrac{mA^2\\Omega^2}{2}$, positive when $A^2\\Omega^2>2gl$: the inverted position becomes a stable minimum (Kapitza's pendulum)."
+   ],
+   "key": [
+    "Effective potential from rapid oscillations (averaging)",
+    "Stability: $U_{\\rm eff}''>0$"
+   ],
+   "fast": "Fast shaking adds a term $\\propto A^2\\Omega^2\\sin^2\\theta$.",
+   "why": {
+    "A": "True without vibration; the fast drive adds an effective restoring term that can outweigh gravity.",
+    "B": "The opposite: the pivot's peak acceleration $A\\Omega^2$ must be large, well above $g$, since $A^2\\Omega^2>2gl$ with $A\\ll l$.",
+    "C": "Driving at twice the natural frequency causes parametric resonance, which destabilizes the hanging position; the Kapitza effect needs a much higher frequency.",
+    "E": "The pivot's acceleration averages to zero; the effect comes from the correlation between the bob's small jiggle and the force."
+   },
+   "source": "original",
+   "verified": "symbolic"
+  },
+  {
+   "id": "T19-Q31",
+   "n": 31,
+   "topic": "SP",
+   "level": "easy",
+   "lead": null,
+   "stem": "Pure silicon is doped with a small concentration of phosphorus atoms. What kind of semiconductor results, and why?",
+   "figure": null,
+   "options": [
+    "n-type, because each phosphorus atom has five valence electrons and donates one",
+    "p-type, because each phosphorus atom has three valence electrons and creates a hole",
+    "n-type, because phosphorus atoms are larger than silicon atoms",
+    "p-type, because phosphorus atoms capture electrons from the conduction band",
+    "An insulator, because the impurity atoms scatter the carriers"
+   ],
+   "correct": 0,
+   "steps": [
+    "Silicon has four valence electrons, all used in covalent bonds. Phosphorus (group 15) has five.",
+    "The fifth electron is only weakly bound (a donor level about $0.045\\ \\mathrm{eV}$ below the conduction band) and is easily thermally excited into the conduction band: negative carriers dominate, giving an n-type semiconductor."
+   ],
+   "key": [
+    "Donor impurities (group 15) $\\Rightarrow$ n-type",
+    "Acceptor impurities (group 13) $\\Rightarrow$ p-type"
+   ],
+   "fast": "Group 15 in group 14 $\\Rightarrow$ donor.",
+   "why": {
+    "B": "Group 13 elements such as boron, not phosphorus, have three valence electrons and make p-type silicon.",
+    "C": "Atomic size is not what supplies the carriers; the extra valence electron is.",
+    "D": "Phosphorus donates electrons rather than capturing them.",
+    "E": "Doping greatly increases the conductivity; scattering by dopants is a minor effect."
+   },
+   "source": "original",
+   "verified": "reasoning"
+  },
+  {
+   "id": "T19-Q32",
+   "n": 32,
+   "topic": "EM",
+   "level": "easy",
+   "lead": null,
+   "stem": "An inductor $L$ carries a steady current from a battery. At $t=0$ the battery is switched out of the circuit, and the inductor's current then flows through two resistors, $R_1$ and $R_2$, connected in series with it. What is the time constant of the decaying current?",
+   "figure": null,
+   "options": [
+    "$\\dfrac{L}{R_1}$",
+    "$\\dfrac{L(R_1+R_2)}{R_1R_2}$",
+    "$\\dfrac{L}{R_1+R_2}$",
+    "$L(R_1+R_2)$",
+    "$\\dfrac{R_1+R_2}{L}$"
+   ],
+   "correct": 2,
+   "steps": [
+    "Kirchhoff's loop rule: $L\\dfrac{di}{dt}+(R_1+R_2)i=0$.",
+    "So $i=I_0e^{-t/\\tau}$ with $\\tau=\\dfrac{L}{R_1+R_2}$."
+   ],
+   "key": [
+    "$RL$ circuit: $\\tau=L/R$",
+    "Series resistances add"
+   ],
+   "fast": "$L$ over the total series resistance.",
+   "why": {
+    "A": "Leaves out $R_2$, which carries the same current.",
+    "B": "Uses the parallel combination; the resistors are in series.",
+    "D": "Has the wrong units; the time constant is $L/R$.",
+    "E": "This is the decay rate, the reciprocal of the time constant."
+   },
+   "source": "original",
+   "verified": "symbolic"
+  },
+  {
+   "id": "T19-Q33",
+   "n": 33,
+   "topic": "TS",
+   "level": "hard",
+   "lead": null,
+   "stem": "A gas obeys the van der Waals equation $\\left(p+\\dfrac{a}{V^2}\\right)(V-b)=RT$ for one mole. At what temperature does it behave most nearly like an ideal gas at low densities, in the sense that its second virial coefficient vanishes (the Boyle temperature)?",
+   "figure": null,
+   "options": [
+    "$\\dfrac{8a}{27Rb}$",
+    "$\\dfrac{a}{2Rb}$",
+    "$\\dfrac{a}{Rb}$",
+    "$\\dfrac{2a}{Rb}$",
+    "$\\dfrac{27a}{8Rb}$"
+   ],
+   "correct": 2,
+   "steps": [
+    "Expand in powers of $1/V$: $\\dfrac{pV}{RT}=\\dfrac{1}{1-b/V}-\\dfrac{a}{RTV}\\approx1+\\left(b-\\dfrac{a}{RT}\\right)\\dfrac1V+\\dots$",
+    "The second virial coefficient $B_2=b-\\dfrac{a}{RT}$ vanishes at $T_B=\\dfrac{a}{Rb}$, where the attraction and the excluded volume cancel to first order."
+   ],
+   "key": [
+    "Virial expansion $pV/RT=1+B_2/V+\\dots$",
+    "van der Waals: $B_2=b-a/RT$"
+   ],
+   "fast": "Excluded volume balances attraction.",
+   "why": {
+    "A": "$8a/27Rb$ is the critical temperature, well below the Boyle temperature.",
+    "B": "Half the correct value.",
+    "D": "$2a/Rb$ is the low-density Joule–Thomson inversion temperature, twice the Boyle temperature.",
+    "E": "Inverts the critical-temperature factor; it has no physical meaning here."
+   },
+   "source": "original",
+   "verified": "numeric"
+  },
+  {
+   "id": "T19-Q34",
+   "n": 34,
+   "topic": "TS",
+   "level": "easy",
+   "lead": null,
+   "stem": "The classical Rayleigh–Jeans law gives the spectral energy density of blackbody radiation as proportional to $\\nu^2T$. What failure of classical physics did it reveal?",
+   "figure": null,
+   "options": [
+    "It predicted no radiation at all at high frequencies",
+    "It predicted an infinite total energy density, diverging at high frequency",
+    "It predicted that the radiated power is independent of temperature",
+    "It predicted the wrong speed of light in a cavity",
+    "It predicted that only a discrete set of frequencies is emitted"
+   ],
+   "correct": 1,
+   "steps": [
+    "Equipartition gives each electromagnetic mode an average energy $kT$, and the number of modes per unit frequency grows as $\\nu^2$.",
+    "Integrating $\\nu^2T$ over all frequencies diverges: the 'ultraviolet catastrophe'. Planck resolved it by quantizing the energy of each mode in units of $h\\nu$, which suppresses high-frequency modes."
+   ],
+   "key": [
+    "Equipartition: $kT$ per mode",
+    "Mode density $\\propto\\nu^2$"
+   ],
+   "fast": "$\\int\\nu^2d\\nu$ diverges.",
+   "why": {
+    "A": "The classical law predicts far too much, not too little, radiation at high frequency.",
+    "C": "It is proportional to $T$; the trouble is the divergence over frequency.",
+    "D": "The speed of light plays no special role in this failure.",
+    "E": "The classical spectrum is continuous; the discreteness came from quantum theory."
+   },
+   "source": "original",
+   "verified": "reasoning"
+  },
+  {
+   "id": "T19-Q35",
+   "n": 35,
+   "topic": "SP",
+   "level": "easy",
+   "lead": null,
+   "stem": "In the beta decay of a free neutron, $n\\to p+e^-+X$, the particle $X$ is an electron antineutrino rather than a neutrino. Which conservation law requires this?",
+   "figure": null,
+   "options": [
+    "Conservation of electric charge",
+    "Conservation of lepton number",
+    "Conservation of baryon number",
+    "Conservation of energy",
+    "Conservation of strangeness"
+   ],
+   "correct": 1,
+   "steps": [
+    "The initial state has lepton number $0$. The electron has lepton number $+1$.",
+    "To keep the total zero, $X$ must have lepton number $-1$: an antilepton, the electron antineutrino $\\bar\\nu_e$."
+   ],
+   "key": [
+    "Lepton number: $+1$ for $e^-$, $\\nu_e$; $-1$ for $e^+$, $\\bar\\nu_e$"
+   ],
+   "fast": "$0=0+1+(-1)$.",
+   "why": {
+    "A": "Both the neutrino and the antineutrino are neutral, so charge does not distinguish them.",
+    "C": "Baryon number is carried by the neutron and proton and is already balanced.",
+    "D": "Energy conservation requires a third particle but does not decide whether it is a neutrino or an antineutrino.",
+    "E": "No strange particles are involved, and the weak interaction does not conserve strangeness in any case."
+   },
+   "source": "original",
+   "verified": "reasoning"
+  },
+  {
+   "id": "T19-Q36",
+   "n": 36,
+   "topic": "OW",
+   "level": "medium",
+   "lead": null,
+   "stem": "A convex lens rests on a flat glass plate, and the thin air film between them is viewed in reflected monochromatic light, showing Newton's rings. Why is the center, where the lens touches the plate, dark?",
+   "figure": null,
+   "options": [
+    "No light reaches the center because the lens focuses it elsewhere",
+    "The two reflected waves travel paths differing by one full wavelength at the center",
+    "Total internal reflection occurs at the point of contact",
+    "Zero thickness there, and the air-to-glass reflection inverts the wave, so they cancel",
+    "The glass absorbs light most strongly where it is thickest"
+   ],
+   "correct": 3,
+   "steps": [
+    "Light reflected at the top of the air film (glass-to-air) has no phase change; light reflected at the bottom (air-to-glass) changes phase by $\\pi$.",
+    "At the contact point the extra path is zero, so only the $\\pi$ shift remains: destructive interference, a dark spot. Bright rings occur where $2t=\\left(m+\\tfrac12\\right)\\lambda$."
+   ],
+   "key": [
+    "Phase change $\\pi$ on reflection from a higher index",
+    "Thin-film interference"
+   ],
+   "fast": "Zero path difference + half-wave reflection shift $\\Rightarrow$ dark.",
+   "why": {
+    "A": "Light reaches the contact region; the darkness is due to interference.",
+    "B": "A full-wavelength path difference would give constructive interference; at contact the path difference is zero.",
+    "C": "There is no total internal reflection at near-normal incidence on glass.",
+    "E": "Absorption in thin glass is negligible and does not produce the ring pattern."
+   },
+   "source": "original",
+   "verified": "reasoning"
+  },
+  {
+   "id": "T19-Q37",
+   "n": 37,
+   "topic": "AT",
+   "level": "medium",
+   "lead": null,
+   "stem": "On a diagram of molecular potential-energy curves versus internuclear separation, electronic absorption transitions are drawn as vertical arrows. What is the justification (the Franck–Condon principle)?",
+   "figure": null,
+   "options": [
+    "Absorbed photons carry no momentum, so the molecule cannot change its separation",
+    "The two electronic states always have their minima at the same separation",
+    "Selection rules require the vibrational quantum number to stay the same",
+    "The nuclei are held fixed by the chemical bond during any transition",
+    "The electronic transition happens so quickly that the nuclei have no time to move appreciably"
+   ],
+   "correct": 4,
+   "steps": [
+    "Electrons move much faster than the heavy nuclei (Born–Oppenheimer separation), so during the electronic jump the internuclear separation and nuclear velocities stay essentially fixed.",
+    "The transition therefore goes vertically on the diagram, and its intensity to each final vibrational level is set by the overlap of the vibrational wave functions."
+   ],
+   "key": [
+    "Franck–Condon principle",
+    "Mass ratio $m_e/M\\ll1$"
+   ],
+   "fast": "Fast electrons, slow nuclei.",
+   "why": {
+    "A": "Photon momentum is small, but the reason the separation is fixed is the speed of the electronic transition compared with nuclear motion.",
+    "B": "The minima are usually displaced, which is why a vertical transition lands on excited vibrational levels.",
+    "C": "Vibrational quantum numbers can change by several units; the Franck–Condon factors determine the probabilities.",
+    "D": "The nuclei vibrate continually; they are not held fixed, only nearly unchanged during the brief transition."
+   },
+   "source": "original",
+   "verified": "reasoning"
+  },
+  {
+   "id": "T19-Q38",
+   "n": 38,
+   "topic": "EM",
+   "level": "hard",
+   "lead": null,
+   "stem": "A plastic disk can turn freely about its axis. Small charged metal spheres are fixed around its rim, and at its center, coaxial with it, is a small superconducting coil carrying a steady current, as shown. Everything is initially at rest. The coil's current is then stopped (for example, by warming the coil). What happens to the disk?",
+   "figure": "figures/T19-Q38.png",
+   "options": [
+    "Nothing, because a static magnetic field exerts no force on charges at rest",
+    "It rotates while the current is changing and then stops again, so that its angular momentum returns to zero",
+    "It cannot rotate, because that would violate conservation of angular momentum",
+    "It starts to rotate, carrying away angular momentum that was stored in the electromagnetic field",
+    "It rotates only if the spheres are magnetic"
+   ],
+   "correct": 3,
+   "steps": [
+    "As the coil's magnetic flux decreases, Faraday's law gives a circulating electric field $\\oint\\vec E\\cdot d\\vec l=-d\\Phi/dt$ around the rim, which pushes on the charged spheres tangentially.",
+    "This torque sets the disk turning, and it keeps turning after the current has stopped.",
+    "Angular momentum is conserved overall: before the change, the static fields ($\\vec E$ of the charges and $\\vec B$ of the coil) stored angular momentum $\\varepsilon_0\\int\\vec r\\times(\\vec E\\times\\vec B)\\,dV$, which is transferred to the disk."
+   ],
+   "key": [
+    "Faraday's law: changing flux $\\Rightarrow$ circulating $\\vec E$",
+    "Electromagnetic fields carry angular momentum"
+   ],
+   "fast": "Induced $\\vec E$ around the rim; field angular momentum becomes mechanical.",
+   "why": {
+    "A": "The field does not stay static: the changing flux induces an electric field that acts on the charges.",
+    "B": "The induced torque acts in one direction only while the flux falls, so the disk keeps the angular momentum it gained.",
+    "C": "Angular momentum is conserved because the fields initially held some; mechanical angular momentum alone need not stay zero.",
+    "E": "The force on the spheres is electric, from the induced field; magnetism of the spheres plays no role."
+   },
+   "source": "original",
+   "verified": "reasoning"
+  },
+  {
+   "id": "T19-Q39",
+   "n": 39,
+   "topic": "LAB",
+   "level": "easy",
+   "lead": null,
+   "stem": "A rotary vane (mechanical) pump can lower the pressure in a vacuum chamber to about $10^{-3}$ torr but not much further. What is normally added to reach $10^{-6}$ torr or lower?",
+   "figure": null,
+   "options": [
+    "A second rotary pump in parallel with the first",
+    "A larger chamber",
+    "A compressor on the chamber's outlet without a backing pump",
+    "A turbomolecular or oil diffusion pump, backed by the rotary pump",
+    "A cold trap alone, without any additional pump"
+   ],
+   "correct": 3,
+   "steps": [
+    "At low pressure the gas is in the molecular-flow regime, where a mechanical pump's compression stops being effective.",
+    "Turbomolecular pumps (fast rotor blades that knock molecules toward the outlet) and diffusion pumps (high-speed vapor jets) work in this regime but need a rough vacuum at their exhaust, which the rotary pump provides."
+   ],
+   "key": [
+    "Roughing pump + high-vacuum pump",
+    "Molecular-flow regime"
+   ],
+   "fast": "High-vacuum pump backed by a roughing pump.",
+   "why": {
+    "A": "A second rotary pump increases the pumping speed but not the ultimate pressure.",
+    "B": "A larger chamber only adds volume and surface to pump.",
+    "C": "A compressor cannot pump in the molecular-flow regime without a suitable high-vacuum stage.",
+    "E": "A cold trap helps by condensing vapors, but it does not by itself pump the permanent gases."
+   },
+   "source": "original",
+   "verified": "reasoning"
+  },
+  {
+   "id": "T19-Q40",
+   "n": 40,
+   "topic": "SP",
+   "level": "easy",
+   "lead": null,
+   "stem": "The mirror nuclei tritium ($^3\\mathrm H$: one proton, two neutrons) and helium-3 (two protons, one neutron) have nearly the same binding energy once the extra Coulomb repulsion in helium-3 is accounted for. What does this indicate about the nuclear force?",
+   "figure": null,
+   "options": [
+    "It acts only between protons and neutrons, not between like nucleons",
+    "It is stronger between neutrons than between protons",
+    "It is the same for neutron–neutron and proton–proton pairs (charge symmetry)",
+    "It depends on the electric charge of the nucleons",
+    "It has an infinite range, like the Coulomb force"
+   ],
+   "correct": 2,
+   "steps": [
+    "Interchanging protons and neutrons turns one mirror nucleus into the other. The nn, pp and np pairs are swapped.",
+    "Equal nuclear binding (after removing the Coulomb part) shows that the strong force does not distinguish protons from neutrons: it is charge symmetric, indeed nearly charge independent (isospin symmetry)."
+   ],
+   "key": [
+    "Charge symmetry and charge independence of nuclear forces",
+    "Isospin"
+   ],
+   "fast": "Swap p and n, same binding.",
+   "why": {
+    "A": "Like-nucleon pairs are present in both nuclei and do contribute; the equality shows that nn and pp forces are equal.",
+    "B": "A stronger nn force would make tritium more tightly bound than the Coulomb correction can explain; it is not.",
+    "D": "Only the Coulomb part depends on charge; the nuclear part is the same.",
+    "E": "The nuclear force has a short range, about $1$–$2\\ \\mathrm{fm}$."
+   },
+   "source": "original",
+   "verified": "reasoning"
+  },
+  {
+   "id": "T19-Q41",
+   "n": 41,
+   "topic": "LAB",
+   "level": "easy",
+   "lead": null,
+   "stem": "A strain gauge, a thin zigzag metal foil, is glued to a steel beam to measure how much the beam stretches under load. What property of the gauge is measured?",
+   "figure": null,
+   "options": [
+    "Its electrical resistance",
+    "Its capacitance to the beam",
+    "Its self-inductance",
+    "The thermoelectric voltage across it",
+    "Its magnetization"
+   ],
+   "correct": 0,
+   "steps": [
+    "Stretching the foil makes its conductors longer and thinner, increasing the resistance $R=\\rho L/A$ (and slightly changing $\\rho$).",
+    "The fractional change $\\Delta R/R$ is proportional to the strain, with a gauge factor of about $2$ for metals; it is usually read with a Wheatstone bridge."
+   ],
+   "key": [
+    "$R=\\rho L/A$",
+    "Gauge factor $=(\\Delta R/R)/(\\Delta L/L)$"
+   ],
+   "fast": "Longer, thinner foil $\\Rightarrow$ higher resistance.",
+   "why": {
+    "B": "Strain gauges are resistive; capacitive sensors are a different type.",
+    "C": "A zigzag foil has negligible inductance, and the reading does not use it.",
+    "D": "Thermoelectric voltages are an unwanted source of error, not the signal.",
+    "E": "The foil is nonmagnetic; magnetostrictive sensors work differently."
+   },
+   "source": "original",
+   "verified": "reasoning"
+  },
+  {
+   "id": "T19-Q42",
+   "n": 42,
+   "topic": "TS",
+   "level": "medium",
+   "lead": null,
+   "stem": "Sunlight reaches the Earth with intensity $S=1.36\\times10^3\\ \\mathrm{W/m^2}$. Treat the Earth as a rapidly rotating black body of uniform temperature that absorbs all the sunlight falling on it and radiates from its whole surface. What is its equilibrium temperature, in kelvins? ($\\sigma=5.67\\times10^{-8}\\ \\mathrm{W\\,m^{-2}K^{-4}}$)",
+   "figure": null,
+   "options": [
+    "$255$",
+    "$278$",
+    "$331$",
+    "$394$",
+    "$468$"
+   ],
+   "correct": 1,
+   "steps": [
+    "Absorbed power: $S\\pi R^2$ (the Earth's cross-section). Emitted power: $\\sigma T^4\\cdot4\\pi R^2$ (its whole surface).",
+    "$T=\\left(\\dfrac{S}{4\\sigma}\\right)^{1/4}=\\left(\\dfrac{1.36\\times10^3}{2.27\\times10^{-7}}\\right)^{1/4}=(6.0\\times10^9)^{1/4}\\approx278\\ \\mathrm K$."
+   ],
+   "key": [
+    "Radiative balance: absorbed = emitted",
+    "Stefan–Boltzmann law $\\sigma T^4$"
+   ],
+   "fast": "$(S/4\\sigma)^{1/4}$.",
+   "why": {
+    "A": "$255\\ \\mathrm K$ includes the Earth's albedo of about $0.3$; the stem assumes all sunlight is absorbed.",
+    "C": "Uses an emitting area of $2\\pi R^2$ (one hemisphere).",
+    "D": "Uses equal absorbing and emitting areas, $(S/\\sigma)^{1/4}$, the temperature of a flat plate facing the Sun and insulated behind.",
+    "E": "Uses $(2S/\\sigma)^{1/4}$."
+   },
+   "source": "original",
+   "verified": "numeric"
+  },
+  {
+   "id": "T19-Q43",
+   "n": 43,
+   "topic": "LAB",
+   "level": "easy",
+   "lead": null,
+   "stem": "A thermocouple is often used to measure temperature. What physical effect does it rely on?",
+   "figure": null,
+   "options": [
+    "Heating or cooling of a junction when current passes through it (the Peltier effect)",
+    "The change of a metal's resistance with temperature",
+    "Thermal expansion of a bimetallic strip",
+    "The temperature dependence of the Hall voltage",
+    "The voltage at junctions of two dissimilar metals at different temperatures"
+   ],
+   "correct": 4,
+   "steps": [
+    "Two dissimilar metals joined at two junctions held at different temperatures produce a small emf, roughly proportional to the temperature difference (tens of $\\mu\\mathrm V/\\mathrm K$).",
+    "With one junction at a known reference temperature, the measured voltage gives the other junction's temperature."
+   ],
+   "key": [
+    "Seebeck effect"
+   ],
+   "fast": "Two metals, two junctions, a voltage.",
+   "why": {
+    "A": "The Peltier effect is the reverse process, used in thermoelectric coolers, not in measuring temperature.",
+    "B": "That is the principle of resistance thermometers (RTDs) and thermistors.",
+    "C": "That is the principle of a bimetallic thermometer or thermostat.",
+    "D": "Hall probes measure magnetic fields."
+   },
+   "source": "original",
+   "verified": "reasoning"
+  },
+  {
+   "id": "T19-Q44",
+   "n": 44,
+   "topic": "SR",
+   "level": "hard",
+   "lead": null,
+   "stem": "Two long, parallel beams of electrons move side by side in the same direction, both at speed $v$, with the same linear charge density $\\lambda$ (measured in the laboratory). In the laboratory, how does the net force between the beams compare with the electric repulsion $F_E$ that charge densities $\\lambda$ at rest would produce?",
+   "figure": null,
+   "options": [
+    "It is $F_E/\\gamma^2$",
+    "It equals $F_E$; magnetic forces are negligible",
+    "It is $F_E/\\gamma$",
+    "It is $\\gamma F_E$",
+    "It is zero, since electric and magnetic forces cancel"
+   ],
+   "correct": 0,
+   "steps": [
+    "Electric repulsion per unit length: $F_E=\\dfrac{\\lambda^2}{2\\pi\\varepsilon_0r}$. Magnetic attraction between the parallel currents $I=\\lambda v$: $F_B=\\dfrac{\\mu_0\\lambda^2v^2}{2\\pi r}=F_E\\dfrac{v^2}{c^2}$.",
+    "Net repulsion: $F_E\\left(1-\\dfrac{v^2}{c^2}\\right)=\\dfrac{F_E}{\\gamma^2}$.",
+    "Check from the beams' rest frame: there the force is purely electric, with proper density $\\lambda/\\gamma$, giving $F_E/\\gamma^2$; a transverse force per unit length then transforms to the lab as $F/\\gamma$ while the length contracts by $1/\\gamma$, leaving the same result."
+   ],
+   "key": [
+    "Magnetic force between parallel currents",
+    "$\\mu_0\\varepsilon_0=1/c^2$"
+   ],
+   "fast": "$1-v^2/c^2$.",
+   "why": {
+    "B": "At relativistic speeds the magnetic attraction, $v^2/c^2$ times the electric repulsion, is not negligible.",
+    "C": "Only one factor of $(1-v^2/c^2)^{1/2}$; the magnetic term reduces the force by the full $v^2/c^2$.",
+    "D": "The magnetic attraction reduces the repulsion; it does not increase it.",
+    "E": "The two forces cancel only in the limit $v\\to c$."
+   },
+   "source": "original",
+   "verified": "symbolic"
+  },
+  {
+   "id": "T19-Q45",
+   "n": 45,
+   "topic": "EM",
+   "level": "medium",
+   "lead": null,
+   "stem": "Some excess charge is placed in the interior of an ohmic conductor with conductivity $\\sigma$ and permittivity $\\varepsilon$. The charge density inside decays exponentially as the charge moves to the surface. What is the time constant?",
+   "figure": null,
+   "options": [
+    "$\\dfrac{\\sigma}{\\varepsilon}$",
+    "$\\varepsilon\\sigma$",
+    "$\\dfrac{1}{\\varepsilon\\sigma}$",
+    "$\\sqrt{\\dfrac{\\varepsilon}{\\sigma}}$",
+    "$\\dfrac{\\varepsilon}{\\sigma}$"
+   ],
+   "correct": 4,
+   "steps": [
+    "Continuity: $\\dfrac{\\partial\\rho}{\\partial t}=-\\nabla\\cdot\\vec J$. Ohm's law: $\\vec J=\\sigma\\vec E$. Gauss's law: $\\nabla\\cdot\\vec E=\\rho/\\varepsilon$.",
+    "Together: $\\dfrac{\\partial\\rho}{\\partial t}=-\\dfrac{\\sigma}{\\varepsilon}\\rho$, so $\\rho\\propto e^{-t/\\tau}$ with $\\tau=\\varepsilon/\\sigma$ (about $10^{-19}\\ \\mathrm s$ for copper)."
+   ],
+   "key": [
+    "Continuity equation",
+    "Ohm's law $\\vec J=\\sigma\\vec E$ with Gauss's law"
+   ],
+   "fast": "Units: $\\varepsilon/\\sigma$ is F/m over S/m = s.",
+   "why": {
+    "A": "This is the decay rate, the inverse of the time constant.",
+    "B": "The product $\\varepsilon\\sigma$ has units of $\\mathrm{F\\,S/m^2}$, not of time.",
+    "C": "Does not have units of time.",
+    "D": "The decay equation is first order, so no square root appears."
+   },
+   "source": "original",
+   "verified": "symbolic"
+  },
+  {
+   "id": "T19-Q46",
+   "n": 46,
+   "topic": "SR",
+   "level": "medium",
+   "lead": null,
+   "stem": "Muons circulate at constant speed $v$ around a storage ring, where their centripetal acceleration is about $10^{18}$ times $g$. Compared with muons moving in a straight line at the same speed, how long do they live, as measured in the laboratory?",
+   "figure": null,
+   "options": [
+    "Equally long: the lifetime is dilated by $\\gamma=1/\\sqrt{1-v^2/c^2}$, which depends only on the speed",
+    "Longer, because the huge acceleration slows their internal clocks further, as a strong gravitational field would",
+    "Shorter, because the acceleration shakes the muons apart",
+    "Exactly their rest lifetime, since time dilation applies only to inertial motion",
+    "It depends on whether they circulate clockwise or counterclockwise"
+   ],
+   "correct": 0,
+   "steps": [
+    "The proper time along any world line is $d\\tau=dt\\sqrt{1-v^2/c^2}$, which depends on the instantaneous speed only (the clock hypothesis).",
+    "At constant speed, the muons' clocks run slow by the factor $\\gamma$ at every instant, just as for straight-line motion. The CERN muon storage-ring experiment (1977) confirmed this to about $0.1\\%$ for $\\gamma\\approx29$."
+   ],
+   "key": [
+    "Proper time $d\\tau=dt/\\gamma$",
+    "Clock hypothesis: acceleration does not affect clock rates directly"
+   ],
+   "fast": "Only speed enters $d\\tau$.",
+   "why": {
+    "B": "The equivalence principle concerns gravitational potential differences; an acceleration at fixed speed adds no extra dilation in the lab frame.",
+    "C": "Measurements found the lifetime exactly $\\gamma$ times the rest value; acceleration does not shorten it.",
+    "D": "Special relativity handles accelerated motion: integrate $d\\tau=dt/\\gamma$ along the path.",
+    "E": "The direction of circulation does not change the speed, and so does not change the dilation."
+   },
+   "source": "original",
+   "verified": "reasoning"
+  },
+  {
+   "id": "T19-Q47",
+   "n": 47,
+   "topic": "EM",
+   "level": "easy",
+   "lead": null,
+   "stem": "Two large parallel sheets carry uniform surface charge densities $+\\sigma$ and $-\\sigma$ and are a small distance $d$ apart (a dipole layer). By how much does the electric potential change between a point just outside one sheet and a point just outside the other?",
+   "figure": null,
+   "options": [
+    "$\\dfrac{\\sigma d}{\\varepsilon_0}$",
+    "$0$, since the field outside the sheets is zero",
+    "$\\dfrac{\\sigma d}{2\\varepsilon_0}$",
+    "$\\dfrac{2\\sigma d}{\\varepsilon_0}$",
+    "$\\dfrac{\\sigma}{\\varepsilon_0}$"
+   ],
+   "correct": 0,
+   "steps": [
+    "Each sheet produces a field $\\sigma/2\\varepsilon_0$ on both sides. Outside the pair the two fields cancel; between them they add to $\\sigma/\\varepsilon_0$.",
+    "The potential changes only across the gap: $\\Delta V=Ed=\\dfrac{\\sigma d}{\\varepsilon_0}$."
+   ],
+   "key": [
+    "Field of an infinite sheet $\\sigma/2\\varepsilon_0$",
+    "$\\Delta V=-\\int\\vec E\\cdot d\\vec l$"
+   ],
+   "fast": "Parallel-plate capacitor: $V=\\sigma d/\\varepsilon_0$.",
+   "why": {
+    "B": "The field outside is zero, but the potential still jumps across the region between the sheets.",
+    "C": "Uses the field of a single sheet, $\\sigma/2\\varepsilon_0$, in the gap.",
+    "D": "Double counts the field between the sheets.",
+    "E": "This is the field between the sheets, not a potential difference; the units are wrong."
+   },
+   "source": "original",
+   "verified": "symbolic"
+  },
+  {
+   "id": "T19-Q48",
+   "n": 48,
+   "topic": "AT",
+   "level": "hard",
+   "lead": null,
+   "stem": "An atomic spectral line that shows the anomalous Zeeman effect in a weak magnetic field is observed in a magnetic field so strong that the Zeeman energies far exceed the fine-structure splitting. What pattern does it show?",
+   "figure": null,
+   "options": [
+    "The same many-component anomalous pattern, only spread further apart",
+    "No splitting, because the strong field quenches the magnetic moment",
+    "Essentially a normal Zeeman triplet, as $\\vec L$ and $\\vec S$ decouple",
+    "Two lines, one for each spin orientation, with no dependence on $m_l$",
+    "A continuous band, because the levels mix completely"
+   ],
+   "correct": 2,
+   "steps": [
+    "In a strong field the spin–orbit coupling is broken: $m_l$ and $m_s$ become good quantum numbers, with energies shifted by $\\mu_BB(m_l+2m_s)$.",
+    "Electric-dipole transitions obey $\\Delta m_s=0$ and $\\Delta m_l=0,\\pm1$, so the shifts are $0,\\pm\\mu_BB$: a normal-Zeeman-like triplet, with small fine-structure corrections (the Paschen–Back effect)."
+   ],
+   "key": [
+    "Paschen–Back effect: $\\Delta E=\\mu_BB(m_l+2m_s)$",
+    "Selection rules $\\Delta m_s=0$, $\\Delta m_l=0,\\pm1$"
+   ],
+   "fast": "Strong field decouples $\\vec L$ and $\\vec S$.",
+   "why": {
+    "A": "The anomalous pattern arises from the $J$-dependent Landé factors, which lose their meaning once $\\vec L$ and $\\vec S$ decouple.",
+    "B": "The magnetic moment is not quenched; the levels shift by amounts proportional to $B$.",
+    "D": "The spin does not change in the transition ($\\Delta m_s=0$), so the splitting comes from $m_l$.",
+    "E": "The levels remain discrete and the lines remain sharp."
+   },
+   "source": "original",
+   "verified": "reasoning"
+  },
+  {
+   "id": "T19-Q49",
+   "n": 49,
+   "topic": "SP",
+   "level": "medium",
+   "lead": null,
+   "stem": "The nuclear force has a range of about $1.4\\ \\mathrm{fm}$. Using Yukawa's argument that the range of a force mediated by a particle of mass $m$ is about its reduced Compton wavelength $\\hbar/mc$, what rest energy, in MeV, does this suggest for the exchanged particle? ($\\hbar c=197\\ \\mathrm{MeV\\,fm}$)",
+   "figure": null,
+   "options": [
+    "$70$",
+    "$140$",
+    "$197$",
+    "$280$",
+    "$940$"
+   ],
+   "correct": 1,
+   "steps": [
+    "Range $r\\approx\\dfrac{\\hbar}{mc}$, so $mc^2\\approx\\dfrac{\\hbar c}{r}=\\dfrac{197\\ \\mathrm{MeV\\,fm}}{1.4\\ \\mathrm{fm}}\\approx140\\ \\mathrm{MeV}$.",
+    "This matches the pion ($m_\\pi c^2\\approx135$–$140\\ \\mathrm{MeV}$), discovered in 1947."
+   ],
+   "key": [
+    "Range of a Yukawa force $\\sim\\hbar/mc$",
+    "Energy–time uncertainty for a virtual particle"
+   ],
+   "fast": "$\\hbar c/r$.",
+   "why": {
+    "A": "Divides by twice the range.",
+    "C": "This is $\\hbar c$ divided by $1\\ \\mathrm{fm}$, not by the given range.",
+    "D": "Multiplies by two: no factor of $2$ appears in the estimate.",
+    "E": "This is the nucleon's rest energy, which is not the exchanged particle."
+   },
+   "source": "original",
+   "verified": "numeric"
+  },
+  {
+   "id": "T19-Q50",
+   "n": 50,
+   "topic": "CM",
+   "level": "easy",
+   "lead": null,
+   "stem": "From the top of a cliff above level ground, one ball is thrown horizontally at the same instant that a second ball is released from rest at the same height. Neglecting air resistance, which ball reaches the ground first?",
+   "figure": null,
+   "options": [
+    "The thrown ball, because it moves faster",
+    "The dropped ball, because it travels a shorter path",
+    "The thrown ball, because its horizontal motion adds to its downward acceleration",
+    "It depends on the speed of the thrown ball",
+    "They arrive at the same time"
+   ],
+   "correct": 4,
+   "steps": [
+    "Horizontal and vertical motions are independent. Both balls start with zero vertical velocity and have the same vertical acceleration $g$.",
+    "So both fall the height $h$ in the same time $\\sqrt{2h/g}$."
+   ],
+   "key": [
+    "Independence of horizontal and vertical motion in projectile motion"
+   ],
+   "fast": "Same vertical motion, same time.",
+   "why": {
+    "A": "Its larger speed is horizontal; it does not shorten the fall.",
+    "B": "A longer path traveled at a higher speed takes the same time here.",
+    "C": "Gravity gives the same vertical acceleration regardless of horizontal velocity.",
+    "D": "On level ground the time of fall is independent of the horizontal speed."
+   },
+   "source": "original",
+   "verified": "reasoning"
+  },
+  {
+   "id": "T19-Q51",
+   "n": 51,
+   "topic": "EM",
+   "level": "hard",
+   "lead": null,
+   "stem": "A large block of dielectric is uniformly polarized, with polarization $\\vec P$; the macroscopic electric field in the material is $\\vec E_0$. A small spherical cavity is cut out of the block, as shown, without disturbing the polarization elsewhere. What is the electric field at the center of the cavity?",
+   "figure": "figures/T19-Q51.png",
+   "options": [
+    "$\\vec E_0$",
+    "$\\vec E_0-\\dfrac{\\vec P}{3\\varepsilon_0}$",
+    "$\\vec E_0+\\dfrac{\\vec P}{\\varepsilon_0}$",
+    "$\\vec E_0+\\dfrac{2\\vec P}{3\\varepsilon_0}$",
+    "$\\vec E_0+\\dfrac{\\vec P}{3\\varepsilon_0}$"
+   ],
+   "correct": 4,
+   "steps": [
+    "Removing the sphere is the same as superposing a sphere of polarization $-\\vec P$ on the intact block.",
+    "A uniformly polarized sphere produces a uniform field $-\\vec P/3\\varepsilon_0$ inside itself, so a sphere with polarization $-\\vec P$ produces $+\\vec P/3\\varepsilon_0$.",
+    "Field in the cavity: $\\vec E_0+\\vec P/3\\varepsilon_0$ (the Lorentz local field)."
+   ],
+   "key": [
+    "Superposition: cavity = block + sphere of opposite polarization",
+    "Uniformly polarized sphere: $\\vec E_{\\rm in}=-\\vec P/3\\varepsilon_0$"
+   ],
+   "fast": "The removed sphere took away its own field $-\\vec P/3\\varepsilon_0$.",
+   "why": {
+    "A": "Removing polarized material changes the bound surface charges and hence the field.",
+    "B": "Sign error: the removed sphere's own field was $-\\vec P/3\\varepsilon_0$, so removing it adds $+\\vec P/3\\varepsilon_0$.",
+    "C": "$\\vec P/\\varepsilon_0$ is the extra field in a thin disk-shaped cavity perpendicular to $\\vec P$, not a sphere.",
+    "D": "Uses the factor $\\tfrac23$, which belongs to the magnetic field of a uniformly magnetized sphere."
+   },
+   "source": "original",
+   "verified": "reasoning"
+  },
+  {
+   "id": "T19-Q52",
+   "n": 52,
+   "topic": "EM",
+   "level": "medium",
+   "lead": null,
+   "stem": "AM radio waves (about $1\\ \\mathrm{MHz}$) can be reflected by the ionosphere and received far beyond the horizon, while FM and TV waves (about $100\\ \\mathrm{MHz}$) pass through it into space. What explains the difference?",
+   "figure": null,
+   "options": [
+    "FM signals are absorbed by water vapor in the lower atmosphere before they reach the ionosphere",
+    "AM waves diffract around the curvature of the Earth because of their long wavelength",
+    "The ionosphere is a conductor only for direct current and low frequencies, so it reflects AM by ordinary metallic reflection at any angle",
+    "FM waves are refracted downward more strongly because of their higher frequency",
+    "Waves below the plasma frequency of the ionospheric electrons cannot propagate in it and are reflected, while higher frequencies pass through"
+   ],
+   "correct": 4,
+   "steps": [
+    "A plasma has refractive index $n=\\sqrt{1-\\omega_p^2/\\omega^2}$, with $\\omega_p^2=\\dfrac{n_ee^2}{\\varepsilon_0m_e}$.",
+    "For $\\omega<\\omega_p$ the index is imaginary: the wave is evanescent and is reflected. Ionospheric electron densities give $f_p$ of a few to about $10\\ \\mathrm{MHz}$, above AM frequencies and below FM."
+   ],
+   "key": [
+    "Plasma dispersion $\\omega^2=\\omega_p^2+c^2k^2$",
+    "Plasma frequency $\\omega_p=\\sqrt{n_ee^2/\\varepsilon_0m_e}$"
+   ],
+   "fast": "Below $\\omega_p$: reflected; above: transmitted.",
+   "why": {
+    "A": "Water vapor does not absorb $100\\ \\mathrm{MHz}$ waves appreciably; FM simply passes through the ionosphere.",
+    "B": "Ground-wave diffraction helps AM a little at short range, but long-distance skywave reception comes from ionospheric reflection.",
+    "C": "The ionosphere's response depends on frequency through the plasma frequency, not a DC conductivity, and it transmits frequencies above $\\omega_p$.",
+    "D": "Higher frequencies are refracted less in a plasma, since $n\\to1$ as $\\omega$ increases."
+   },
+   "source": "original",
+   "verified": "reasoning"
+  },
+  {
+   "id": "T19-Q53",
+   "n": 53,
+   "topic": "QM",
+   "level": "medium",
+   "lead": null,
+   "stem": "In the nonrelativistic hydrogen atom, states with the same principal quantum number $n$ but different orbital quantum numbers $l$ have the same energy. What is the origin of this degeneracy in $l$?",
+   "figure": null,
+   "options": [
+    "The rotational symmetry of the Coulomb potential",
+    "The electron's spin",
+    "An extra symmetry of $1/r$ (the Runge–Lenz vector)",
+    "The Pauli exclusion principle",
+    "The spin–orbit interaction"
+   ],
+   "correct": 2,
+   "steps": [
+    "Any central potential has rotational symmetry, which gives the degeneracy in $m$ (the $2l+1$ states of a given $l$) but not in $l$.",
+    "The pure $1/r$ potential has an extra conserved vector, the Runge–Lenz vector (which keeps classical Kepler orbits closed). Together with $\\vec L$ it generates a larger symmetry (SO(4)) that makes all $l<n$ degenerate."
+   ],
+   "key": [
+    "Rotational symmetry $\\Rightarrow$ $m$-degeneracy",
+    "Runge–Lenz vector $\\Rightarrow$ $l$-degeneracy for $1/r$"
+   ],
+   "fast": "Same reason Kepler orbits close.",
+   "why": {
+    "A": "Rotational symmetry explains why the energy does not depend on $m$; other central potentials, such as the 3D square well, have energies that depend on $l$.",
+    "B": "The degeneracy appears in the spinless Schrödinger equation.",
+    "D": "The exclusion principle concerns several electrons, not the levels of one electron.",
+    "E": "Spin–orbit coupling partially lifts degeneracies; it does not create them."
+   },
+   "source": "original",
+   "verified": "reasoning"
+  },
+  {
+   "id": "T19-Q54",
+   "n": 54,
+   "topic": "CM",
+   "level": "medium",
+   "lead": null,
+   "stem": "A thin-walled hollow ball (a spherical shell) rolls without slipping down an incline that makes an angle $\\theta$ with the horizontal. Its acceleration is $a=f\\,g\\sin\\theta$. What is $f$?",
+   "figure": null,
+   "options": [
+    "$0.50$",
+    "$0.60$",
+    "$0.67$",
+    "$0.71$",
+    "$1.00$"
+   ],
+   "correct": 1,
+   "steps": [
+    "For rolling without slipping, $a=\\dfrac{g\\sin\\theta}{1+I/MR^2}$.",
+    "A thin spherical shell has $I=\\tfrac23MR^2$, so $a=\\dfrac{g\\sin\\theta}{5/3}=\\tfrac35g\\sin\\theta$: $f=0.60$."
+   ],
+   "key": [
+    "Rolling: $a=g\\sin\\theta/(1+I/MR^2)$",
+    "Thin spherical shell $I=\\tfrac23MR^2$"
+   ],
+   "fast": "$1/(1+\\tfrac23)$.",
+   "why": {
+    "A": "$\\tfrac12$ is the result for a thin hoop, with $I=MR^2$.",
+    "C": "$\\tfrac23$ is the shell's coefficient in $I$, not the acceleration factor.",
+    "D": "$\\tfrac57$ is the result for a solid ball, $I=\\tfrac25MR^2$.",
+    "E": "This would be sliding without friction; rolling diverts part of the energy into rotation."
+   },
+   "source": "original",
+   "verified": "numeric"
+  },
+  {
+   "id": "T19-Q55",
+   "n": 55,
+   "topic": "QM",
+   "level": "medium",
+   "lead": null,
+   "stem": "A particle scatters from a potential of short range $a$. Why is the scattering isotropic when the particle's wave number $k$ satisfies $ka\\ll1$?",
+   "figure": null,
+   "options": [
+    "Only the $l=0$ partial wave is scattered appreciably, and it has no angular dependence",
+    "At low energy the particle cannot penetrate the potential, so it reflects equally in all directions",
+    "The Born approximation becomes exact at low energy, and it always gives isotropic scattering",
+    "At low energy the de Broglie wavelength is short, so the scattering is classical and isotropic",
+    "Low-energy particles have zero angular momentum, so they cannot be deflected"
+   ],
+   "correct": 0,
+   "steps": [
+    "A partial wave of angular momentum $l$ is kept away from the origin by the centrifugal barrier; its phase shift behaves as $\\delta_l\\propto(ka)^{2l+1}$ for $ka\\ll1$.",
+    "So only the $s$ wave ($l=0$) is affected, and its scattering amplitude is independent of angle: $\\dfrac{d\\sigma}{d\\Omega}=\\dfrac{\\sin^2\\delta_0}{k^2}$, isotropic."
+   ],
+   "key": [
+    "Partial-wave expansion",
+    "Threshold behavior $\\delta_l\\propto k^{2l+1}$"
+   ],
+   "fast": "Classical impact parameter $l/k\\gg a$ for $l\\ge1$.",
+   "why": {
+    "B": "Penetration is not the issue; even a hard sphere scatters isotropically at low energy because only $l=0$ contributes.",
+    "C": "The Born approximation is not generally better at low energy, and it gives isotropic results only when $qa\\ll1$, which is the same physical condition, not a cause.",
+    "D": "At low energy the wavelength is long compared with $a$; that is why the scattering is not classical.",
+    "E": "The particles have a spread of angular momenta, $l\\hbar$ up to about $ka\\hbar$; it is because $ka\\ll1$ that only $l=0$ matters."
+   },
+   "source": "original",
+   "verified": "reasoning"
+  },
+  {
+   "id": "T19-Q56",
+   "n": 56,
+   "topic": "EM",
+   "level": "medium",
+   "lead": null,
+   "stem": "The graph shows a periodic sawtooth voltage applied across a resistor. What is its root-mean-square value, in volts?",
+   "figure": "figures/T19-Q56.png",
+   "options": [
+    "$3.0$",
+    "$3.5$",
+    "$4.2$",
+    "$4.9$",
+    "$6.0$"
+   ],
+   "correct": 1,
+   "steps": [
+    "Read from the graph: the voltage rises linearly from $0$ to $V_0=6.0\\ \\mathrm V$, then drops back to $0$ at once.",
+    "Over one period, $\\langle V^2\\rangle=\\dfrac1T\\int_0^T\\left(\\dfrac{V_0t}{T}\\right)^2dt=\\dfrac{V_0^2}{3}$.",
+    "$V_{\\rm rms}=\\dfrac{V_0}{\\sqrt3}=\\dfrac{6.0}{1.73}\\approx3.5\\ \\mathrm V$."
+   ],
+   "key": [
+    "$V_{\\rm rms}=\\sqrt{\\langle V^2\\rangle}$",
+    "$\\int_0^1u^2du=\\tfrac13$"
+   ],
+   "fast": "$V_0/\\sqrt3$.",
+   "why": {
+    "A": "This is the average voltage, $V_0/2$, not the rms value.",
+    "C": "$V_0/\\sqrt2$ is the rms value of a sine wave.",
+    "D": "Uses $V_0\\sqrt{2/3}$, i.e. $\\langle V^2\\rangle=\\tfrac23V_0^2$.",
+    "E": "This is the peak voltage."
+   },
+   "source": "original",
+   "verified": "numeric"
+  },
+  {
+   "id": "T19-Q57",
+   "n": 57,
+   "topic": "EM",
+   "level": "medium",
+   "lead": null,
+   "stem": "An electron and a proton undergo the same (nonrelativistic) acceleration. How do the powers they radiate compare?",
+   "figure": null,
+   "options": [
+    "The electron radiates about $1836$ times more power",
+    "The electron radiates about $1836^2$ times more power",
+    "The proton radiates about $1836$ times more power",
+    "They radiate equal power",
+    "Neither radiates, since their speeds are nonrelativistic"
+   ],
+   "correct": 3,
+   "steps": [
+    "The Larmor formula gives the power radiated by an accelerated charge: $P=\\dfrac{q^2a^2}{6\\pi\\varepsilon_0c^3}$.",
+    "It depends only on the charge and the acceleration, not the mass. Equal $|q|$ and equal $a$ give equal power. (For equal applied force, the electron's acceleration would be $1836$ times larger and its power $1836^2$ times larger.)"
+   ],
+   "key": [
+    "Larmor formula $P=q^2a^2/(6\\pi\\varepsilon_0c^3)$"
+   ],
+   "fast": "$P$ depends on $q$ and $a$ only.",
+   "why": {
+    "A": "Mass does not enter the Larmor formula when the acceleration is given.",
+    "B": "This is the ratio for equal force, not equal acceleration.",
+    "C": "The proton's larger mass does not increase its radiation at a given acceleration.",
+    "E": "Any accelerated charge radiates; nonrelativistic speeds just make the Larmor formula exact."
+   },
+   "source": "original",
+   "verified": "reasoning"
+  },
+  {
+   "id": "T19-Q58",
+   "n": 58,
+   "topic": "OW",
+   "level": "medium",
+   "lead": null,
+   "stem": "A single thin layer of transparent material, a quarter wavelength thick, is coated on glass of refractive index $n$ to eliminate reflection in air at one wavelength at normal incidence. What refractive index should the coating have?",
+   "figure": null,
+   "options": [
+    "$\\dfrac{2n}{1+n}$",
+    "$\\sqrt n$",
+    "$\\dfrac{1+n}{2}$",
+    "$n$",
+    "$n^2$"
+   ],
+   "correct": 1,
+   "steps": [
+    "Two reflections occur: at the air–coating surface and at the coating–glass surface. With a quarter-wave layer, they return half a wavelength out of step and interfere destructively.",
+    "For complete cancellation their amplitudes must also be equal: $\\dfrac{n_c-1}{n_c+1}=\\dfrac{n-n_c}{n+n_c}$, which gives $n_c^2=n$, i.e. $n_c=\\sqrt n$ (about $1.22$ for $n=1.5$; magnesium fluoride, $1.38$, is a practical compromise)."
+   ],
+   "key": [
+    "Thin-film interference",
+    "Normal-incidence amplitude reflection $(n_1-n_2)/(n_1+n_2)$"
+   ],
+   "fast": "Geometric mean of the two indices.",
+   "why": {
+    "A": "The harmonic mean of $1$ and $n$ is too small to make the two reflected amplitudes equal; the geometric mean does.",
+    "C": "The arithmetic mean does not make the two reflected amplitudes equal; the geometric mean does.",
+    "D": "A coating with the glass's own index just makes the glass thicker; the air–glass reflection remains.",
+    "E": "A higher index would increase the reflection."
+   },
+   "source": "original",
+   "verified": "numeric"
+  },
+  {
+   "id": "T19-Q59",
+   "n": 59,
+   "topic": "EM",
+   "level": "easy",
+   "lead": null,
+   "stem": "A rubber balloon is rubbed on a sweater and becomes negatively charged. It then sticks to an uncharged wall. What holds it there?",
+   "figure": null,
+   "options": [
+    "The wall is polarized, and its nearer induced charge is opposite to the balloon's",
+    "The wall carries a net positive charge",
+    "A magnetic attraction between the balloon and the wall",
+    "The balloon's negative charge repels the air between it and the wall, creating suction",
+    "The charges on the balloon induce an equal negative charge on the wall"
+   ],
+   "correct": 0,
+   "steps": [
+    "The balloon's field polarizes the insulating wall: in each molecule the positive charge shifts slightly toward the balloon and the negative charge away from it.",
+    "Since the force falls off with distance, the attraction to the nearer positive charges exceeds the repulsion from the farther negative charges: the net force on the balloon is attractive, even though the wall stays neutral."
+   ],
+   "key": [
+    "Electrostatic induction / polarization",
+    "Force decreasing with distance"
+   ],
+   "fast": "Nearer opposite charge wins.",
+   "why": {
+    "B": "The wall is neutral overall; the attraction comes from polarization.",
+    "C": "Static charges produce no magnetic force.",
+    "D": "Electrostatic forces on neutral air molecules are tiny; the balloon is held by the polarized wall.",
+    "E": "Like charges induced on the near side would repel; the induced charge nearest the balloon is opposite in sign."
+   },
+   "source": "original",
+   "verified": "reasoning"
+  },
+  {
+   "id": "T19-Q60",
+   "n": 60,
+   "topic": "SP",
+   "level": "hard",
+   "lead": null,
+   "stem": "A proton-rich nucleus can decay by electron capture or by positron emission. Using atomic masses $M$ (which include the electrons), what is the minimum value of $\\left[M(Z,A)-M(Z-1,A)\\right]c^2$ for positron emission to be energetically possible, in MeV?",
+   "figure": null,
+   "options": [
+    "$0$",
+    "$0.511$",
+    "$0.78$",
+    "$1.022$",
+    "$1.53$"
+   ],
+   "correct": 3,
+   "steps": [
+    "With nuclear masses: $m_N(Z)c^2>m_N(Z-1)c^2+m_ec^2$ for $X\\to Y+e^++\\nu$.",
+    "Atomic masses include $Z$ electrons for the parent but $Z-1$ for the daughter: $M(Z)=m_N(Z)+Zm_e$, $M(Z-1)=m_N(Z-1)+(Z-1)m_e$ (binding energies negligible).",
+    "So the condition becomes $M(Z)-M(Z-1)>2m_e$: $2\\times0.511=1.022\\ \\mathrm{MeV}$. Electron capture only needs $M(Z)>M(Z-1)$."
+   ],
+   "key": [
+    "Energy conservation with atomic vs nuclear masses",
+    "$m_ec^2=0.511\\ \\mathrm{MeV}$"
+   ],
+   "fast": "One positron created plus one extra atomic electron left over.",
+   "why": {
+    "A": "That is the threshold for electron capture, not for positron emission.",
+    "B": "$m_ec^2$ is the threshold in terms of nuclear masses; with atomic masses the extra orbital electron adds another $m_ec^2$.",
+    "C": "$0.78\\ \\mathrm{MeV}$ is the neutron–hydrogen mass difference, relevant to free-neutron decay.",
+    "E": "Adds a third electron mass; only two are involved."
+   },
+   "source": "original",
+   "verified": "numeric"
+  },
+  {
+   "id": "T19-Q61",
+   "n": 61,
+   "topic": "CM",
+   "level": "medium",
+   "lead": null,
+   "stem": "A particle moves in a one-dimensional potential $V=\\tfrac12kx^2$. Averaged over a long time, how is its kinetic energy $\\langle T\\rangle$ related to its potential energy $\\langle V\\rangle$?",
+   "figure": null,
+   "options": [
+    "$\\langle T\\rangle=2\\langle V\\rangle$",
+    "$\\langle T\\rangle=\\langle V\\rangle$",
+    "$\\langle T\\rangle=\\tfrac12\\langle V\\rangle$",
+    "$\\langle T\\rangle=-\\tfrac12\\langle V\\rangle$",
+    "It depends on the amplitude"
+   ],
+   "correct": 1,
+   "steps": [
+    "Virial theorem for a bound orbit in a potential $V\\propto r^n$: $2\\langle T\\rangle=n\\langle V\\rangle$.",
+    "For $n=2$, $\\langle T\\rangle=\\langle V\\rangle$; each is half the total energy. Directly: $x=A\\cos\\omega t$ gives $\\langle\\sin^2\\rangle=\\langle\\cos^2\\rangle=\\tfrac12$."
+   ],
+   "key": [
+    "Virial theorem $2\\langle T\\rangle=n\\langle V\\rangle$ for $V\\propto r^n$"
+   ],
+   "fast": "Energy sloshes equally between $T$ and $V$.",
+   "why": {
+    "A": "$2\\langle T\\rangle=n\\langle V\\rangle$ with $n=2$ gives equal averages, not a factor $2$.",
+    "C": "Inverts the relation.",
+    "D": "$\\langle T\\rangle=-\\tfrac12\\langle V\\rangle$ is the virial result for the $1/r$ (gravitational or Coulomb) potential.",
+    "E": "Both averages scale as $A^2$, so their ratio is independent of amplitude."
+   },
+   "source": "original",
+   "verified": "symbolic"
+  },
+  {
+   "id": "T19-Q62",
+   "n": 62,
+   "topic": "TS",
+   "level": "easy",
+   "lead": null,
+   "stem": "A dish of water left in a dry room is slightly cooler than the room while it evaporates. Why does evaporation cool the remaining liquid?",
+   "figure": null,
+   "options": [
+    "The escaping molecules carry heat in from the room, cooling the surface",
+    "Evaporation increases the pressure on the liquid, lowering its temperature",
+    "Evaporation lowers the air pressure over the dish, and a lower pressure lowers the temperature of a liquid",
+    "The most energetic molecules escape, lowering the mean energy of the rest",
+    "Evaporation lowers the boiling point of the water below room temperature"
+   ],
+   "correct": 3,
+   "steps": [
+    "Only molecules near the surface with enough energy to overcome the attraction of their neighbors (the latent heat per molecule) can escape.",
+    "Removing the high-energy tail of the distribution lowers the mean energy, i.e. the temperature, of the remaining liquid, until heat flowing in from the room balances the loss."
+   ],
+   "key": [
+    "Latent heat of vaporization",
+    "Maxwell–Boltzmann energy distribution"
+   ],
+   "fast": "The fastest molecules leave.",
+   "why": {
+    "A": "Heat flows from the room into the cooler water; it does not cause the cooling.",
+    "B": "Evaporation does not raise the pressure on the liquid, and that would not cool it in any case.",
+    "C": "The air pressure above an open dish stays atmospheric, and the liquid's temperature is not set by the pressure in this way.",
+    "E": "The boiling point at atmospheric pressure stays at $100^\\circ\\mathrm C$; evaporation occurs below boiling."
+   },
+   "source": "original",
+   "verified": "reasoning"
+  },
+  {
+   "id": "T19-Q63",
+   "n": 63,
+   "topic": "CM",
+   "level": "hard",
+   "lead": null,
+   "stem": "A block of mass $M$ slides on a frictionless horizontal surface, attached to a wall by a uniform spring of force constant $k$ and mass $m_s$ (not negligible), as shown. Assuming each part of the spring moves in proportion to its distance from the wall, what is the angular frequency of oscillation?",
+   "figure": "figures/T19-Q63.png",
+   "options": [
+    "$\\sqrt{\\dfrac{k}{M}}$",
+    "$\\sqrt{\\dfrac{k}{M+m_s/4}}$",
+    "$\\sqrt{\\dfrac{k}{M+m_s/3}}$",
+    "$\\sqrt{\\dfrac{k}{M+m_s/2}}$",
+    "$\\sqrt{\\dfrac{k}{M+m_s}}$"
+   ],
+   "correct": 2,
+   "steps": [
+    "If the block moves at speed $v$, a spring element at distance $x$ from the wall (spring length $L$) moves at $vx/L$.",
+    "Spring kinetic energy: $\\int_0^L\\tfrac12\\dfrac{m_s}{L}\\left(\\dfrac{vx}{L}\\right)^2dx=\\tfrac12\\cdot\\dfrac{m_s}{3}v^2$.",
+    "Total kinetic energy $\\tfrac12\\left(M+\\dfrac{m_s}3\\right)v^2$ with potential energy $\\tfrac12kx^2$: $\\omega=\\sqrt{k/(M+m_s/3)}$."
+   ],
+   "key": [
+    "Energy method: $\\omega^2=k/m_{\\rm eff}$",
+    "Linear velocity profile along the spring"
+   ],
+   "fast": "$\\int_0^1u^2du=\\tfrac13$.",
+   "why": {
+    "A": "Ignores the spring's kinetic energy.",
+    "E": "Treats the whole spring as moving with the block; most of it moves more slowly.",
+    "D": "Uses the average speed of the spring, $v/2$, in place of the average of $v^2$, which weights the fast end more.",
+    "B": "$\\tfrac14$ would be the square of the average speed factor, $(1/2)^2$; the kinetic energy needs the average of $(x/L)^2$, which is $\\tfrac13$."
+   },
+   "source": "original",
+   "verified": "numeric"
+  },
+  {
+   "id": "T19-Q64",
+   "n": 64,
+   "topic": "SP",
+   "level": "medium",
+   "lead": null,
+   "stem": "Alpha-decay energies of heavy nuclei range only from about $4$ to $9\\ \\mathrm{MeV}$, yet their half-lives range from microseconds to more than $10^{10}$ years. What explains this enormous range?",
+   "figure": null,
+   "options": [
+    "Heavier nuclei contain more alpha particles, which decay faster",
+    "The decay rate is proportional to a high power of the decay energy, such as $Q^{20}$",
+    "The nuclear radius varies greatly between nuclei",
+    "Alpha decay is a weak-interaction process, whose rates are very sensitive to energy",
+    "Tunneling through the Coulomb barrier depends exponentially on the energy"
+   ],
+   "correct": 4,
+   "steps": [
+    "The alpha particle must pass through the Coulomb barrier, which is much higher (about $25$–$30\\ \\mathrm{MeV}$) than its energy.",
+    "The WKB tunneling probability is $e^{-2G}$ with the Gamow factor $G\\propto Z/\\sqrt Q$ for a thick barrier; small changes in $Q$ change the exponent by tens, giving the Geiger–Nuttall law $\\log t_{1/2}\\approx a+bZ/\\sqrt Q$."
+   ],
+   "key": [
+    "Gamow theory of alpha decay",
+    "Geiger–Nuttall law"
+   ],
+   "fast": "Exponential sensitivity of tunneling.",
+   "why": {
+    "A": "Alpha particles are not stored in the nucleus in numbers that set the rate; the barrier dominates.",
+    "B": "A power law fits only over a narrow range; the dependence is exponential in $1/\\sqrt Q$.",
+    "C": "Nuclear radii vary only as $A^{1/3}$, by about $10\\%$ across heavy nuclei.",
+    "D": "Alpha decay is governed by the strong and electromagnetic interactions, not the weak interaction."
+   },
+   "source": "original",
+   "verified": "reasoning"
+  },
+  {
+   "id": "T19-Q65",
+   "n": 65,
+   "topic": "CM",
+   "level": "medium",
+   "lead": null,
+   "stem": "A large ensemble of identical, non-interacting mechanical systems evolves according to Hamilton's equations. The ensemble occupies a small region of phase space at $t=0$. As time goes on, which quantity associated with that region necessarily stays constant?",
+   "figure": null,
+   "options": [
+    "Its volume in phase space",
+    "Its shape",
+    "Its extent in position",
+    "Its extent in momentum",
+    "The average energy of the systems in it, for any time-dependent Hamiltonian"
+   ],
+   "correct": 0,
+   "steps": [
+    "Hamiltonian flow in phase space is incompressible: the velocity field $(\\dot q,\\dot p)=(\\partial H/\\partial p,-\\partial H/\\partial q)$ has zero divergence, $\\dfrac{\\partial^2H}{\\partial q\\partial p}-\\dfrac{\\partial^2H}{\\partial p\\partial q}=0$.",
+    "Hence the phase-space volume of any region carried along by the flow is constant (Liouville's theorem), although the region can be stretched and folded into a very different shape."
+   ],
+   "key": [
+    "Liouville's theorem: phase-space density is constant along trajectories",
+    "Divergence of Hamiltonian flow is zero"
+   ],
+   "fast": "Incompressible flow $\\Rightarrow$ conserved volume.",
+   "why": {
+    "B": "The region is generally sheared and stretched; only its volume is preserved.",
+    "C": "A region can spread in position while narrowing in momentum, as a free particle ensemble does.",
+    "D": "Spread in momentum can change; only the product-like volume is fixed.",
+    "E": "Energy is conserved only if $H$ does not depend on time; Liouville's theorem holds even when it does."
+   },
+   "source": "original",
+   "verified": "symbolic"
+  },
+  {
+   "id": "T19-Q66",
+   "n": 66,
+   "topic": "TS",
+   "level": "medium",
+   "lead": null,
+   "stem": "A rubber band is stretched and its ends are clamped so that its length cannot change. It is then warmed with a hair dryer. What happens to the tension in the band, and why?",
+   "figure": null,
+   "options": [
+    "It increases, since the tension is mainly entropic and grows with $T$",
+    "It decreases, because the rubber expands on heating, as metals do",
+    "It stays the same, because the length is fixed",
+    "It increases, because heating stiffens the chemical bonds",
+    "It drops to zero, because the rubber melts slightly"
+   ],
+   "correct": 0,
+   "steps": [
+    "A rubber band's long polymer chains have far more coiled configurations than straight ones. Stretching reduces their entropy; the restoring force is mostly entropic, $f\\approx-T\\left(\\dfrac{\\partial S}{\\partial L}\\right)_T$.",
+    "At fixed length, this force is proportional to $T$, so heating increases the tension (like the pressure of an ideal gas at fixed volume). Relatedly, a stretched band heated at constant load contracts."
+   ],
+   "key": [
+    "Entropic elasticity: $f=-T(\\partial S/\\partial L)_T$",
+    "Analogy with $p=T(\\partial S/\\partial V)_U$ of an ideal gas"
+   ],
+   "fast": "Rubber behaves like a one-dimensional ideal gas.",
+   "why": {
+    "B": "Ordinary thermal expansion is small compared with the entropic effect, which has the opposite sign.",
+    "C": "Fixed length does not fix the tension; the force depends on temperature.",
+    "D": "The tension of rubber comes from configurational entropy, not from stretching bonds.",
+    "E": "Mild warming does not melt rubber."
+   },
+   "source": "original",
+   "verified": "reasoning"
+  },
+  {
+   "id": "T19-Q67",
+   "n": 67,
+   "topic": "CM",
+   "level": "hard",
+   "lead": null,
+   "stem": "A small body passes a star of mass $M$ at high speed $v$, with impact parameter $b$, as shown. The deflection is small. According to Newtonian gravity, through what angle is the body's path deflected?",
+   "figure": "figures/T19-Q67.png",
+   "options": [
+    "$\\dfrac{GM}{2bv^2}$",
+    "$\\dfrac{2GM}{bv^2}$",
+    "$\\dfrac{GM}{bv^2}$",
+    "$\\dfrac{4GM}{bv^2}$",
+    "$\\dfrac{2GM}{b^2v}$"
+   ],
+   "correct": 1,
+   "steps": [
+    "To first order, the body moves along a straight line at speed $v$. The transverse force at time $t$ is $\\dfrac{GMm\\,b}{(b^2+v^2t^2)^{3/2}}$.",
+    "Transverse impulse: $\\Delta p_\\perp=\\int_{-\\infty}^{\\infty}\\dfrac{GMmb\\,dt}{(b^2+v^2t^2)^{3/2}}=\\dfrac{2GMm}{bv}$.",
+    "Deflection angle $\\theta\\approx\\Delta p_\\perp/p=\\dfrac{2GM}{bv^2}$."
+   ],
+   "key": [
+    "Impulse approximation: $\\Delta p_\\perp=\\int F_\\perp dt$",
+    "$\\int_{-\\infty}^{\\infty}\\dfrac{dx}{(1+x^2)^{3/2}}=2$"
+   ],
+   "fast": "Force $\\sim GMm/b^2$ for a time $\\sim2b/v$.",
+   "why": {
+    "A": "Off by a factor of $4$: the integral of the transverse force over the whole pass is $2GMm/bv$.",
+    "C": "Uses force $GMm/b^2$ acting for a time $b/v$; the effective duration is $2b/v$.",
+    "D": "$4GM/bc^2$ is general relativity's deflection of light, twice the Newtonian value for $v=c$.",
+    "E": "Has the wrong dimensions for an angle."
+   },
+   "source": "original",
+   "verified": "symbolic"
+  },
+  {
+   "id": "T19-Q68",
+   "n": 68,
+   "topic": "EM",
+   "level": "easy",
+   "lead": null,
+   "stem": "An ideal diode is connected in series with a resistor across a sinusoidal AC source. What is the waveform of the voltage across the resistor?",
+   "figure": null,
+   "options": [
+    "The full sine wave, unchanged",
+    "A steady DC voltage equal to the peak voltage",
+    "A sine wave with every negative half-cycle flipped to positive",
+    "Zero at all times, since the diode blocks AC",
+    "Only the half-cycles of one polarity"
+   ],
+   "correct": 4,
+   "steps": [
+    "An ideal diode conducts in one direction (zero resistance) and blocks the other (infinite resistance).",
+    "So during one half of each cycle the full source voltage appears across the resistor, and during the other half no current flows: a half-wave rectified output."
+   ],
+   "key": [
+    "Diode: conducts in one direction only"
+   ],
+   "fast": "One diode $\\Rightarrow$ half-wave rectification.",
+   "why": {
+    "A": "The diode blocks current in one direction, so half of each cycle is removed.",
+    "B": "Smoothing to near-DC requires a filter capacitor, which is not present.",
+    "C": "Flipping the negative half-cycles is full-wave rectification, which needs four diodes (a bridge) or a center-tapped transformer.",
+    "D": "The diode passes current in its forward direction during half of each cycle."
+   },
+   "source": "original",
+   "verified": "reasoning"
+  },
+  {
+   "id": "T19-Q69",
+   "n": 69,
+   "topic": "AT",
+   "level": "easy",
+   "lead": null,
+   "stem": "Approximately what is the equilibrium separation of the two protons in the hydrogen molecule $\\mathrm H_2$, in nanometers?",
+   "figure": null,
+   "options": [
+    "$0.037$",
+    "$0.053$",
+    "$0.074$",
+    "$0.15$",
+    "$0.30$"
+   ],
+   "correct": 2,
+   "steps": [
+    "The measured bond length of $\\mathrm H_2$ is $0.074\\ \\mathrm{nm}$, about $1.4$ Bohr radii.",
+    "It is shorter than twice the Bohr radius ($0.106\\ \\mathrm{nm}$) because the shared electron pair is concentrated between the nuclei, but longer than one Bohr radius, since the protons repel."
+   ],
+   "key": [
+    "Bohr radius $a_0=0.053\\ \\mathrm{nm}$",
+    "Covalent bonds are typically $0.1$–$0.2\\ \\mathrm{nm}$; H$_2$ is the shortest"
+   ],
+   "fast": "About $1.4\\,a_0$.",
+   "why": {
+    "A": "$0.037\\ \\mathrm{nm}$ is half the bond length, the covalent radius of hydrogen.",
+    "B": "$0.053\\ \\mathrm{nm}$ is the Bohr radius, the size of one hydrogen atom, not the distance between two nuclei.",
+    "D": "$0.15\\ \\mathrm{nm}$ is typical of carbon–carbon single bonds, much longer than H–H.",
+    "E": "$0.30\\ \\mathrm{nm}$ is a typical distance between molecules in a liquid, not a bond length."
+   },
+   "source": "original",
+   "verified": "numeric"
+  },
+  {
+   "id": "T19-Q70",
+   "n": 70,
+   "topic": "OW",
+   "level": "easy",
+   "lead": null,
+   "stem": "A vibrating $1000\\ \\mathrm{Hz}$ tuning fork is held over a vertical tube whose lower end dips into water, as shown. As the water level is lowered, loud resonances are heard at water levels $17\\ \\mathrm{cm}$ apart. What is the speed of sound, in meters per second?",
+   "figure": "figures/T19-Q70.png",
+   "options": [
+    "$85$",
+    "$170$",
+    "$340$",
+    "$680$",
+    "$1360$"
+   ],
+   "correct": 2,
+   "steps": [
+    "The air column is closed at the water surface and open at the top: resonances occur when its length is an odd number of quarter wavelengths.",
+    "Successive resonances differ in length by $\\lambda/2$, so $\\lambda=2\\times0.17=0.34\\ \\mathrm m$ and $v=f\\lambda=340\\ \\mathrm{m/s}$."
+   ],
+   "key": [
+    "Closed–open pipe: $L=(2n-1)\\lambda/4$",
+    "$v=f\\lambda$"
+   ],
+   "fast": "Spacing $=\\lambda/2$.",
+   "why": {
+    "A": "Takes the spacing as two wavelengths; successive resonances are $\\lambda/2$ apart.",
+    "B": "Takes the spacing as a full wavelength.",
+    "D": "Takes the spacing as $\\lambda/4$, the length of the first resonance (ignoring end correction), not the spacing.",
+    "E": "Takes the spacing as $\\lambda/8$."
+   },
+   "source": "original",
+   "verified": "numeric"
+  }
+ ]
+}
