@@ -21,7 +21,7 @@ tools/eksport.py                 — dars papkasidan shu yerga ko'chiruvchi skri
 Alohida modul (faqat ingliz tilida): 70 savollik, 2 soatlik to'liq sinov testlari.
 ```
 testlar.js, testlar.css          — modulning o'zi (ro'yxat, imtihon, natijalar, yechimlar)
-testlar/index.json               — 20 ta test ro'yxati ("ready": true — tayyor)
+testlar/index.json               — 30 ta test ro'yxati ("ready": true — tayyor)
 testlar/T01/test.json            — savollar, javoblar, yechimlar
 testlar/T01/figures/             — chizmalar
 ```
