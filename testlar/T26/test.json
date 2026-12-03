@@ -1,0 +1,2384 @@
+{
+ "id": "T26",
+ "n": 26,
+ "title": "Practice Test 26",
+ "minutes": 120,
+ "counts": {
+  "questions": 70
+ },
+ "questions": [
+  {
+   "id": "T26-Q01",
+   "n": 1,
+   "topic": "TS",
+   "level": "medium",
+   "lead": null,
+   "stem": "In an ideal gas at temperature $T$, consider the fraction of molecules whose speeds lie in a narrow interval $\\Delta v$ near a small speed $v$ ($v\\ll\\sqrt{kT/m}$). How does this fraction depend on $v$?",
+   "figure": null,
+   "options": [
+    "It is independent of $v$",
+    "It is proportional to $v^2$",
+    "It is proportional to $v$",
+    "It is proportional to $e^{-mv^2/2kT}$ and is largest at $v=0$",
+    "It is proportional to $1/v$"
+   ],
+   "correct": 1,
+   "steps": [
+    "The velocity components are distributed as $e^{-mv^2/2kT}$, nearly constant for small $v$ — so the most likely velocity vector is zero.",
+    "But the number of velocity vectors with speed between $v$ and $v+\\Delta v$ is the volume of a spherical shell in velocity space, $4\\pi v^2\\Delta v$. So the fraction grows as $v^2$ at small $v$; zero speed is in fact the least likely."
+   ],
+   "key": [
+    "Maxwell distribution $f(v)\\propto v^2e^{-mv^2/2kT}$",
+    "Shell volume in velocity space $4\\pi v^2dv$"
+   ],
+   "fast": "$v^2$ from the velocity-space shell.",
+   "why": {
+    "A": "Ignores the growth of the velocity-space shell.",
+    "C": "This is the two-dimensional result.",
+    "D": "This is the distribution of a velocity component, not of the speed.",
+    "E": "No distribution of speeds diverges at zero."
+   },
+   "source": "original",
+   "verified": "reasoning"
+  },
+  {
+   "id": "T26-Q02",
+   "n": 2,
+   "topic": "OW",
+   "level": "medium",
+   "lead": null,
+   "stem": "Light of wavelength $600\\ \\mathrm{nm}$ falls normally on a diffraction grating with $300$ lines per millimeter. What is the highest order of principal maximum that can be observed?",
+   "figure": null,
+   "options": [
+    "$1$",
+    "$2$",
+    "$3$",
+    "$4$",
+    "$5$"
+   ],
+   "correct": 4,
+   "steps": [
+    "Grating spacing $d=\\dfrac{1\\ \\mathrm{mm}}{300}=3.33\\ \\mu\\mathrm m$; maxima satisfy $d\\sin\\theta=m\\lambda$ with $\\sin\\theta<1$.",
+    "$m<\\dfrac d\\lambda=\\dfrac{3.33}{0.600}=5.6$, so the highest order is $m=5$."
+   ],
+   "key": [
+    "Grating equation $d\\sin\\theta=m\\lambda$",
+    "$|\\sin\\theta|\\le1$"
+   ],
+   "fast": "$m_{\\max}=\\lfloor d/\\lambda\\rfloor$.",
+   "why": {
+    "A": "Ignores the higher orders that still satisfy $\\sin\\theta<1$.",
+    "B": "Uses $600$ lines per millimeter.",
+    "C": "Uses $d/(2\\lambda)$.",
+    "D": "Stops one order short: $m=5$ still has $\\sin\\theta=0.90<1$."
+   },
+   "source": "original",
+   "verified": "numeric"
+  },
+  {
+   "id": "T26-Q03",
+   "n": 3,
+   "topic": "TS",
+   "level": "easy",
+   "lead": null,
+   "stem": "Two systems are in contact through a wall that lets energy and particles pass between them. When they reach equilibrium, which pair of quantities must be equal for the two systems?",
+   "figure": null,
+   "options": [
+    "Temperature and chemical potential",
+    "Temperature and pressure only",
+    "Energy per particle and density",
+    "Entropy and number of particles",
+    "Pressure and density"
+   ],
+   "correct": 0,
+   "steps": [
+    "Maximizing the total entropy with respect to energy exchange gives $\\partial S_1/\\partial U_1=\\partial S_2/\\partial U_2$: equal temperatures.",
+    "Maximizing with respect to particle exchange gives $\\partial S_1/\\partial N_1=\\partial S_2/\\partial N_2$, i.e. $\\mu_1/T_1=\\mu_2/T_2$: equal chemical potentials. Particles flow from high $\\mu$ to low $\\mu$."
+   ],
+   "key": [
+    "$1/T=\\partial S/\\partial U$",
+    "$-\\mu/T=\\partial S/\\partial N$"
+   ],
+   "fast": "Energy exchange ⇒ equal $T$; particle exchange ⇒ equal $\\mu$.",
+   "why": {
+    "B": "Equal pressure comes from exchanging volume (a movable wall), not particles.",
+    "C": "Different substances in equilibrium can have different energies per particle and densities.",
+    "D": "Entropy and particle number are extensive and need not be equal.",
+    "E": "Pressure equality needs a movable wall; density need not be equal (e.g. liquid and vapor)."
+   },
+   "source": "original",
+   "verified": "reasoning"
+  },
+  {
+   "id": "T26-Q04",
+   "n": 4,
+   "topic": "CM",
+   "level": "medium",
+   "lead": null,
+   "stem": "Straight, frictionless wires run from the highest point of a vertical circle of radius $R$ to several points on the circle, as shown. A bead released from rest at the top slides down one of them, a wire whose lower end is $60^\\circ$ around the circle from the bottom. How long does the bead take to reach the circle?",
+   "figure": "figures/T26-Q04.png",
+   "options": [
+    "$2\\sqrt{R/g}$",
+    "$2\\sqrt2\\,\\sqrt{R/g}$",
+    "$\\pi\\sqrt{R/g}$",
+    "$4\\sqrt{R/g}$",
+    "$2\\pi\\sqrt{R/g}$"
+   ],
+   "correct": 0,
+   "steps": [
+    "A chord making angle $\\phi$ with the vertical diameter has length $2R\\cos\\phi$, and the bead's acceleration along it is $g\\cos\\phi$.",
+    "$t=\\sqrt{\\dfrac{2(2R\\cos\\phi)}{g\\cos\\phi}}=2\\sqrt{R/g}$, the same for every chord — equal to the time to fall freely through the vertical diameter $2R$."
+   ],
+   "key": [
+    "Constant acceleration along an incline $g\\cos\\phi$",
+    "Chord length $2R\\cos\\phi$"
+   ],
+   "fast": "All chords from the top take the time to fall $2R$.",
+   "why": {
+    "B": "Uses the chord length $2R$ with acceleration $g/2$.",
+    "C": "Takes half the period of a pendulum of length $R$; the bead moves along a straight line with constant acceleration instead.",
+    "D": "Uses $t=\\sqrt{2\\cdot8R/g}$, doubling the distance twice.",
+    "E": "This is the period of a pendulum of length $R$."
+   },
+   "source": "original",
+   "verified": "numeric"
+  },
+  {
+   "id": "T26-Q05",
+   "n": 5,
+   "topic": "OW",
+   "level": "medium",
+   "lead": null,
+   "stem": "Three identical machines, each producing the same sound level when running alone, are switched on together. Their sounds are incoherent. By how many decibels does the sound level increase over that of one machine?",
+   "figure": null,
+   "options": [
+    "$3.0\\ \\mathrm{dB}$",
+    "$4.8\\ \\mathrm{dB}$",
+    "$6.0\\ \\mathrm{dB}$",
+    "$9.5\\ \\mathrm{dB}$",
+    "$14\\ \\mathrm{dB}$"
+   ],
+   "correct": 1,
+   "steps": [
+    "Incoherent sources add in intensity: $I_{\\rm tot}=3I$.",
+    "$\\Delta\\beta=10\\log_{10}3\\approx4.8\\ \\mathrm{dB}$."
+   ],
+   "key": [
+    "Incoherent intensities add",
+    "$\\beta=10\\log_{10}(I/I_0)$"
+   ],
+   "fast": "$10\\log3$.",
+   "why": {
+    "A": "This is for two machines.",
+    "C": "Adds $3\\ \\mathrm{dB}$ per extra machine.",
+    "D": "Adds amplitudes coherently: $20\\log3$.",
+    "E": "Adds the levels, as if each machine contributed $4.8\\ \\mathrm{dB}$ more."
+   },
+   "source": "original",
+   "verified": "numeric"
+  },
+  {
+   "id": "T26-Q06",
+   "n": 6,
+   "topic": "OW",
+   "level": "easy",
+   "lead": null,
+   "stem": "Two small loudspeakers, driven in phase at the same frequency, are half a wavelength apart, as shown. Far away, in which directions is the sound intensity zero?",
+   "figure": "figures/T26-Q06.png",
+   "options": [
+    "Along the perpendicular bisector of the line joining them",
+    "Along the line joining them, in both directions",
+    "At $45^\\circ$ to the line joining them",
+    "In no direction; intensities always add",
+    "In every direction, since the waves cancel everywhere"
+   ],
+   "correct": 1,
+   "steps": [
+    "Far away the path difference is $d\\cos\\theta$, where $\\theta$ is measured from the line joining the speakers.",
+    "With $d=\\lambda/2$ it equals $\\lambda/2$ only for $\\theta=0$ and $180^\\circ$, giving cancellation along that line; on the perpendicular bisector the path difference is zero, giving a maximum."
+   ],
+   "key": [
+    "Two-source interference: path difference $d\\cos\\theta$",
+    "Destructive for path difference $\\lambda/2$"
+   ],
+   "fast": "Half-wavelength path difference only along the axis.",
+   "why": {
+    "A": "The bisector is equidistant from both sources: a maximum.",
+    "C": "At $45^\\circ$ the path difference is $0.35\\lambda$, giving partial cancellation only.",
+    "D": "Coherent waves interfere; intensities do not simply add.",
+    "E": "Cancellation occurs only where the path difference is $\\lambda/2$."
+   },
+   "source": "original",
+   "verified": "reasoning"
+  },
+  {
+   "id": "T26-Q07",
+   "n": 7,
+   "topic": "QM",
+   "level": "easy",
+   "lead": null,
+   "stem": "A one-dimensional harmonic oscillator in its ground state is perturbed by $H'=\\lambda x$. What is the first-order correction to the ground-state energy?",
+   "figure": null,
+   "options": [
+    "$\\lambda\\sqrt{\\hbar/(2m\\omega)}$",
+    "$\\lambda^2/(2m\\omega^2)$",
+    "$-\\lambda^2/(2m\\omega^2)$",
+    "Zero",
+    "$\\lambda\\hbar/(m\\omega)$"
+   ],
+   "correct": 3,
+   "steps": [
+    "First order: $E^{(1)}=\\langle0|\\lambda x|0\\rangle=\\lambda\\displaystyle\\int x|\\psi_0|^2dx$.",
+    "$|\\psi_0|^2$ is even and $x$ is odd, so the integral vanishes. (The exact shift, $-\\lambda^2/2m\\omega^2$, appears only at second order.)"
+   ],
+   "key": [
+    "First-order perturbation $E^{(1)}=\\langle n|H'|n\\rangle$",
+    "Parity: $\\langle x\\rangle=0$ in an even state"
+   ],
+   "fast": "Odd perturbation, even state: zero at first order.",
+   "why": {
+    "A": "This is the spread $\\Delta x$, not $\\langle x\\rangle$.",
+    "B": "Wrong sign, and it is a second-order effect.",
+    "C": "This is the exact (second-order) shift, not the first-order one.",
+    "E": "Not the expectation value of $\\lambda x$ in any state."
+   },
+   "source": "original",
+   "verified": "reasoning"
+  },
+  {
+   "id": "T26-Q08",
+   "n": 8,
+   "topic": "TS",
+   "level": "hard",
+   "lead": null,
+   "stem": "In an ideal gas the kinetic energies follow the distribution $f(E)\\propto\\sqrt E\\,e^{-E/kT}$. Roughly what fraction of the molecules have kinetic energy greater than $10kT$? ($e^{-10}\\approx4.5\\times10^{-5}$)",
+   "figure": null,
+   "options": [
+    "$4.5\\times10^{-5}$",
+    "$1.7\\times10^{-4}$",
+    "$1\\times10^{-3}$",
+    "$1\\times10^{-2}$",
+    "$5\\times10^{-2}$"
+   ],
+   "correct": 1,
+   "steps": [
+    "Normalized, $f(E)=\\dfrac{2}{\\sqrt\\pi}\\dfrac{\\sqrt E}{(kT)^{3/2}}e^{-E/kT}$. For $x=E/kT\\gg1$ the tail is dominated by its lower end: $\\displaystyle\\int_x^\\infty\\frac{2}{\\sqrt\\pi}\\sqrt{x'}e^{-x'}dx'\\approx\\frac{2}{\\sqrt\\pi}\\sqrt x\\,e^{-x}\\left(1+\\frac1{2x}\\right)$.",
+    "With $x=10$: $\\dfrac{2}{1.77}\\times3.16\\times4.5\\times10^{-5}\\times1.05\\approx1.7\\times10^{-4}$."
+   ],
+   "key": [
+    "Maxwell–Boltzmann energy distribution",
+    "Asymptotic tail $\\int_x^\\infty\\sqrt t\\,e^{-t}dt\\approx\\sqrt x\\,e^{-x}$"
+   ],
+   "fast": "Tail $\\approx\\frac{2}{\\sqrt\\pi}\\sqrt x\\,e^{-x}$.",
+   "why": {
+    "A": "Uses the Boltzmann factor alone and forgets the $\\sqrt E$ density of states and normalization.",
+    "C": "Off by about a factor of $6$.",
+    "D": "Off by about a factor of $60$.",
+    "E": "Far too large; the tail falls exponentially."
+   },
+   "source": "original",
+   "verified": "numeric"
+  },
+  {
+   "id": "T26-Q09",
+   "n": 9,
+   "topic": "LAB",
+   "level": "hard",
+   "lead": null,
+   "stem": "A very weak signal is amplified by two amplifier stages in cascade, as shown. Each stage adds its own noise, referred to its input. Which design choice matters most for the overall signal-to-noise ratio?",
+   "figure": "figures/T26-Q09.png",
+   "options": [
+    "The second stage should have the lowest noise, since it sees the largest signal",
+    "The first stage needs low noise and ample gain, which suppresses later noise",
+    "Both stages contribute equally to the noise, whatever their gains",
+    "The stage with the higher gain should come second in the chain",
+    "Noise does not matter if the total gain is made large enough"
+   ],
+   "correct": 1,
+   "steps": [
+    "Referred to the input, the second stage's noise is divided by the gain $G_1$ of the first stage: total input noise power $\\approx N_1+N_2/G_1^2$ (Friis's formula).",
+    "So with a low-noise first stage of substantial gain, the later stages hardly matter — the reason for low-noise preamplifiers placed right at the detector."
+   ],
+   "key": [
+    "Friis cascade formula",
+    "Noise referred to the input"
+   ],
+   "fast": "The first stage sets the noise floor.",
+   "why": {
+    "A": "The second stage's noise is suppressed by the first stage's gain.",
+    "C": "Later stages count less by the square of the earlier gain.",
+    "D": "The first stage should have the gain, to suppress later noise.",
+    "E": "Gain amplifies signal and noise alike; it cannot recover a lost signal-to-noise ratio."
+   },
+   "source": "original",
+   "verified": "reasoning"
+  },
+  {
+   "id": "T26-Q10",
+   "n": 10,
+   "topic": "EM",
+   "level": "easy",
+   "lead": null,
+   "stem": "The vector potential is changed by a gauge transformation, $\\vec A\\to\\vec A+\\nabla\\chi$, where $\\chi(\\vec r,t)$ is any function. How must the scalar potential $V$ change so that the fields $\\vec E=-\\nabla V-\\partial\\vec A/\\partial t$ and $\\vec B=\\nabla\\times\\vec A$ are unchanged?",
+   "figure": null,
+   "options": [
+    "$V\\to V+\\partial\\chi/\\partial t$",
+    "$V\\to V+\\chi$",
+    "$V\\to V-\\nabla\\cdot\\nabla\\chi$",
+    "It need not change",
+    "$V\\to V-\\partial\\chi/\\partial t$"
+   ],
+   "correct": 4,
+   "steps": [
+    "$\\vec B$ is unchanged automatically, since $\\nabla\\times\\nabla\\chi=0$.",
+    "$\\vec E$ gains $-\\nabla(\\partial\\chi/\\partial t)$ from the $\\vec A$ term; to cancel it, $V$ must become $V-\\partial\\chi/\\partial t$, adding $+\\nabla(\\partial\\chi/\\partial t)$ to $\\vec E$."
+   ],
+   "key": [
+    "$\\nabla\\times\\nabla\\chi=0$",
+    "$\\vec E=-\\nabla V-\\partial\\vec A/\\partial t$"
+   ],
+   "fast": "$\\vec A+\\nabla\\chi$, $V-\\dot\\chi$.",
+   "why": {
+    "A": "Sign error: this doubles the change in $\\vec E$ instead of cancelling it.",
+    "B": "Adds a term whose gradient is $\\nabla\\chi$, not its time derivative.",
+    "C": "This combination does not cancel the change in $\\vec E$.",
+    "D": "Without a change in $V$, $\\vec E$ would change whenever $\\chi$ depends on time."
+   },
+   "source": "original",
+   "verified": "symbolic"
+  },
+  {
+   "id": "T26-Q11",
+   "n": 11,
+   "topic": "EM",
+   "level": "easy",
+   "lead": null,
+   "stem": "In terms of the scalar potential $V$ and the vector potential $\\vec A$ (with $\\vec B=\\nabla\\times\\vec A$), what is the electric field when the fields change with time?",
+   "figure": null,
+   "options": [
+    "$\\vec E=-\\nabla V$",
+    "$\\vec E=-\\nabla V+\\partial\\vec A/\\partial t$",
+    "$\\vec E=-\\nabla V-\\partial\\vec A/\\partial t$",
+    "$\\vec E=-\\nabla V-\\nabla\\times\\vec A$",
+    "$\\vec E=-\\partial\\vec A/\\partial t$ only"
+   ],
+   "correct": 2,
+   "steps": [
+    "Faraday's law $\\nabla\\times\\vec E=-\\partial\\vec B/\\partial t=-\\nabla\\times\\partial\\vec A/\\partial t$ means $\\vec E+\\partial\\vec A/\\partial t$ is curl-free, so it equals $-\\nabla V$.",
+    "Hence $\\vec E=-\\nabla V-\\dfrac{\\partial\\vec A}{\\partial t}$; in statics the second term vanishes."
+   ],
+   "key": [
+    "Faraday's law",
+    "Curl-free field $=-$ gradient of a scalar"
+   ],
+   "fast": "$\\vec E=-\\nabla V-\\dot{\\vec A}$.",
+   "why": {
+    "A": "Holds only for static fields.",
+    "B": "Sign error in the induction term.",
+    "D": "$\\nabla\\times\\vec A$ is $\\vec B$, not part of $\\vec E$.",
+    "E": "Drops the electrostatic part."
+   },
+   "source": "original",
+   "verified": "reasoning"
+  },
+  {
+   "id": "T26-Q12",
+   "n": 12,
+   "topic": "LAB",
+   "level": "easy",
+   "lead": null,
+   "stem": "An oscilloscope displays a repetitive signal by sweeping the beam across the screen again and again. What is the purpose of its trigger circuit?",
+   "figure": null,
+   "options": [
+    "To amplify the signal to a convenient size before display",
+    "To remove the dc component so small ac signals can be seen",
+    "To set the vertical scale, the number of volts per division",
+    "To start every sweep at the same point of the waveform",
+    "To measure the frequency of the signal digitally"
+   ],
+   "correct": 3,
+   "steps": [
+    "Each sweep is started only when the input crosses a chosen level with a chosen slope.",
+    "Every trace then begins at the same phase of the waveform and they lie on top of one another; without triggering the traces start at random phases and the picture drifts or blurs."
+   ],
+   "key": [
+    "Triggered sweep: fixed level and slope"
+   ],
+   "fast": "Trigger ⇒ same starting phase every sweep.",
+   "why": {
+    "A": "Amplification is done by the vertical amplifier.",
+    "B": "That is ac coupling.",
+    "C": "That is the vertical sensitivity control.",
+    "E": "A trigger starts sweeps; it does not count cycles."
+   },
+   "source": "original",
+   "verified": "reasoning"
+  },
+  {
+   "id": "T26-Q13",
+   "n": 13,
+   "topic": "CM",
+   "level": "hard",
+   "lead": null,
+   "stem": "Two small pucks, of masses $m$ and $3m$, are joined by a light string of length $l$ and spin about their center of mass on a frictionless horizontal table with angular speed $\\omega$. What is the tension in the string?",
+   "figure": null,
+   "options": [
+    "$\\tfrac14m\\omega^2l$",
+    "$\\tfrac12m\\omega^2l$",
+    "$\\tfrac34m\\omega^2l$",
+    "$m\\omega^2l$",
+    "$3m\\omega^2l$"
+   ],
+   "correct": 2,
+   "steps": [
+    "The center of mass divides the string so that $m\\,r_1=3m\\,r_2$ with $r_1+r_2=l$: $r_1=\\tfrac34l$, $r_2=\\tfrac14l$.",
+    "For the lighter puck, $T=m\\omega^2r_1=\\tfrac34m\\omega^2l$ (the heavier one gives the same: $3m\\omega^2\\cdot\\tfrac14l$). Equivalently $T=\\mu\\omega^2l$ with reduced mass $\\mu=\\tfrac34m$."
+   ],
+   "key": [
+    "Rotation about the center of mass",
+    "Centripetal force $m\\omega^2r$; reduced mass $\\mu=m_1m_2/(m_1+m_2)$"
+   ],
+   "fast": "$T=\\mu\\omega^2l$.",
+   "why": {
+    "A": "Uses the heavier puck's radius with the lighter puck's mass.",
+    "B": "Puts the center of mass at the middle of the string.",
+    "D": "Lets the lighter puck circle the heavier one at radius $l$.",
+    "E": "Lets the heavier puck circle at radius $l$."
+   },
+   "source": "original",
+   "verified": "numeric"
+  },
+  {
+   "id": "T26-Q14",
+   "n": 14,
+   "topic": "EM",
+   "level": "medium",
+   "lead": null,
+   "stem": "A long straight wire carries a steady current $I$ in the $+z$ direction. An electron moves parallel to the wire, also in the $+z$ direction, a short distance away. In which direction is the magnetic force on the electron?",
+   "figure": null,
+   "options": [
+    "Toward the wire",
+    "Along $+z$, speeding it up",
+    "Along $-z$, slowing it down",
+    "There is none, since it moves parallel to the wire",
+    "Away from the wire"
+   ],
+   "correct": 4,
+   "steps": [
+    "Positive charges moving with the current would be attracted to the wire, like parallel currents.",
+    "The electron moving along $+z$ is equivalent to a current along $-z$ — antiparallel — so it is repelled: $\\vec F=(-e)\\vec v\\times\\vec B$ points away from the wire."
+   ],
+   "key": [
+    "Lorentz force $q\\vec v\\times\\vec B$",
+    "Parallel currents attract; antiparallel repel"
+   ],
+   "fast": "Electron along $+z$ = current along $-z$: repelled.",
+   "why": {
+    "A": "Holds for a positive charge; the electron's negative charge reverses the force.",
+    "B": "A magnetic force is perpendicular to the velocity.",
+    "C": "A magnetic force is perpendicular to the velocity.",
+    "D": "$\\vec v$ is parallel to the wire but perpendicular to $\\vec B$, which circles the wire."
+   },
+   "source": "original",
+   "verified": "reasoning"
+  },
+  {
+   "id": "T26-Q15",
+   "n": 15,
+   "topic": "EM",
+   "level": "hard",
+   "lead": null,
+   "stem": "An electric dipole of constant magnitude $p$ rotates in a plane at angular speed $\\omega$. Compare its total radiated power with that of a dipole oscillating along a fixed line, $p\\cos\\omega t$, of the same amplitude $p$ and frequency.",
+   "figure": null,
+   "options": [
+    "Half as much",
+    "The same",
+    "$\\sqrt2$ times as much",
+    "Twice as much",
+    "Four times as much"
+   ],
+   "correct": 3,
+   "steps": [
+    "The rotating dipole is the sum of two perpendicular oscillating dipoles, $p\\cos\\omega t\\,\\hat x+p\\sin\\omega t\\,\\hat y$, a quarter period out of phase.",
+    "Radiated power depends on $\\langle|\\ddot{\\vec p}|^2\\rangle$: for the rotating dipole $|\\ddot{\\vec p}|^2=p^2\\omega^4$ at all times, while for the linear one the average is $\\tfrac12p^2\\omega^4$. So the rotating dipole radiates twice as much."
+   ],
+   "key": [
+    "Larmor/dipole power $P\\propto\\langle|\\ddot{\\vec p}|^2\\rangle$",
+    "Perpendicular, out-of-phase dipoles add incoherently in total power"
+   ],
+   "fast": "Circular = two linear in quadrature.",
+   "why": {
+    "A": "Inverts the ratio.",
+    "B": "Ignores the second, perpendicular component.",
+    "C": "Adds amplitudes in quadrature but forgets that power goes as the square.",
+    "E": "Adds the two components' fields coherently, as if they were in phase."
+   },
+   "source": "original",
+   "verified": "numeric"
+  },
+  {
+   "id": "T26-Q16",
+   "n": 16,
+   "topic": "AT",
+   "level": "easy",
+   "lead": null,
+   "stem": "In nuclear magnetic resonance, protons in different chemical groups of the same molecule resonate at slightly different frequencies, differing by a few parts per million. What causes these ‘chemical shifts’?",
+   "figure": null,
+   "options": [
+    "Different isotopes of hydrogen present in each chemical group",
+    "Different nuclear masses of the protons in the groups",
+    "The Doppler effect of the rotation of the molecules",
+    "Partial shielding of each proton by its surrounding electrons",
+    "Spin–orbit coupling of the protons inside the nuclei"
+   ],
+   "correct": 3,
+   "steps": [
+    "The applied field induces circulating currents in the electron cloud, which produce a small opposing field at the nucleus.",
+    "The amount of this shielding depends on the chemical environment, so each group's protons feel a field (and resonate at a frequency) different by parts per million."
+   ],
+   "key": [
+    "Diamagnetic shielding by induced electron currents",
+    "Larmor frequency $\\omega=\\gamma B_{\\rm local}$"
+   ],
+   "fast": "Different electron clouds ⇒ different local fields.",
+   "why": {
+    "A": "All are ordinary protons; deuterons resonate at a very different frequency.",
+    "B": "The nuclei are all protons with the same mass.",
+    "C": "Doppler effects are negligible for radio-frequency NMR in liquids.",
+    "E": "Protons have no orbital motion of their own inside the nucleus to couple."
+   },
+   "source": "original",
+   "verified": "reasoning"
+  },
+  {
+   "id": "T26-Q17",
+   "n": 17,
+   "topic": "EM",
+   "level": "medium",
+   "lead": null,
+   "stem": "Charges $+q$, $-2q$ and $+q$ are placed on the $z$-axis at $z=-d$, $0$ and $+d$, as shown. At distances $r\\gg d$, how does the magnitude of the electric field fall off with $r$?",
+   "figure": "figures/T26-Q17.png",
+   "options": [
+    "$1/r$",
+    "$1/r^2$",
+    "$1/r^3$",
+    "$1/r^4$",
+    "$1/r^5$"
+   ],
+   "correct": 3,
+   "steps": [
+    "The total charge is zero (no monopole term) and the dipole moment $\\sum q_iz_i=q(-d)+q(d)=0$ also vanishes.",
+    "The leading term is the quadrupole: potential $\\propto qd^2/r^3$, so the field $\\propto1/r^4$."
+   ],
+   "key": [
+    "Multipole expansion",
+    "Monopole $1/r$, dipole $1/r^2$, quadrupole $1/r^3$ (potentials)"
+   ],
+   "fast": "Field falls one power faster than the potential.",
+   "why": {
+    "A": "Would need a net charge (and then $1/r^2$ for the field).",
+    "B": "This is the field of a net charge; here the total charge is zero.",
+    "C": "This is a dipole field; here the dipole moment is zero too.",
+    "E": "This would be an octupole, with the quadrupole moment also vanishing."
+   },
+   "source": "original",
+   "verified": "numeric"
+  },
+  {
+   "id": "T26-Q18",
+   "n": 18,
+   "topic": "CM",
+   "level": "medium",
+   "lead": null,
+   "stem": "A rigid physical pendulum is found to have exactly the same period of small oscillations when hung from either of two pivot points that lie on a line through its center of mass, on opposite sides of it and at different distances. What is the period?",
+   "figure": null,
+   "options": [
+    "$2\\pi\\sqrt{d/2g}$, where $d$ is the distance between the two pivots",
+    "$2\\pi\\sqrt{h/g}$, where $h$ is the distance from either pivot to the center of mass",
+    "$2\\pi\\sqrt{d/g}$, where $d$ is the distance between the two pivots",
+    "$2\\pi\\sqrt{I_{\\rm cm}/(Mgh)}$, with $h$ a pivot's distance from the center of mass",
+    "It cannot be found without knowing the moment of inertia"
+   ],
+   "correct": 2,
+   "steps": [
+    "For a pivot at distance $h$ from the center of mass, $T=2\\pi\\sqrt{\\dfrac{I_{cm}+Mh^2}{Mgh}}$, so $T$ is equal for $h_1$ and $h_2$ when $\\dfrac{I_{cm}}{Mh_1}+h_1=\\dfrac{I_{cm}}{Mh_2}+h_2$.",
+    "For $h_1\\ne h_2$ this gives $I_{cm}=Mh_1h_2$, and then the equivalent length is $\\dfrac{I_{cm}}{Mh_1}+h_1=h_2+h_1=d$: $T=2\\pi\\sqrt{d/g}$ (Kater's method of measuring $g$)."
+   ],
+   "key": [
+    "Physical pendulum $T=2\\pi\\sqrt{I/(Mgh)}$",
+    "Parallel-axis theorem"
+   ],
+   "fast": "Equal periods ⇒ equivalent length $=h_1+h_2$.",
+   "why": {
+    "A": "Takes half the distance as the equivalent length.",
+    "B": "The two distances differ; neither alone is the equivalent length.",
+    "D": "Mixes up the formula; the equivalent length works out to $h_1+h_2$.",
+    "E": "The condition of equal periods fixes $I_{cm}=Mh_1h_2$, so no further data are needed."
+   },
+   "source": "original",
+   "verified": "reasoning"
+  },
+  {
+   "id": "T26-Q19",
+   "n": 19,
+   "topic": "SR",
+   "level": "medium",
+   "lead": null,
+   "stem": "A spaceship travels at constant speed $0.995c$ from the Earth to a star $10$ light-years away (measured in the Earth's frame). About how much time passes on the ship's clock during the trip?",
+   "figure": null,
+   "options": [
+    "$0.10\\ \\mathrm{yr}$",
+    "$1.0\\ \\mathrm{yr}$",
+    "$3.2\\ \\mathrm{yr}$",
+    "$10\\ \\mathrm{yr}$",
+    "$100\\ \\mathrm{yr}$"
+   ],
+   "correct": 1,
+   "steps": [
+    "$\\gamma=1/\\sqrt{1-0.995^2}=1/\\sqrt{0.010}\\approx10$.",
+    "Earth time $\\approx10.05\\ \\mathrm{yr}$; ship time $=\\dfrac{10.05}{\\gamma}\\approx1.0\\ \\mathrm{yr}$ (equivalently, the distance is contracted to $1.0$ light-year in the ship's frame)."
+   ],
+   "key": [
+    "Time dilation / length contraction",
+    "$\\gamma=(1-\\beta^2)^{-1/2}$"
+   ],
+   "fast": "$\\gamma\\approx10$.",
+   "why": {
+    "A": "Divides by $\\gamma^2$.",
+    "C": "Uses $\\sqrt\\gamma$ instead of $\\gamma$.",
+    "D": "This is the Earth-frame time.",
+    "E": "Multiplies by $\\gamma$ instead of dividing."
+   },
+   "source": "original",
+   "verified": "numeric"
+  },
+  {
+   "id": "T26-Q20",
+   "n": 20,
+   "topic": "CM",
+   "level": "easy",
+   "lead": null,
+   "stem": "A ball is thrown straight up and falls back (no air resistance). Its motion is plotted in phase space, with height $y$ on the horizontal axis and momentum $p$ on the vertical axis. What shape is the trajectory?",
+   "figure": null,
+   "options": [
+    "A straight line through the origin",
+    "A circle centered on the origin",
+    "A parabola opening toward negative $y$",
+    "An ellipse centered on the origin",
+    "A hyperbola with two asymptotes"
+   ],
+   "correct": 2,
+   "steps": [
+    "Energy conservation: $\\dfrac{p^2}{2m}+mgy=E$, so $y=\\dfrac{E}{mg}-\\dfrac{p^2}{2m^2g}$.",
+    "That is a parabola in the $y$–$p$ plane, with its vertex at the top of the flight ($p=0$, $y_{\\max}=E/mg$) and opening toward negative $y$."
+   ],
+   "key": [
+    "Phase-space orbits are curves of constant $H(y,p)$",
+    "$H=p^2/2m+mgy$"
+   ],
+   "fast": "$y$ linear in $p^2$: parabola.",
+   "why": {
+    "A": "$y$ depends on $p^2$, not linearly on $p$.",
+    "B": "Circles (ellipses) come from a quadratic potential, as for a harmonic oscillator.",
+    "D": "An ellipse needs $p^2$ and $y^2$ both; gravity's potential is linear in $y$.",
+    "E": "Hyperbolas arise near an unstable equilibrium, not in free fall."
+   },
+   "source": "original",
+   "verified": "reasoning"
+  },
+  {
+   "id": "T26-Q21",
+   "n": 21,
+   "topic": "LAB",
+   "level": "easy",
+   "lead": null,
+   "stem": "An analog voltmeter on its $2\\ \\mathrm V$ range is specified to be accurate to $\\pm1\\%$ of full scale. It reads $1.00\\ \\mathrm V$. What is the relative uncertainty of this reading?",
+   "figure": null,
+   "options": [
+    "$0.2\\%$",
+    "$0.5\\%$",
+    "$1\\%$",
+    "$1.5\\%$",
+    "$2\\%$"
+   ],
+   "correct": 4,
+   "steps": [
+    "$1\\%$ of full scale is $\\pm0.02\\ \\mathrm V$ anywhere on the range.",
+    "At $1.00\\ \\mathrm V$ that is $\\pm2\\%$ of the reading — which is why one uses the lowest range that does not overflow."
+   ],
+   "key": [
+    "Full-scale accuracy is an absolute uncertainty",
+    "Relative uncertainty $=\\delta V/V$"
+   ],
+   "fast": "$0.02/1.00$.",
+   "why": {
+    "A": "Off by a factor of $10$.",
+    "B": "Uses $1\\%$ of the reading divided by the range.",
+    "C": "Treats the specification as a percentage of the reading.",
+    "D": "Averages the two interpretations; there is no basis for this."
+   },
+   "source": "original",
+   "verified": "numeric"
+  },
+  {
+   "id": "T26-Q22",
+   "n": 22,
+   "topic": "QM",
+   "level": "medium",
+   "lead": null,
+   "stem": "The angular-momentum raising operator $L_+=L_x+iL_y$ acts on the state $|l=1,m=0\\rangle$. The result is $c\\,|1,1\\rangle$. What is $|c|$?",
+   "figure": null,
+   "options": [
+    "$0$",
+    "$\\hbar$",
+    "$\\sqrt2\\,\\hbar$",
+    "$\\sqrt3\\,\\hbar$",
+    "$2\\hbar$"
+   ],
+   "correct": 2,
+   "steps": [
+    "$L_+|l,m\\rangle=\\hbar\\sqrt{l(l+1)-m(m+1)}\\,|l,m+1\\rangle$.",
+    "For $l=1$, $m=0$: $\\hbar\\sqrt{2-0}=\\sqrt2\\,\\hbar$."
+   ],
+   "key": [
+    "Ladder operators for angular momentum"
+   ],
+   "fast": "$\\hbar\\sqrt{(l-m)(l+m+1)}$.",
+   "why": {
+    "A": "$L_+$ gives zero only on $m=l$.",
+    "B": "Leaves out the square-root factor.",
+    "D": "Uses $\\sqrt{l(l+1)+1}$.",
+    "E": "Uses $l(l+1)$ without the square root."
+   },
+   "source": "original",
+   "verified": "numeric"
+  },
+  {
+   "id": "T26-Q23",
+   "n": 23,
+   "topic": "EM",
+   "level": "medium",
+   "lead": null,
+   "stem": "In a region, the magnetic field is perpendicular to a plane and has magnitude $B=\\beta rt$, where $r$ is the distance from a fixed point $O$ in the plane, $t$ is time and $\\beta$ is a constant. What is the magnitude of the emf around a circle of radius $R$ centered on $O$?",
+   "figure": null,
+   "options": [
+    "$\\tfrac13\\pi\\beta R^3$",
+    "$\\tfrac12\\pi\\beta R^3$",
+    "$\\tfrac23\\pi\\beta R^3$",
+    "$\\pi\\beta R^3$",
+    "$2\\pi\\beta R^3$"
+   ],
+   "correct": 2,
+   "steps": [
+    "$\\Phi=\\displaystyle\\int_0^R\\beta rt\\cdot2\\pi r\\,dr=\\tfrac23\\pi\\beta R^3t$.",
+    "$|\\mathcal E|=\\dfrac{d\\Phi}{dt}=\\tfrac23\\pi\\beta R^3$."
+   ],
+   "key": [
+    "Faraday's law $\\mathcal E=-d\\Phi/dt$",
+    "Flux through rings: $d\\Phi=B\\cdot2\\pi r\\,dr$"
+   ],
+   "fast": "Average of $r$ over the disk area is $\\tfrac23R$.",
+   "why": {
+    "A": "Integrates $r\\,dr$ instead of $r^2dr$ and keeps a stray factor.",
+    "B": "Uses the field at $R/2$ for the whole disk.",
+    "D": "Uses the field at the rim, $\\beta Rt$, for the whole disk.",
+    "E": "Uses $2\\pi R\\cdot\\beta R^2$, the rim field times the circumference times $R$."
+   },
+   "source": "original",
+   "verified": "numeric"
+  },
+  {
+   "id": "T26-Q24",
+   "n": 24,
+   "topic": "EM",
+   "level": "medium",
+   "lead": null,
+   "stem": "A positive ion starts from rest in a region of uniform, mutually perpendicular electric field $\\vec E$ and magnetic field $\\vec B$. Gravity is negligible. What is the greatest speed the ion reaches?",
+   "figure": null,
+   "options": [
+    "$\\dfrac{E}{2B}$",
+    "$\\dfrac EB$",
+    "$\\dfrac{\\sqrt2\\,E}{B}$",
+    "$\\dfrac{2E}B$",
+    "$\\dfrac{4E}B$"
+   ],
+   "correct": 3,
+   "steps": [
+    "In a frame moving at the drift velocity $\\vec E\\times\\vec B/B^2$ (speed $E/B$) the electric field vanishes, and the ion simply circles at speed $E/B$.",
+    "Its lab velocity is the drift plus a rotating vector of the same size; at the cusps the two cancel (speed $0$) and halfway they add: $v_{\\max}=2E/B$. The path is a cycloid."
+   ],
+   "key": [
+    "$\\vec E\\times\\vec B$ drift $v_d=E/B$",
+    "Cycloid: rolling-circle velocity addition"
+   ],
+   "fast": "Drift plus circling, each $E/B$.",
+   "why": {
+    "A": "Half the drift speed; no part of the motion has this speed.",
+    "B": "This is the average (drift) speed, not the maximum.",
+    "C": "Adds the drift and the circular velocity at right angles instead of parallel.",
+    "E": "Double the correct maximum."
+   },
+   "source": "original",
+   "verified": "numeric"
+  },
+  {
+   "id": "T26-Q25",
+   "n": 25,
+   "topic": "SP",
+   "level": "medium",
+   "lead": null,
+   "stem": "A one-dimensional chain of identical atoms of mass $m$, spaced $a$ apart and joined to their neighbors by springs of constant $K$, carries waves with $\\omega=2\\sqrt{K/m}\\,|\\sin(ka/2)|$. What is the highest frequency at which a wave can propagate along the chain, in units of $\\sqrt{K/m}$?",
+   "figure": null,
+   "options": [
+    "$1$",
+    "$2$",
+    "$2\\sqrt2$",
+    "$\\pi$",
+    "$4$"
+   ],
+   "correct": 1,
+   "steps": [
+    "$|\\sin(ka/2)|$ reaches $1$ at the zone boundary $k=\\pi/a$, where neighboring atoms move in opposite directions.",
+    "$\\omega_{\\max}=2\\sqrt{K/m}$. Above it, waves cannot propagate (the chain only shows exponentially decaying responses)."
+   ],
+   "key": [
+    "Dispersion of the monatomic chain",
+    "Brillouin-zone boundary $k=\\pi/a$"
+   ],
+   "fast": "Maximum of $|\\sin|$ is $1$.",
+   "why": {
+    "A": "This is the frequency of a single mass on one spring.",
+    "C": "No point of the dispersion curve gives $2\\sqrt2$.",
+    "D": "Extends the linear (long-wavelength) dispersion to the zone boundary.",
+    "E": "Squares the factor $2$."
+   },
+   "source": "original",
+   "verified": "numeric"
+  },
+  {
+   "id": "T26-Q26",
+   "n": 26,
+   "topic": "TS",
+   "level": "easy",
+   "lead": null,
+   "stem": "A gas in a thermally insulated cylinder is compressed slowly and reversibly by a piston. What happens to its entropy?",
+   "figure": null,
+   "options": [
+    "It increases, because work is done on the gas",
+    "It decreases, because the volume decreases",
+    "It increases, because the temperature rises",
+    "It stays constant",
+    "It decreases, because heat flows out"
+   ],
+   "correct": 3,
+   "steps": [
+    "$dS=\\delta Q_{\\rm rev}/T$, and in a reversible process with no heat exchange $\\delta Q_{\\rm rev}=0$.",
+    "So the entropy is constant: a reversible adiabatic process is isentropic. The decrease from the smaller volume is exactly offset by the increase from the higher temperature."
+   ],
+   "key": [
+    "Clausius: $dS=\\delta Q_{\\rm rev}/T$",
+    "Reversible + adiabatic = isentropic"
+   ],
+   "fast": "No heat, reversible ⇒ $\\Delta S=0$.",
+   "why": {
+    "A": "Work does not change entropy in a reversible process.",
+    "B": "The temperature rise compensates exactly.",
+    "C": "The volume decrease compensates exactly.",
+    "E": "The cylinder is insulated, so no heat flows."
+   },
+   "source": "original",
+   "verified": "reasoning"
+  },
+  {
+   "id": "T26-Q27",
+   "n": 27,
+   "topic": "SP",
+   "level": "easy",
+   "lead": null,
+   "stem": "A crystal has a simple cubic lattice with lattice constant $a$. What is its reciprocal lattice?",
+   "figure": null,
+   "options": [
+    "Simple cubic with lattice constant $2\\pi/a$",
+    "Simple cubic with lattice constant $a$",
+    "Face-centered cubic with cube edge $4\\pi/a$",
+    "Body-centered cubic with cube edge $2\\pi/a$",
+    "Simple cubic with lattice constant $1/(2\\pi a)$"
+   ],
+   "correct": 0,
+   "steps": [
+    "Primitive vectors $a\\hat x$, $a\\hat y$, $a\\hat z$ give reciprocal vectors $\\vec b_i$ with $\\vec a_i\\cdot\\vec b_j=2\\pi\\delta_{ij}$: $\\vec b_i=\\dfrac{2\\pi}a\\hat x_i$.",
+    "So the reciprocal lattice is again simple cubic, with spacing $2\\pi/a$. (FCC and BCC are reciprocal to each other.)"
+   ],
+   "key": [
+    "$\\vec a_i\\cdot\\vec b_j=2\\pi\\delta_{ij}$"
+   ],
+   "fast": "SC ↔ SC; FCC ↔ BCC.",
+   "why": {
+    "B": "The reciprocal lattice lives in wave-vector space, with spacing $2\\pi/a$.",
+    "C": "FCC is the reciprocal of BCC, not of simple cubic.",
+    "D": "BCC is the reciprocal of FCC.",
+    "E": "Misplaces the factor $2\\pi$."
+   },
+   "source": "original",
+   "verified": "reasoning"
+  },
+  {
+   "id": "T26-Q28",
+   "n": 28,
+   "topic": "CM",
+   "level": "medium",
+   "lead": null,
+   "stem": "A particle of mass $m$ moves along the $x$-axis in the potential $V(x)=\\alpha(x^3-3a^2x)$, with $\\alpha,a>0$. What is the angular frequency of small oscillations about its stable equilibrium point?",
+   "figure": null,
+   "options": [
+    "$\\sqrt{2\\alpha a/m}$",
+    "$\\sqrt{3\\alpha a/m}$",
+    "$\\sqrt{6\\alpha a/m}$",
+    "$\\sqrt{12\\alpha a/m}$",
+    "$\\sqrt{18\\alpha a/m}$"
+   ],
+   "correct": 2,
+   "steps": [
+    "$V'(x)=3\\alpha(x^2-a^2)=0$ at $x=\\pm a$. $V''(x)=6\\alpha x$ is positive at $x=a$ (a minimum, stable) and negative at $x=-a$.",
+    "$\\omega=\\sqrt{\\dfrac{V''(a)}{m}}=\\sqrt{\\dfrac{6\\alpha a}{m}}$."
+   ],
+   "key": [
+    "Equilibrium: $V'=0$; stable if $V''>0$",
+    "Small oscillations: $\\omega^2=V''/m$"
+   ],
+   "fast": "$\\omega^2=V''(x_0)/m$.",
+   "why": {
+    "A": "Uses $V''/3$.",
+    "B": "Uses half the curvature.",
+    "D": "Doubles the curvature.",
+    "E": "Evaluates $V''$ at $x=\\sqrt3a$, where $V=0$, instead of at the minimum."
+   },
+   "source": "original",
+   "verified": "numeric"
+  },
+  {
+   "id": "T26-Q29",
+   "n": 29,
+   "topic": "QM",
+   "level": "easy",
+   "lead": null,
+   "stem": "$\\sigma_z$ is the Pauli matrix with eigenstates $|{\\uparrow}\\rangle$ (eigenvalue $+1$) and $|{\\downarrow}\\rangle$ (eigenvalue $-1$). What is $e^{i\\theta\\sigma_z}|{\\uparrow}\\rangle$?",
+   "figure": null,
+   "options": [
+    "$e^{i\\theta}|{\\uparrow}\\rangle$",
+    "$e^{-i\\theta}|{\\uparrow}\\rangle$",
+    "$\\cos\\theta|{\\uparrow}\\rangle+i\\sin\\theta|{\\downarrow}\\rangle$",
+    "$|{\\downarrow}\\rangle$",
+    "$e^{i\\theta}|{\\downarrow}\\rangle$"
+   ],
+   "correct": 0,
+   "steps": [
+    "A function of an operator acts on its eigenvectors through the eigenvalue: $f(\\sigma_z)|{\\uparrow}\\rangle=f(+1)|{\\uparrow}\\rangle$.",
+    "So $e^{i\\theta\\sigma_z}|{\\uparrow}\\rangle=e^{i\\theta}|{\\uparrow}\\rangle$: only a phase."
+   ],
+   "key": [
+    "$f(A)|a\\rangle=f(a)|a\\rangle$ for an eigenvector"
+   ],
+   "fast": "Eigenvector in, phase out.",
+   "why": {
+    "B": "Uses the eigenvalue $-1$, which belongs to $|{\\downarrow}\\rangle$.",
+    "C": "That is the action of $e^{i\\theta\\sigma_x}$, which mixes the states.",
+    "D": "$\\sigma_z$ does not flip the spin.",
+    "E": "The state is not flipped; only a phase appears."
+   },
+   "source": "original",
+   "verified": "symbolic"
+  },
+  {
+   "id": "T26-Q30",
+   "n": 30,
+   "topic": "CM",
+   "level": "hard",
+   "lead": null,
+   "stem": "A particle moves under an attractive central force $F(r)$. For which force laws is every bound orbit closed (the motion eventually repeats itself exactly), for all initial conditions?",
+   "figure": null,
+   "options": [
+    "Only $F\\propto1/r^2$",
+    "Only $F\\propto r$",
+    "Every power law $F\\propto r^n$ with $n>-3$",
+    "Every force law that allows stable circular orbits",
+    "Both $F\\propto1/r^2$ and $F\\propto r$, and no others"
+   ],
+   "correct": 4,
+   "steps": [
+    "For nearly circular orbits in $F\\propto r^n$, the radial oscillation has angular frequency $\\sqrt{n+3}$ times the orbital angular frequency; the orbit closes only if this ratio is rational, so $n+3$ must be a perfect square for every orbit, not just a nearly circular one.",
+    "Bertrand's theorem shows that only $n=-2$ (ratio $1$: Kepler ellipses) and $n=1$ (ratio $2$: centered ellipses of the isotropic oscillator) give closed orbits for all bound initial conditions."
+   ],
+   "key": [
+    "Apsidal angle $\\pi/\\sqrt{n+3}$ for near-circular orbits",
+    "Bertrand's theorem"
+   ],
+   "fast": "Closed always: inverse square and Hooke's law only.",
+   "why": {
+    "A": "The linear (Hooke) force also gives closed orbits: centered ellipses.",
+    "B": "The inverse-square force also gives closed orbits.",
+    "C": "$n>-3$ gives stable circular orbits, but most of them precess.",
+    "D": "Stable circular orbits are needed but far from sufficient for closure."
+   },
+   "source": "original",
+   "verified": "reasoning"
+  },
+  {
+   "id": "T26-Q31",
+   "n": 31,
+   "topic": "SR",
+   "level": "easy",
+   "lead": null,
+   "stem": "Two events have spatial separation $\\Delta x$ and time separation $\\Delta t$ in some inertial frame, with $|\\Delta x|>c|\\Delta t|$. Which statement is true?",
+   "figure": null,
+   "options": [
+    "One event can have caused the other",
+    "There is an inertial frame in which they occur at the same place",
+    "They occur in the same time order in every inertial frame",
+    "The interval between them is zero",
+    "There is an inertial frame in which they occur at the same time"
+   ],
+   "correct": 4,
+   "steps": [
+    "The invariant $s^2=c^2\\Delta t^2-\\Delta x^2$ is negative: the separation is spacelike.",
+    "A boost with speed $v=c^2\\Delta t/\\Delta x<c$ makes $\\Delta t'=0$, so they are simultaneous there (and the time order flips in faster frames). No signal can connect them, so neither can cause the other."
+   ],
+   "key": [
+    "Invariant interval",
+    "Spacelike: no causal connection, frame-dependent order"
+   ],
+   "fast": "Spacelike ⇒ some frame makes them simultaneous.",
+   "why": {
+    "A": "A signal would need to travel faster than light.",
+    "B": "That is possible only for timelike separations.",
+    "C": "Time order is frame-dependent for spacelike separations.",
+    "D": "A zero interval is lightlike: $|\\Delta x|=c|\\Delta t|$."
+   },
+   "source": "original",
+   "verified": "reasoning"
+  },
+  {
+   "id": "T26-Q32",
+   "n": 32,
+   "topic": "AT",
+   "level": "medium",
+   "lead": null,
+   "stem": "A magneto-optical trap holds cold atoms with three pairs of counter-propagating, circularly polarized laser beams, tuned slightly below resonance, plus a magnetic field that is zero at the center and grows linearly in every direction. What role does the magnetic field play?",
+   "figure": null,
+   "options": [
+    "It pulls the atoms toward the center through their magnetic moments alone",
+    "It cools the atoms further by adiabatic demagnetization of their spins",
+    "It ionizes atoms that stray from the center so they are removed",
+    "It keeps the six laser beams aligned and circularly polarized",
+    "Its Zeeman shifts make displaced atoms scatter more from the restoring beam"
+   ],
+   "correct": 4,
+   "steps": [
+    "Away from the center the Zeeman shift moves one transition (excited by one circular polarization) closer to the red-detuned laser frequency.",
+    "With the polarizations chosen correctly, a displaced atom scatters more photons from the beam that pushes it back: a position-dependent restoring force in addition to the velocity-dependent (Doppler) friction."
+   ],
+   "key": [
+    "Zeeman shift $\\propto|\\vec B|$ with sign set by $m$",
+    "Radiation pressure $\\hbar k$ per scattered photon"
+   ],
+   "fast": "Doppler shift → friction; Zeeman shift → restoring force.",
+   "why": {
+    "A": "The gradient is far too weak to hold the atoms by magnetic force alone; the trap works through light.",
+    "B": "No demagnetization cycle is involved.",
+    "C": "The field is weak and ionizes nothing.",
+    "D": "Magnetic fields do not steer laser beams."
+   },
+   "source": "original",
+   "verified": "reasoning"
+  },
+  {
+   "id": "T26-Q33",
+   "n": 33,
+   "topic": "SP",
+   "level": "medium",
+   "lead": null,
+   "stem": "Most solids expand when heated. If the forces between neighboring atoms were exactly harmonic (potential energy exactly quadratic in the displacement from equilibrium), what would the thermal expansion be?",
+   "figure": null,
+   "options": [
+    "Exactly zero, since the average atomic positions would not change",
+    "Larger than observed, since the atoms vibrate more freely",
+    "Negative: the solid would contract",
+    "The same as observed, since expansion depends only on temperature",
+    "Infinite, since nothing would hold the lattice together"
+   ],
+   "correct": 0,
+   "steps": [
+    "In a symmetric (quadratic) potential, larger vibrations are equally large on both sides of equilibrium, so the mean separation stays at the equilibrium value.",
+    "Real interatomic potentials are steeper at short distance than at long distance; larger amplitudes then shift the average separation outward. Thermal expansion is an anharmonic effect."
+   ],
+   "key": [
+    "Symmetric potential: $\\langle x\\rangle$ independent of amplitude",
+    "Asymmetric (anharmonic) interatomic potential"
+   ],
+   "fast": "Harmonic ⇒ no expansion.",
+   "why": {
+    "B": "Stronger vibrations alone do not move the mean position in a symmetric well.",
+    "C": "A symmetric well gives no shift in either direction.",
+    "D": "Expansion depends on the shape of the potential, not only on temperature.",
+    "E": "Harmonic forces bind the lattice perfectly well."
+   },
+   "source": "original",
+   "verified": "reasoning"
+  },
+  {
+   "id": "T26-Q34",
+   "n": 34,
+   "topic": "CM",
+   "level": "easy",
+   "lead": null,
+   "stem": "A thin rod of length $L$ lies along the $x$-axis from $x=0$ to $x=L$. Its mass per unit length is proportional to $x$. How far from the end at $x=0$ is its center of mass?",
+   "figure": null,
+   "options": [
+    "$L/3$",
+    "$L/2$",
+    "$2L/3$",
+    "$3L/4$",
+    "$L$"
+   ],
+   "correct": 2,
+   "steps": [
+    "With $\\lambda=cx$: $x_{\\rm cm}=\\dfrac{\\int_0^Lx\\,\\lambda\\,dx}{\\int_0^L\\lambda\\,dx}=\\dfrac{cL^3/3}{cL^2/2}=\\dfrac{2L}3$.",
+    "The heavier end pulls the center of mass toward $x=L$."
+   ],
+   "key": [
+    "$x_{\\rm cm}=\\int x\\,dm/\\int dm$"
+   ],
+   "fast": "Weight $x$: average of $x$ is $2L/3$.",
+   "why": {
+    "A": "Measures from the heavy end instead of from $x=0$.",
+    "B": "This is the result for a uniform rod.",
+    "D": "This would hold for density proportional to $x^2$.",
+    "E": "The center of mass lies strictly inside the rod."
+   },
+   "source": "original",
+   "verified": "numeric"
+  },
+  {
+   "id": "T26-Q35",
+   "n": 35,
+   "topic": "QM",
+   "level": "hard",
+   "lead": null,
+   "stem": "A particle is in the ground state of a one-dimensional harmonic oscillator, $\\psi_0\\propto e^{-x^2/2b^2}$ with $b=\\sqrt{\\hbar/m\\omega}$. The classical turning points of a particle with the same energy are at $x=\\pm b$. Approximately what is the probability of finding the particle outside them? ($\\mathrm{erf}(1)\\approx0.843$)",
+   "figure": null,
+   "options": [
+    "$0.05$",
+    "$0.08$",
+    "$0.16$",
+    "$0.24$",
+    "$0.32$"
+   ],
+   "correct": 2,
+   "steps": [
+    "$|\\psi_0|^2\\propto e^{-x^2/b^2}$ is a Gaussian with standard deviation $b/\\sqrt2$; the region $|x|>b$ lies beyond $\\sqrt2$ standard deviations.",
+    "$P=1-\\mathrm{erf}(1)\\approx1-0.843=0.16$: a sixth of the time the particle is where a classical one could never be."
+   ],
+   "key": [
+    "$E_0=\\tfrac12\\hbar\\omega=\\tfrac12m\\omega^2b^2$ gives turning points $\\pm b$",
+    "$\\displaystyle\\int_{-1}^{1}e^{-u^2}du=\\sqrt\\pi\\,\\mathrm{erf}(1)$"
+   ],
+   "fast": "$1-\\mathrm{erf}(1)$.",
+   "why": {
+    "A": "Uses the Gaussian tail beyond $2\\sigma$.",
+    "B": "Counts only one side.",
+    "D": "Uses a wrong width for the Gaussian.",
+    "E": "Uses the tail of a Gaussian with $\\sigma=b$, beyond one standard deviation."
+   },
+   "source": "original",
+   "verified": "numeric"
+  },
+  {
+   "id": "T26-Q36",
+   "n": 36,
+   "topic": "OW",
+   "level": "hard",
+   "lead": null,
+   "stem": "An object is $30\\ \\mathrm{cm}$ in front of a thin converging lens of focal length $20\\ \\mathrm{cm}$. A plane mirror stands $40\\ \\mathrm{cm}$ behind the lens, perpendicular to its axis, so the light returns through the lens, as shown. Where is the final image formed by the light after its second pass through the lens?",
+   "figure": "figures/T26-Q36.png",
+   "options": [
+    "At infinity: the light leaves the lens as parallel rays",
+    "$60\\ \\mathrm{cm}$ in front of the lens, real",
+    "At the object itself, $30\\ \\mathrm{cm}$ in front of the lens",
+    "$20\\ \\mathrm{cm}$ behind the lens, between lens and mirror",
+    "$40\\ \\mathrm{cm}$ in front of the lens, virtual"
+   ],
+   "correct": 0,
+   "steps": [
+    "First pass: $\\dfrac1{d_i}=\\dfrac1{20}-\\dfrac1{30}$, so the lens would form an image $60\\ \\mathrm{cm}$ behind it — $20\\ \\mathrm{cm}$ beyond the mirror.",
+    "The mirror intercepts the converging light, so that image is a virtual object $20\\ \\mathrm{cm}$ behind the mirror; its reflection is a real image $20\\ \\mathrm{cm}$ in front of the mirror, i.e. $20\\ \\mathrm{cm}$ from the lens.",
+    "For the second pass this real image is an object exactly at the focal distance, so the light emerges parallel: the final image is at infinity."
+   ],
+   "key": [
+    "Thin-lens equation, used twice",
+    "Plane mirror: image as far behind as the object is in front (also for virtual objects)"
+   ],
+   "fast": "Second-pass object at $f$ ⇒ image at infinity.",
+   "why": {
+    "B": "This is where the lens alone would image the object, ignoring the mirror.",
+    "C": "That happens only when the intermediate image falls on the mirror (mirror $60\\ \\mathrm{cm}$ away) or at its center of curvature.",
+    "D": "This is the intermediate image, before the second pass.",
+    "E": "No step gives a virtual image $40\\ \\mathrm{cm}$ in front."
+   },
+   "source": "original",
+   "verified": "reasoning"
+  },
+  {
+   "id": "T26-Q37",
+   "n": 37,
+   "topic": "CM",
+   "level": "hard",
+   "lead": null,
+   "stem": "A uniform rod of mass $M$ lies at rest on frictionless ice. A short horizontal impulse $J$, perpendicular to the rod, is delivered to one end (top view shown). Immediately afterward, what is the velocity of the other end, taking the direction of the impulse as positive?",
+   "figure": "figures/T26-Q37.png",
+   "options": [
+    "$-3J/M$",
+    "$-2J/M$",
+    "$-J/M$",
+    "$0$",
+    "$+J/M$"
+   ],
+   "correct": 1,
+   "steps": [
+    "Linear impulse: $v_{cm}=J/M$. Angular impulse about the center: $J\\dfrac L2=\\dfrac{ML^2}{12}\\omega$, so $\\omega=\\dfrac{6J}{ML}$.",
+    "The far end moves at $v_{cm}-\\omega\\dfrac L2=\\dfrac JM-\\dfrac{3J}{M}=-\\dfrac{2J}M$: it starts backward. (The point at rest is $L/6$ from the center, on the far side.)"
+   ],
+   "key": [
+    "Impulse–momentum: $J=Mv_{cm}$",
+    "Angular impulse about the center of mass: $J\\,r=I_{cm}\\omega$"
+   ],
+   "fast": "$v_{\\rm far}=J/M-3J/M$.",
+   "why": {
+    "A": "Overestimates the rotation, as if $I=\\tfrac1{16}ML^2$.",
+    "C": "Uses $I=\\tfrac16ML^2$ or a similar wrong moment of inertia.",
+    "D": "That point is $L/6$ from the center, not at the end.",
+    "E": "Ignores the rotation: only the center of mass moves at $J/M$."
+   },
+   "source": "original",
+   "verified": "numeric"
+  },
+  {
+   "id": "T26-Q38",
+   "n": 38,
+   "topic": "SR",
+   "level": "hard",
+   "lead": null,
+   "stem": "A plane light wave of intensity $I$ travels in the $-x$ direction in frame $S$. An observer moves at $0.60c$ in the $+x$ direction, toward the oncoming wave. What intensity does the observer measure?",
+   "figure": null,
+   "options": [
+    "$I$",
+    "$2I$",
+    "$4I$",
+    "$8I$",
+    "$16I$"
+   ],
+   "correct": 2,
+   "steps": [
+    "For a boost along the propagation direction, the fields of a plane wave transform like the frequency: $E'=E\\sqrt{\\dfrac{1+\\beta}{1-\\beta}}=2E$ (and $B'=2B$).",
+    "Intensity $\\propto E^2$, so $I'=4I$. (Photon picture: each photon's energy is doubled and photons arrive twice as often.)"
+   ],
+   "key": [
+    "Lorentz transformation of $\\vec E$, $\\vec B$ for a plane wave",
+    "Intensity $\\propto E^2$"
+   ],
+   "fast": "Doppler factor squared.",
+   "why": {
+    "A": "Intensity is not invariant.",
+    "B": "Accounts for the energy per photon but not the rate (or vice versa).",
+    "D": "Uses the cube of the Doppler factor.",
+    "E": "Uses the fourth power of the Doppler factor, appropriate for total radiance of a moving black body, not a plane wave."
+   },
+   "source": "original",
+   "verified": "numeric"
+  },
+  {
+   "id": "T26-Q39",
+   "n": 39,
+   "topic": "AT",
+   "level": "medium",
+   "lead": null,
+   "stem": "In a ‘Zeeman slower’, atoms from an oven fly against a counter-propagating laser beam along a tube in which the magnetic field varies with position. Why is the varying field needed?",
+   "figure": null,
+   "options": [
+    "To keep the atoms resonant with the laser as their Doppler shift falls",
+    "To focus the atomic beam onto the trap like a magnetic lens",
+    "To keep the atoms in their ground state through Zeeman mixing",
+    "To accelerate the atoms with large magnetic moments toward the trap",
+    "To cancel the Earth's magnetic field everywhere along the tube"
+   ],
+   "correct": 0,
+   "steps": [
+    "An atom moving toward the beam sees it Doppler-shifted up by $kv$. As photon recoils slow it, $kv$ drops and the atom would fall out of resonance and stop scattering.",
+    "A position-dependent Zeeman shift compensates the changing Doppler shift, keeping the atoms resonant so they keep slowing — from hundreds of m/s to a few m/s."
+   ],
+   "key": [
+    "Doppler shift $kv$",
+    "Zeeman shift tuned along the path"
+   ],
+   "fast": "Changing $B$ tracks the changing $v$.",
+   "why": {
+    "B": "Focusing is not the purpose; the beam is slowed, not focused.",
+    "C": "Mixing states would spoil, not aid, the cycling transition.",
+    "D": "The atoms are to be slowed, not accelerated.",
+    "E": "Cancelling a constant field would not need a varying one."
+   },
+   "source": "original",
+   "verified": "reasoning"
+  },
+  {
+   "id": "T26-Q40",
+   "n": 40,
+   "topic": "SP",
+   "level": "hard",
+   "lead": null,
+   "stem": "A $1.0\\ \\mathrm{MeV}$ electron stops completely in a silicon detector, where on average $3.6\\ \\mathrm{eV}$ is used up per electron–hole pair created. If the number of pairs fluctuated as in Poisson statistics, what would be the relative spread (standard deviation divided by mean) in the collected charge?",
+   "figure": null,
+   "options": [
+    "$3.6\\times10^{-6}$",
+    "$1.9\\times10^{-3}$",
+    "$6\\times10^{-3}$",
+    "$1.9\\times10^{-2}$",
+    "$6\\times10^{-2}$"
+   ],
+   "correct": 1,
+   "steps": [
+    "Number of pairs: $N=\\dfrac{10^6\\ \\mathrm{eV}}{3.6\\ \\mathrm{eV}}\\approx2.8\\times10^5$.",
+    "Poisson: $\\sigma_N=\\sqrt N$, so $\\sigma_N/N=1/\\sqrt N\\approx1/530\\approx1.9\\times10^{-3}$. (In fact the spread is smaller still — the Fano factor — because the energy is fixed.)"
+   ],
+   "key": [
+    "Number of carriers $N=E/w$",
+    "Poisson fluctuation $\\sqrt N$"
+   ],
+   "fast": "$1/\\sqrt{2.8\\times10^5}$.",
+   "why": {
+    "A": "This is $1/N$, not $1/\\sqrt N$.",
+    "C": "Uses $3.6\\ \\mathrm{eV}$ per $10\\ \\mathrm{eV}$… roughly $1/\\sqrt{N}$ with $N$ ten times too small.",
+    "D": "Off by a factor of $10$.",
+    "E": "Uses about $300$ pairs, the square root of the correct number."
+   },
+   "source": "original",
+   "verified": "numeric"
+  },
+  {
+   "id": "T26-Q41",
+   "n": 41,
+   "topic": "TS",
+   "level": "medium",
+   "lead": null,
+   "stem": "A dilute gas of hard spheres of diameter $d$ (no attraction) obeys $\\dfrac{PV}{NkT}\\approx1+B_2\\dfrac NV$. What is the second virial coefficient $B_2$ per molecule?",
+   "figure": null,
+   "options": [
+    "$\\dfrac{\\pi d^3}{6}$",
+    "$\\dfrac{2\\pi d^3}{3}$",
+    "$\\dfrac{\\pi d^3}{3}$",
+    "$\\dfrac{4\\pi d^3}{3}$",
+    "$\\dfrac{8\\pi d^3}{3}$"
+   ],
+   "correct": 1,
+   "steps": [
+    "$B_2=-\\tfrac12\\displaystyle\\int\\left(e^{-u(r)/kT}-1\\right)d^3r$; for hard spheres the integrand is $-1$ for $r<d$ and $0$ beyond.",
+    "$B_2=\\tfrac12\\cdot\\tfrac43\\pi d^3=\\tfrac23\\pi d^3$ — four times the volume of one sphere, the excluded volume per pair shared between two molecules."
+   ],
+   "key": [
+    "Virial expansion $B_2=-\\tfrac12\\int(e^{-u/kT}-1)\\,d^3r$",
+    "Excluded volume of radius $d$"
+   ],
+   "fast": "Half the excluded sphere of radius $d$.",
+   "why": {
+    "A": "This is the volume of one molecule.",
+    "C": "Twice a molecule's volume; the excluded sphere has radius $d$, not $d/2$.",
+    "D": "Forgets the factor $\\tfrac12$ for counting pairs.",
+    "E": "Doubles the excluded volume instead of halving it."
+   },
+   "source": "original",
+   "verified": "symbolic"
+  },
+  {
+   "id": "T26-Q42",
+   "n": 42,
+   "topic": "SP",
+   "level": "medium",
+   "lead": null,
+   "stem": "A free neutron has a mean life of about $880\\ \\mathrm s$. Thermal neutrons travel at about $2200\\ \\mathrm{m/s}$. What fraction of a beam of thermal neutrons decays while traveling $10\\ \\mathrm{km}$?",
+   "figure": null,
+   "options": [
+    "$5\\times10^{-5}$",
+    "$5\\times10^{-4}$",
+    "$2.6\\times10^{-3}$",
+    "$5.2\\times10^{-3}$",
+    "$7.5\\times10^{-3}$"
+   ],
+   "correct": 3,
+   "steps": [
+    "Flight time $t=\\dfrac{10^4}{2200}\\approx4.5\\ \\mathrm s$ (relativistic effects negligible).",
+    "Fraction decayed $=1-e^{-t/\\tau}\\approx\\dfrac t\\tau=\\dfrac{4.5}{880}\\approx5.2\\times10^{-3}$."
+   ],
+   "key": [
+    "Exponential decay $N=N_0e^{-t/\\tau}$",
+    "For $t\\ll\\tau$: fraction $\\approx t/\\tau$"
+   ],
+   "fast": "$t/\\tau$ with $t=L/v$.",
+   "why": {
+    "A": "Off by a factor of $100$.",
+    "B": "Off by a factor of $10$.",
+    "C": "Half the correct value.",
+    "E": "Uses the half-life ($610\\ \\mathrm s$) in place of the mean life."
+   },
+   "source": "original",
+   "verified": "numeric"
+  },
+  {
+   "id": "T26-Q43",
+   "n": 43,
+   "topic": "EM",
+   "level": "medium",
+   "lead": null,
+   "stem": "A superconducting sphere expels magnetic field completely (Meissner effect). It is placed in an initially uniform field $B_0$, as shown. What is the magnitude of the field just outside its surface at the ‘equator’ (the points where the surface is parallel to $\\vec B_0$)?",
+   "figure": "figures/T26-Q43.png",
+   "options": [
+    "$0$",
+    "$\\tfrac12B_0$",
+    "$B_0$",
+    "$\\sqrt2\\,B_0$",
+    "$\\tfrac32B_0$"
+   ],
+   "correct": 4,
+   "steps": [
+    "Outside, the field is $B_0$ plus that of a magnetic dipole chosen so that $B_r=0$ on the surface (no field may enter).",
+    "With the magnetic scalar potential $\\propto-B_0\\left(r+\\dfrac{R^3}{2r^2}\\right)\\cos\\theta$, the radial field vanishes at $r=R$ and the tangential field there is $B_\\theta=\\tfrac32B_0\\sin\\theta$: $\\tfrac32B_0$ at the equator and zero at the poles."
+   ],
+   "key": [
+    "Boundary condition $B_\\perp=0$ at a superconductor",
+    "Uniform field plus induced dipole"
+   ],
+   "fast": "Field lines squeeze around the sphere: $\\tfrac32B_0$ at the equator.",
+   "why": {
+    "A": "Zero at the poles, not at the equator.",
+    "B": "Subtracts the dipole field instead of adding it at the equator.",
+    "C": "The excluded flux must go around the sphere, raising the field beside it.",
+    "D": "No step of the calculation gives $\\sqrt2$."
+   },
+   "source": "original",
+   "verified": "numeric"
+  },
+  {
+   "id": "T26-Q44",
+   "n": 44,
+   "topic": "SP",
+   "level": "easy",
+   "lead": null,
+   "stem": "A type II superconductor is placed in a magnetic field between its lower and upper critical fields. How does the field penetrate the sample?",
+   "figure": null,
+   "options": [
+    "It is completely expelled",
+    "It penetrates uniformly, and the sample becomes normal",
+    "Only along the grain boundaries, with any amount of flux",
+    "Through a surface layer of thickness equal to the sample's radius",
+    "Through thin tubes (vortices), each carrying one flux quantum $h/2e$"
+   ],
+   "correct": 4,
+   "steps": [
+    "In this mixed state, the field threads the material in an array of normal-cored vortices surrounded by circulating supercurrents.",
+    "Flux quantization in the superconducting condensate of Cooper pairs fixes the flux of each vortex at $\\Phi_0=h/2e\\approx2.07\\times10^{-15}\\ \\mathrm{Wb}$."
+   ],
+   "key": [
+    "Mixed (Abrikosov vortex) state",
+    "Flux quantum $h/2e$"
+   ],
+   "fast": "Between $H_{c1}$ and $H_{c2}$: quantized vortices.",
+   "why": {
+    "A": "Complete expulsion holds only below the lower critical field.",
+    "B": "The sample stays superconducting between the vortices until the upper critical field.",
+    "C": "Vortices form throughout the bulk, each carrying a quantized flux.",
+    "D": "The penetration depth is microscopic, independent of the sample size."
+   },
+   "source": "original",
+   "verified": "reasoning"
+  },
+  {
+   "id": "T26-Q45",
+   "n": 45,
+   "topic": "CM",
+   "level": "easy",
+   "lead": null,
+   "stem": "A particle of mass $m$ moving vertically in uniform gravity has the Hamiltonian $H=\\dfrac{p^2}{2m}+mgq$, where $q$ is its height. What are Hamilton's equations of motion?",
+   "figure": null,
+   "options": [
+    "$\\dot q=p/m$, $\\dot p=-mg$",
+    "$\\dot q=-p/m$, $\\dot p=mg$",
+    "$\\dot q=mg$, $\\dot p=p/m$",
+    "$\\dot q=p/m$, $\\dot p=mgq$",
+    "$\\dot q=p^2/2m$, $\\dot p=-mgq$"
+   ],
+   "correct": 0,
+   "steps": [
+    "$\\dot q=\\dfrac{\\partial H}{\\partial p}=\\dfrac pm$ and $\\dot p=-\\dfrac{\\partial H}{\\partial q}=-mg$.",
+    "Combined: $\\ddot q=-g$, free fall."
+   ],
+   "key": [
+    "Hamilton's equations $\\dot q=\\partial H/\\partial p$, $\\dot p=-\\partial H/\\partial q$"
+   ],
+   "fast": "$\\dot p=-\\partial H/\\partial q$ is the force.",
+   "why": {
+    "B": "Puts the minus sign in the wrong equation.",
+    "C": "Swaps the roles of $q$ and $p$.",
+    "D": "Leaves out the derivative and the minus sign in $\\dot p$.",
+    "E": "Uses $H$'s terms themselves instead of their derivatives."
+   },
+   "source": "original",
+   "verified": "reasoning"
+  },
+  {
+   "id": "T26-Q46",
+   "n": 46,
+   "topic": "OW",
+   "level": "easy",
+   "lead": null,
+   "stem": "A radar pulse sent from the Earth returns from the Moon $2.56\\ \\mathrm s$ later. About how far away is the Moon? ($c=3.0\\times10^8\\ \\mathrm{m/s}$)",
+   "figure": null,
+   "options": [
+    "$3.8\\times10^8\\ \\mathrm m$",
+    "$7.7\\times10^8\\ \\mathrm m$",
+    "$1.5\\times10^9\\ \\mathrm m$",
+    "$3.8\\times10^9\\ \\mathrm m$",
+    "$7.7\\times10^9\\ \\mathrm m$"
+   ],
+   "correct": 0,
+   "steps": [
+    "The pulse travels there and back: $2d=ct$.",
+    "$d=\\dfrac{(3.0\\times10^8)(2.56)}{2}\\approx3.8\\times10^8\\ \\mathrm m$."
+   ],
+   "key": [
+    "Echo ranging: $d=ct/2$"
+   ],
+   "fast": "Halve the round trip.",
+   "why": {
+    "B": "Forgets that the pulse makes a round trip.",
+    "C": "Doubles the round trip instead of halving it.",
+    "D": "Off by a factor of $10$.",
+    "E": "Off by a factor of $10$ and forgets the round trip."
+   },
+   "source": "original",
+   "verified": "numeric"
+  },
+  {
+   "id": "T26-Q47",
+   "n": 47,
+   "topic": "QM",
+   "level": "hard",
+   "lead": null,
+   "stem": "A particle in an infinite square well, whose levels are $E_n=n^2E_1$, is prepared at $t=0$ in the state $\\tfrac1{\\sqrt2}\\left(\\psi_1+\\psi_2\\right)$. What is the earliest time at which its state is orthogonal to the initial state?",
+   "figure": null,
+   "options": [
+    "$\\dfrac{\\pi\\hbar}{6E_1}$",
+    "$\\dfrac{\\pi\\hbar}{3E_1}$",
+    "$\\dfrac{\\pi\\hbar}{2E_1}$",
+    "$\\dfrac{2\\pi\\hbar}{3E_1}$",
+    "$\\dfrac{\\pi\\hbar}{E_1}$"
+   ],
+   "correct": 1,
+   "steps": [
+    "$\\langle\\Psi(0)|\\Psi(t)\\rangle=\\tfrac12\\left(e^{-iE_1t/\\hbar}+e^{-i4E_1t/\\hbar}\\right)$, whose magnitude is $\\left|\\cos\\dfrac{3E_1t}{2\\hbar}\\right|$.",
+    "It first vanishes when $\\dfrac{3E_1t}{2\\hbar}=\\dfrac\\pi2$, i.e. $t=\\dfrac{\\pi\\hbar}{3E_1}$: the two phases differ by $\\pi$. (This saturates the quantum speed limit $\\pi\\hbar/2\\Delta E$ with $\\Delta E=\\tfrac32E_1$.)"
+   ],
+   "key": [
+    "Stationary states acquire phases $e^{-iE_nt/\\hbar}$",
+    "Overlap $\\propto\\cos\\left[(E_2-E_1)t/2\\hbar\\right]$"
+   ],
+   "fast": "Relative phase $\\pi$: $(E_2-E_1)t/\\hbar=\\pi$.",
+   "why": {
+    "A": "Requires a relative phase of only $\\pi/2$.",
+    "C": "Uses $E_2-E_1=2E_1$.",
+    "D": "Requires a relative phase of $2\\pi$, which returns the state to itself.",
+    "E": "Uses $E_1$ alone as the energy difference."
+   },
+   "source": "original",
+   "verified": "numeric"
+  },
+  {
+   "id": "T26-Q48",
+   "n": 48,
+   "topic": "CM",
+   "level": "easy",
+   "lead": null,
+   "stem": "In classical mechanics, with the Poisson bracket $\\{f,g\\}=\\displaystyle\\sum_i\\left(\\dfrac{\\partial f}{\\partial q_i}\\dfrac{\\partial g}{\\partial p_i}-\\dfrac{\\partial f}{\\partial p_i}\\dfrac{\\partial g}{\\partial q_i}\\right)$, what is $\\{L_x,L_y\\}$ for the components of orbital angular momentum $\\vec L=\\vec r\\times\\vec p$?",
+   "figure": null,
+   "options": [
+    "$0$",
+    "$-L_z$",
+    "$L_x^2+L_y^2$",
+    "$L_z$",
+    "$i\\hbar L_z$"
+   ],
+   "correct": 3,
+   "steps": [
+    "$L_x=yp_z-zp_y$, $L_y=zp_x-xp_z$. Only the $z$ terms contribute: $\\dfrac{\\partial L_x}{\\partial z}\\dfrac{\\partial L_y}{\\partial p_z}-\\dfrac{\\partial L_x}{\\partial p_z}\\dfrac{\\partial L_y}{\\partial z}=(-p_y)(-x)-(y)(p_x)=xp_y-yp_x$.",
+    "That is $L_z$ — the classical counterpart of $[L_x,L_y]=i\\hbar L_z$."
+   ],
+   "key": [
+    "Poisson bracket",
+    "$\\{L_i,L_j\\}=\\epsilon_{ijk}L_k$"
+   ],
+   "fast": "Classical bracket ↔ commutator$/i\\hbar$.",
+   "why": {
+    "A": "Different components of $\\vec L$ do not commute in the bracket sense.",
+    "B": "Sign error.",
+    "C": "Dimensionally inconsistent: the bracket of two angular momenta has the units of one.",
+    "E": "$i\\hbar$ belongs to the quantum commutator, not the classical bracket."
+   },
+   "source": "original",
+   "verified": "symbolic"
+  },
+  {
+   "id": "T26-Q49",
+   "n": 49,
+   "topic": "EM",
+   "level": "hard",
+   "lead": null,
+   "stem": "A very long cylindrical permanent magnet is uniformly magnetized along its axis with magnetization $M$, and no free currents are present. Far from its ends, what are $B$ and $H$ inside it?",
+   "figure": null,
+   "options": [
+    "$B=0$ and $H=M$",
+    "$B=\\mu_0M$ and $H=M$",
+    "$B=\\tfrac23\\mu_0M$ and $H=-\\tfrac13M$",
+    "$B=\\mu_0M$ and $H=0$",
+    "$B=\\tfrac12\\mu_0M$ and $H=-\\tfrac12M$"
+   ],
+   "correct": 3,
+   "steps": [
+    "The magnetization is equivalent to a bound surface current $K_b=M$ around the side, like a long solenoid with $nI=M$, giving $B=\\mu_0M$ inside (far from the ends).",
+    "$H=B/\\mu_0-M=0$ inside. (Outside, near the middle, both vanish.) Unlike $B$, $H$ is not produced by bound currents but by the ‘magnetic charges’ $\\pm M$ on the end faces, whose field is negligible far from them."
+   ],
+   "key": [
+    "Bound surface current $\\vec K_b=\\vec M\\times\\hat n$",
+    "$\\vec H=\\vec B/\\mu_0-\\vec M$"
+   ],
+   "fast": "Long rod = long solenoid with $nI=M$.",
+   "why": {
+    "A": "Interchanges the roles of $B$ and $H$.",
+    "B": "$H=B/\\mu_0-M$ must then vanish.",
+    "C": "These are the values for a uniformly magnetized sphere.",
+    "E": "No geometry of this kind gives these values; for a long rod the end-face ‘charges’ are too far away to matter."
+   },
+   "source": "original",
+   "verified": "reasoning"
+  },
+  {
+   "id": "T26-Q50",
+   "n": 50,
+   "topic": "QM",
+   "level": "medium",
+   "lead": null,
+   "stem": "For a hydrogen atom in a stationary state with principal quantum number $n$, the energy is $E_n=-\\dfrac{e^2}{8\\pi\\varepsilon_0a_0n^2}$ and the virial theorem gives $\\langle V\\rangle=2E_n$. What is $\\langle1/r\\rangle$?",
+   "figure": null,
+   "options": [
+    "$\\dfrac{1}{n^2a_0}$",
+    "$\\dfrac{1}{na_0}$",
+    "$\\dfrac{2}{n^2a_0}$",
+    "$\\dfrac{1}{2n^2a_0}$",
+    "$\\dfrac{1}{n^3a_0}$"
+   ],
+   "correct": 0,
+   "steps": [
+    "$V=-\\dfrac{e^2}{4\\pi\\varepsilon_0r}$, so $\\langle V\\rangle=-\\dfrac{e^2}{4\\pi\\varepsilon_0}\\left\\langle\\dfrac1r\\right\\rangle$.",
+    "Setting this equal to $2E_n=-\\dfrac{e^2}{4\\pi\\varepsilon_0a_0n^2}$: $\\left\\langle\\dfrac1r\\right\\rangle=\\dfrac{1}{n^2a_0}$, independent of $l$."
+   ],
+   "key": [
+    "Virial theorem for $1/r$: $\\langle V\\rangle=2E$",
+    "Bohr energies $E_n\\propto1/n^2$"
+   ],
+   "fast": "$\\langle1/r\\rangle=1/(n^2a_0)$.",
+   "why": {
+    "B": "Uses $1/n$ scaling, as if $\\langle r\\rangle$ grew like $n$.",
+    "C": "Takes $\\langle V\\rangle=E_n\\times4$.",
+    "D": "Takes $\\langle V\\rangle=E_n$ instead of $2E_n$.",
+    "E": "Uses $1/n^3$, the scaling of $\\langle1/r^3\\rangle$-type quantities."
+   },
+   "source": "original",
+   "verified": "symbolic"
+  },
+  {
+   "id": "T26-Q51",
+   "n": 51,
+   "topic": "TS",
+   "level": "medium",
+   "lead": null,
+   "stem": "One mole of a van der Waals gas obeys $P=\\dfrac{RT}{V-b}-\\dfrac a{V^2}$. At the critical point, the critical isotherm has an inflection point with zero slope: $\\partial P/\\partial V=\\partial^2P/\\partial V^2=0$. What is the critical temperature?",
+   "figure": null,
+   "options": [
+    "$\\dfrac{a}{Rb}$",
+    "$\\dfrac{27a}{8Rb}$",
+    "$\\dfrac{a}{27Rb^2}$",
+    "$\\dfrac{2a}{Rb}$",
+    "$\\dfrac{8a}{27Rb}$"
+   ],
+   "correct": 4,
+   "steps": [
+    "$\\dfrac{RT}{(V-b)^2}=\\dfrac{2a}{V^3}$ and $\\dfrac{2RT}{(V-b)^3}=\\dfrac{6a}{V^4}$. Dividing: $\\dfrac{V-b}{2}=\\dfrac V3$, so $V_c=3b$.",
+    "Then $RT_c=\\dfrac{2a(2b)^2}{(3b)^3}=\\dfrac{8a}{27b}$, so $T_c=\\dfrac{8a}{27Rb}$ (and $P_c=a/27b^2$)."
+   ],
+   "key": [
+    "Critical point: $P'=P''=0$",
+    "Solve for $V_c=3b$ first"
+   ],
+   "fast": "$V_c=3b$, $T_c=8a/27Rb$, $P_c=a/27b^2$.",
+   "why": {
+    "A": "Dimensionally right but drops the numerical factor.",
+    "B": "Inverts the numerical factor.",
+    "C": "This combination is the critical pressure divided by $R$; it does not have units of temperature.",
+    "D": "This is the Joule–Thomson inversion temperature at low pressure."
+   },
+   "source": "original",
+   "verified": "symbolic"
+  },
+  {
+   "id": "T26-Q52",
+   "n": 52,
+   "topic": "CM",
+   "level": "hard",
+   "lead": null,
+   "stem": "A rocket starts from rest in free space and ejects exhaust at constant speed $u$ relative to itself. As its mass decreases, its kinetic energy first rises and later falls. At what speed of the rocket is its kinetic energy largest?",
+   "figure": null,
+   "options": [
+    "$0.5u$",
+    "$u$",
+    "$1.41u$",
+    "$1.65u$",
+    "$2u$"
+   ],
+   "correct": 4,
+   "steps": [
+    "Rocket equation: $v=u\\ln\\dfrac{m_0}{m}$, so $m=m_0e^{-v/u}$ and $K=\\tfrac12m_0e^{-v/u}v^2$.",
+    "$\\dfrac{dK}{dv}\\propto e^{-v/u}\\left(2v-\\dfrac{v^2}{u}\\right)=0$ gives $v=2u$, when $m=m_0/e^2\\approx0.14m_0$."
+   ],
+   "key": [
+    "Tsiolkovsky equation $v=u\\ln(m_0/m)$",
+    "Maximize $K(v)=\\tfrac12m(v)v^2$"
+   ],
+   "fast": "$K\\propto v^2e^{-v/u}$: peak at $v=2u$.",
+   "why": {
+    "A": "Not a stationary point of $v^2e^{-v/u}$.",
+    "B": "At $v=u$ the exhaust is left at rest, which maximizes the efficiency of each burn, not the rocket's kinetic energy.",
+    "C": "No step of the calculation gives $\\sqrt2$.",
+    "D": "This is $\\sqrt e\\,u$; it does not maximize $v^2e^{-v/u}$."
+   },
+   "source": "original",
+   "verified": "numeric"
+  },
+  {
+   "id": "T26-Q53",
+   "n": 53,
+   "topic": "EM",
+   "level": "easy",
+   "lead": null,
+   "stem": "An ideal inductor $L$ and an ideal capacitor $C$ are connected in parallel and driven by a sinusoidal source at the frequency $1/(2\\pi\\sqrt{LC})$. What is the impedance of the parallel combination?",
+   "figure": null,
+   "options": [
+    "Infinite",
+    "Zero",
+    "$\\sqrt{L/C}$",
+    "$2\\sqrt{L/C}$",
+    "$1/\\sqrt{LC}$"
+   ],
+   "correct": 0,
+   "steps": [
+    "The admittances add: $Y=\\dfrac1{i\\omega L}+i\\omega C=i\\left(\\omega C-\\dfrac1{\\omega L}\\right)$.",
+    "At $\\omega=1/\\sqrt{LC}$ the two terms cancel, $Y=0$, so $Z=1/Y$ is infinite: the source supplies no current while current circulates between $L$ and $C$."
+   ],
+   "key": [
+    "Parallel elements: admittances add",
+    "$Z_L=i\\omega L$, $Z_C=1/(i\\omega C)$"
+   ],
+   "fast": "Series LC at resonance: $Z=0$; parallel: $Z=\\infty$.",
+   "why": {
+    "B": "This is the series LC at resonance.",
+    "C": "$\\sqrt{L/C}$ is the magnitude of either reactance at resonance, not of the combination.",
+    "D": "Adds the magnitudes of the reactances.",
+    "E": "This has units of frequency, not ohms."
+   },
+   "source": "original",
+   "verified": "reasoning"
+  },
+  {
+   "id": "T26-Q54",
+   "n": 54,
+   "topic": "LAB",
+   "level": "medium",
+   "lead": null,
+   "stem": "A photodiode with $10\\ \\mathrm{pF}$ of capacitance is read out across a $50\\ \\Omega$ load resistor. Ignoring other limits, what is the approximate $3\\ \\mathrm{dB}$ bandwidth of the detector?",
+   "figure": null,
+   "options": [
+    "$32\\ \\mathrm{MHz}$",
+    "$64\\ \\mathrm{MHz}$",
+    "$160\\ \\mathrm{MHz}$",
+    "$320\\ \\mathrm{MHz}$",
+    "$2\\ \\mathrm{GHz}$"
+   ],
+   "correct": 3,
+   "steps": [
+    "The diode capacitance and the load form a low-pass $RC$ filter with time constant $RC=50\\times10^{-11}=0.5\\ \\mathrm{ns}$.",
+    "$f_{3\\,\\mathrm{dB}}=\\dfrac1{2\\pi RC}=\\dfrac1{2\\pi(5\\times10^{-10})}\\approx3.2\\times10^8\\ \\mathrm{Hz}$. A larger load would give more signal but a slower detector."
+   ],
+   "key": [
+    "Single-pole low-pass: $f_c=1/(2\\pi RC)$"
+   ],
+   "fast": "$1/(2\\pi RC)$.",
+   "why": {
+    "A": "Off by a factor of $10$.",
+    "B": "Corresponds to a $250\\ \\Omega$ load, five times too large.",
+    "C": "Uses $1/(4\\pi RC)$.",
+    "E": "Uses $1/(RC)$ without the $2\\pi$."
+   },
+   "source": "original",
+   "verified": "numeric"
+  },
+  {
+   "id": "T26-Q55",
+   "n": 55,
+   "topic": "EM",
+   "level": "easy",
+   "lead": null,
+   "stem": "Kirchhoff's loop rule says that the sum of the potential differences around any closed loop of a dc circuit is zero. Which property of the electric field is it based on?",
+   "figure": null,
+   "options": [
+    "$\\nabla\\cdot\\vec E=\\rho/\\varepsilon_0$",
+    "$\\oint\\vec E\\cdot d\\vec l=0$ for static fields",
+    "$\\nabla\\cdot\\vec J=0$ in a steady state",
+    "The field inside a conductor is zero",
+    "$\\vec E$ is perpendicular to every conductor surface"
+   ],
+   "correct": 1,
+   "steps": [
+    "For static fields $\\nabla\\times\\vec E=0$, so the line integral of $\\vec E$ around any closed path vanishes and the potential is single-valued.",
+    "Going around a loop, the rises and drops of potential therefore cancel. (With changing magnetic flux through the loop the rule fails, which is why inductors are treated as separate emfs.)"
+   ],
+   "key": [
+    "Conservative field: $\\oint\\vec E\\cdot d\\vec l=0$",
+    "Potential difference $V_{ab}=-\\int_a^b\\vec E\\cdot d\\vec l$"
+   ],
+   "fast": "Loop rule ⇔ conservative $\\vec E$.",
+   "why": {
+    "A": "Gauss's law underlies nothing about loops; it concerns closed surfaces.",
+    "C": "This is the basis of the junction (current) rule.",
+    "D": "Fields exist inside resistors and wires carrying current.",
+    "E": "That holds only for conductors in equilibrium, and it is not the basis of the rule."
+   },
+   "source": "original",
+   "verified": "reasoning"
+  },
+  {
+   "id": "T26-Q56",
+   "n": 56,
+   "topic": "EM",
+   "level": "easy",
+   "lead": null,
+   "stem": "A solid metal block has an empty cavity of irregular shape inside it. The block is given a net charge $Q$ and placed in a strong external electric field. What is the electric field inside the cavity, in equilibrium?",
+   "figure": null,
+   "options": [
+    "$Q/(4\\pi\\varepsilon_0r^2)$, measured from the block's center",
+    "The same as the external field",
+    "Nonzero and largest near the sharpest corners of the cavity",
+    "Equal to the field just outside the block's surface",
+    "Zero"
+   ],
+   "correct": 4,
+   "steps": [
+    "Inside the metal the field is zero, so the cavity wall is an equipotential, and there is no charge in the cavity.",
+    "The potential inside the cavity obeys Laplace's equation with a constant value on the boundary, so it is constant throughout, and the field is zero — whatever the outside charges and fields (electrostatic shielding, as in a Faraday cage)."
+   ],
+   "key": [
+    "Conductor in equilibrium: $\\vec E=0$ in the metal",
+    "Uniqueness of solutions of Laplace's equation"
+   ],
+   "fast": "Empty cavity in a conductor: no field.",
+   "why": {
+    "A": "The charge $Q$ sits on the outer surface; it produces no field in the cavity.",
+    "B": "The conductor shields the cavity from external fields.",
+    "C": "Sharp corners raise the field only on the outer surface of a charged conductor.",
+    "D": "The field outside does not penetrate the metal."
+   },
+   "source": "original",
+   "verified": "reasoning"
+  },
+  {
+   "id": "T26-Q57",
+   "n": 57,
+   "topic": "QM",
+   "level": "medium",
+   "lead": null,
+   "stem": "A particle is confined in a one-dimensional infinite square well of width $L$, whose ground-state energy is $E_1$. An infinitely high, infinitely thin wall is then inserted at the center, dividing it into two wells of width $L/2$. What are the energy and the degeneracy of the new ground level?",
+   "figure": null,
+   "options": [
+    "$E_1$, nondegenerate",
+    "$4E_1$, twofold degenerate",
+    "$2E_1$, nondegenerate",
+    "$4E_1$, nondegenerate",
+    "$E_1/4$, twofold degenerate"
+   ],
+   "correct": 1,
+   "steps": [
+    "Each half is a well of width $L/2$, with ground energy $\\dfrac{\\pi^2\\hbar^2}{2m(L/2)^2}=4E_1$.",
+    "The particle can be in either half (or any superposition), and with an impenetrable wall these states do not mix: the level $4E_1$ is twofold degenerate. (It coincides with the old $n=2$ level, whose wave function already had a node at the center.)"
+   ],
+   "key": [
+    "Infinite well $E\\propto1/L^2$",
+    "Disconnected regions ⇒ degeneracy"
+   ],
+   "fast": "Two independent wells of half width.",
+   "why": {
+    "A": "The width is halved, so the energy rises.",
+    "C": "Energy scales as $1/L^2$, not $1/L$.",
+    "D": "The two halves give two independent states of equal energy.",
+    "E": "Halving the width raises the energy fourfold."
+   },
+   "source": "original",
+   "verified": "reasoning"
+  },
+  {
+   "id": "T26-Q58",
+   "n": 58,
+   "topic": "QM",
+   "level": "medium",
+   "lead": null,
+   "stem": "A harmonic oscillator is in a coherent state $|\\alpha\\rangle$, an eigenstate of the lowering operator $a$, with mean quantum number $\\langle n\\rangle=|\\alpha|^2=4$. What is the standard deviation $\\Delta n$ of the quantum number?",
+   "figure": null,
+   "options": [
+    "$1$",
+    "$\\sqrt2$",
+    "$2$",
+    "$4$",
+    "$16$"
+   ],
+   "correct": 2,
+   "steps": [
+    "In a coherent state the probabilities $|\\langle n|\\alpha\\rangle|^2=e^{-|\\alpha|^2}\\dfrac{|\\alpha|^{2n}}{n!}$ form a Poisson distribution with mean $|\\alpha|^2$.",
+    "For a Poisson distribution the variance equals the mean, so $\\Delta n=\\sqrt4=2$. (Equivalently $\\langle n^2\\rangle=|\\alpha|^4+|\\alpha|^2$.)"
+   ],
+   "key": [
+    "Coherent state: Poisson statistics",
+    "Poisson: variance = mean"
+   ],
+   "fast": "$\\Delta n=\\sqrt{\\langle n\\rangle}$.",
+   "why": {
+    "A": "A coherent state is not a number state; its spread grows with $|\\alpha|$.",
+    "B": "Uses $\\sqrt{\\langle n\\rangle/2}$.",
+    "D": "This is the variance, not the standard deviation.",
+    "E": "Squares the variance."
+   },
+   "source": "original",
+   "verified": "numeric"
+  },
+  {
+   "id": "T26-Q59",
+   "n": 59,
+   "topic": "SR",
+   "level": "medium",
+   "lead": null,
+   "stem": "A neutral particle at rest decays into two photons that fly off in opposite directions along the $x$-axis. In a frame moving at $0.60c$ along the $x$-axis, what is the ratio of the larger photon energy to the smaller?",
+   "figure": null,
+   "options": [
+    "$1.25$",
+    "$1.67$",
+    "$2$",
+    "$4$",
+    "$16$"
+   ],
+   "correct": 3,
+   "steps": [
+    "In the moving frame one photon is blueshifted and the other redshifted by the longitudinal Doppler factor $D=\\sqrt{\\dfrac{1+\\beta}{1-\\beta}}=2$.",
+    "The energies are $2E_0$ and $E_0/2$, so the ratio is $D^2=\\dfrac{1+\\beta}{1-\\beta}=4$."
+   ],
+   "key": [
+    "Relativistic Doppler factor",
+    "Photon energy transforms like frequency"
+   ],
+   "fast": "$D^2=(1+\\beta)/(1-\\beta)$.",
+   "why": {
+    "A": "Uses the time-dilation factor $\\gamma$.",
+    "B": "Uses $1/(1-\\beta)$, a nonrelativistic Doppler factor.",
+    "C": "Takes the Doppler factor for one photon only.",
+    "E": "Squares the correct ratio."
+   },
+   "source": "original",
+   "verified": "numeric"
+  },
+  {
+   "id": "T26-Q60",
+   "n": 60,
+   "topic": "EM",
+   "level": "medium",
+   "lead": null,
+   "stem": "An air parallel-plate capacitor is half filled with a dielectric of constant $\\kappa=3$ in one of two ways, shown in the figure: a slab of full thickness covering half the plate area, or a slab covering the full area but only half the gap. What is the ratio of the capacitance with the first arrangement to that with the second?",
+   "figure": "figures/T26-Q60.png",
+   "options": [
+    "$1$",
+    "$\\tfrac98$",
+    "$\\tfrac43$",
+    "$\\tfrac32$",
+    "$2$"
+   ],
+   "correct": 2,
+   "steps": [
+    "Side by side the halves are in parallel: $C_1=\\dfrac{C_0}2+\\dfrac{\\kappa C_0}{2}=2C_0$.",
+    "Layered, the two half-gaps are in series, each with capacitance $2C_0$ and $2\\kappa C_0$: $C_2=\\dfrac{2\\kappa C_0}{1+\\kappa}=1.5C_0$. Ratio $=\\dfrac{2}{1.5}=\\dfrac43$."
+   ],
+   "key": [
+    "Parallel capacitances add",
+    "Series: reciprocals add"
+   ],
+   "fast": "$\\dfrac{(1+\\kappa)^2}{4\\kappa}$.",
+   "why": {
+    "A": "The arrangements are not equivalent; the parallel one is larger.",
+    "B": "Uses $\\kappa=2$ in the general ratio $(1+\\kappa)^2/4\\kappa$.",
+    "D": "This is $C_2/C_0$, not the ratio of the two arrangements.",
+    "E": "This is $C_1/C_0$."
+   },
+   "source": "original",
+   "verified": "numeric"
+  },
+  {
+   "id": "T26-Q61",
+   "n": 61,
+   "topic": "TS",
+   "level": "easy",
+   "lead": null,
+   "stem": "A system in thermal equilibrium with a reservoir at temperature $T$ has the canonical partition function $Z=\\sum_ie^{-E_i/kT}$. Which thermodynamic quantity equals $-kT\\ln Z$?",
+   "figure": null,
+   "options": [
+    "The Helmholtz free energy $F$",
+    "The internal energy $U$",
+    "The entropy $S$",
+    "The Gibbs free energy $G=F+PV$",
+    "The enthalpy $H$"
+   ],
+   "correct": 0,
+   "steps": [
+    "The canonical ensemble connects to thermodynamics through $F=U-TS=-kT\\ln Z$.",
+    "From it follow $S=-\\partial F/\\partial T$, $P=-\\partial F/\\partial V$ and $U=F+TS=-\\partial\\ln Z/\\partial\\beta$."
+   ],
+   "key": [
+    "$F=-kT\\ln Z$",
+    "$U=-\\partial\\ln Z/\\partial\\beta$"
+   ],
+   "fast": "Canonical ensemble ↔ $F(T,V,N)$.",
+   "why": {
+    "B": "$U$ is $-\\partial\\ln Z/\\partial\\beta$, not $-kT\\ln Z$.",
+    "C": "$S=k\\ln Z+U/T$, which has the opposite sign structure and different units.",
+    "D": "$G$ is the natural potential at fixed pressure, not of the canonical ensemble.",
+    "E": "The enthalpy is $U+PV$, unrelated to $\\ln Z$ in this simple way."
+   },
+   "source": "original",
+   "verified": "reasoning"
+  },
+  {
+   "id": "T26-Q62",
+   "n": 62,
+   "topic": "CM",
+   "level": "medium",
+   "lead": null,
+   "stem": "A particle of mass $m$ moves along the $x$-axis in the potential $V(x)=k|x|$ with $k>0$, oscillating back and forth with total energy $E$. How does the period of its motion depend on $E$?",
+   "figure": null,
+   "options": [
+    "$T\\propto E^{-1/2}$",
+    "$T$ is independent of $E$",
+    "$T\\propto E^{1/4}$",
+    "$T\\propto E^{1/2}$",
+    "$T\\propto E$"
+   ],
+   "correct": 3,
+   "steps": [
+    "On each side the force has constant magnitude $k$, so the particle moves with constant acceleration $k/m$ toward the origin, like a ball bouncing on a floor.",
+    "Turning point $A=E/k$; time to fall from $A$ to $0$ is $\\sqrt{2A/(k/m)}=\\sqrt{2mA/k}$, so $T=4\\sqrt{2mE}/k\\propto E^{1/2}$."
+   ],
+   "key": [
+    "Constant force: uniformly accelerated motion",
+    "Turning points where $E=V$"
+   ],
+   "fast": "Constant force: $t\\propto\\sqrt{\\text{distance}}$, distance $\\propto E$.",
+   "why": {
+    "A": "The period grows with energy, because the turning points move out while the force stays the same.",
+    "B": "Only a harmonic (quadratic) potential gives an energy-independent period.",
+    "C": "Takes $T\\propto\\sqrt A$ with $A\\propto\\sqrt E$, as for a harmonic well.",
+    "E": "Takes the time proportional to the distance, as for motion at constant speed."
+   },
+   "source": "original",
+   "verified": "numeric"
+  },
+  {
+   "id": "T26-Q63",
+   "n": 63,
+   "topic": "OW",
+   "level": "medium",
+   "lead": null,
+   "stem": "Two pulses of identical shape but opposite displacement travel toward each other on a taut string. At the instant they exactly overlap, the string is momentarily straight. Where is the pulses' energy at that instant?",
+   "figure": null,
+   "options": [
+    "It has been lost to heat in the string",
+    "It is all elastic potential energy",
+    "Half is kinetic and half is potential",
+    "It has been carried away to the ends of the string",
+    "It is all kinetic energy of the moving string"
+   ],
+   "correct": 4,
+   "steps": [
+    "A straight string is unstretched beyond its equilibrium state, so the elastic potential energy (which depends on the slope) is zero.",
+    "But the velocities of the two pulses add: where one pulse moves the string up, the other — inverted and moving the other way — also moves it up. The string segment is moving fastest, and all the energy is kinetic; a moment later the pulses re-emerge unchanged."
+   ],
+   "key": [
+    "Superposition of displacements and velocities",
+    "Potential energy density $\\propto(\\partial y/\\partial x)^2$"
+   ],
+   "fast": "Straight but moving: all kinetic.",
+   "why": {
+    "A": "Superposition is lossless; the pulses re-emerge intact.",
+    "B": "A straight string has no extra stretching energy.",
+    "C": "That holds for a single traveling pulse, not at the instant of cancellation.",
+    "D": "The energy is still in the overlap region."
+   },
+   "source": "original",
+   "verified": "reasoning"
+  },
+  {
+   "id": "T26-Q64",
+   "n": 64,
+   "topic": "CM",
+   "level": "medium",
+   "lead": null,
+   "stem": "A particle of mass $m$ moving in the $xy$-plane has the Lagrangian $L=\\tfrac12m(\\dot x^2+\\dot y^2)-\\tfrac12k(x^2+4y^2)$. Which statement about its motion is correct?",
+   "figure": null,
+   "options": [
+    "The $y$-motion has four times the frequency of the $x$-motion",
+    "The two motions are coupled, so no simple frequencies exist",
+    "Paths are closed only if the motion starts on an axis",
+    "The orbit is always an ellipse centered on the origin",
+    "$y$ oscillates at twice the $x$ frequency, and all paths close"
+   ],
+   "correct": 4,
+   "steps": [
+    "The Lagrangian separates: $m\\ddot x=-kx$ and $m\\ddot y=-4ky$, so $\\omega_x=\\sqrt{k/m}$ and $\\omega_y=2\\sqrt{k/m}$.",
+    "With the frequency ratio $2:1$ rational, both motions repeat after $2\\pi/\\omega_x$, so every orbit closes (a Lissajous figure such as a figure eight or a parabola-like arc)."
+   ],
+   "key": [
+    "Euler–Lagrange equations for separable $L$",
+    "Rational frequency ratio ⇒ closed Lissajous curve"
+   ],
+   "fast": "$\\omega_y/\\omega_x=\\sqrt4=2$.",
+   "why": {
+    "A": "Forgets the square root: $\\omega\\propto\\sqrt k$.",
+    "B": "There is no $xy$ term; the motions are independent.",
+    "C": "Any start gives a closed curve, because the period ratio is rational.",
+    "D": "Ellipses occur only when the two frequencies are equal."
+   },
+   "source": "original",
+   "verified": "reasoning"
+  },
+  {
+   "id": "T26-Q65",
+   "n": 65,
+   "topic": "AT",
+   "level": "medium",
+   "lead": null,
+   "stem": "A diatomic molecule has rotational levels $E_J=BJ(J+1)$. What photon energy is absorbed in the transition $J=1\\to J=2$?",
+   "figure": null,
+   "options": [
+    "$B$",
+    "$2B$",
+    "$4B$",
+    "$6B$",
+    "$8B$"
+   ],
+   "correct": 2,
+   "steps": [
+    "$E_2-E_1=6B-2B=4B$.",
+    "In general $J\\to J+1$ needs $2B(J+1)$, so the lines are equally spaced by $2B$."
+   ],
+   "key": [
+    "Rigid rotor $E_J=BJ(J+1)$",
+    "Rotational selection rule $\\Delta J=\\pm1$"
+   ],
+   "fast": "$2B(J+1)$ with $J=1$.",
+   "why": {
+    "A": "No transition has this energy.",
+    "B": "This is the $J=0\\to1$ line.",
+    "D": "This is $E_2$ itself, not the difference.",
+    "E": "Uses $E_J=2BJ^2$."
+   },
+   "source": "original",
+   "verified": "numeric"
+  },
+  {
+   "id": "T26-Q66",
+   "n": 66,
+   "topic": "CM",
+   "level": "easy",
+   "lead": null,
+   "stem": "A particle of mass $m$ moves in a plane in the potential $V(r)$. In polar coordinates its Lagrangian is $L=\\tfrac12m(\\dot r^2+r^2\\dot\\theta^2)-V(r)$. What is its Hamiltonian in terms of the canonical momenta $p_r$ and $p_\\theta$?",
+   "figure": null,
+   "options": [
+    "$\\dfrac{p_r^2+p_\\theta^2}{2m}+V(r)$",
+    "$\\dfrac{p_r^2}{2m}+\\dfrac{p_\\theta^2}{2mr^2}-V(r)$",
+    "$\\dfrac{p_r^2}{2m}+\\dfrac{r^2p_\\theta^2}{2m}+V(r)$",
+    "$\\dfrac{p_r^2}{2m}+\\dfrac{p_\\theta^2}{2mr^2}+V(r)$",
+    "$\\dfrac{p_r^2}{2m}-\\dfrac{p_\\theta^2}{2mr^2}+V(r)$"
+   ],
+   "correct": 3,
+   "steps": [
+    "$p_r=\\partial L/\\partial\\dot r=m\\dot r$ and $p_\\theta=\\partial L/\\partial\\dot\\theta=mr^2\\dot\\theta$.",
+    "$H=p_r\\dot r+p_\\theta\\dot\\theta-L=\\dfrac{p_r^2}{2m}+\\dfrac{p_\\theta^2}{2mr^2}+V(r)$: the total energy, with the rotational term as the centrifugal barrier."
+   ],
+   "key": [
+    "Canonical momenta $p_i=\\partial L/\\partial\\dot q_i$",
+    "Legendre transform $H=\\sum p_i\\dot q_i-L$"
+   ],
+   "fast": "$\\dot\\theta=p_\\theta/mr^2$.",
+   "why": {
+    "A": "Treats $p_\\theta$ as if it were $mr\\dot\\theta$, which has the wrong units.",
+    "B": "Sign error: $H=T+V$ here, not $T-V$.",
+    "C": "Uses $\\dot\\theta=r^2p_\\theta/m$, inverting the factor $r^2$.",
+    "E": "Sign error in the rotational kinetic energy."
+   },
+   "source": "original",
+   "verified": "symbolic"
+  },
+  {
+   "id": "T26-Q67",
+   "n": 67,
+   "topic": "QM",
+   "level": "easy",
+   "lead": null,
+   "stem": "Planck's constant $h$ has the same SI units as which of the following quantities?",
+   "figure": null,
+   "options": [
+    "Angular momentum",
+    "Kinetic energy",
+    "Linear momentum",
+    "Power",
+    "Impulse"
+   ],
+   "correct": 0,
+   "steps": [
+    "$E=h\\nu$ gives units of $h$: $\\mathrm{J\\,s}=\\mathrm{kg\\,m^2/s}$.",
+    "Angular momentum $L=mvr$ has units $\\mathrm{kg\\cdot(m/s)\\cdot m}=\\mathrm{kg\\,m^2/s}$ — the same; hence $\\hbar$ sets the scale of quantized angular momentum."
+   ],
+   "key": [
+    "$E=h\\nu$",
+    "Dimensional analysis"
+   ],
+   "fast": "$[h]=\\mathrm{J\\,s}=[L]$.",
+   "why": {
+    "B": "$h$ is energy times time, not energy.",
+    "C": "Momentum has units $\\mathrm{kg\\,m/s}$; $h$ has an extra meter.",
+    "D": "Power is energy per time; $h$ is energy times time.",
+    "E": "Impulse has the units of momentum, $\\mathrm{kg\\,m/s}$."
+   },
+   "source": "original",
+   "verified": "reasoning"
+  },
+  {
+   "id": "T26-Q68",
+   "n": 68,
+   "topic": "AT",
+   "level": "hard",
+   "lead": null,
+   "stem": "The spontaneous emission rate of an electric-dipole transition is proportional to $\\omega^3|\\langle f|\\vec d|i\\rangle|^2$. By what factor is the $2p\\to1s$ decay rate of the hydrogen-like ion $\\mathrm{He^+}$ larger than that of hydrogen?",
+   "figure": null,
+   "options": [
+    "$4$",
+    "$8$",
+    "$16$",
+    "$32$",
+    "$64$"
+   ],
+   "correct": 2,
+   "steps": [
+    "Hydrogen-like scaling with nuclear charge $Z$: energies (and so $\\omega$) grow as $Z^2$, while lengths, and hence the dipole matrix element, shrink as $1/Z$.",
+    "Rate $\\propto(Z^2)^3(1/Z)^2=Z^4$; for $Z=2$ the rate is $16$ times larger (the $2p$ lifetime falls from $1.6\\ \\mathrm{ns}$ to $0.1\\ \\mathrm{ns}$)."
+   ],
+   "key": [
+    "Hydrogen-like ions: $E\\propto Z^2$, $r\\propto1/Z$",
+    "Dipole rate $\\propto\\omega^3|d|^2$"
+   ],
+   "fast": "$Z^6\\cdot Z^{-2}=Z^4$.",
+   "why": {
+    "A": "Scales only the frequency once ($Z^2$).",
+    "B": "Uses $\\omega\\propto Z$ in the $\\omega^3$ factor.",
+    "D": "Uses $|d|\\propto Z^{-1/2}$.",
+    "E": "Ignores the shrinking of the dipole matrix element: $Z^6$."
+   },
+   "source": "original",
+   "verified": "numeric"
+  },
+  {
+   "id": "T26-Q69",
+   "n": 69,
+   "topic": "AT",
+   "level": "easy",
+   "lead": null,
+   "stem": "In the hydrogen atom, the $2p$ level is split by the spin–orbit interaction into $2p_{1/2}$ and $2p_{3/2}$. Which lies higher, and why?",
+   "figure": null,
+   "options": [
+    "$2p_{3/2}$, because its spin is aligned with the orbital angular momentum",
+    "$2p_{1/2}$, because its spin is aligned with the orbital angular momentum",
+    "$2p_{1/2}$, because it has fewer states",
+    "They have the same energy; only the Lamb shift separates them",
+    "$2p_{3/2}$, because it has a larger nuclear spin"
+   ],
+   "correct": 0,
+   "steps": [
+    "The spin–orbit energy is proportional to $\\vec L\\cdot\\vec S=\\tfrac12[j(j+1)-l(l+1)-s(s+1)]\\hbar^2$, with a positive coefficient for a single electron.",
+    "$j=3/2$ (spin aligned with $\\vec L$) gives $+\\tfrac12\\hbar^2$, $j=1/2$ gives $-\\hbar^2$: $2p_{3/2}$ lies higher (by $4.5\\times10^{-5}\\ \\mathrm{eV}$)."
+   ],
+   "key": [
+    "$\\vec L\\cdot\\vec S$ in terms of $j$, $l$, $s$",
+    "Spin–orbit coefficient positive for one electron"
+   ],
+   "fast": "Aligned spin and orbit ⇒ higher.",
+   "why": {
+    "B": "$j=1/2$ is the antialigned combination.",
+    "C": "The number of states does not set the order.",
+    "D": "The Lamb shift separates $2s_{1/2}$ from $2p_{1/2}$; spin–orbit separates the two $2p$ levels.",
+    "E": "The nuclear spin is the same; it produces hyperfine structure."
+   },
+   "source": "original",
+   "verified": "reasoning"
+  },
+  {
+   "id": "T26-Q70",
+   "n": 70,
+   "topic": "AT",
+   "level": "easy",
+   "lead": null,
+   "stem": "Which experiment showed that atoms absorb energy from colliding electrons only in discrete amounts, by revealing sharp drops in the current through a vapor as the accelerating voltage was raised?",
+   "figure": null,
+   "options": [
+    "The Stern–Gerlach experiment",
+    "The Franck–Hertz experiment",
+    "The Davisson–Germer experiment",
+    "Millikan's oil-drop experiment",
+    "Rutherford scattering"
+   ],
+   "correct": 1,
+   "steps": [
+    "In the Franck–Hertz experiment, electrons accelerated through mercury vapor lose energy in inelastic collisions only once they have $4.9\\ \\mathrm{eV}$, the first excitation energy of mercury.",
+    "The collector current therefore drops at regular intervals of about $4.9\\ \\mathrm V$, and the excited atoms emit $254\\ \\mathrm{nm}$ ultraviolet light: direct evidence of quantized atomic energy levels."
+   ],
+   "key": [
+    "Inelastic electron–atom collisions",
+    "Quantized energy levels"
+   ],
+   "fast": "Current dips every $4.9\\ \\mathrm V$ in mercury.",
+   "why": {
+    "A": "Stern–Gerlach showed space quantization of magnetic moments.",
+    "C": "Davisson–Germer showed electron diffraction.",
+    "D": "Millikan measured the elementary charge.",
+    "E": "Rutherford scattering revealed the nucleus."
+   },
+   "source": "original",
+   "verified": "reasoning"
+  }
+ ]
+}
