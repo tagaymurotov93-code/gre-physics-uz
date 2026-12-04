@@ -14,7 +14,13 @@ import argparse, json, os, re, shutil, sys
 APP = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))     # miniapp/
 BASE = os.path.dirname(APP)                                             # Hujjatlar_GRE_Physics
 STAGES = {"B0": "0-bosqich · Matematik apparat", "B1": "1-bosqich · Maktab fizikasi",
-          "B2": "2-bosqich · Umumiy fizika", "B3": "3-bosqich · GRE darajasi", "B4": "4-bosqich · GRE strategiya"}
+          "B2": "2-bosqich · Umumiy fizika", "B3": "3-bosqich · GRE darajasi", "B4": "4-bosqich · GRE strategiya",
+          "B1S": "Maktab fizikasi · sodda kurs"}
+MODULES = {"B1S": "M8"}       # bosqich -> modul (qolganlari: Bn -> M(n+1))
+
+
+def stage_of(lid):
+    return lid.split("-")[0]
 
 
 def find_lesson(code):
@@ -81,7 +87,8 @@ def main():
 
     idx_path = os.path.join(APP, "darslar", "index.json")
     idx = json.load(open(idx_path, encoding="utf-8")) if os.path.exists(idx_path) else []
-    entry = {"id": lid, "module": "M" + str(int(lid[1]) + 1), "stage": STAGES.get(lid[:2], ""),
+    stg = stage_of(lid)
+    entry = {"id": lid, "module": MODULES.get(stg, "M" + str(int(lid[1]) + 1)), "stage": STAGES.get(stg, STAGES.get(lid[:2], "")),
              "title": {k: front.get(f"title_{k}", lid) for k in ("uz", "ru", "en")},
              "counts": {"solved": len(solved), "quiz": len(quiz), "homework": len(hw), "glossary": len(gloss)}}
     idx = [e for e in idx if e["id"] != lid] + [entry]

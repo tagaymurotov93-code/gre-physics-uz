@@ -19,6 +19,7 @@
     lessons:  { uz: "dars", ru: "уроков", en: "lessons" },
     ready:    { uz: "tayyor", ru: "готово", en: "ready" },
     planned:  { uz: "rejada", ru: "в плане", en: "planned" },
+    unitL:    { uz: "birligi", ru: "единица", en: "unit" },
     soon:     { uz: "Darslar tez orada qo'shiladi.", ru: "Уроки скоро появятся.", en: "Lessons are coming soon." },
     sequence: { uz: "Darslar ketma-ketligi", ru: "Последовательность уроков", en: "Lesson sequence" },
     later:    { uz: "tez orada", ru: "скоро", en: "coming soon" },
@@ -338,6 +339,9 @@
           ${b.cap ? `<figcaption>${bi(b.cap, "span")}</figcaption>` : ""}</figure>`;
       else if (b.t === "tbl") html += `<div class="tbl">${b.rows.map((r, k) => `<div class="trow" data-a="${a}r${k}"><div class="tn">${bi(r, "div")}</div>
           <div class="tv">${r.m ? tex(r.m, false) : esc(r.v)}</div></div>`).join("")}</div>`;
+      else if (b.t === "leg") html += `<div class="leg">${b.rows.map((r, k) => `<div class="lgrow" data-a="${a}r${k}">
+          <div class="lh"><span class="ls">${tex(r.s, false)}</span><span class="lu"><span class="muted">${esc(t(T.unitL))}:</span> ${tex(r.u, false)}</span></div>
+          <div class="lm">${bi(r, "div")}</div><div class="lx">${bi({ uz: r.uu, ru: r.ur, en: r.ue }, "div")}</div></div>`).join("")}</div>`;
       else if (b.t === "links") html += `<div class="links">${b.items.map((x) => `<a class="btn ghost wide" href="${x.url}" target="_blank" rel="noopener">${esc(t(x))} ↗</a>`).join("")}</div>`;
     });
     closeList();
