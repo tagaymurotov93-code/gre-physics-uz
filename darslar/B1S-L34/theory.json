@@ -1,0 +1,966 @@
+[
+ {
+  "t": "h1",
+  "uz": "Ketma-ket va parallel ulash, o'lchov asboblari (Series and parallel connections, meters)",
+  "ru": "Последовательное и параллельное соединение, измерительные приборы",
+  "en": "Series and parallel connections, meters"
+ },
+ {
+  "t": "p",
+  "uz": "**Maqsad.** Bu darsdan keyin siz elektr sxemalarni o'qiysiz va tugundagi toklar qoidasini qo'llaysiz; ketma-ket, parallel va aralash ulangan rezistorlarning umumiy qarshiligini topasiz; har bir rezistordagi tok va kuchlanishni hisoblaysiz; qisqa tutashuv, kalit va simmetriya holatlarini tahlil qilasiz; ampermetr va voltmetrni to'g'ri ulaysiz hamda ularning o'lchash chegarasini shunt va qo'shimcha qarshilik bilan kengaytirasiz.",
+  "ru": "**Цель.** После этого урока вы будете читать электрические схемы и применять правило токов в узле; находить общее сопротивление при последовательном, параллельном и смешанном соединении резисторов; рассчитывать ток и напряжение на каждом резисторе; анализировать случаи короткого замыкания, ключа и симметрии; правильно подключать амперметр и вольтметр и расширять их предел измерения шунтом и добавочным сопротивлением.",
+  "en": "**Goal.** After this lesson you will read circuit diagrams and apply the rule for currents at a node; find the total resistance of resistors connected in series, in parallel and in mixed ways; calculate the current and voltage for each resistor; analyse short circuits, switches and symmetric cases; connect an ammeter and a voltmeter correctly; and extend their measuring range with a shunt and an additional resistance."
+ },
+ {
+  "t": "h2",
+  "uz": "1. Elektr zanjir va uning sxemasi (Electric circuit and its diagram)",
+  "ru": "1. Электрическая цепь и её схема",
+  "en": "1. Electric circuit and its diagram"
+ },
+ {
+  "t": "p",
+  "uz": "**Elektr zanjir (electric circuit)** — tok manbai, iste'molchilar (rezistor, lampa), ulovchi simlar, kalit va o'lchov asboblaridan iborat yopiq yo'l. Zanjir **sxemada (circuit diagram)** shartli belgilar bilan tasvirlanadi ([[F01]]). Ulovchi simlarning qarshiligi odatda nolga teng deb olinadi.",
+  "ru": "**Электрическая цепь (electric circuit)** — замкнутый путь из источника тока, потребителей (резистор, лампа), соединительных проводов, ключа и измерительных приборов. Цепь изображают на **схеме (circuit diagram)** условными обозначениями ([[F01]]). Сопротивление соединительных проводов обычно считают равным нулю.",
+  "en": "An **electric circuit** is a closed path made of a current source, loads (a resistor, a lamp), connecting wires, a switch and meters. A circuit is drawn on a **circuit diagram** with conventional symbols ([[F01]]). The resistance of the connecting wires is usually taken to be zero."
+ },
+ {
+  "t": "p",
+  "uz": "Uch yoki undan ko'p sim tutashgan nuqta **tugun (node)** deyiladi. Zaryad tugunda to'planib qolmaydi, shuning uchun tugunga kirayotgan toklar yig'indisi undan chiqayotgan toklar yig'indisiga teng:",
+  "ru": "Точка, в которой соединяются три провода или больше, называется **узлом (node)**. Заряд в узле не накапливается, поэтому сумма токов, входящих в узел, равна сумме токов, выходящих из него:",
+  "en": "A point where three or more wires meet is called a **node**. Charge does not accumulate at a node, so the sum of the currents entering a node equals the sum of the currents leaving it:"
+ },
+ {
+  "t": "m",
+  "m": "I_1+I_2=I_3+I_4"
+ },
+ {
+  "t": "leg",
+  "rows": [
+   {
+    "s": "I_1,\\ I_2",
+    "uz": "tugunga kirayotgan toklar",
+    "ru": "токи, входящие в узел",
+    "en": "currents entering the node",
+    "u": "\\mathrm{A}",
+    "uu": "amper",
+    "ur": "ампер",
+    "ue": "ampere"
+   },
+   {
+    "s": "I_3,\\ I_4",
+    "uz": "tugundan chiqayotgan toklar",
+    "ru": "токи, выходящие из узла",
+    "en": "currents leaving the node",
+    "u": "\\mathrm{A}",
+    "uu": "amper",
+    "ur": "ампер",
+    "ue": "ampere"
+   }
+  ]
+ },
+ {
+  "t": "li",
+  "uz": "Sxemada nuqtalar faqat sim bilan tutashgan bo'lsa (oralarida rezistor bo'lmasa), ularning potensiali bir xil — bunday nuqtalarni bitta nuqta deb qarash mumkin. Bu murakkab sxemani soddalashtirishda juda qo'l keladi.",
+  "ru": "Если точки на схеме соединены только проводом (между ними нет резистора), их потенциалы одинаковы — такие точки можно считать одной точкой. Это очень помогает при упрощении сложной схемы.",
+  "en": "If points on a diagram are joined only by a wire (with no resistor between them), their potentials are the same — such points can be treated as a single point. This is very helpful when simplifying a complicated diagram."
+ },
+ {
+  "t": "p",
+  "uz": "**Misol.** Tugunga $4\\ \\mathrm{A}$ va $1.5\\ \\mathrm{A}$ toklar kiradi, bir simdan $2.5\\ \\mathrm{A}$ chiqadi. Ikkinchi chiquvchi simdagi tok: $4+1.5-2.5=3\\ \\mathrm{A}$.",
+  "ru": "**Пример.** В узел входят токи $4\\ \\mathrm{A}$ и $1.5\\ \\mathrm{A}$, по одному проводу выходит $2.5\\ \\mathrm{A}$. Ток во втором выходящем проводе: $4+1.5-2.5=3\\ \\mathrm{A}$.",
+  "en": "**Example.** Currents of $4\\ \\mathrm{A}$ and $1.5\\ \\mathrm{A}$ enter a node, and $2.5\\ \\mathrm{A}$ leaves along one wire. The current in the second outgoing wire is $4+1.5-2.5=3\\ \\mathrm{A}$."
+ },
+ {
+  "t": "fig",
+  "fig": "F01",
+  "src": {
+   "uz": "figures/B1S-L34-F01.png",
+   "ru": "figures/B1S-L34-F01-ru.png",
+   "en": "figures/B1S-L34-F01-en.png"
+  },
+  "cap": {
+   "uz": "1-rasm",
+   "ru": "Рис. 1",
+   "en": "Fig. 1"
+  }
+ },
+ {
+  "t": "h2",
+  "uz": "2. Ketma-ket ulash (Series connection)",
+  "ru": "2. Последовательное соединение",
+  "en": "2. Series connection"
+ },
+ {
+  "t": "p",
+  "uz": "**Ketma-ket ulashda (series connection)** rezistorlar tarmoqlanmasdan birin-ketin ulanadi: zanjirda tok uchun bitta yo'l bor ([[F02]]). Shuning uchun tok kuchi hamma rezistorlarda bir xil, kuchlanishlar esa qo'shiladi:",
+  "ru": "При **последовательном соединении (series connection)** резисторы соединены друг за другом без разветвлений: у тока в цепи один путь ([[F02]]). Поэтому сила тока во всех резисторах одинакова, а напряжения складываются:",
+  "en": "In a **series connection** the resistors are joined one after another without branching: the current has only one path in the circuit ([[F02]]). Therefore the current is the same in all resistors, and the voltages add:"
+ },
+ {
+  "t": "m",
+  "m": "I=I_1=I_2,\\qquad U=U_1+U_2,\\qquad R=R_1+R_2"
+ },
+ {
+  "t": "leg",
+  "rows": [
+   {
+    "s": "I",
+    "uz": "zanjirdagi (umumiy) tok kuchi",
+    "ru": "сила тока в цепи (общая)",
+    "en": "current in the circuit (total)",
+    "u": "\\mathrm{A}",
+    "uu": "amper",
+    "ur": "ампер",
+    "ue": "ampere"
+   },
+   {
+    "s": "I_1,\\ I_2",
+    "uz": "ayrim rezistorlardagi tok kuchi",
+    "ru": "сила тока в отдельных резисторах",
+    "en": "currents in the separate resistors",
+    "u": "\\mathrm{A}",
+    "uu": "amper",
+    "ur": "ампер",
+    "ue": "ampere"
+   },
+   {
+    "s": "U",
+    "uz": "zanjir qismi uchlaridagi umumiy kuchlanish",
+    "ru": "общее напряжение на участке",
+    "en": "total voltage across the section",
+    "u": "\\mathrm{V}",
+    "uu": "volt",
+    "ur": "вольт",
+    "ue": "volt"
+   },
+   {
+    "s": "U_1,\\ U_2",
+    "uz": "ayrim rezistorlardagi kuchlanish",
+    "ru": "напряжения на отдельных резисторах",
+    "en": "voltages across the separate resistors",
+    "u": "\\mathrm{V}",
+    "uu": "volt",
+    "ur": "вольт",
+    "ue": "volt"
+   },
+   {
+    "s": "R",
+    "uz": "umumiy (ekvivalent) qarshilik",
+    "ru": "общее (эквивалентное) сопротивление",
+    "en": "total (equivalent) resistance",
+    "u": "\\Omega",
+    "uu": "om",
+    "ur": "ом",
+    "ue": "ohm"
+   },
+   {
+    "s": "R_1,\\ R_2",
+    "uz": "ayrim rezistorlar qarshiligi",
+    "ru": "сопротивления отдельных резисторов",
+    "en": "resistances of the separate resistors",
+    "u": "\\Omega",
+    "uu": "om",
+    "ur": "ом",
+    "ue": "ohm"
+   }
+  ]
+ },
+ {
+  "t": "li",
+  "uz": "Ketma-ket ulashda umumiy qarshilik eng kattasidan ham katta. $n$ ta bir xil $R_0$ rezistor uchun $R=nR_0$.",
+  "ru": "При последовательном соединении общее сопротивление больше самого большого. Для $n$ одинаковых резисторов $R_0$: $R=nR_0$.",
+  "en": "In a series connection the total resistance is larger than the largest one. For $n$ identical resistors $R_0$: $R=nR_0$."
+ },
+ {
+  "t": "li",
+  "uz": "Tok bir xil bo'lgani uchun kuchlanish qarshilikka **to'g'ri proporsional** taqsimlanadi: $\\frac{U_1}{U_2}=\\frac{R_1}{R_2}$. Katta rezistorga katta kuchlanish tushadi.",
+  "ru": "Ток одинаков, поэтому напряжение делится **прямо пропорционально** сопротивлению: $\\frac{U_1}{U_2}=\\frac{R_1}{R_2}$. На большем резисторе большее напряжение.",
+  "en": "Since the current is the same, the voltage is shared in **direct proportion** to the resistance: $\\frac{U_1}{U_2}=\\frac{R_1}{R_2}$. The larger resistor has the larger voltage."
+ },
+ {
+  "t": "li",
+  "uz": "Bitta element uzilsa, butun zanjirda tok to'xtaydi (eski archa girlyandasi shunday ishlaydi).",
+  "ru": "Если один элемент разорвать, ток прекращается во всей цепи (так работает старая ёлочная гирлянда).",
+  "en": "If one element breaks, the current stops in the whole circuit (this is how an old Christmas-tree garland works)."
+ },
+ {
+  "t": "p",
+  "uz": "**Misol.** $4\\ \\Omega$, $12\\ \\Omega$ va $20\\ \\Omega$ rezistorlar ketma-ket ulanib, $54\\ \\mathrm{V}$ ga ulandi: $R=36\\ \\Omega$, $I=\\frac{54}{36}=1.5\\ \\mathrm{A}$, kuchlanishlar $6$, $18$ va $30\\ \\mathrm{V}$ (yig'indisi $54\\ \\mathrm{V}$).",
+  "ru": "**Пример.** Резисторы $4\\ \\Omega$, $12\\ \\Omega$ и $20\\ \\Omega$ соединили последовательно и подключили к $54\\ \\mathrm{V}$: $R=36\\ \\Omega$, $I=\\frac{54}{36}=1.5\\ \\mathrm{A}$, напряжения $6$, $18$ и $30\\ \\mathrm{V}$ (в сумме $54\\ \\mathrm{V}$).",
+  "en": "**Example.** Resistors of $4\\ \\Omega$, $12\\ \\Omega$ and $20\\ \\Omega$ were connected in series to $54\\ \\mathrm{V}$: $R=36\\ \\Omega$, $I=\\frac{54}{36}=1.5\\ \\mathrm{A}$, and the voltages are $6$, $18$ and $30\\ \\mathrm{V}$ (adding up to $54\\ \\mathrm{V}$)."
+ },
+ {
+  "t": "fig",
+  "fig": "F02",
+  "src": {
+   "uz": "figures/B1S-L34-F02.png",
+   "ru": "figures/B1S-L34-F02-ru.png",
+   "en": "figures/B1S-L34-F02-en.png"
+  },
+  "cap": {
+   "uz": "2-rasm",
+   "ru": "Рис. 2",
+   "en": "Fig. 2"
+  }
+ },
+ {
+  "t": "h2",
+  "uz": "3. Parallel ulash (Parallel connection)",
+  "ru": "3. Параллельное соединение",
+  "en": "3. Parallel connection"
+ },
+ {
+  "t": "p",
+  "uz": "**Parallel ulashda (parallel connection)** rezistorlarning bir uchi bitta tugunga, ikkinchi uchi boshqa tugunga ulanadi: tok tarmoqlarga bo'linadi ([[F03]]). Hamma tarmoqlarda kuchlanish bir xil, toklar qo'shiladi:",
+  "ru": "При **параллельном соединении (parallel connection)** одни концы резисторов присоединены к одному узлу, другие — к другому: ток разветвляется ([[F03]]). Напряжение на всех ветвях одинаково, токи складываются:",
+  "en": "In a **parallel connection** one end of each resistor is joined to one node and the other end to another node: the current splits into branches ([[F03]]). The voltage is the same across all branches, and the currents add:"
+ },
+ {
+  "t": "m",
+  "m": "U=U_1=U_2,\\qquad I=I_1+I_2,\\qquad \\frac{1}{R}=\\frac{1}{R_1}+\\frac{1}{R_2}"
+ },
+ {
+  "t": "leg",
+  "rows": [
+   {
+    "s": "U",
+    "uz": "zanjir qismi uchlaridagi umumiy kuchlanish",
+    "ru": "общее напряжение на участке",
+    "en": "total voltage across the section",
+    "u": "\\mathrm{V}",
+    "uu": "volt",
+    "ur": "вольт",
+    "ue": "volt"
+   },
+   {
+    "s": "U_1,\\ U_2",
+    "uz": "ayrim rezistorlardagi kuchlanish",
+    "ru": "напряжения на отдельных резисторах",
+    "en": "voltages across the separate resistors",
+    "u": "\\mathrm{V}",
+    "uu": "volt",
+    "ur": "вольт",
+    "ue": "volt"
+   },
+   {
+    "s": "I",
+    "uz": "zanjirdagi (umumiy) tok kuchi",
+    "ru": "сила тока в цепи (общая)",
+    "en": "current in the circuit (total)",
+    "u": "\\mathrm{A}",
+    "uu": "amper",
+    "ur": "ампер",
+    "ue": "ampere"
+   },
+   {
+    "s": "I_1,\\ I_2",
+    "uz": "ayrim rezistorlardagi tok kuchi",
+    "ru": "сила тока в отдельных резисторах",
+    "en": "currents in the separate resistors",
+    "u": "\\mathrm{A}",
+    "uu": "amper",
+    "ur": "ампер",
+    "ue": "ampere"
+   },
+   {
+    "s": "R",
+    "uz": "umumiy (ekvivalent) qarshilik",
+    "ru": "общее (эквивалентное) сопротивление",
+    "en": "total (equivalent) resistance",
+    "u": "\\Omega",
+    "uu": "om",
+    "ur": "ом",
+    "ue": "ohm"
+   },
+   {
+    "s": "R_1,\\ R_2",
+    "uz": "ayrim rezistorlar qarshiligi",
+    "ru": "сопротивления отдельных резисторов",
+    "en": "resistances of the separate resistors",
+    "u": "\\Omega",
+    "uu": "om",
+    "ur": "ом",
+    "ue": "ohm"
+   }
+  ]
+ },
+ {
+  "t": "li",
+  "uz": "Ikki rezistor uchun $R=\\frac{R_1R_2}{R_1+R_2}$; $n$ ta bir xil $R_0$ uchun $R=\\frac{R_0}{n}$. Parallel ulashda umumiy qarshilik eng kichigidan ham kichik.",
+  "ru": "Для двух резисторов $R=\\frac{R_1R_2}{R_1+R_2}$; для $n$ одинаковых $R_0$: $R=\\frac{R_0}{n}$. При параллельном соединении общее сопротивление меньше наименьшего.",
+  "en": "For two resistors $R=\\frac{R_1R_2}{R_1+R_2}$; for $n$ identical resistors $R_0$: $R=\\frac{R_0}{n}$. In a parallel connection the total resistance is smaller than the smallest one."
+ },
+ {
+  "t": "li",
+  "uz": "Kuchlanish bir xil bo'lgani uchun tok qarshilikka **teskari proporsional** taqsimlanadi: $\\frac{I_1}{I_2}=\\frac{R_2}{R_1}$. Kichik qarshilikdan katta tok o'tadi.",
+  "ru": "Напряжение одинаково, поэтому ток делится **обратно пропорционально** сопротивлению: $\\frac{I_1}{I_2}=\\frac{R_2}{R_1}$. Через меньшее сопротивление идёт больший ток.",
+  "en": "Since the voltage is the same, the current is shared in **inverse proportion** to the resistance: $\\frac{I_1}{I_2}=\\frac{R_2}{R_1}$. The smaller resistance carries the larger current."
+ },
+ {
+  "t": "li",
+  "uz": "Uydagi barcha asboblar tarmoqqa parallel ulanadi: har biri bir xil $220\\ \\mathrm{V}$ ostida ishlaydi va bittasi o'chirilsa, qolganlari ishlayveradi. Har bir yangi asbob ulanganda umumiy qarshilik kamayadi, umumiy tok esa ortadi.",
+  "ru": "Все приборы в доме включены в сеть параллельно: каждый работает под одним и тем же напряжением $220\\ \\mathrm{V}$, и если один выключить, остальные продолжают работать. При включении каждого нового прибора общее сопротивление уменьшается, а общий ток растёт.",
+  "en": "All appliances in a home are connected to the mains in parallel: each works at the same $220\\ \\mathrm{V}$, and if one is switched off, the others keep working. Each new appliance switched on lowers the total resistance and increases the total current."
+ },
+ {
+  "t": "p",
+  "uz": "**Misol.** $6\\ \\Omega$ va $12\\ \\Omega$ parallel ulanib, $33\\ \\mathrm{V}$ ga ulandi: $R=\\frac{6\\cdot12}{18}=4\\ \\Omega$, $I_1=5.5\\ \\mathrm{A}$, $I_2=2.75\\ \\mathrm{A}$, umumiy tok $I=8.25\\ \\mathrm{A}$.",
+  "ru": "**Пример.** $6\\ \\Omega$ и $12\\ \\Omega$ соединили параллельно и подключили к $33\\ \\mathrm{V}$: $R=\\frac{6\\cdot12}{18}=4\\ \\Omega$, $I_1=5.5\\ \\mathrm{A}$, $I_2=2.75\\ \\mathrm{A}$, общий ток $I=8.25\\ \\mathrm{A}$.",
+  "en": "**Example.** $6\\ \\Omega$ and $12\\ \\Omega$ were connected in parallel to $33\\ \\mathrm{V}$: $R=\\frac{6\\cdot12}{18}=4\\ \\Omega$, $I_1=5.5\\ \\mathrm{A}$, $I_2=2.75\\ \\mathrm{A}$, and the total current is $I=8.25\\ \\mathrm{A}$."
+ },
+ {
+  "t": "fig",
+  "fig": "F03",
+  "src": {
+   "uz": "figures/B1S-L34-F03.png",
+   "ru": "figures/B1S-L34-F03-ru.png",
+   "en": "figures/B1S-L34-F03-en.png"
+  },
+  "cap": {
+   "uz": "3-rasm",
+   "ru": "Рис. 3",
+   "en": "Fig. 3"
+  }
+ },
+ {
+  "t": "h2",
+  "uz": "4. Aralash ulash (Mixed connection)",
+  "ru": "4. Смешанное соединение",
+  "en": "4. Mixed connection"
+ },
+ {
+  "t": "p",
+  "uz": "Aralash sxemada ketma-ket va parallel bo'laklar birga uchraydi. U bosqichma-bosqich soddalashtiriladi: avval sof parallel yoki sof ketma-ket guruh bitta **ekvivalent rezistor (equivalent resistor)** bilan almashtiriladi, so'ng qolgan sxema hisoblanadi ([[F04]]). Toklar va kuchlanishlar teskari tartibda — umumiy tokdan boshlab topiladi.",
+  "ru": "В смешанной схеме встречаются и последовательные, и параллельные участки. Её упрощают поэтапно: сначала чисто параллельную или чисто последовательную группу заменяют одним **эквивалентным резистором (equivalent resistor)**, затем рассчитывают оставшуюся схему ([[F04]]). Токи и напряжения находят в обратном порядке — начиная с общего тока.",
+  "en": "A mixed circuit contains both series and parallel parts. It is simplified step by step: first a purely parallel or purely series group is replaced by one **equivalent resistor**, then the remaining circuit is calculated ([[F04]]). The currents and voltages are found in the reverse order — starting from the total current."
+ },
+ {
+  "t": "m",
+  "m": "R_{23}=\\frac{R_2R_3}{R_2+R_3},\\qquad R=R_1+R_{23}"
+ },
+ {
+  "t": "leg",
+  "rows": [
+   {
+    "s": "R",
+    "uz": "umumiy (ekvivalent) qarshilik",
+    "ru": "общее (эквивалентное) сопротивление",
+    "en": "total (equivalent) resistance",
+    "u": "\\Omega",
+    "uu": "om",
+    "ur": "ом",
+    "ue": "ohm"
+   },
+   {
+    "s": "R_1,\\ R_2",
+    "uz": "ayrim rezistorlar qarshiligi",
+    "ru": "сопротивления отдельных резисторов",
+    "en": "resistances of the separate resistors",
+    "u": "\\Omega",
+    "uu": "om",
+    "ur": "ом",
+    "ue": "ohm"
+   }
+  ]
+ },
+ {
+  "t": "p",
+  "uz": "**Misol.** $R_2=24\\ \\Omega$ va $R_3=40\\ \\Omega$ parallel ($R_{23}=15\\ \\Omega$), ular $R_1=6\\ \\Omega$ bilan ketma-ket: $R=21\\ \\Omega$. $U=63\\ \\mathrm{V}$ da $I=3\\ \\mathrm{A}$, $U_{23}=3\\cdot15=45\\ \\mathrm{V}$, $I_2=1.875\\ \\mathrm{A}$, $I_3=1.125\\ \\mathrm{A}$.",
+  "ru": "**Пример.** $R_2=24\\ \\Omega$ и $R_3=40\\ \\Omega$ параллельно ($R_{23}=15\\ \\Omega$), последовательно с ними $R_1=6\\ \\Omega$: $R=21\\ \\Omega$. При $U=63\\ \\mathrm{V}$: $I=3\\ \\mathrm{A}$, $U_{23}=3\\cdot15=45\\ \\mathrm{V}$, $I_2=1.875\\ \\mathrm{A}$, $I_3=1.125\\ \\mathrm{A}$.",
+  "en": "**Example.** $R_2=24\\ \\Omega$ and $R_3=40\\ \\Omega$ are in parallel ($R_{23}=15\\ \\Omega$), in series with $R_1=6\\ \\Omega$: $R=21\\ \\Omega$. At $U=63\\ \\mathrm{V}$: $I=3\\ \\mathrm{A}$, $U_{23}=3\\cdot15=45\\ \\mathrm{V}$, $I_2=1.875\\ \\mathrm{A}$, $I_3=1.125\\ \\mathrm{A}$."
+ },
+ {
+  "t": "fig",
+  "fig": "F04",
+  "src": {
+   "uz": "figures/B1S-L34-F04.png",
+   "ru": "figures/B1S-L34-F04-ru.png",
+   "en": "figures/B1S-L34-F04-en.png"
+  },
+  "cap": {
+   "uz": "4-rasm",
+   "ru": "Рис. 4",
+   "en": "Fig. 4"
+  }
+ },
+ {
+  "t": "h2",
+  "uz": "5. Bir xil rezistorlar va maxsus holatlar (Identical resistors and special cases)",
+  "ru": "5. Одинаковые резисторы и особые случаи",
+  "en": "5. Identical resistors and special cases"
+ },
+ {
+  "t": "p",
+  "uz": "$n$ ta bir xil rezistor ketma-ket ulangandagi qarshilik parallel ulangandagidan $n^2$ marta katta:",
+  "ru": "Сопротивление $n$ одинаковых резисторов при последовательном соединении в $n^2$ раз больше, чем при параллельном:",
+  "en": "The resistance of $n$ identical resistors in series is $n^2$ times larger than in parallel:"
+ },
+ {
+  "t": "m",
+  "m": "R'=nR_0,\\qquad R''=\\frac{R_0}{n},\\qquad \\frac{R'}{R''}=n^2"
+ },
+ {
+  "t": "leg",
+  "rows": [
+   {
+    "s": "R'",
+    "uz": "ketma-ket ulangandagi qarshilik",
+    "ru": "сопротивление при последовательном соединении",
+    "en": "resistance in series",
+    "u": "\\Omega",
+    "uu": "om",
+    "ur": "ом",
+    "ue": "ohm"
+   },
+   {
+    "s": "R''",
+    "uz": "parallel ulangandagi qarshilik",
+    "ru": "сопротивление при параллельном соединении",
+    "en": "resistance in parallel",
+    "u": "\\Omega",
+    "uu": "om",
+    "ur": "ом",
+    "ue": "ohm"
+   },
+   {
+    "s": "R_0",
+    "uz": "bitta rezistor qarshiligi (hammasi bir xil)",
+    "ru": "сопротивление одного резистора (все одинаковы)",
+    "en": "resistance of one resistor (all identical)",
+    "u": "\\Omega",
+    "uu": "om",
+    "ur": "ом",
+    "ue": "ohm"
+   },
+   {
+    "s": "n",
+    "uz": "bir xil rezistorlar soni",
+    "ru": "число одинаковых резисторов",
+    "en": "number of identical resistors",
+    "u": "1",
+    "uu": "o'lchamsiz son",
+    "ur": "безразмерное число",
+    "ue": "dimensionless number"
+   }
+  ]
+ },
+ {
+  "t": "li",
+  "uz": "**Qisqa tutashuv (short circuit):** rezistor uchlari qarshiliksiz sim bilan tutashtirilsa, undagi kuchlanish nolga teng va undan tok o'tmaydi — uni sxemadan olib tashlash mumkin. Kalit ulansa, unga parallel bo'lgan qism shu tarzda qisqa tutashadi.",
+  "ru": "**Короткое замыкание (short circuit):** если концы резистора соединить проводом без сопротивления, напряжение на нём равно нулю и ток через него не идёт — его можно убрать со схемы. При замыкании ключа так же замыкается накоротко участок, параллельный ему.",
+  "en": "**Short circuit:** if the ends of a resistor are joined by a wire with no resistance, the voltage across it is zero and no current flows through it — it can be removed from the diagram. When a switch is closed, the part in parallel with it is short-circuited in the same way."
+ },
+ {
+  "t": "li",
+  "uz": "**Uchburchak:** har bir tomoni $R_0$ bo'lgan uchburchakning ikki uchi orasida $R_0$ va $2R_0$ parallel: $R=\\frac{2R_0}{3}$.",
+  "ru": "**Треугольник:** между двумя вершинами треугольника со сторонами $R_0$ параллельно включены $R_0$ и $2R_0$: $R=\\frac{2R_0}{3}$.",
+  "en": "**Triangle:** between two vertices of a triangle with sides $R_0$, the resistances $R_0$ and $2R_0$ are in parallel: $R=\\frac{2R_0}{3}$."
+ },
+ {
+  "t": "li",
+  "uz": "**Muvozanatlashgan ko'prik (balanced bridge):** to'rt rezistorli ko'prikda $\\frac{R_1}{R_2}=\\frac{R_3}{R_4}$ bo'lsa, o'rta nuqtalar potensiali teng va ularni tutashtiruvchi beshinchi rezistordan tok o'tmaydi — uni olib tashlash mumkin ([[F05]]).",
+  "ru": "**Уравновешенный мост (balanced bridge):** если в мосте из четырёх резисторов $\\frac{R_1}{R_2}=\\frac{R_3}{R_4}$, потенциалы средних точек равны и через пятый резистор между ними ток не идёт — его можно убрать ([[F05]]).",
+  "en": "**Balanced bridge:** if in a bridge of four resistors $\\frac{R_1}{R_2}=\\frac{R_3}{R_4}$, the midpoints have equal potentials and no current flows through the fifth resistor joining them — it can be removed ([[F05]])."
+ },
+ {
+  "t": "p",
+  "uz": "**Misollar.** 1) $5$ ta $20\\ \\Omega$ li rezistor: ketma-ket $100\\ \\Omega$, parallel $4\\ \\Omega$, nisbat $25$. 2) Har bir tomoni $15\\ \\Omega$ bo'lgan uchburchak: $R=\\frac{2\\cdot15}{3}=10\\ \\Omega$. 3) Ko'prik $R_1=2$, $R_2=4$, $R_3=3$, $R_4=6\\ \\Omega$ — muvozanatda: $R=\\frac{6\\cdot9}{6+9}=3.6\\ \\Omega$.",
+  "ru": "**Примеры.** 1) $5$ резисторов по $20\\ \\Omega$: последовательно $100\\ \\Omega$, параллельно $4\\ \\Omega$, отношение $25$. 2) Треугольник со сторонами $15\\ \\Omega$: $R=\\frac{2\\cdot15}{3}=10\\ \\Omega$. 3) Мост $R_1=2$, $R_2=4$, $R_3=3$, $R_4=6\\ \\Omega$ — в равновесии: $R=\\frac{6\\cdot9}{6+9}=3.6\\ \\Omega$.",
+  "en": "**Examples.** 1) $5$ resistors of $20\\ \\Omega$: in series $100\\ \\Omega$, in parallel $4\\ \\Omega$, ratio $25$. 2) A triangle with sides of $15\\ \\Omega$: $R=\\frac{2\\cdot15}{3}=10\\ \\Omega$. 3) A bridge with $R_1=2$, $R_2=4$, $R_3=3$, $R_4=6\\ \\Omega$ is balanced: $R=\\frac{6\\cdot9}{6+9}=3.6\\ \\Omega$."
+ },
+ {
+  "t": "fig",
+  "fig": "F05",
+  "src": {
+   "uz": "figures/B1S-L34-F05.png",
+   "ru": "figures/B1S-L34-F05-ru.png",
+   "en": "figures/B1S-L34-F05-en.png"
+  },
+  "cap": {
+   "uz": "5-rasm",
+   "ru": "Рис. 5",
+   "en": "Fig. 5"
+  }
+ },
+ {
+  "t": "h2",
+  "uz": "6. Ampermetr, voltmetr va reostat (Ammeter, voltmeter and rheostat)",
+  "ru": "6. Амперметр, вольтметр и реостат",
+  "en": "6. Ammeter, voltmeter and rheostat"
+ },
+ {
+  "t": "p",
+  "uz": "**Ampermetr (ammeter)** zanjirga **ketma-ket** ulanadi — o'lchanayotgan tok undan to'liq o'tishi kerak. **Voltmetr (voltmeter)** o'lchanayotgan qismga **parallel** ulanadi ([[F06]]). Ikkala asbob ko'rsatishidan rezistor qarshiligini topish mumkin:",
+  "ru": "**Амперметр (ammeter)** включают в цепь **последовательно** — измеряемый ток должен полностью проходить через него. **Вольтметр (voltmeter)** подключают **параллельно** измеряемому участку ([[F06]]). По показаниям обоих приборов можно найти сопротивление резистора:",
+  "en": "An **ammeter** is connected **in series** in the circuit — the current being measured must pass through it completely. A **voltmeter** is connected **in parallel** with the section being measured ([[F06]]). The resistance of a resistor can be found from the readings of both meters:"
+ },
+ {
+  "t": "m",
+  "m": "R=\\frac{U_V}{I_A}"
+ },
+ {
+  "t": "leg",
+  "rows": [
+   {
+    "s": "R",
+    "uz": "o'lchanayotgan rezistor qarshiligi",
+    "ru": "сопротивление измеряемого резистора",
+    "en": "resistance of the resistor being measured",
+    "u": "\\Omega",
+    "uu": "om",
+    "ur": "ом",
+    "ue": "ohm"
+   },
+   {
+    "s": "U_V",
+    "uz": "voltmetr ko'rsatishi (kuchlanish)",
+    "ru": "показание вольтметра (напряжение)",
+    "en": "voltmeter reading (voltage)",
+    "u": "\\mathrm{V}",
+    "uu": "volt",
+    "ur": "вольт",
+    "ue": "volt"
+   },
+   {
+    "s": "I_A",
+    "uz": "ampermetr ko'rsatishi (ampermetrdan o'tgan tok)",
+    "ru": "показание амперметра (ток через амперметр)",
+    "en": "ammeter reading (current through the ammeter)",
+    "u": "\\mathrm{A}",
+    "uu": "amper",
+    "ur": "ампер",
+    "ue": "ampere"
+   }
+  ]
+ },
+ {
+  "t": "li",
+  "uz": "Asbob zanjirdagi tokni deyarli o'zgartirmasligi uchun ampermetrning ichki qarshiligi juda kichik ($R_A\\to0$), voltmetrniki esa juda katta ($R_V\\to\\infty$) bo'lishi kerak. Ampermetr manbaga to'g'ridan-to'g'ri yoki rezistorga parallel ulansa, undan juda katta tok o'tib, asbob ishdan chiqadi.",
+  "ru": "Чтобы прибор почти не менял ток в цепи, внутреннее сопротивление амперметра должно быть очень малым ($R_A\\to0$), а вольтметра — очень большим ($R_V\\to\\infty$). Если амперметр подключить прямо к источнику или параллельно резистору, через него пойдёт очень большой ток и прибор выйдет из строя.",
+  "en": "So that a meter hardly changes the current in the circuit, the internal resistance of an ammeter must be very small ($R_A\\to0$), and that of a voltmeter very large ($R_V\\to\\infty$). If an ammeter is connected directly to a source or in parallel with a resistor, a very large current flows through it and the meter is destroyed."
+ },
+ {
+  "t": "li",
+  "uz": "**Reostat (rheostat)** — qarshiligini o'zgartirish mumkin bo'lgan rezistor. Uning surgichi surilganda simning ishlayotgan qismi uzunligi o'zgaradi. Kuchlanish o'zgarmas bo'lsa, reostat qarshiligi kamaysa zanjirdagi tok ortadi, ortsa — kamayadi.",
+  "ru": "**Реостат (rheostat)** — резистор, сопротивление которого можно менять. При перемещении ползунка меняется длина работающей части провода. Если напряжение постоянно, то при уменьшении сопротивления реостата ток в цепи растёт, при увеличении — уменьшается.",
+  "en": "A **rheostat** is a resistor whose resistance can be changed. When its slider is moved, the length of the working part of the wire changes. If the voltage is constant, decreasing the rheostat resistance increases the current in the circuit, and increasing it decreases the current."
+ },
+ {
+  "t": "p",
+  "uz": "**Misol.** Rezistorga ulangan ampermetr $0.3\\ \\mathrm{A}$ ni, unga parallel ulangan voltmetr $12\\ \\mathrm{V}$ ni ko'rsatmoqda: $R=\\frac{12}{0.3}=40\\ \\Omega$.",
+  "ru": "**Пример.** Амперметр, включённый последовательно с резистором, показывает $0.3\\ \\mathrm{A}$, а вольтметр, подключённый к резистору параллельно, — $12\\ \\mathrm{V}$: $R=\\frac{12}{0.3}=40\\ \\Omega$.",
+  "en": "**Example.** An ammeter in series with a resistor reads $0.3\\ \\mathrm{A}$, and a voltmeter connected in parallel with it reads $12\\ \\mathrm{V}$: $R=\\frac{12}{0.3}=40\\ \\Omega$."
+ },
+ {
+  "t": "fig",
+  "fig": "F06",
+  "src": {
+   "uz": "figures/B1S-L34-F06.png",
+   "ru": "figures/B1S-L34-F06-ru.png",
+   "en": "figures/B1S-L34-F06-en.png"
+  },
+  "cap": {
+   "uz": "6-rasm",
+   "ru": "Рис. 6",
+   "en": "Fig. 6"
+  }
+ },
+ {
+  "t": "h2",
+  "uz": "7. Shunt — ampermetr chegarasini kengaytirish (Shunt — extending an ammeter's range)",
+  "ru": "7. Шунт — расширение предела амперметра",
+  "en": "7. Shunt — extending an ammeter's range"
+ },
+ {
+  "t": "p",
+  "uz": "Ampermetr ko'rsata oladigan eng katta tok $I_A$ dan katta tokni o'lchash uchun unga parallel qilib kichik qarshilik — **shunt (shunt)** ulanadi. Tokning ko'p qismi shunt orqali, faqat $I_A$ qismi ampermetr orqali o'tadi ([[F07]]). Ular parallel, shuning uchun $I_AR_A=(I-I_A)R_s$:",
+  "ru": "Чтобы измерить ток, больший предельного тока амперметра $I_A$, параллельно ему подключают малое сопротивление — **шунт (shunt)**. Большая часть тока идёт через шунт, и только $I_A$ — через амперметр ([[F07]]). Они параллельны, поэтому $I_AR_A=(I-I_A)R_s$:",
+  "en": "To measure a current larger than the maximum current $I_A$ of an ammeter, a small resistance — a **shunt** — is connected in parallel with it. Most of the current flows through the shunt and only $I_A$ through the ammeter ([[F07]]). They are in parallel, so $I_AR_A=(I-I_A)R_s$:"
+ },
+ {
+  "t": "m",
+  "m": "n=\\frac{I}{I_A},\\qquad R_s=\\frac{R_A}{n-1}"
+ },
+ {
+  "t": "leg",
+  "rows": [
+   {
+    "s": "n",
+    "uz": "o'lchash chegarasi necha marta kengaygani",
+    "ru": "во сколько раз расширен предел измерения",
+    "en": "factor by which the range is extended",
+    "u": "1",
+    "uu": "o'lchamsiz son",
+    "ur": "безразмерное число",
+    "ue": "dimensionless number"
+   },
+   {
+    "s": "I",
+    "uz": "o'lchanadigan umumiy tok",
+    "ru": "измеряемый общий ток",
+    "en": "total current to be measured",
+    "u": "\\mathrm{A}",
+    "uu": "amper",
+    "ur": "ампер",
+    "ue": "ampere"
+   },
+   {
+    "s": "I_A",
+    "uz": "ampermetr ko'rsatishi (ampermetrdan o'tgan tok)",
+    "ru": "показание амперметра (ток через амперметр)",
+    "en": "ammeter reading (current through the ammeter)",
+    "u": "\\mathrm{A}",
+    "uu": "amper",
+    "ur": "ампер",
+    "ue": "ampere"
+   },
+   {
+    "s": "R_s",
+    "uz": "shunt qarshiligi",
+    "ru": "сопротивление шунта",
+    "en": "resistance of the shunt",
+    "u": "\\Omega",
+    "uu": "om",
+    "ur": "ом",
+    "ue": "ohm"
+   },
+   {
+    "s": "R_A",
+    "uz": "ampermetrning ichki qarshiligi",
+    "ru": "внутреннее сопротивление амперметра",
+    "en": "internal resistance of the ammeter",
+    "u": "\\Omega",
+    "uu": "om",
+    "ur": "ом",
+    "ue": "ohm"
+   }
+  ]
+ },
+ {
+  "t": "li",
+  "uz": "Shunt ulangach, asbob ko'rsatgan tok $n$ ga ko'paytiriladi: $I=nI_A$. Chegarani $n$ marta kengaytirish uchun shunt qarshiligi ampermetrnikidan $n-1$ marta kichik bo'lishi kerak.",
+  "ru": "После подключения шунта показание прибора умножают на $n$: $I=nI_A$. Чтобы расширить предел в $n$ раз, сопротивление шунта должно быть в $n-1$ раз меньше сопротивления амперметра.",
+  "en": "After the shunt is connected, the meter reading is multiplied by $n$: $I=nI_A$. To extend the range $n$ times, the shunt resistance must be $n-1$ times smaller than that of the ammeter."
+ },
+ {
+  "t": "p",
+  "uz": "**Misol.** Ichki qarshiligi $0.9\\ \\Omega$ bo'lgan ampermetr ko'pi bilan $2\\ \\mathrm{A}$ ni o'lchaydi. $20\\ \\mathrm{A}$ gacha o'lchash uchun: $n=10$, $R_s=\\frac{0.9}{9}=0.1\\ \\Omega$.",
+  "ru": "**Пример.** Амперметр с внутренним сопротивлением $0.9\\ \\Omega$ измеряет не больше $2\\ \\mathrm{A}$. Для измерения до $20\\ \\mathrm{A}$: $n=10$, $R_s=\\frac{0.9}{9}=0.1\\ \\Omega$.",
+  "en": "**Example.** An ammeter with an internal resistance of $0.9\\ \\Omega$ measures at most $2\\ \\mathrm{A}$. To measure up to $20\\ \\mathrm{A}$: $n=10$, $R_s=\\frac{0.9}{9}=0.1\\ \\Omega$."
+ },
+ {
+  "t": "h2",
+  "uz": "8. Qo'shimcha qarshilik — voltmetr chegarasini kengaytirish (Additional resistance — extending a voltmeter's range)",
+  "ru": "8. Добавочное сопротивление — расширение предела вольтметра",
+  "en": "8. Additional resistance — extending a voltmeter's range"
+ },
+ {
+  "t": "p",
+  "uz": "Voltmetr o'lchay oladigan eng katta kuchlanish $U_V$ dan katta kuchlanishni o'lchash uchun unga **ketma-ket** qilib katta **qo'shimcha qarshilik (additional resistance)** ulanadi. Kuchlanishning ortiqcha qismi qo'shimcha qarshilikka tushadi ([[F07]]). Tok bir xil, shuning uchun $\\frac{U_V}{R_V}=\\frac{U-U_V}{R_d}$:",
+  "ru": "Чтобы измерить напряжение, большее предельного напряжения вольтметра $U_V$, к нему **последовательно** подключают большое **добавочное сопротивление (additional resistance)**. Лишняя часть напряжения приходится на добавочное сопротивление ([[F07]]). Ток одинаков, поэтому $\\frac{U_V}{R_V}=\\frac{U-U_V}{R_d}$:",
+  "en": "To measure a voltage larger than the maximum voltage $U_V$ of a voltmeter, a large **additional resistance** is connected **in series** with it. The extra part of the voltage falls across the additional resistance ([[F07]]). The current is the same, so $\\frac{U_V}{R_V}=\\frac{U-U_V}{R_d}$:"
+ },
+ {
+  "t": "m",
+  "m": "n=\\frac{U}{U_V},\\qquad R_d=(n-1)R_V"
+ },
+ {
+  "t": "leg",
+  "rows": [
+   {
+    "s": "n",
+    "uz": "o'lchash chegarasi necha marta kengaygani",
+    "ru": "во сколько раз расширен предел измерения",
+    "en": "factor by which the range is extended",
+    "u": "1",
+    "uu": "o'lchamsiz son",
+    "ur": "безразмерное число",
+    "ue": "dimensionless number"
+   },
+   {
+    "s": "U",
+    "uz": "o'lchanadigan kuchlanish",
+    "ru": "измеряемое напряжение",
+    "en": "voltage to be measured",
+    "u": "\\mathrm{V}",
+    "uu": "volt",
+    "ur": "вольт",
+    "ue": "volt"
+   },
+   {
+    "s": "U_V",
+    "uz": "voltmetr ko'rsatishi (kuchlanish)",
+    "ru": "показание вольтметра (напряжение)",
+    "en": "voltmeter reading (voltage)",
+    "u": "\\mathrm{V}",
+    "uu": "volt",
+    "ur": "вольт",
+    "ue": "volt"
+   },
+   {
+    "s": "R_d",
+    "uz": "qo'shimcha qarshilik",
+    "ru": "добавочное сопротивление",
+    "en": "additional resistance",
+    "u": "\\Omega",
+    "uu": "om",
+    "ur": "ом",
+    "ue": "ohm"
+   },
+   {
+    "s": "R_V",
+    "uz": "voltmetrning ichki qarshiligi",
+    "ru": "внутреннее сопротивление вольтметра",
+    "en": "internal resistance of the voltmeter",
+    "u": "\\Omega",
+    "uu": "om",
+    "ur": "ом",
+    "ue": "ohm"
+   }
+  ]
+ },
+ {
+  "t": "li",
+  "uz": "Ketma-ket ulangan voltmetrlarda kuchlanish ichki qarshiliklarga proporsional taqsimlanadi, ko'rsatishlari esa qo'shiladi. Parallel ulangan ampermetrlarda tok ichki qarshiliklarga teskari taqsimlanadi.",
+  "ru": "У вольтметров, соединённых последовательно, напряжение делится пропорционально внутренним сопротивлениям приборов, а их показания складываются. У параллельно соединённых амперметров ток распределяется обратно их внутренним сопротивлениям.",
+  "en": "For voltmeters connected in series the voltage is shared in proportion to their internal resistances, and their readings add. For ammeters connected in parallel the current is shared in inverse proportion to their internal resistances."
+ },
+ {
+  "t": "p",
+  "uz": "**Misol.** Ichki qarshiligi $500\\ \\Omega$ bo'lgan voltmetr $6\\ \\mathrm{V}$ gacha o'lchaydi. Uni $30\\ \\mathrm{V}$ gacha o'lchaydigan qilish uchun: $n=5$, $R_d=4\\cdot500=2000\\ \\Omega$.",
+  "ru": "**Пример.** Вольтметр с внутренним сопротивлением $500\\ \\Omega$ измеряет до $6\\ \\mathrm{V}$. Чтобы он измерял до $30\\ \\mathrm{V}$: $n=5$, $R_d=4\\cdot500=2000\\ \\Omega$.",
+  "en": "**Example.** A voltmeter with an internal resistance of $500\\ \\Omega$ measures up to $6\\ \\mathrm{V}$. To make it measure up to $30\\ \\mathrm{V}$: $n=5$, $R_d=4\\cdot500=2000\\ \\Omega$."
+ },
+ {
+  "t": "fig",
+  "fig": "F07",
+  "src": {
+   "uz": "figures/B1S-L34-F07.png",
+   "ru": "figures/B1S-L34-F07-ru.png",
+   "en": "figures/B1S-L34-F07-en.png"
+  },
+  "cap": {
+   "uz": "7-rasm",
+   "ru": "Рис. 7",
+   "en": "Fig. 7"
+  }
+ },
+ {
+  "t": "h2",
+  "uz": "9. Milliy sertifikat testlarida bu mavzu (This topic in national certificate tests)",
+  "ru": "9. Эта тема в тестах национального сертификата",
+  "en": "9. This topic in national certificate tests"
+ },
+ {
+  "t": "p",
+  "uz": "Bu mavzu bo'yicha savollar odatda quyidagi turlarda bo'ladi:",
+  "ru": "Вопросы по этой теме обычно бывают таких видов:",
+  "en": "Questions on this topic usually come in these forms:"
+ },
+ {
+  "t": "li",
+  "uz": "ketma-ket va parallel ulashda nima bir xil bo'ladi; umumiy qarshilik; noma'lum rezistorni topish; $n$ ta bir xil rezistor; tugundagi toklar;",
+  "ru": "что одинаково при последовательном и параллельном соединении; общее сопротивление; как найти неизвестный резистор; $n$ одинаковых резисторов; токи в узле;",
+  "en": "what is the same in series and in parallel connections; the total resistance; finding an unknown resistor; $n$ identical resistors; currents at a node;"
+ },
+ {
+  "t": "li",
+  "uz": "kuchlanish va tok taqsimoti: $\\frac{U_1}{U_2}=\\frac{R_1}{R_2}$, $\\frac{I_1}{I_2}=\\frac{R_2}{R_1}$; aralash sxemada har bir rezistordagi tok va kuchlanish;",
+  "ru": "распределение напряжения и тока: $\\frac{U_1}{U_2}=\\frac{R_1}{R_2}$, $\\frac{I_1}{I_2}=\\frac{R_2}{R_1}$; ток и напряжение на каждом резисторе смешанной схемы;",
+  "en": "the sharing of voltage and current: $\\frac{U_1}{U_2}=\\frac{R_1}{R_2}$, $\\frac{I_1}{I_2}=\\frac{R_2}{R_1}$; the current and voltage for each resistor of a mixed circuit;"
+ },
+ {
+  "t": "li",
+  "uz": "kalit ulanganda yoki reostat surgichi surilganda ampermetr va voltmetr ko'rsatishi qanday o'zgaradi; qisqa tutashuv; uchburchak va ko'prik;",
+  "ru": "как меняются показания амперметра и вольтметра при замыкании ключа или перемещении ползунка реостата; короткое замыкание; треугольник и мост;",
+  "en": "how the ammeter and voltmeter readings change when a switch is closed or the rheostat slider is moved; a short circuit; a triangle and a bridge;"
+ },
+ {
+  "t": "li",
+  "uz": "asboblarni to'g'ri ulash; shunt va qo'shimcha qarshilik; ikki voltmetr yoki ikki ampermetrni birga ulash.",
+  "ru": "правильное подключение приборов; шунт и добавочное сопротивление; совместное включение двух вольтметров или двух амперметров.",
+  "en": "connecting meters correctly; the shunt and the additional resistance; connecting two voltmeters or two ammeters together."
+ },
+ {
+  "t": "p",
+  "uz": "**Tekshiruv ro'yxati:** 1) ketma-ketda $I$, parallelda $U$ bir xil; 2) ketma-ketda $R$ qo'shiladi, parallelda $\\frac{1}{R}$ qo'shiladi; 3) aralash sxemani ichki guruhdan boshlab soddalashtiring; 4) sim bilan qisqa tutashgan rezistorni olib tashlang; 5) shunt — parallel, kichik; qo'shimcha qarshilik — ketma-ket, katta.",
+  "ru": "**Контрольный список:** 1) при последовательном одинаков $I$, при параллельном — $U$; 2) при последовательном складываются $R$, при параллельном — $\\frac{1}{R}$; 3) упрощайте смешанную схему, начиная с внутренней группы; 4) убирайте резистор, замкнутый накоротко проводом; 5) шунт — параллельно, малый; добавочное сопротивление — последовательно, большое.",
+  "en": "**Checklist:** 1) in series $I$ is the same, in parallel $U$ is the same; 2) in series the $R$ values add, in parallel the $\\frac{1}{R}$ values add; 3) simplify a mixed circuit starting from the innermost group; 4) remove a resistor short-circuited by a wire; 5) a shunt is in parallel and small; an additional resistance is in series and large."
+ },
+ {
+  "t": "h2",
+  "uz": "Belgilar va birliklar (Symbols and units)",
+  "ru": "Обозначения и единицы",
+  "en": "Symbols and units"
+ },
+ {
+  "t": "leg",
+  "rows": [
+   {
+    "s": "I",
+    "uz": "zanjirdagi (umumiy) tok kuchi",
+    "ru": "сила тока в цепи (общая)",
+    "en": "current in the circuit (total)",
+    "u": "\\mathrm{A}",
+    "uu": "amper",
+    "ur": "ампер",
+    "ue": "ampere"
+   },
+   {
+    "s": "U",
+    "uz": "zanjir qismi uchlaridagi umumiy kuchlanish",
+    "ru": "общее напряжение на участке",
+    "en": "total voltage across the section",
+    "u": "\\mathrm{V}",
+    "uu": "volt",
+    "ur": "вольт",
+    "ue": "volt"
+   },
+   {
+    "s": "R",
+    "uz": "umumiy (ekvivalent) qarshilik",
+    "ru": "общее (эквивалентное) сопротивление",
+    "en": "total (equivalent) resistance",
+    "u": "\\Omega",
+    "uu": "om",
+    "ur": "ом",
+    "ue": "ohm"
+   },
+   {
+    "s": "R_1,\\ R_2",
+    "uz": "ayrim rezistorlar qarshiligi",
+    "ru": "сопротивления отдельных резисторов",
+    "en": "resistances of the separate resistors",
+    "u": "\\Omega",
+    "uu": "om",
+    "ur": "ом",
+    "ue": "ohm"
+   },
+   {
+    "s": "R_0",
+    "uz": "bitta rezistor qarshiligi (hammasi bir xil)",
+    "ru": "сопротивление одного резистора (все одинаковы)",
+    "en": "resistance of one resistor (all identical)",
+    "u": "\\Omega",
+    "uu": "om",
+    "ur": "ом",
+    "ue": "ohm"
+   },
+   {
+    "s": "n",
+    "uz": "bir xil rezistorlar soni",
+    "ru": "число одинаковых резисторов",
+    "en": "number of identical resistors",
+    "u": "1",
+    "uu": "o'lchamsiz son",
+    "ur": "безразмерное число",
+    "ue": "dimensionless number"
+   },
+   {
+    "s": "R_A",
+    "uz": "ampermetrning ichki qarshiligi",
+    "ru": "внутреннее сопротивление амперметра",
+    "en": "internal resistance of the ammeter",
+    "u": "\\Omega",
+    "uu": "om",
+    "ur": "ом",
+    "ue": "ohm"
+   },
+   {
+    "s": "R_V",
+    "uz": "voltmetrning ichki qarshiligi",
+    "ru": "внутреннее сопротивление вольтметра",
+    "en": "internal resistance of the voltmeter",
+    "u": "\\Omega",
+    "uu": "om",
+    "ur": "ом",
+    "ue": "ohm"
+   },
+   {
+    "s": "R_s",
+    "uz": "shunt qarshiligi",
+    "ru": "сопротивление шунта",
+    "en": "resistance of the shunt",
+    "u": "\\Omega",
+    "uu": "om",
+    "ur": "ом",
+    "ue": "ohm"
+   },
+   {
+    "s": "R_d",
+    "uz": "qo'shimcha qarshilik",
+    "ru": "добавочное сопротивление",
+    "en": "additional resistance",
+    "u": "\\Omega",
+    "uu": "om",
+    "ur": "ом",
+    "ue": "ohm"
+   }
+  ]
+ },
+ {
+  "t": "h2",
+  "uz": "Asosiy formulalar (Key formulas)",
+  "ru": "Основные формулы",
+  "en": "Key formulas"
+ },
+ {
+  "t": "tbl",
+  "rows": [
+   {
+    "uz": "Tugun",
+    "ru": "Узел",
+    "en": "Node",
+    "m": "I_1+I_2=I_3+I_4"
+   },
+   {
+    "uz": "Ketma-ket ulash",
+    "ru": "Последовательное соединение",
+    "en": "Series connection",
+    "m": "R=R_1+R_2,\\ \\ I=\\mathrm{const}"
+   },
+   {
+    "uz": "Parallel ulash",
+    "ru": "Параллельное соединение",
+    "en": "Parallel connection",
+    "m": "\\frac{1}{R}=\\frac{1}{R_1}+\\frac{1}{R_2}"
+   },
+   {
+    "uz": "Ikki parallel rezistor",
+    "ru": "Два параллельных резистора",
+    "en": "Two parallel resistors",
+    "m": "R=\\frac{R_1R_2}{R_1+R_2}"
+   },
+   {
+    "uz": "Kuchlanish taqsimoti",
+    "ru": "Деление напряжения",
+    "en": "Voltage division",
+    "m": "\\frac{U_1}{U_2}=\\frac{R_1}{R_2}"
+   },
+   {
+    "uz": "Tok taqsimoti",
+    "ru": "Деление тока",
+    "en": "Current division",
+    "m": "\\frac{I_1}{I_2}=\\frac{R_2}{R_1}"
+   },
+   {
+    "uz": "Bir xil rezistorlar",
+    "ru": "Одинаковые резисторы",
+    "en": "Identical resistors",
+    "m": "nR_0,\\ \\ \\frac{R_0}{n}"
+   },
+   {
+    "uz": "Shunt",
+    "ru": "Шунт",
+    "en": "Shunt",
+    "m": "R_s=\\frac{R_A}{n-1}"
+   },
+   {
+    "uz": "Qo'shimcha qarshilik",
+    "ru": "Добавочное сопротивление",
+    "en": "Additional resistance",
+    "m": "R_d=(n-1)R_V"
+   }
+  ]
+ }
+]
