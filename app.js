@@ -7,6 +7,7 @@
  * Aniq joy (izoh tizimi): ?startapp=B1-L11__masalalar__S05q3  yoki  ?dars=B1-L11&bolim=masalalar&joy=S05q3;
  *   izohni ochish: ?startapp=izoh__142. Har bir izohlanadigan blokda data-a="<joy>" (izoh.js ishlatadi):
  *   nazariya n<i> (jadval qatori n<i>r<k>), lug'at g<i>, masala S01 / S01s (shart) / S01f (rasm) / S01q<n> (qadam) / S01a (javob),
+ *   (faqat o'zbekcha M9 moduli: B1U darslari, "Formulalar" bo'limi lugat o'rnida, sinov testlari — sinov.js)
  *   test Q01 / Q01s / Q01o<A-E> (variant) / Q01q<n> / Q01d<A-E> (tahlil), mustaqil H01.
  */
 (() => {
@@ -26,6 +27,7 @@
     tabs: {
       nazariya:  { i: "📘", uz: "Nazariya", ru: "Теория", en: "Theory" },
       lugat:     { i: "📖", uz: "Lug'at", ru: "Словарь", en: "Glossary" },
+      formula:   { i: "📐", uz: "Formulalar", ru: "Формулы", en: "Formulas" },
       masalalar: { i: "🧩", uz: "Masalalar", ru: "Задачи", en: "Problems" },
       test:      { i: "🧠", uz: "Test", ru: "Тест", en: "Quiz" },
       mustaqil:  { i: "📝", uz: "Mustaqil", ru: "Сам. работа", en: "Homework" },
@@ -76,7 +78,10 @@
     get(k, d) { try { const v = localStorage.getItem("gre:" + k); return v === null ? d : JSON.parse(v); } catch { return d; } },
     set(k, v) { try { localStorage.setItem("gre:" + k, JSON.stringify(v)); } catch { /* xotira yo'q */ } },
   };
-  let lang = store.get("lang", "uz");
+  let userLang = store.get("lang", "uz");
+  let lang = userLang;
+  // faqat o'zbekcha modul (M9, B1U darslari, sinov testlari): tanlangan tildan qat'i nazar o'zbekcha ko'rsatiladi
+  const isMono = (s) => (s.view === "module" && s.mod === "M9") || (s.view === "lesson" && /^B1U-/.test(s.id || "")) || s.view === "sinov";
   const cache = {};
   const $ = (s, el = document) => el.querySelector(s);
   const view = $("#view");
@@ -102,6 +107,7 @@
     if (!sp) return null;
     const p = sp.split("__");
     if (p[0] === "izoh") return { izoh: p[1] };
+    if (p[0] === "sinov") return { view: "sinov", sid: (p[1] || "S01").toUpperCase() };      // sinov testlari (sinov.js)
     if (p[0] === "admin") return { view: "admin" };
     if (p[0] === "testlar") return p[1] ? { view: "ptest", tid: p[1].toUpperCase() } : { view: "tests" };   // GRE Practice Tests (testlar.js)
     return { view: "lesson", id: p[0].toUpperCase().replace(/_/g, "-"), tab: p[1] || "nazariya", joy: p[2] || null };
@@ -109,6 +115,7 @@
   if (qs.get("izoh")) state.izoh = qs.get("izoh");
   if (qs.get("sahifa") === "admin") state.view = "admin";
   if (qs.get("sahifa") === "testlar") state.view = "tests";
+  if (qs.get("sinov")) Object.assign(state, { view: "sinov", sid: qs.get("sinov").toUpperCase() });
   if (qs.get("test")) Object.assign(state, { view: "ptest", tid: qs.get("test").toUpperCase() });
 
   // ------------------------------------------------------------------ Telegram
@@ -208,7 +215,7 @@
   }
   $("#back").addEventListener("click", goBack);
   document.querySelectorAll(".langs button").forEach((b) => b.addEventListener("click", () => {
-    lang = b.dataset.lang; store.set("lang", lang); paintLang(); render();
+    userLang = lang = b.dataset.lang; store.set("lang", lang); paintLang(); render();
   }));
   function paintLang() {
     document.documentElement.lang = lang;
@@ -220,6 +227,10 @@
   // qo'shimcha modullar o'z sahifasini qo'shishi mumkin: GRE.addView("profil", async () => {...}) (progress.js)
   const extViews = {};
   async function render() {
+    const mono = isMono(state);
+    lang = mono ? "uz" : userLang;
+    document.documentElement.lang = lang;
+    $(".langs").style.visibility = mono ? "hidden" : "";
     try {
       if (extViews[state.view]) { $("#tabs").hidden = true; await extViews[state.view](); }
       else if (state.view === "home") await home();
@@ -297,7 +308,12 @@
     const lessons = idx.filter((L) => L.module === m.id);
     const byId = Object.fromEntries(lessons.map((L) => [L.id, L]));
     const plan = (m.plan && m.plan.length) ? m.plan : lessons.map((L) => ({ id: L.id, title: L.title }));
-    const rows = plan.map((p, i) => {
+    let no = m.plan && m.plan[0] && /-L00$/.test(m.plan[0].id) && m.mono ? -1 : 0;      // M9: raqam dars kodi bilan bir xil (L00 — 0)
+    const rows = plan.map((p) => {
+      if (p.sinov) return `<${p.ready ? "button" : "div"} class="lrow ${p.ready ? "sinov" : "off"}" data-sid="${p.sinov}">
+          <div class="lnum sn-num">✍</div><div class="lbody"><div class="lhead"><span class="code">SINOV</span><span class="chip ${p.ready ? "ok" : ""}">${esc(t(p.ready ? T.ready : T.later))}</span></div>
+          ${bi(p.title, "div", "lt")}${p.sub ? `<div class="stats"><span>${esc(p.sub)}</span></div>` : ""}</div>${p.ready ? '<div class="chev">›</div>' : ""}</${p.ready ? "button" : "div"}>`;
+      const i = no++;
       const L = byId[p.id];
       const stats = L ? `<div class="stats">${Object.entries(L.counts).map(([k, n]) => `<span>${n} ${esc(t(T.counts[k]))}</span>`).join("")}</div>` : "";
       const chip = L ? `<span class="chip ok">${esc(t(T.ready))}</span>` : `<span class="chip">${esc(t(T.later))}</span>`;
@@ -311,6 +327,7 @@
         <span class="muted">${m.planned} ${esc(t(T.lessons))} ${esc(t(T.planned))}</span></div></section>` +
       (plan.length ? `<section class="card seq"><h2>${esc(t(T.sequence))}</h2>${rows}</section>` : `<div class="card muted">${esc(t(T.soon))}</div>`);
     view.querySelectorAll(".lesson").forEach((b) => b.addEventListener("click", () => go({ view: "lesson", id: b.dataset.id, tab: "nazariya", mod: m.id })));
+    view.querySelectorAll("button.sinov").forEach((b) => b.addEventListener("click", () => go({ view: "sinov", sid: b.dataset.sid })));
   }
 
   // ------------------------------------------------------------------ GRE haqida
@@ -358,16 +375,23 @@
     header(`${L.id} · ${m ? t(m.title) : ""}`, t(L.title));
     const nav = $("#tabs");
     nav.hidden = false;
-    nav.innerHTML = TAB_ORDER.map((k) => `<button data-t="${k}" class="${k === tab ? "on" : ""}"><span class="i">${T.tabs[k].i}</span>${esc(t(T.tabs[k]))}</button>`).join("");
+    const tb = (k) => T.tabs[k === "lugat" && m && m.mono ? "formula" : k];
+    nav.innerHTML = TAB_ORDER.map((k) => `<button data-t="${k}" class="${k === tab ? "on" : ""}"><span class="i">${tb(k).i}</span>${esc(t(tb(k)))}</button>`).join("");
     nav.querySelectorAll("button").forEach((b) => b.addEventListener("click", () => go({ tab: b.dataset.t })));
     view.innerHTML = `<div class="card muted">…</div>`;
-    await ({ nazariya: theory, lugat: glossary, masalalar: solved, test: quiz, mustaqil: homework })[tab](id);
+    await ({ nazariya: theory, lugat: m && m.mono ? formulas : glossary, masalalar: solved, test: quiz, mustaqil: homework })[tab](id);
   }
 
   async function theory(id) {
     const B = await getJSON(`${base(id)}theory.json`);
     view.innerHTML = `<article class="card md">${blocks(B, base(id))}</article>`;
     zoomable(view);
+  }
+
+  // faqat o'zbekcha modul: lug'at o'rnida darsning asosiy formulalari va belgilari
+  async function formulas(id) {
+    const B = await getJSON(`${base(id)}formulalar.json`);
+    view.innerHTML = `<article class="card md">${blocks(B, base(id))}</article>`;
   }
 
   async function glossary(id) {
@@ -703,12 +727,13 @@
   // ------------------------------------------------------------------ oldingi / keyingi dars (mustaqil ish oxirida)
   // Tartib: moduller.json dagi modullar ketma-ketligi, modul ichida `plan` tartibi; faqat tayyor (index.json dagi) darslar.
   // Modul chegarasida qo'shni modulning birinchi/oxirgi tayyor darsiga o'tadi (tugmada "Keyingi modul" deb yoziladi).
-  async function lessonSeq() {
+  async function lessonSeq(id) {
+    const own = isMono({ view: "lesson", id });        // M9 o'z ichida aylanadi; boshqa modullardan M9 ga o'tilmaydi
     const [M, idx] = await Promise.all([getJSON("moduller.json"), getJSON("darslar/index.json")]);
     const ready = Object.fromEntries(idx.map((L) => [L.id, L]));
     const seq = [];
     M.modules.forEach((m) => {
-      if (m.about) return;
+      if (m.about || !!m.mono !== own) return;
       const ids = (m.plan || []).map((p) => p.id).filter((x) => ready[x] && ready[x].module === m.id);
       idx.forEach((L) => { if (L.module === m.id && !ids.includes(L.id)) ids.push(L.id); });
       ids.forEach((x) => seq.push(ready[x]));
@@ -716,7 +741,11 @@
     return seq;
   }
   async function lessonNav(id) {
-    const seq = await lessonSeq();
+    const seq = await lessonSeq(id);
+    const M = await getJSON("moduller.json");
+    const pl = (M.modules.find((m) => m.mono) || {}).plan || [];
+    const snv = pl[pl.findIndex((p) => p.id === id) + 1];
+    const test = pl.some((p) => p.id === id) && snv && snv.sinov && snv.ready ? snv : null;      // har 5 darsdan keyin
     const i = seq.findIndex((L) => L.id === id);
     if (i < 0) return;
     const cur = seq[i], prev = seq[i - 1], next = seq[i + 1];
@@ -729,7 +758,9 @@
     };
     if (state.view !== "lesson" || state.id !== id || state.tab !== "mustaqil") return;   // foydalanuvchi bu orada boshqa joyga o'tgan
     const old = $("#lessonNav"); if (old) old.remove();
-    view.insertAdjacentHTML("beforeend", `<nav class="lnav" id="lessonNav">${btn(prev, -1)}${btn(next, 1)}</nav>`);
+    const og = $("#snGo"); if (og) og.remove();
+    view.insertAdjacentHTML("beforeend", `${test ? `<button class="btn wide sn-go" id="snGo">✍ ${esc(t(test.title))}</button>` : ""}<nav class="lnav" id="lessonNav">${btn(prev, -1)}${btn(next, 1)}</nav>`);
+    if (test) $("#snGo").addEventListener("click", () => go({ view: "sinov", sid: test.sinov }));
     view.querySelectorAll(".lnav-b[data-id]").forEach((b) => b.addEventListener("click", () => {
       go({ view: "lesson", id: b.dataset.id, tab: "nazariya", mod: b.dataset.m, joy: null });
     }));
@@ -739,7 +770,7 @@
   Object.assign(window.GRE, { state, go, render, T, t, rich, bi, esc, tex, getJSON, base, store, haptic, view, VER, sid,
     steps, biLoc, zoomable, header, LETTERS, TAB_ORDER,
     addView(name, fn, back) { extViews[name] = fn; if (back) fn.back = back; },
-    lang: () => lang, tg: () => tg });
+    lang: () => lang, mono: () => isMono(state), tg: () => tg });
   paintLang();
   render();
   syncBack();

@@ -238,7 +238,8 @@
   function order() {
     if (!IDX || !MODS) return [];
     const ready = new Set(IDX.map((x) => x.id)); const out = [];
-    MODS.modules.forEach((m) => {
+    // faqat o'zbekcha modul (mono) oxirida: «keyingi dars» boshqa modullardan unga o'tib ketmasligi uchun
+    [...MODS.modules.filter((m) => !m.mono), ...MODS.modules.filter((m) => m.mono)].forEach((m) => {
       const plan = (m.plan && m.plan.length) ? m.plan.map((p) => p.id) : IDX.filter((x) => x.module === m.id).map((x) => x.id);
       plan.forEach((id) => { if (ready.has(id) && !out.includes(id)) out.push(id); });
     });
@@ -269,7 +270,9 @@
     return { ok, bad, n: ok + bad, p: ok + bad ? ok / (ok + bad) : null };
   }
   function totals() {
-    const ids = order();
+    // M9 — B1S ning o'zbekcha nusxasi: hisobga faqat foydalanuvchi uni boshlagan bo'lsa kiradi
+    const monoOn = Object.keys(doc.L).some((id) => /^B1U-/.test(id));
+    const ids = order().filter((id) => monoOn || !/^B1U-/.test(id));
     let done = 0, started = 0, ok = 0, bad = 0;
     ids.forEach((id) => {
       const p = parts(id);
@@ -646,7 +649,7 @@
         const msg = $("#pgPrivMsg");
         if (ok) {
           doc = empty(); dirty.clear(); metaDirty = false; flushLocal();
-          try { Object.keys(localStorage).filter((k) => /^gre:B\d+-L\d+:quiz$/.test(k)).forEach((k) => localStorage.removeItem(k)); } catch { }
+          try { Object.keys(localStorage).filter((k) => /^gre:B\d+[A-Z]?-L\d+:quiz$/.test(k)).forEach((k) => localStorage.removeItem(k)); } catch { }
           G.haptic("warning");
           await G.render();
           const m2 = $("#pgPrivMsg"); if (m2) { m2.hidden = false; m2.textContent = t(T.privDone); m2.scrollIntoView({ block: "center" }); }
@@ -673,7 +676,7 @@
       if (!armed) { armed = true; ev.currentTarget.textContent = t(T.resetAsk); ev.currentTarget.classList.add("pg-danger");
         setTimeout(() => { armed = false; const b = $("#pgReset"); if (b) { b.textContent = t(T.reset); b.classList.remove("pg-danger"); } }, 4000); return; }
       doc = empty(); dirty.clear(); metaDirty = false; flushLocal();
-      try { Object.keys(localStorage).filter((k) => /^gre:B\d+-L\d+:quiz$/.test(k)).forEach((k) => localStorage.removeItem(k)); } catch { }
+      try { Object.keys(localStorage).filter((k) => /^gre:B\d+[A-Z]?-L\d+:quiz$/.test(k)).forEach((k) => localStorage.removeItem(k)); } catch { }
       await Sync.reset();
       G.haptic("warning");
       G.render();

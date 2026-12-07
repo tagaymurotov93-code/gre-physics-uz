@@ -327,7 +327,7 @@
   // English-only module: hide the language switch and mark the page language while inside it
   G.on("view", (st) => {
     const inside = VIEWS.includes(st.view);
-    const l = $(".langs"); if (l) l.style.visibility = inside ? "hidden" : "";
+    const l = $(".langs"); if (l) l.style.visibility = inside || G.mono() ? "hidden" : "";
     document.documentElement.lang = inside ? "en" : G.lang();
     if (!inside) { stopTimer(); setKeys(null); const m = $("#ptModal"); if (m) m.remove(); }
   });

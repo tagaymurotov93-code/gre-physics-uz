@@ -1,0 +1,924 @@
+[
+ {
+  "t": "h1",
+  "uz": "O'zgaruvchan tok"
+ },
+ {
+  "t": "p",
+  "uz": "**Maqsad.** Bu darsdan keyin siz o'zgaruvchan tok generatori qanday ishlashini tushuntirasiz va EYK amplitudasini topasiz; oniy, amplituda va ta'sir etuvchi qiymatlarni farqlaysiz; rezistor, kondensator va g'altakli zanjirlarda tok bilan kuchlanish fazalarini taqqoslaysiz va sig'im hamda induktiv qarshiliklarni hisoblaysiz; ketma-ket zanjirning to'la qarshiligini, rezonans chastotasini va quvvatni topasiz; transformator va energiya uzatish masalalarini yechasiz."
+ },
+ {
+  "t": "p",
+  "uz": "Uydagi rozetkadagi tok o'zgarmas emas: uning yo'nalishi sekundiga $100$ marta almashadi. Bunday tokni elektr stansiyalaridagi generatorlar hosil qiladi. O'tgan darslarda o'rganilgan elektromagnit induksiya va tebranish konturi shu mavzuning asosidir."
+ },
+ {
+  "t": "h2",
+  "uz": "1. O'zgaruvchan tok va uning generatori"
+ },
+ {
+  "t": "p",
+  "uz": "Kattaligi va yo'nalishi davriy o'zgaradigan tok **o'zgaruvchan tok** deyiladi. Texnikada sinus yoki kosinus qonuni bo'yicha o'zgaradigan — **garmonik** tok ishlatiladi."
+ },
+ {
+  "t": "li",
+  "uz": "**Generator** ishlashi: $N$ o'ramli, yuzi $S$ bo'lgan ramka induksiyasi $B$ bo'lgan magnit maydonda $\\omega$ burchak tezlik bilan tekis aylanadi ([[F01]]). Ramka orqali o'tuvchi oqim o'zgaradi va unda induksiya EYK hosil bo'ladi:"
+ },
+ {
+  "t": "m",
+  "m": "\\Phi=BS\\cos\\omega t,\\qquad \\mathcal{E}=\\mathcal{E}_m\\sin\\omega t"
+ },
+ {
+  "t": "leg",
+  "rows": [
+   {
+    "uz": "ramka orqali o'tuvchi magnit oqimi",
+    "s": "\\Phi",
+    "u": "\\mathrm{Wb}",
+    "uu": "veber"
+   },
+   {
+    "uz": "EYK ning oniy qiymati",
+    "s": "\\mathcal{E}",
+    "u": "\\mathrm{V}",
+    "uu": "volt"
+   },
+   {
+    "uz": "siklik (burchak) chastota",
+    "s": "\\omega",
+    "u": "\\mathrm{rad/s}",
+    "uu": "radian taqsim sekund"
+   },
+   {
+    "uz": "vaqt",
+    "s": "t",
+    "u": "\\mathrm{s}",
+    "uu": "sekund"
+   }
+  ]
+ },
+ {
+  "t": "p",
+  "uz": "EYK amplitudasi o'ramlar soniga, induksiyaga, ramka yuziga va siklik chastotaga to'g'ri proporsional:"
+ },
+ {
+  "t": "m",
+  "m": "\\mathcal{E}_m=NBS\\omega"
+ },
+ {
+  "t": "leg",
+  "rows": [
+   {
+    "uz": "EYK amplitudasi (eng katta qiymati)",
+    "s": "\\mathcal{E}_m",
+    "u": "\\mathrm{V}",
+    "uu": "volt"
+   },
+   {
+    "uz": "ramkadagi o'ramlar soni",
+    "s": "N",
+    "u": "-",
+    "uu": "o'lchamsiz son"
+   },
+   {
+    "uz": "magnit maydon induksiyasi",
+    "s": "B",
+    "u": "\\mathrm{T}",
+    "uu": "tesla"
+   },
+   {
+    "uz": "ramka yuzi",
+    "s": "S",
+    "u": "\\mathrm{m^2}",
+    "uu": "kvadrat metr"
+   }
+  ]
+ },
+ {
+  "t": "li",
+  "uz": "Ramka tekisligi $\\vec B$ ga tik bo'lganda oqim eng katta, EYK esa nolga teng. Ramka tekisligi $\\vec B$ ga parallel bo'lganda oqim nol, EYK esa eng katta."
+ },
+ {
+  "t": "li",
+  "uz": "Katta generatorlarda magnit maydonni aylanuvchi qism — **rotor**, EYK ni qo'zg'almas chulg'am — **stator** hosil qiladi. Rotorda $p$ juft qutb bo'lib, u sekundiga $n$ marta aylansa, tok chastotasi:"
+ },
+ {
+  "t": "m",
+  "m": "\\nu=pn,\\qquad \\omega=2\\pi\\nu,\\qquad T=\\frac{1}{\\nu}"
+ },
+ {
+  "t": "leg",
+  "rows": [
+   {
+    "uz": "tok chastotasi",
+    "s": "\\nu",
+    "u": "\\mathrm{Hz}",
+    "uu": "gers"
+   },
+   {
+    "uz": "rotordagi juft qutblar soni",
+    "s": "p",
+    "u": "-",
+    "uu": "o'lchamsiz son"
+   },
+   {
+    "uz": "rotorning sekundiga aylanishlar soni",
+    "s": "n",
+    "u": "\\mathrm{s^{-1}}",
+    "uu": "aylanish taqsim sekund"
+   },
+   {
+    "uz": "tok davri",
+    "s": "T",
+    "u": "\\mathrm{s}",
+    "uu": "sekund"
+   }
+  ]
+ },
+ {
+  "t": "p",
+  "uz": "**Misol.** $N=40$, $S=0.025\\ \\mathrm{m^2}$, $B=0.3\\ \\mathrm{T}$, $\\nu=50\\ \\mathrm{Hz}$: $\\omega=100\\pi\\ \\mathrm{rad/s}$, $\\mathcal{E}_m=40\\cdot0.3\\cdot0.025\\cdot100\\pi=30\\pi\\approx94.2\\ \\mathrm{V}$. Rotori minutiga $750$ marta ($n=12.5\\ \\mathrm{s^{-1}}$) aylanadigan, $p=4$ juft qutbli generatorda $\\nu=4\\cdot12.5=50\\ \\mathrm{Hz}$."
+ },
+ {
+  "t": "li",
+  "uz": "O'zbekiston tarmog'ida $\\nu=50\\ \\mathrm{Hz}$, ya'ni $T=0.02\\ \\mathrm{s}$ va $\\omega=100\\pi\\approx314\\ \\mathrm{rad/s}$. Bir davrda tok yo'nalishi $2$ marta almashadi."
+ },
+ {
+  "t": "fig",
+  "fig": "F01",
+  "src": {
+   "uz": "../B1S-L42/figures/B1S-L42-F01.png"
+  },
+  "cap": {
+   "uz": "1-rasm"
+  }
+ },
+ {
+  "t": "h2",
+  "uz": "2. Oniy, amplituda va ta'sir etuvchi qiymatlar"
+ },
+ {
+  "t": "p",
+  "uz": "$i=I_m\\sin\\omega t$ da $i$ — tokning **oniy qiymati**, $I_m$ — **amplitudasi**. Oniy qiymatning davr bo'yicha o'rtachasi nolga teng, lekin rezistordagi issiqlik tok yo'nalishiga bog'liq emas."
+ },
+ {
+  "t": "li",
+  "uz": "**Ta'sir etuvchi qiymat** — rezistorda xuddi shuncha vaqtda shuncha issiqlik ajratadigan o'zgarmas tok kuchi. Garmonik tok uchun ([[F02]]):"
+ },
+ {
+  "t": "m",
+  "m": "I=\\frac{I_m}{\\sqrt{2}}\\approx0.707I_m,\\qquad U=\\frac{U_m}{\\sqrt{2}}"
+ },
+ {
+  "t": "leg",
+  "rows": [
+   {
+    "uz": "tok kuchining ta'sir etuvchi qiymati",
+    "s": "I",
+    "u": "\\mathrm{A}",
+    "uu": "amper"
+   },
+   {
+    "uz": "tok kuchining amplitudasi",
+    "s": "I_m",
+    "u": "\\mathrm{A}",
+    "uu": "amper"
+   },
+   {
+    "uz": "kuchlanishning ta'sir etuvchi qiymati",
+    "s": "U",
+    "u": "\\mathrm{V}",
+    "uu": "volt"
+   },
+   {
+    "uz": "kuchlanish amplitudasi",
+    "s": "U_m",
+    "u": "\\mathrm{V}",
+    "uu": "volt"
+   }
+  ]
+ },
+ {
+  "t": "li",
+  "uz": "Ampermetr va voltmetr ta'sir etuvchi qiymatni ko'rsatadi. Asbobdagi «$220\\ \\mathrm{V}$» ham ta'sir etuvchi qiymat, demak amplituda $U_m=220\\sqrt{2}\\approx311\\ \\mathrm{V}$."
+ },
+ {
+  "t": "li",
+  "uz": "Kondensator va izolyatsiya amplitudaga bardosh berishi kerak: $250\\ \\mathrm{V}$ ga mo'ljallangan kondensatorni $220\\ \\mathrm{V}$ li tarmoqqa ulab bo'lmaydi, chunki $311>250$."
+ },
+ {
+  "t": "p",
+  "uz": "**Misol.** Ampermetr $6\\ \\mathrm{A}$ ni ko'rsatsa, tok amplitudasi $I_m=6\\sqrt{2}\\approx8.49\\ \\mathrm{A}$. $i=I_m\\sin\\omega t$ bo'lsa, oniy qiymat ta'sir etuvchi qiymatga birinchi marta $\\sin\\omega t=\\frac{\\sqrt{2}}{2}$, ya'ni $t=\\frac{T}{8}$ da tenglashadi."
+ },
+ {
+  "t": "fig",
+  "fig": "F02",
+  "src": {
+   "uz": "../B1S-L42/figures/B1S-L42-F02.png"
+  },
+  "cap": {
+   "uz": "2-rasm"
+  }
+ },
+ {
+  "t": "h2",
+  "uz": "3. Zanjirda aktiv qarshilik"
+ },
+ {
+  "t": "p",
+  "uz": "Elektr energiyasi issiqlikka aylanadigan element — rezistor, lampa, plita — **aktiv qarshilik** deyiladi. Unda tok va kuchlanish **bir fazada** o'zgaradi: bir vaqtda nolga va bir vaqtda eng katta qiymatga erishadi ([[F03]])."
+ },
+ {
+  "t": "m",
+  "m": "I_m=\\frac{U_m}{R},\\qquad I=\\frac{U}{R}"
+ },
+ {
+  "t": "leg",
+  "rows": [
+   {
+    "uz": "aktiv qarshilik",
+    "s": "R",
+    "u": "\\Omega",
+    "uu": "om"
+   },
+   {
+    "uz": "tok kuchining amplitudasi",
+    "s": "I_m",
+    "u": "\\mathrm{A}",
+    "uu": "amper"
+   },
+   {
+    "uz": "kuchlanish amplitudasi",
+    "s": "U_m",
+    "u": "\\mathrm{V}",
+    "uu": "volt"
+   },
+   {
+    "uz": "tok kuchining ta'sir etuvchi qiymati",
+    "s": "I",
+    "u": "\\mathrm{A}",
+    "uu": "amper"
+   },
+   {
+    "uz": "kuchlanishning ta'sir etuvchi qiymati",
+    "s": "U",
+    "u": "\\mathrm{V}",
+    "uu": "volt"
+   }
+  ]
+ },
+ {
+  "t": "li",
+  "uz": "Aktiv qarshilik chastotaga bog'liq emas. Rezistordagi o'rtacha quvvat:"
+ },
+ {
+  "t": "m",
+  "m": "P=UI=I^2R=\\frac{U^2}{R}"
+ },
+ {
+  "t": "leg",
+  "rows": [
+   {
+    "uz": "o'rtacha (aktiv) quvvat",
+    "s": "P",
+    "u": "\\mathrm{W}",
+    "uu": "vatt"
+   }
+  ]
+ },
+ {
+  "t": "p",
+  "uz": "**Misol.** Qarshiligi $110\\ \\Omega$ bo'lgan isitgich $220\\ \\mathrm{V}$ tarmoqqa ulangan: $I=\\frac{220}{110}=2\\ \\mathrm{A}$, $P=UI=440\\ \\mathrm{W}$. Voltmetri bir xil kuchlanishni ko'rsatadigan o'zgarmas va o'zgaruvchan tok isitgichda bir xil issiqlik ajratadi."
+ },
+ {
+  "t": "h2",
+  "uz": "4. Zanjirda kondensator"
+ },
+ {
+  "t": "p",
+  "uz": "O'zgarmas tok kondensatordan o'tmaydi. O'zgaruvchan kuchlanishda esa kondensator davriy ravishda zaryadlanib-zaryadsizlanadi, shuning uchun simlarda o'zgaruvchan tok oqadi: kondensator bilan ketma-ket ulangan lampa yonadi."
+ },
+ {
+  "t": "li",
+  "uz": "Kondensatorda **tok kuchlanishdan $\\frac{\\pi}{2}$ ga (chorak davrga) oldinda** ([[F03]]): kuchlanish nolga teng paytda kondensator eng tez zaryadlanadi — tok eng katta."
+ },
+ {
+  "t": "p",
+  "uz": "Kuchlanish va tok amplitudalarining nisbati **sig'im qarshilik** deyiladi:"
+ },
+ {
+  "t": "m",
+  "m": "X_C=\\frac{1}{\\omega C}=\\frac{1}{2\\pi\\nu C},\\qquad I=\\frac{U}{X_C}"
+ },
+ {
+  "t": "leg",
+  "rows": [
+   {
+    "uz": "sig'im qarshilik",
+    "s": "X_C",
+    "u": "\\Omega",
+    "uu": "om"
+   },
+   {
+    "uz": "siklik (burchak) chastota",
+    "s": "\\omega",
+    "u": "\\mathrm{rad/s}",
+    "uu": "radian taqsim sekund"
+   },
+   {
+    "uz": "tok chastotasi",
+    "s": "\\nu",
+    "u": "\\mathrm{Hz}",
+    "uu": "gers"
+   },
+   {
+    "uz": "kondensator sig'imi",
+    "s": "C",
+    "u": "\\mathrm{F}",
+    "uu": "farad"
+   }
+  ]
+ },
+ {
+  "t": "li",
+  "uz": "Chastota yoki sig'im ortsa, $X_C$ kamayadi va tok ortadi. O'zgarmas tokda ($\\nu=0$) $X_C$ cheksiz katta — tok o'tmaydi."
+ },
+ {
+  "t": "li",
+  "uz": "Ideal kondensatorda o'rtacha quvvat nolga teng: chorak davrda energiya to'planadi, keyingi chorakda manbaga qaytadi. Shuning uchun $X_C$ **reaktiv qarshilik** deyiladi."
+ },
+ {
+  "t": "p",
+  "uz": "**Misol.** $C=40\\ \\mu\\mathrm{F}$, $\\nu=50\\ \\mathrm{Hz}$: $X_C=\\frac{1}{2\\pi\\cdot50\\cdot4\\cdot10^{-5}}\\approx79.6\\ \\Omega$. $220\\ \\mathrm{V}$ da $I=\\frac{220}{79.6}\\approx2.76\\ \\mathrm{A}$."
+ },
+ {
+  "t": "h2",
+  "uz": "5. Zanjirda g'altak"
+ },
+ {
+  "t": "p",
+  "uz": "G'altakdan o'zgaruvchan tok o'tganda unda o'zinduksiya EYK hosil bo'ladi va u tokning o'zgarishiga qarshilik qiladi (Lens qoidasi). Natijada g'altakda **tok kuchlanishdan $\\frac{\\pi}{2}$ ga orqada qoladi** ([[F03]])."
+ },
+ {
+  "t": "p",
+  "uz": "Kuchlanish va tok amplitudalarining nisbati **induktiv qarshilik** deyiladi:"
+ },
+ {
+  "t": "m",
+  "m": "X_L=\\omega L=2\\pi\\nu L,\\qquad I=\\frac{U}{X_L}"
+ },
+ {
+  "t": "leg",
+  "rows": [
+   {
+    "uz": "induktiv qarshilik",
+    "s": "X_L",
+    "u": "\\Omega",
+    "uu": "om"
+   },
+   {
+    "uz": "g'altak induktivligi",
+    "s": "L",
+    "u": "\\mathrm{H}",
+    "uu": "genri"
+   }
+  ]
+ },
+ {
+  "t": "li",
+  "uz": "Chastota yoki induktivlik ortsa, $X_L$ ortadi va tok kamayadi. O'zgarmas tokda $X_L=0$. G'altakka po'lat o'zak kiritilsa, $L$ va $X_L$ keskin ortadi. Ideal g'altakda ham o'rtacha quvvat nolga teng."
+ },
+ {
+  "t": "p",
+  "uz": "**Misol.** $L=0.5\\ \\mathrm{H}$, $\\nu=50\\ \\mathrm{Hz}$: $X_L=2\\pi\\cdot50\\cdot0.5=50\\pi\\approx157\\ \\Omega$. $220\\ \\mathrm{V}$ da $I=\\frac{220}{157}\\approx1.40\\ \\mathrm{A}$."
+ },
+ {
+  "t": "fig",
+  "fig": "F03",
+  "src": {
+   "uz": "../B1S-L42/figures/B1S-L42-F03.png"
+  },
+  "cap": {
+   "uz": "3-rasm"
+  }
+ },
+ {
+  "t": "li",
+  "uz": "Qisqacha ([[F04]]): $R$ — chastotaga bog'liq emas, tok va kuchlanish bir fazada; $X_C=\\frac{1}{\\omega C}$ — chastota ortsa kamayadi, tok oldinda; $X_L=\\omega L$ — chastota ortsa ortadi, tok orqada."
+ },
+ {
+  "t": "fig",
+  "fig": "F04",
+  "src": {
+   "uz": "../B1S-L42/figures/B1S-L42-F04.png"
+  },
+  "cap": {
+   "uz": "4-rasm"
+  }
+ },
+ {
+  "t": "h2",
+  "uz": "6. Ketma-ket RLC zanjir"
+ },
+ {
+  "t": "p",
+  "uz": "Rezistor, g'altak va kondensator ketma-ket ulansa, hamma elementlardan bir xil tok o'tadi. Lekin $U_R$ tok bilan bir fazada, $U_L$ undan oldinda, $U_C$ esa orqada bo'lgani uchun **kuchlanishlar oddiy qo'shilmaydi** — ular vektor diagramma bo'yicha Pifagor teoremasi bilan qo'shiladi ([[F05]]):"
+ },
+ {
+  "t": "m",
+  "m": "U=\\sqrt{U_R^2+(U_L-U_C)^2}"
+ },
+ {
+  "t": "leg",
+  "rows": [
+   {
+    "uz": "kuchlanishning ta'sir etuvchi qiymati",
+    "s": "U",
+    "u": "\\mathrm{V}",
+    "uu": "volt"
+   },
+   {
+    "uz": "rezistordagi kuchlanish",
+    "s": "U_R",
+    "u": "\\mathrm{V}",
+    "uu": "volt"
+   },
+   {
+    "uz": "g'altakdagi kuchlanish",
+    "s": "U_L",
+    "u": "\\mathrm{V}",
+    "uu": "volt"
+   },
+   {
+    "uz": "kondensatordagi kuchlanish",
+    "s": "U_C",
+    "u": "\\mathrm{V}",
+    "uu": "volt"
+   }
+  ]
+ },
+ {
+  "t": "p",
+  "uz": "Har bir kuchlanishni tokka bo'lsak, zanjirning **to'la qarshiligi** hosil bo'ladi. O'zgaruvchan tok uchun Om qonuni:"
+ },
+ {
+  "t": "m",
+  "m": "Z=\\sqrt{R^2+(X_L-X_C)^2},\\qquad I=\\frac{U}{Z}"
+ },
+ {
+  "t": "leg",
+  "rows": [
+   {
+    "uz": "zanjirning to'la qarshiligi",
+    "s": "Z",
+    "u": "\\Omega",
+    "uu": "om"
+   },
+   {
+    "uz": "aktiv qarshilik",
+    "s": "R",
+    "u": "\\Omega",
+    "uu": "om"
+   },
+   {
+    "uz": "induktiv qarshilik",
+    "s": "X_L",
+    "u": "\\Omega",
+    "uu": "om"
+   },
+   {
+    "uz": "sig'im qarshilik",
+    "s": "X_C",
+    "u": "\\Omega",
+    "uu": "om"
+   }
+  ]
+ },
+ {
+  "t": "p",
+  "uz": "Kuchlanish va tok orasidagi faza farqi $\\varphi$ quyidagicha topiladi:"
+ },
+ {
+  "t": "m",
+  "m": "\\cos\\varphi=\\frac{R}{Z}=\\frac{U_R}{U}"
+ },
+ {
+  "t": "leg",
+  "rows": [
+   {
+    "uz": "kuchlanish va tok orasidagi faza farqi",
+    "s": "\\varphi",
+    "u": "\\mathrm{rad}",
+    "uu": "radian"
+   }
+  ]
+ },
+ {
+  "t": "li",
+  "uz": "Xususiy hollar: $R$ va $L$ — $Z=\\sqrt{R^2+X_L^2}$; $R$ va $C$ — $Z=\\sqrt{R^2+X_C^2}$. Masalan, $R=30\\ \\Omega$ va $X_L=40\\ \\Omega$ bo'lsa, $Z=50\\ \\Omega$, $70\\ \\Omega$ emas."
+ },
+ {
+  "t": "p",
+  "uz": "**Misol.** $R=40\\ \\Omega$, $X_L=50\\ \\Omega$, $X_C=20\\ \\Omega$, $U=100\\ \\mathrm{V}$: $Z=\\sqrt{40^2+30^2}=50\\ \\Omega$, $I=2\\ \\mathrm{A}$, $\\cos\\varphi=0.8$. Voltmetrlar $U_R=80\\ \\mathrm{V}$, $U_L=100\\ \\mathrm{V}$, $U_C=40\\ \\mathrm{V}$ ni ko'rsatadi; tekshiruv: $\\sqrt{80^2+60^2}=100\\ \\mathrm{V}$."
+ },
+ {
+  "t": "fig",
+  "fig": "F05",
+  "src": {
+   "uz": "../B1S-L42/figures/B1S-L42-F05.png"
+  },
+  "cap": {
+   "uz": "5-rasm"
+  }
+ },
+ {
+  "t": "h2",
+  "uz": "7. Kuchlanishlar rezonansi"
+ },
+ {
+  "t": "p",
+  "uz": "Chastota o'zgartirilsa, $X_L$ ortadi, $X_C$ kamayadi va bir chastotada ular tenglashadi. Shu chastotada to'la qarshilik eng kichik, tok esa eng katta bo'ladi — bu **kuchlanishlar rezonansi**:"
+ },
+ {
+  "t": "m",
+  "m": "\\omega_0=\\frac{1}{\\sqrt{LC}},\\qquad \\nu_0=\\frac{1}{2\\pi\\sqrt{LC}}"
+ },
+ {
+  "t": "leg",
+  "rows": [
+   {
+    "uz": "rezonans siklik chastotasi",
+    "s": "\\omega_0",
+    "u": "\\mathrm{rad/s}",
+    "uu": "radian taqsim sekund"
+   },
+   {
+    "uz": "rezonans chastotasi",
+    "s": "\\nu_0",
+    "u": "\\mathrm{Hz}",
+    "uu": "gers"
+   }
+  ]
+ },
+ {
+  "t": "li",
+  "uz": "Rezonans chastotasi tebranish konturining xususiy chastotasiga (Tomson formulasi) teng. Rezonansda $X_L=X_C$, $Z=R$, $I=\\frac{U}{R}$ — eng katta, $\\cos\\varphi=1$."
+ },
+ {
+  "t": "li",
+  "uz": "Rezonansda g'altak va kondensatordagi kuchlanishlar teng va bir-birini kompensatsiyalaydi; $R$ kichik bo'lsa, ular umumiy kuchlanishdan ko'p marta katta bo'ladi. Radiopriyomnik shu hodisa yordamida kerakli stansiyaga sozlanadi ([[F06]])."
+ },
+ {
+  "t": "p",
+  "uz": "**Misol.** $L=0.1\\ \\mathrm{H}$, $C=10\\ \\mu\\mathrm{F}$: $\\omega_0=\\frac{1}{\\sqrt{10^{-6}}}=1000\\ \\mathrm{rad/s}$, $\\nu_0\\approx159\\ \\mathrm{Hz}$. $R=20\\ \\Omega$, $U=10\\ \\mathrm{V}$ bo'lsa, rezonansda $I=0.5\\ \\mathrm{A}$, $X_L=100\\ \\Omega$ va $U_L=50\\ \\mathrm{V}$ — umumiy kuchlanishdan $5$ marta katta."
+ },
+ {
+  "t": "fig",
+  "fig": "F06",
+  "src": {
+   "uz": "../B1S-L42/figures/B1S-L42-F06.png"
+  },
+  "cap": {
+   "uz": "6-rasm"
+  }
+ },
+ {
+  "t": "h2",
+  "uz": "8. O'zgaruvchan tok quvvati"
+ },
+ {
+  "t": "p",
+  "uz": "Energiyani faqat aktiv qarshilik iste'mol qiladi; g'altak va kondensator energiyani manba bilan almashib turadi. Shuning uchun o'rtacha (aktiv) quvvat:"
+ },
+ {
+  "t": "m",
+  "m": "P=UI\\cos\\varphi=I^2R"
+ },
+ {
+  "t": "leg",
+  "rows": [
+   {
+    "uz": "o'rtacha (aktiv) quvvat",
+    "s": "P",
+    "u": "\\mathrm{W}",
+    "uu": "vatt"
+   },
+   {
+    "uz": "quvvat koeffitsiyenti",
+    "s": "\\cos\\varphi",
+    "u": "-",
+    "uu": "o'lchamsiz son"
+   }
+  ]
+ },
+ {
+  "t": "li",
+  "uz": "$\\cos\\varphi$ — **quvvat koeffitsiyenti**. Sof aktiv yukda $\\cos\\varphi=1$; ideal g'altak yoki kondensatorda $\\cos\\varphi=0$ va $P=0$, garchi tok bo'lsa ham. $\\cos\\varphi$ kichik bo'lsa, bir xil quvvat uchun katta tok kerak va simlarda isrof ortadi."
+ },
+ {
+  "t": "p",
+  "uz": "**Misol.** Dvigatel $220\\ \\mathrm{V}$ tarmoqdan $5\\ \\mathrm{A}$ tok oladi, $\\cos\\varphi=0.8$: $P=220\\cdot5\\cdot0.8=880\\ \\mathrm{W}$."
+ },
+ {
+  "t": "h2",
+  "uz": "9. Transformator va elektr energiyani uzatish"
+ },
+ {
+  "t": "p",
+  "uz": "**Transformator** — o'zgaruvchan kuchlanishni oshiradigan yoki pasaytiradigan qurilma; bunda chastota o'zgarmaydi. U po'lat o'zak va ikki chulg'amdan iborat: **birlamchi** — manbaga, **ikkilamchi** — iste'molchiga ulanadi ([[F07]])."
+ },
+ {
+  "t": "li",
+  "uz": "Birlamchi chulg'amdagi tok o'zakda o'zgaruvchan magnit oqimi hosil qiladi; u har bir o'ramda bir xil EYK induksiyalaydi. Shuning uchun kuchlanishlar o'ramlar soniga proporsional:"
+ },
+ {
+  "t": "m",
+  "m": "k=\\frac{U_1}{U_2}=\\frac{N_1}{N_2}"
+ },
+ {
+  "t": "leg",
+  "rows": [
+   {
+    "uz": "transformatsiya koeffitsiyenti",
+    "s": "k",
+    "u": "-",
+    "uu": "o'lchamsiz son"
+   },
+   {
+    "uz": "birlamchi va ikkilamchi chulg'am kuchlanishlari",
+    "s": "U_1,\\ U_2",
+    "u": "\\mathrm{V}",
+    "uu": "volt"
+   },
+   {
+    "uz": "birlamchi va ikkilamchi chulg'am o'ramlari soni",
+    "s": "N_1,\\ N_2",
+    "u": "-",
+    "uu": "o'lchamsiz son"
+   }
+  ]
+ },
+ {
+  "t": "li",
+  "uz": "$k>1$ — **pasaytiruvchi**, $k<1$ — **kuchaytiruvchi** transformator. O'zgarmas tokda transformator ishlamaydi."
+ },
+ {
+  "t": "p",
+  "uz": "Ideal transformatorda quvvat isrofsiz uzatiladi: kuchlanish necha marta oshsa, tok shuncha marta kamayadi. Real transformatorda FIK:"
+ },
+ {
+  "t": "m",
+  "m": "U_1I_1=U_2I_2,\\qquad \\eta=\\frac{P_2}{P_1}=\\frac{U_2I_2}{U_1I_1}"
+ },
+ {
+  "t": "leg",
+  "rows": [
+   {
+    "uz": "birlamchi va ikkilamchi chulg'amdagi tok",
+    "s": "I_1,\\ I_2",
+    "u": "\\mathrm{A}",
+    "uu": "amper"
+   },
+   {
+    "uz": "foydali ish koeffitsiyenti (FIK)",
+    "s": "\\eta",
+    "u": "-",
+    "uu": "o'lchamsiz son"
+   },
+   {
+    "uz": "birlamchi zanjir olgan va ikkilamchi zanjir bergan quvvat",
+    "s": "P_1,\\ P_2",
+    "u": "\\mathrm{W}",
+    "uu": "vatt"
+   }
+  ]
+ },
+ {
+  "t": "p",
+  "uz": "**Misol.** Transformator $220\\ \\mathrm{V}$ ni $44\\ \\mathrm{V}$ ga pasaytiradi: $k=5$. $N_1=1100$ bo'lsa, $N_2=\\frac{1100}{5}=220$; ikkilamchi chulg'amdagi tok birlamchidagidan $5$ marta katta."
+ },
+ {
+  "t": "fig",
+  "fig": "F07",
+  "src": {
+   "uz": "../B1S-L42/figures/B1S-L42-F07.png"
+  },
+  "cap": {
+   "uz": "7-rasm"
+  }
+ },
+ {
+  "t": "p",
+  "uz": "**Energiyani uzatish.** $P$ quvvat $U$ kuchlanishda qarshiligi $R$ bo'lgan liniya orqali uzatilsa, tok $I=\\frac{P}{U}$ va simlarda isrof bo'ladigan quvvat:"
+ },
+ {
+  "t": "m",
+  "m": "\\Delta P=I^2R=\\frac{P^2R}{U^2}"
+ },
+ {
+  "t": "leg",
+  "rows": [
+   {
+    "uz": "liniyadagi quvvat isrofi",
+    "s": "\\Delta P",
+    "u": "\\mathrm{W}",
+    "uu": "vatt"
+   },
+   {
+    "uz": "uzatilayotgan quvvat",
+    "s": "P",
+    "u": "\\mathrm{W}",
+    "uu": "vatt"
+   },
+   {
+    "uz": "liniya simlarining qarshiligi",
+    "s": "R",
+    "u": "\\Omega",
+    "uu": "om"
+   },
+   {
+    "uz": "uzatish kuchlanishi",
+    "s": "U",
+    "u": "\\mathrm{V}",
+    "uu": "volt"
+   }
+  ]
+ },
+ {
+  "t": "li",
+  "uz": "Kuchlanish $n$ marta oshirilsa, isrof $n^2$ marta kamayadi. Shuning uchun stansiyada kuchlanish kuchaytiruvchi transformator bilan yuzlab kilovoltga oshiriladi, iste'molchi yonida esa pasaytiriladi ([[F08]])."
+ },
+ {
+  "t": "p",
+  "uz": "**Misol.** $P=150\\ \\mathrm{kW}$, $R=2\\ \\Omega$. $U=15\\ \\mathrm{kV}$ da $I=10\\ \\mathrm{A}$, $\\Delta P=200\\ \\mathrm{W}$; $U=1.5\\ \\mathrm{kV}$ da esa $I=100\\ \\mathrm{A}$, $\\Delta P=20\\ \\mathrm{kW}$ — $100$ marta ko'p."
+ },
+ {
+  "t": "fig",
+  "fig": "F08",
+  "src": {
+   "uz": "../B1S-L42/figures/B1S-L42-F08.png"
+  },
+  "cap": {
+   "uz": "8-rasm"
+  }
+ },
+ {
+  "t": "h2",
+  "uz": "10. Milliy sertifikat testlarida bu mavzu"
+ },
+ {
+  "t": "p",
+  "uz": "Bu mavzu bo'yicha savollar odatda quyidagi turlarda bo'ladi:"
+ },
+ {
+  "t": "li",
+  "uz": "generator: $\\mathcal{E}_m=NBS\\omega$, $\\nu=pn$; tenglamadan amplituda, $\\omega$, $\\nu$, $T$ ni o'qish; ta'sir etuvchi qiymat $\\frac{I_m}{\\sqrt{2}}$, $\\frac{U_m}{\\sqrt{2}}$;"
+ },
+ {
+  "t": "li",
+  "uz": "$X_C=\\frac{1}{\\omega C}$, $X_L=\\omega L$; chastota, $C$ yoki $L$ o'zgarganda qarshilik va tok necha marta o'zgaradi; tok va kuchlanish fazalari;"
+ },
+ {
+  "t": "li",
+  "uz": "ketma-ket zanjir: $Z$, $I$, voltmetrlar ko'rsatishi, $\\cos\\varphi$, rezonans chastotasi, quvvat; transformator: $k$, o'ramlar soni, toklar, FIK; liniyadagi isrof."
+ },
+ {
+  "t": "p",
+  "uz": "**Tekshiruv ro'yxati:** 1) asboblar ta'sir etuvchi qiymatni ko'rsatadi; 2) $\\omega$ va $\\nu$ ni adashtirmang; 3) $\\mu\\mathrm{F}$ va $\\mathrm{mH}$ ni SI ga o'tkazing; 4) kuchlanishlar va qarshiliklar Pifagor bo'yicha qo'shiladi; 5) quvvat faqat $R$ da ajraladi."
+ },
+ {
+  "t": "h2",
+  "uz": "Belgilar va birliklar"
+ },
+ {
+  "t": "leg",
+  "rows": [
+   {
+    "uz": "EYK amplitudasi (eng katta qiymati)",
+    "s": "\\mathcal{E}_m",
+    "u": "\\mathrm{V}",
+    "uu": "volt"
+   },
+   {
+    "uz": "siklik (burchak) chastota",
+    "s": "\\omega",
+    "u": "\\mathrm{rad/s}",
+    "uu": "radian taqsim sekund"
+   },
+   {
+    "uz": "tok chastotasi",
+    "s": "\\nu",
+    "u": "\\mathrm{Hz}",
+    "uu": "gers"
+   },
+   {
+    "uz": "tok kuchining amplitudasi",
+    "s": "I_m",
+    "u": "\\mathrm{A}",
+    "uu": "amper"
+   },
+   {
+    "uz": "tok kuchining ta'sir etuvchi qiymati",
+    "s": "I",
+    "u": "\\mathrm{A}",
+    "uu": "amper"
+   },
+   {
+    "uz": "kuchlanishning ta'sir etuvchi qiymati",
+    "s": "U",
+    "u": "\\mathrm{V}",
+    "uu": "volt"
+   },
+   {
+    "uz": "aktiv qarshilik",
+    "s": "R",
+    "u": "\\Omega",
+    "uu": "om"
+   },
+   {
+    "uz": "sig'im qarshilik",
+    "s": "X_C",
+    "u": "\\Omega",
+    "uu": "om"
+   },
+   {
+    "uz": "induktiv qarshilik",
+    "s": "X_L",
+    "u": "\\Omega",
+    "uu": "om"
+   },
+   {
+    "uz": "zanjirning to'la qarshiligi",
+    "s": "Z",
+    "u": "\\Omega",
+    "uu": "om"
+   },
+   {
+    "uz": "kuchlanish va tok orasidagi faza farqi",
+    "s": "\\varphi",
+    "u": "\\mathrm{rad}",
+    "uu": "radian"
+   },
+   {
+    "uz": "o'rtacha (aktiv) quvvat",
+    "s": "P",
+    "u": "\\mathrm{W}",
+    "uu": "vatt"
+   },
+   {
+    "uz": "transformatsiya koeffitsiyenti",
+    "s": "k",
+    "u": "-",
+    "uu": "o'lchamsiz son"
+   }
+  ]
+ },
+ {
+  "t": "h2",
+  "uz": "Asosiy formulalar"
+ },
+ {
+  "t": "tbl",
+  "rows": [
+   {
+    "uz": "Generator EYK si",
+    "m": "\\mathcal{E}=NBS\\omega\\sin\\omega t"
+   },
+   {
+    "uz": "Chastota",
+    "m": "\\nu=pn,\\ \\omega=2\\pi\\nu"
+   },
+   {
+    "uz": "Ta'sir etuvchi qiymat",
+    "m": "I=\\frac{I_m}{\\sqrt{2}},\\ U=\\frac{U_m}{\\sqrt{2}}"
+   },
+   {
+    "uz": "Sig'im qarshilik",
+    "m": "X_C=\\frac{1}{\\omega C}"
+   },
+   {
+    "uz": "Induktiv qarshilik",
+    "m": "X_L=\\omega L"
+   },
+   {
+    "uz": "To'la qarshilik",
+    "m": "Z=\\sqrt{R^2+(X_L-X_C)^2}"
+   },
+   {
+    "uz": "Rezonans",
+    "m": "\\omega_0=\\frac{1}{\\sqrt{LC}}"
+   },
+   {
+    "uz": "Quvvat",
+    "m": "P=UI\\cos\\varphi=I^2R"
+   },
+   {
+    "uz": "Transformator",
+    "m": "\\frac{U_1}{U_2}=\\frac{N_1}{N_2},\\ U_1I_1=U_2I_2"
+   },
+   {
+    "uz": "Liniyadagi isrof",
+    "m": "\\Delta P=\\frac{P^2R}{U^2}"
+   }
+  ]
+ }
+]
