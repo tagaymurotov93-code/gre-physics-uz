@@ -257,7 +257,7 @@
     const a = underPoint(e.clientX, e.clientY);
     if (!a) return;
     setHot(a);
-    try { tg() && tg().HapticFeedback.selectionChanged(); } catch { }
+    G.haptic();
     setTimeout(() => { stopPick(); openSheet(target(a)); }, 120);
   });
   function startPick() {

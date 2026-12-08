@@ -143,7 +143,9 @@
   const tgScript = document.querySelector('script[src*="telegram-web-app"]');
   if (tgScript) tgScript.addEventListener("load", initTelegram);
   window.addEventListener("load", initTelegram);
-  const haptic = (kind) => { try { tg && tg.HapticFeedback.notificationOccurred(kind); } catch { } };
+  // Vibratsiya: hamma joyda bitta yengil "tik" (Telegram'ning ko'p zarbali "error" signali ishlatilmaydi — natija rang bilan ko'rinadi).
+  // Profilda o'chiriladi: localStorage["gre:haptic"] = false (shu qurilma uchun)
+  const haptic = () => { try { if (tg && store.get("haptic", true)) tg.HapticFeedback.selectionChanged(); } catch { } };
 
   // ------------------------------------------------------------------ formulalar va matn
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -285,7 +287,7 @@
     const tix = M.modules.some((m) => m.tests) ? await getJSON("testlar/index.json").catch(() => null) : null;
     view.innerHTML = `<div class="hero">${bi(M.hero.title, "div", "ht")}${bi(M.hero.sub, "div", "hs")}</div><div class="mods">` +
       (M.guide ? `<button class="card gd-entry" id="gdEntry" type="button"><span class="mnum" aria-hidden="true">🧭</span>
-          <span class="gd-tx"><span class="mk">${esc(t(M.guide.kicker))}</span><b>${esc(t(M.guide.title))}</b><span class="muted">${esc(t(M.guide.sub))}</span></span><span class="chev">›</span></button>` : "") +
+          <span class="gd-tx"><span class="mk">${esc(t(M.guide.kicker))}</span><b>${esc(t(M.guide.title))} <span class="gd-tag">(${esc(t(M.guide.tag))})</span></b><span class="muted">${esc(t(M.guide.sub))}</span></span><span class="chev">›</span></button>` : "") +
       M.modules.map((m) => {
         if (m.tests) {
           const ready = tix ? tix.tests.filter((x) => x.ready).length : 0;
@@ -315,13 +317,14 @@
     const M = await getJSON("moduller.json");
     const g = M.guide;
     header("GRE PHYSICS · UZ", t(g.title));
+    $("#title").insertAdjacentHTML("beforeend", ` <small class="gd-tag">(${esc(t(g.tag))})</small>`);
     const name = (m) => t(g.rows[m.id].title || m.title);
     const byN = (n) => M.modules.find((m) => m.n === n);
     const num = (n) => `<button class="gd-n" data-n="${n}" aria-label="${esc(`${n}. ${name(byN(n))}`)}">${n}</button>`;
     const dl = (rows, key, cls = "") => `<dl class="gd-dl ${cls}">${rows.map((r) => `<div><dt>${key(r)}</dt><dd>${rich(t(r))}</dd></div>`).join("")}</dl>`;
     view.innerHTML = `<section class="card gd"><p class="gd-intro">${esc(t(g.intro))}</p>
         <h2>${esc(t(g.goalsT))}</h2><p class="muted">${esc(t(g.goalsS))}</p>
-        ${g.goals.map((x) => `<div class="gd-goal"><div>${esc(t(x))}</div><div class="gd-path">${x.p.map(num).join('<i aria-hidden="true">→</i>')}</div></div>`).join("")}</section>
+        ${g.goals.map((x) => `<div class="gd-goal"><div>${esc(t(x))}</div><div class="gd-path${x.p.length > 6 ? " long" : ""}">${x.p.map(num).join('<i aria-hidden="true">→</i>')}</div></div>`).join("")}</section>
       <section class="card gd"><h2>${esc(t(g.tableT))}</h2>
         <table class="gd-tbl"><thead><tr><th>№</th><th>${esc(t(g.colA))}</th><th>${esc(t(g.colB))}</th></tr></thead><tbody>
         ${M.modules.map((m) => {

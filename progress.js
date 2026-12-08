@@ -97,6 +97,8 @@
                  ru: "Прогресс привязан к вашему аккаунту Telegram — виден и на других устройствах.",
                  en: "Progress is linked to your Telegram account and shows on your other devices." },
     local:     { uz: "Progress shu qurilmada saqlanadi.", ru: "Прогресс хранится на этом устройстве.", en: "Progress is stored on this device." },
+    vib:       { uz: "Vibratsiya", ru: "Вибрация", en: "Vibration" },
+    vibTxt:    { uz: "Testda javob berganda telefon yengil titraydi.", ru: "Лёгкая вибрация при ответе в тесте.", en: "A light vibration when you answer a quiz question." },
     reset:     { uz: "Progressni tozalash", ru: "Сбросить прогресс", en: "Reset progress" },
     resetAsk:  { uz: "Yana bir marta bosing — hammasi o'chadi", ru: "Нажмите ещё раз — всё будет удалено", en: "Tap again — everything will be erased" },
     qa:        { uz: "Savollarim va javoblar", ru: "Мои вопросы и ответы", en: "My questions and replies" },
@@ -631,11 +633,14 @@
       <section class="card"><h2>${esc(t(T.modules))}</h2>${mods}</section>
       <section class="card"><h2>${esc(t(T.activity))}</h2>${heat()}</section>
       ${G.isAdmin ? `<p><button class="btn wide" id="pgAdmin">${esc(t(T.admin))}</button></p>` : ""}
+      ${w && w.initData ? `<label class="card pg-set"><span><b>${esc(t(T.vib))}</b><span class="muted">${esc(t(T.vibTxt))}</span></span>
+        <input type="checkbox" role="switch" id="pgVib" ${G.store.get("haptic", true) ? "checked" : ""}></label>` : ""}
       <div class="muted pg-note">${esc(t(Sync.enabled() ? T.synced : T.local))}</div>
       <p><button class="btn ghost wide pg-reset" id="pgReset">${esc(t(T.reset))}</button></p>
       ${Sync.enabled() ? `<section class="card pg-priv"><h2>🔒 ${esc(t(T.privT))}</h2><div class="muted">${esc(t(T.privTxt))}</div>
         <div class="pg-privmsg" id="pgPrivMsg" hidden></div>
         <button class="btn ghost wide pg-reset" id="pgForget">${esc(t(T.privDel))}</button></section>` : ""}`;
+    const vb = $("#pgVib"); if (vb) vb.addEventListener("change", () => { G.store.set("haptic", vb.checked); G.haptic(); });
     const ab = $("#pgAdmin"); if (ab) ab.addEventListener("click", () => G.go({ view: "admin" }));
     const fb = $("#pgForget");
     if (fb) {
