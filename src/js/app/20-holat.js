@@ -1,0 +1,50 @@
+/* Saqlash (localStorage), tanlangan til, kengaytmalar uchun window.GRE hodisalari. */
+
+const store = {
+  get(k, d) {
+    try {
+      const v = localStorage.getItem("gre:" + k);
+      return v === null ? d : JSON.parse(v);
+    } catch {
+      return d;
+    }
+  },
+  set(k, v) {
+    try {
+      localStorage.setItem("gre:" + k, JSON.stringify(v));
+    } catch {
+      /* xotira yo'q */
+    }
+  },
+};
+
+let userLang = store.get("lang", "uz");
+let lang = userLang;
+// faqat o'zbekcha modul (M9, B1U darslari, sinov testlari): tanlangan tildan qat'i nazar o'zbekcha ko'rsatiladi
+const isMono = (s) =>
+  (s.view === "module" && s.mod === "M9") || (s.view === "lesson" && /^B1U-/.test(s.id || "")) || s.view === "sinov";
+const cache = {};
+const $ = (s, el = document) => el.querySelector(s);
+const view = $("#view");
+const t = (o) => (o && (o[lang] ?? o.uz)) || "";
+const locIn = (s, L) => LOCAL[L].reduce((a, [x, y]) => a.split(x).join(y), s);
+// qo'shimcha modullar (izoh.js) uchun umumiy interfeys: GRE.on("render", f), GRE.emit(...)
+const hooks = {};
+window.GRE = {
+  on(ev, f) {
+    (hooks[ev] = hooks[ev] || []).push(f);
+  },
+  emit(ev, ...a) {
+    (hooks[ev] || []).forEach((f) => {
+      try {
+        f(...a);
+      } catch (e) {
+        console.error(e);
+      }
+    });
+  },
+};
+
+// HTML qismining birinchi tegiga data-a="<joy>" qo'shadi
+const A = (html, a) => html.replace(/^(\s*<[a-zA-Z0-9]+)/, `$1 data-a="${a}"`);
+const sid = (id) => String(id).split("-").pop(); // "B1-L11-S05" -> "S05"

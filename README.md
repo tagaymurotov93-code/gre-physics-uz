@@ -10,7 +10,9 @@ Tillar: o'zbek / rus / ingliz. Server kerak emas — GitHub Pages'da bepul ishla
 
 ## Tuzilma
 ```
-index.html, app.js, style.css    — ilovaning o'zi
+src/                             — ilova kodi (tahrir faqat shu yerda, qo'llanma: src/README.md)
+yig.bat, tools/yig.py            — src/ dan app.js, style.css va boshqalarni yig'adi
+index.html, *.js, *.css          — yig'ilgan ilova (qo'lda tahrirlanmaydi; index.html va izoh-config.js bundan mustasno)
 lib/                             — KaTeX va marked (internetdagi CDN'ga bog'liq emas)
 darslar/index.json               — darslar ro'yxati
 darslar/B0-L01/                  — dars ma'lumotlari: theory_uz/ru/en.md, *.json, figures/
