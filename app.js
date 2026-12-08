@@ -109,11 +109,13 @@
     if (p[0] === "izoh") return { izoh: p[1] };
     if (p[0] === "sinov") return { view: "sinov", sid: (p[1] || "S01").toUpperCase() };      // sinov testlari (sinov.js)
     if (p[0] === "admin") return { view: "admin" };
+    if (p[0] === "haqida") return { view: "guide" };                                          // "Mini App haqida"
     if (p[0] === "testlar") return p[1] ? { view: "ptest", tid: p[1].toUpperCase() } : { view: "tests" };   // GRE Practice Tests (testlar.js)
     return { view: "lesson", id: p[0].toUpperCase().replace(/_/g, "-"), tab: p[1] || "nazariya", joy: p[2] || null };
   }
   if (qs.get("izoh")) state.izoh = qs.get("izoh");
   if (qs.get("sahifa") === "admin") state.view = "admin";
+  if (qs.get("sahifa") === "haqida") state.view = "guide";
   if (qs.get("sahifa") === "testlar") state.view = "tests";
   if (qs.get("sinov")) Object.assign(state, { view: "sinov", sid: qs.get("sinov").toUpperCase() });
   if (qs.get("test")) Object.assign(state, { view: "ptest", tid: qs.get("test").toUpperCase() });
@@ -205,6 +207,7 @@
   function go(s) { Object.assign(state, s); render(); syncBack(); window.scrollTo(0, 0); }
   function goBack() {
     if (state.view === "lesson") go({ view: "module", mod: state.mod || "M1" });
+    else if (state.viaGuide && ["module", "about", "tests"].includes(state.view)) go({ view: "guide", viaGuide: false });   // qo'llanmadan ochilgan modul
     else if (extViews[state.view] && extViews[state.view].back) go(extViews[state.view].back());
     else go({ view: "home" });
   }
@@ -236,6 +239,7 @@
       else if (state.view === "home") await home();
       else if (state.view === "module") await moduleView(state.mod);
       else if (state.view === "about") await about();
+      else if (state.view === "guide") await guideView();
       else if (state.view === "lesson") {
         await lesson(state.id, TAB_ORDER.includes(state.tab) ? state.tab : "nazariya");
         if (state.view === "lesson") { focusJoy(); window.GRE.emit("render", state); }
@@ -271,13 +275,17 @@
   }
 
   // ------------------------------------------------------------------ bosh sahifa: modullar
+  const openMod = (m, extra = {}) => go({ ...(m.about ? { view: "about" } : m.tests ? { view: "tests" } : { view: "module", mod: m.id }), ...extra });
   async function home() {
     $("#tabs").hidden = true;
+    state.viaGuide = false;
     header("GRE PHYSICS · UZ", t(T.modules));
     const [M, idx] = await Promise.all([getJSON("moduller.json"), getJSON("darslar/index.json")]);
     // GRE Practice Tests module (testlar.js): English only, its own index
     const tix = M.modules.some((m) => m.tests) ? await getJSON("testlar/index.json").catch(() => null) : null;
     view.innerHTML = `<div class="hero">${bi(M.hero.title, "div", "ht")}${bi(M.hero.sub, "div", "hs")}</div><div class="mods">` +
+      (M.guide ? `<button class="card gd-entry" id="gdEntry" type="button"><span class="mnum" aria-hidden="true">🧭</span>
+          <span class="gd-tx"><span class="mk">${esc(t(M.guide.kicker))}</span><b>${esc(t(M.guide.title))}</b><span class="muted">${esc(t(M.guide.sub))}</span></span><span class="chev">›</span></button>` : "") +
       M.modules.map((m) => {
         if (m.tests) {
           const ready = tix ? tix.tests.filter((x) => x.ready).length : 0;
@@ -293,10 +301,39 @@
             <div class="mtop"><div class="mnum">${m.icon}</div><div class="mk">${m.n}-${esc(t(T.module))}</div></div>
             <div class="mbody">${bi(m.title, "div", "mt")}${meta}</div></button>`;
       }).join("") + `</div>`;
-    view.querySelectorAll(".mod").forEach((b) => b.addEventListener("click", () => {
-      const m = M.modules.find((x) => x.id === b.dataset.id);
-      go(m.about ? { view: "about" } : m.tests ? { view: "tests" } : { view: "module", mod: m.id });
-    }));
+    view.querySelectorAll(".mod").forEach((b) => b.addEventListener("click", () => openMod(M.modules.find((x) => x.id === b.dataset.id))));
+    if (M.guide) $("#gdEntry").addEventListener("click", () => go({ view: "guide" }));
+  }
+
+  // ------------------------------------------------------------------ "Mini App haqida" (moduller.json -> guide)
+  // Istisno: bu sahifa faqat tanlangan tilda chiqadi (ko'k inglizcha tarjimasiz). Havola: ?startapp=haqida
+  const ruN = (n, one, few, many) => { const a = n % 10, b = n % 100; return a === 1 && b !== 11 ? one : a >= 2 && a <= 4 && (b < 12 || b > 14) ? few : many; };
+  const cntL = (n) => ({ uz: `${n} ta dars`, ru: `${n} ${ruN(n, "урок", "урока", "уроков")}`, en: `${n} lessons` });
+  const cntT = (n) => ({ uz: `${n} ta test`, ru: `${n} ${ruN(n, "тест", "теста", "тестов")}`, en: `${n} tests` });
+  async function guideView() {
+    $("#tabs").hidden = true;
+    const M = await getJSON("moduller.json");
+    const g = M.guide;
+    header("GRE PHYSICS · UZ", t(g.title));
+    const name = (m) => t(g.rows[m.id].title || m.title);
+    const byN = (n) => M.modules.find((m) => m.n === n);
+    const num = (n) => `<button class="gd-n" data-n="${n}" aria-label="${esc(`${n}. ${name(byN(n))}`)}">${n}</button>`;
+    const dl = (rows, key, cls = "") => `<dl class="gd-dl ${cls}">${rows.map((r) => `<div><dt>${key(r)}</dt><dd>${rich(t(r))}</dd></div>`).join("")}</dl>`;
+    view.innerHTML = `<section class="card gd"><p class="gd-intro">${esc(t(g.intro))}</p>
+        <h2>${esc(t(g.goalsT))}</h2><p class="muted">${esc(t(g.goalsS))}</p>
+        ${g.goals.map((x) => `<div class="gd-goal"><div>${esc(t(x))}</div><div class="gd-path">${x.p.map(num).join('<i aria-hidden="true">→</i>')}</div></div>`).join("")}</section>
+      <section class="card gd"><h2>${esc(t(g.tableT))}</h2>
+        <table class="gd-tbl"><thead><tr><th>№</th><th>${esc(t(g.colA))}</th><th>${esc(t(g.colB))}</th></tr></thead><tbody>
+        ${M.modules.map((m) => {
+          const r = g.rows[m.id];
+          const cnt = m.planned ? t(m.tests ? cntT(m.planned) : cntL(m.planned)) + (r.extra ? ` + ${t(r.extra)}` : "") : "";
+          return `<tr><td>${num(m.n)}</td><td><button class="gd-name" data-n="${m.n}">${esc(name(m))}</button><div>${esc(t(r.x))}</div>
+            <div class="gd-meta">${cnt ? `<span>${esc(cnt)}</span>` : ""}<span class="gd-l ${r.l}">${esc(t(g.langs[r.l]))}</span></div></td><td>${esc(t(r.w))}</td></tr>`;
+        }).join("")}</tbody></table></section>
+      <section class="card gd"><h2>${esc(t(g.diffT))}</h2>${dl(g.diff, (r) => esc(r.k))}</section>
+      <section class="card gd"><h2>${esc(t(g.lessonT))}</h2>${dl(g.lesson, (r) => `${T.tabs[r.k].i} ${esc(t(T.tabs[r.k]))}`, "wide")}<p class="muted">${esc(t(g.lessonN))}</p></section>
+      <section class="card gd"><h2>${esc(t(g.langT))}</h2>${dl(g.lang, (r) => esc(r.k))}<p class="muted">${esc(t(g.langN))}</p></section>`;
+    view.querySelectorAll("[data-n]").forEach((b) => b.addEventListener("click", () => openMod(byN(+b.dataset.n), { viaGuide: true })));
   }
 
   // ------------------------------------------------------------------ modul sahifasi
