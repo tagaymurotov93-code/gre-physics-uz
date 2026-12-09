@@ -1,4 +1,4 @@
-/* AVTOMATIK YIG'ILGAN FAYL — bu yerda tahrirlamang. Manba: src/js/progress/ · yig'ish: miniapp/yig.bat · nazorat: 69c1eec7b450 */
+/* AVTOMATIK YIG'ILGAN FAYL — bu yerda tahrirlamang. Manba: src/js/progress/ · yig'ish: miniapp/yig.bat · nazorat: 55274eaef475 */
 /* GRE Physics Uz — shaxsiy progress va statistika (Mini App profili).
  *
  * Saqlash: localStorage["gre:pg"] (tezkor kesh, internetsiz ham ishlaydi) +
@@ -49,6 +49,13 @@ const T = {
     ru: "Начните курс с первого урока — здесь появится ваш прогресс.",
     en: "Start the course with the first lesson — your progress will appear here.",
   },
+  startG: { uz: "Boshlash: maqsadingizni tanlang", ru: "Начать: выберите свою цель", en: "Start: choose your goal" },
+  startGTxt: {
+    uz: "Maqsadingizga qarab modullar qaysi tartibda o'qilishini ko'rsatamiz.",
+    ru: "Покажем, в каком порядке проходить модули под вашу цель.",
+    en: "We will show which order of modules suits your goal.",
+  },
+  orFirst: { uz: "yoki darhol birinchi darsdan", ru: "или сразу с первого урока", en: "or go straight to the first lesson" },
   cont: { uz: "Davom ettirish", ru: "Продолжить", en: "Continue" },
   nextL: { uz: "Keyingi dars", ru: "Следующий урок", en: "Next lesson" },
   contHere: {
@@ -633,7 +640,16 @@ async function decorateHome() {
   if (fresh) {
     const id = r ? r.id : IDX[0] && IDX[0].id;
     const I = info(id);
-    html = `<section class="card pg-card" id="pgCard">
+    // yangi foydalanuvchi: avval «Mini App haqida» — maqsadga mos yo'lni tanlaydi (qo'llanma bo'lmasa — birinchi dars)
+    const guide = !!$("#gdEntry", v);
+    html = guide
+      ? `<section class="card pg-card" id="pgCard">
+        <div class="pg-h"><span>${esc(t(T.status))}</span></div>
+        <div class="muted">${esc(t(T.startGTxt))}</div>
+        <button class="btn wide pg-go" data-guide="1">🧭 ${esc(t(T.startG))}</button>
+        ${I ? `<button class="pg-link pg-first" data-go="1">${esc(t(T.orFirst))}: ${esc(id)} · ${esc(t(I.title))} ›</button>` : ""}
+      </section>`
+      : `<section class="card pg-card" id="pgCard">
         <div class="pg-h"><span>${esc(t(T.status))}</span></div>
         <div class="muted">${esc(t(T.startTxt))}</div>
         ${I ? `<button class="btn wide pg-go" data-go="1">▶ ${esc(t(T.start))}: ${esc(id)} · ${esc(t(I.title))}</button>` : ""}
@@ -664,6 +680,8 @@ async function decorateHome() {
   const hero = $(".hero", v);
   if (fresh && hero) hero.insertAdjacentHTML("afterend", html);
   else v.insertAdjacentHTML("afterbegin", html);
+  const gd = $("#pgCard [data-guide]", v);
+  if (gd) gd.addEventListener("click", () => G.go({ view: "guide" }));
   const go = $("#pgCard [data-go]", v);
   if (go) go.addEventListener("click", () => goResume(r || { id: IDX[0].id, tab: "nazariya" }));
   const pr = $("#pgCard [data-prof]", v);

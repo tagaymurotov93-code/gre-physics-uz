@@ -124,7 +124,7 @@ def build(lid):
     T = theory(J("theory"))
     g = json.load(open(os.path.join(APP, "tools", "maqsad", "B1U.json"), encoding="utf-8")).get(new)
     if g:
-        T = maqsad.apply(T, g, new)
+        T = maqsad.apply(T, g, new, [q["id"].replace("B1S", "B1U") for q in J("quiz")])
     S = [{"id": s["id"].replace("B1S", "B1U"), "difficulty": s["difficulty"], "statement": o(s["statement"]), "figure": fig(s.get("figure")),
           "solution": sol(s["solution"]), "rules": [o(r) for r in s["rules"]], "basis": o(s["basis"]), "answer": s["answer"],
           "source": s.get("source", "")} for s in J("solved")]

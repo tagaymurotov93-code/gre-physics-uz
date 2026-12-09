@@ -36,6 +36,7 @@ async function theory(id) {
   if (!live()) return;
   view.innerHTML = `<article class="card md">${blocks(B, base(id))}</article>`;
   zoomable(view);
+  goalBadges(id, B); // «Dars maqsadi» jadvalida test natijasi (69-maqsad-natija.js)
 }
 
 // faqat o'zbekcha modul: lug'at o'rnida darsning asosiy formulalari va belgilari

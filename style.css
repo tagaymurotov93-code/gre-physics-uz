@@ -1,4 +1,4 @@
-/* AVTOMATIK YIG'ILGAN FAYL — bu yerda tahrirlamang. Manba: src/css/style/ · yig'ish: miniapp/yig.bat · nazorat: 1085b394a0e1 */
+/* AVTOMATIK YIG'ILGAN FAYL — bu yerda tahrirlamang. Manba: src/css/style/ · yig'ish: miniapp/yig.bat · nazorat: 45b5b09420c6 */
 
 /* ===== src/css/style/00-asos.css ===== */
 /* GRE Physics Uz — Mini App. Telegram mavzusi (theme) ranglaridan foydalanadi, bo'lmasa — kanal uslubi. */
@@ -475,6 +475,162 @@ figure img,
   font-size: 0.86em;
   font-weight: 400;
   line-height: 1.3;
+}
+
+/* qatorni bosish — bo'limga o'tish */
+.goal caption small {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 400;
+  color: var(--hint);
+  margin-top: 2px;
+}
+.goal tr[data-go] {
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.goal tr[data-go] td {
+  position: relative;
+  padding-right: 16px;
+}
+.goal tr[data-go] td::after {
+  content: "›";
+  position: absolute;
+  right: 0;
+  top: 6px;
+  font-size: 18px;
+  color: var(--hint);
+}
+.goal tr[data-go]:active,
+.goal tr[data-go]:focus-visible {
+  background: color-mix(in srgb, var(--primary) 8%, transparent);
+  outline: none;
+}
+@media (hover: hover) {
+  .goal tr[data-go]:hover {
+    background: color-mix(in srgb, var(--primary) 5%, transparent);
+  }
+}
+/* test natijasi belgisi (nazariyadagi jadvalda) */
+.gbadge {
+  display: inline-block;
+  margin-top: 4px;
+  padding: 1px 7px;
+  border-radius: 9px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #fff;
+  background: var(--hint);
+}
+.gbadge.ok,
+.gr-n.ok {
+  background: var(--ok);
+}
+.gbadge.mid,
+.gr-n.mid {
+  background: var(--accent);
+}
+.gbadge.bad,
+.gr-n.bad {
+  background: var(--bad);
+}
+/* test natijasi: tushunchalar bo'yicha karta */
+.goal-res h3 {
+  margin: 0 0 6px;
+  color: var(--primary);
+}
+.gr {
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+}
+.gr-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+.gr-k {
+  font-weight: 600;
+  min-width: 0;
+}
+.gr-k .bi > .tr {
+  border-left: 0;
+  padding-left: 0;
+  font-weight: 400;
+  font-size: 0.86em;
+  margin-top: 1px;
+}
+.gr-n {
+  flex: none;
+  padding: 1px 8px;
+  border-radius: 9px;
+  color: #fff;
+  font-size: 13px;
+}
+.gr-bar {
+  height: 6px;
+  border-radius: 3px;
+  margin: 7px 0 6px;
+  background: color-mix(in srgb, var(--hint) 22%, transparent);
+  overflow: hidden;
+}
+.gr-bar i {
+  display: block;
+  height: 100%;
+  border-radius: 3px;
+  background: var(--ok);
+}
+.gr-bar i.mid {
+  background: var(--accent);
+}
+.gr-bar i.bad {
+  background: var(--bad);
+}
+.gr-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.gr-q {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.gr-q span {
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  display: grid;
+  place-items: center;
+  font-size: 11px;
+  font-weight: 700;
+  color: #fff;
+  cursor: pointer;
+  background: var(--hint);
+}
+.gr-q span.ok {
+  background: var(--ok);
+}
+.gr-q span.bad {
+  background: var(--bad);
+}
+.gr-go {
+  border: 0;
+  background: none;
+  padding: 4px 0;
+  cursor: pointer;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--link);
+}
+.gr-go.on {
+  color: var(--bad);
+}
+.gr-hint {
+  font-size: 12.5px;
+  margin-top: 8px;
 }
 
 /* ===== src/css/style/30-masalalar.css ===== */
@@ -1662,6 +1818,13 @@ body.iz-lock {
 .pg-pc {
   color: var(--text);
   margin-right: 10px;
+}
+
+/* yangi foydalanuvchi: «yoki darhol birinchi darsdan» havolasi */
+.pg-first {
+  display: block;
+  margin: 10px auto 0;
+  font-size: 13px;
 }
 
 /* ===== src/css/style/65-kurs-lugati.css ===== */

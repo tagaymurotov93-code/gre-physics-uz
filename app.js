@@ -1,4 +1,4 @@
-/* AVTOMATIK YIG'ILGAN FAYL — bu yerda tahrirlamang. Manba: src/js/app/ · yig'ish: miniapp/yig.bat · nazorat: e04328a71f32 */
+/* AVTOMATIK YIG'ILGAN FAYL — bu yerda tahrirlamang. Manba: src/js/app/ · yig'ish: miniapp/yig.bat · nazorat: 99d58c50a111 */
 /* GRE Physics Uz — Telegram Mini App.
  * Ma'lumotlar: moduller.json (modullar, "GRE haqida"), darslar/index.json,
  *              darslar/<ID>/{theory, solved, quiz, homework, glossary}.json
@@ -26,6 +26,19 @@ const T = {
   goal: { uz: "Dars maqsadi", ru: "Цель урока", en: "Lesson goals" },
   goalK: { uz: "Tushuncha", ru: "Понятие", en: "Concept" },
   goalV: { uz: "Nimaga kerak", ru: "Для чего нужно", en: "What it is for" },
+  goalTap: {
+    uz: "Tushunchani bosing — nazariyadagi bo'limi ochiladi",
+    ru: "Нажмите на понятие — откроется его раздел",
+    en: "Tap a concept to open its section",
+  },
+  goalRes: { uz: "Tushunchalar bo'yicha natija", ru: "Результат по понятиям", en: "Results by concept" },
+  goalRev: { uz: "Takrorlash", ru: "Повторить", en: "Review" },
+  goalOther: { uz: "Boshqa savollar", ru: "Другие вопросы", en: "Other questions" },
+  goalDots: {
+    uz: "Raqamni bossangiz, savol ochiladi.",
+    ru: "Нажмите на номер, чтобы открыть вопрос.",
+    en: "Tap a number to open the question.",
+  },
   unitL: { uz: "birligi", ru: "единица", en: "unit" },
   soon: { uz: "Darslar tez orada qo'shiladi.", ru: "Уроки скоро появятся.", en: "Lessons are coming soon." },
   sequence: { uz: "Darslar ketma-ketligi", ru: "Последовательность уроков", en: "Lesson sequence" },
@@ -646,9 +659,16 @@ function blocks(list, figBase) {
       html += `<figure id="fig-${b.fig}" data-a="${a}" data-fig="${b.fig}"><img src="${figBase}${b.src[lang] || b.src.uz}?v=${VER}" alt="${esc(t(b.cap || {}) || b.fig)}">
           ${b.cap ? `<figcaption>${bi(b.cap, "span")}</figcaption>` : ""}</figure>`;
     else if (b.t === "goal")
-      html += `<table class="goal" data-a="${a}"><caption>🎯 ${esc(t(T.goal))}</caption>
+      html += `<table class="goal" data-a="${a}"><caption>🎯 ${esc(t(T.goal))}${
+        b.rows.some((r) => r.a) ? `<small>${esc(t(T.goalTap))}</small>` : ""
+      }</caption>
         <thead><tr><th>${esc(t(T.goalK))}</th><th>${esc(t(T.goalV))}</th></tr></thead>
-        <tbody>${b.rows.map((r) => `<tr><th scope="row">${bi(r.k)}</th><td>${bi(r.v)}</td></tr>`).join("")}</tbody></table>`;
+        <tbody>${b.rows
+          .map(
+            (r) =>
+              `<tr${r.a ? ` data-go="${r.a}" tabindex="0" role="link"` : ""}><th scope="row">${bi(r.k)}</th><td>${bi(r.v)}</td></tr>`,
+          )
+          .join("")}</tbody></table>`;
     else if (b.t === "tbl")
       html += `<div class="tbl">${b.rows
         .map(
@@ -669,6 +689,124 @@ function blocks(list, figBase) {
   });
   closeList();
   return html;
+}
+
+/* ===== src/js/app/69-maqsad-natija.js ===== */
+/* «Dars maqsadi» jadvali: qatorni bosish — bo'limga o'tish; test natijasi tushunchalar bo'yicha.
+ * Ma'lumot: theory.json dagi goal bloki — rows[i].a (bo'lim sarlavhasi ankeri), rows[i].q (test savollari: "Q01", ...).
+ * Natija test javoblaridan olinadi (store `${id}:quiz`), serverga hech narsa yuborilmaydi. */
+
+// bo'lim sarlavhasiga o'tish (yuqoridagi qopqoq ostida qolmasligi uchun 70 px yuqoriroq). Yo'lda rasmlar yuklanib
+// sahifani surib yuborishi mumkin — shuning uchun bir necha marta qayta tekislanadi (focusJoy dagidek).
+function goalJump(a) {
+  const el = view.querySelector(`[data-a="${CSS.escape(a)}"]`);
+  if (!el) return;
+  const put = () => window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - 70);
+  put();
+  el.classList.remove("joyflash");
+  void el.offsetWidth;
+  el.classList.add("joyflash");
+  haptic();
+  [150, 400, 900, 1600].forEach((ms) =>
+    setTimeout(() => {
+      const top = el.isConnected && el.getBoundingClientRect().top;
+      if (top !== false && Math.abs(top - 70) > 30) put();
+    }, ms),
+  );
+}
+const goalRow = (e) => e.target.closest && e.target.closest("table.goal tr[data-go]");
+document.addEventListener("click", (e) => {
+  const tr = goalRow(e);
+  if (!tr || !view.contains(tr)) return;
+  const s = window.getSelection && getSelection();
+  if (s && !s.isCollapsed && tr.contains(s.anchorNode)) return; // matn belgilanayotgan bo'lsa (izoh) — o'tmaymiz
+  goalJump(tr.dataset.go);
+});
+document.addEventListener("keydown", (e) => {
+  const tr = goalRow(e);
+  if (tr && (e.key === "Enter" || e.key === " ")) {
+    e.preventDefault();
+    goalJump(tr.dataset.go);
+  }
+});
+
+// har bir qator bo'yicha: n — savollar, done — javob berilgan, ok — to'g'ri; items — [{k, cls}]
+function goalStats(g, Q, st) {
+  const at = Object.fromEntries(Q.map((q, k) => [sid(q.id), k]));
+  const one = (s) => {
+    const k = at[s];
+    if (k === undefined) return null;
+    const q = Q[k],
+      a = (st.a || {})[q.id];
+    return { k, cls: a === undefined ? "nil" : a === q.correct ? "ok" : "bad" };
+  };
+  const sum = (items) => ({
+    items,
+    n: items.length,
+    done: items.filter((x) => x.cls !== "nil").length,
+    ok: items.filter((x) => x.cls === "ok").length,
+  });
+  const rows = g.rows.map((r) => sum((r.q || []).map(one).filter(Boolean)));
+  const used = new Set(g.rows.flatMap((r) => r.q || []));
+  const other = sum(Q.filter((q) => !used.has(sid(q.id))).map((q) => one(sid(q.id))));
+  return { rows, other };
+}
+const goalCls = (s) => (s.ok === s.done ? "ok" : 2 * s.ok >= s.done ? "mid" : "bad");
+const goalOf = (B) => {
+  const g = (B || []).find((b) => b.t === "goal");
+  return g && g.rows.some((r) => r.q && r.q.length) ? g : null;
+};
+
+// nazariya: jadvaldagi tushuncha yonida test natijasi (javob berilgan bo'lsa)
+async function goalBadges(id, B) {
+  const g = goalOf(B);
+  const st = store.get(`${id}:quiz`, null);
+  if (!g || !st || !Object.keys(st.a || {}).length) return;
+  const live = fresh();
+  const Q = await getJSON(`${base(id)}quiz.json`).catch(() => null);
+  if (!live() || !Q) return;
+  const S = goalStats(g, Q, st);
+  view.querySelectorAll("table.goal tbody tr").forEach((tr, k) => {
+    const s = S.rows[k];
+    if (!s || !s.done || $(".gbadge", tr)) return;
+    $("th", tr).insertAdjacentHTML(
+      "beforeend",
+      `<span class="gbadge ${goalCls(s)}">${s.ok === s.n ? "✓ " : ""}${s.ok}/${s.n}</span>`,
+    );
+  });
+}
+
+// test natijasi sahifasi: tushunchalar bo'yicha karta. openQ(k) — k-savolni ochadi
+async function goalCard(id, Q, st, openQ) {
+  const live = fresh();
+  const B = await getJSON(`${base(id)}theory.json`).catch(() => null);
+  const score = $(".card.score", view);
+  if (!live() || !score || $("#goalRes", view)) return;
+  const g = goalOf(B);
+  if (!g) return;
+  const S = goalStats(g, Q, st);
+  const dots = (s) =>
+    `<div class="gr-q">${s.items.map((x) => `<span class="${x.cls}" data-k="${x.k}">${x.k + 1}</span>`).join("")}</div>`;
+  const row = (head, s, a) => {
+    const c = goalCls(s);
+    return `<div class="gr"><div class="gr-top"><div class="gr-k">${head}</div><b class="gr-n ${c}">${s.ok}/${s.n}</b></div>
+      <div class="gr-bar"><i class="${c}" style="width:${Math.round((100 * s.ok) / Math.max(1, s.n))}%"></i></div>
+      <div class="gr-foot">${dots(s)}${
+        a ? `<button class="gr-go ${c === "ok" ? "" : "on"}" data-go="${a}">📘 ${esc(t(T.goalRev))} ›</button>` : ""
+      }</div></div>`;
+  };
+  const html = g.rows.map((r, k) => (S.rows[k].n ? row(bi(r.k), S.rows[k], r.a) : "")).join("");
+  score.insertAdjacentHTML(
+    "afterend",
+    `<section class="card goal-res" id="goalRes"><h3>🎯 ${esc(t(T.goalRes))}</h3>${html}${
+      S.other.n ? row(`<span class="muted">${esc(t(T.goalOther))}</span>`, S.other, null) : ""
+    }<div class="muted gr-hint">${esc(t(T.goalDots))}</div></section>`,
+  );
+  const box = $("#goalRes", view);
+  box.querySelectorAll(".gr-q span").forEach((d) => d.addEventListener("click", () => openQ(+d.dataset.k)));
+  box.querySelectorAll(".gr-go").forEach((b) =>
+    b.addEventListener("click", () => go({ tab: "nazariya", joy: b.dataset.go })),
+  );
 }
 
 /* ===== src/js/app/70-dars.js ===== */
@@ -710,6 +848,7 @@ async function theory(id) {
   if (!live()) return;
   view.innerHTML = `<article class="card md">${blocks(B, base(id))}</article>`;
   zoomable(view);
+  goalBadges(id, B); // «Dars maqsadi» jadvalida test natijasi (69-maqsad-natija.js)
 }
 
 // faqat o'zbekcha modul: lug'at o'rnida darsning asosiy formulalari va belgilari
@@ -914,6 +1053,12 @@ async function quiz(id) {
       st.a = {};
       store.set(key, st);
       paint();
+    });
+    // tushunchalar bo'yicha natija (69-maqsad-natija.js); savol raqami bosilsa — o'sha savol
+    goalCard(id, Q, st, (k) => {
+      st.i = k;
+      paint();
+      window.scrollTo(0, 0);
     });
     if (drawn++) window.GRE.emit("render", state);
   };

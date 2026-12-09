@@ -112,6 +112,12 @@ async function quiz(id) {
       store.set(key, st);
       paint();
     });
+    // tushunchalar bo'yicha natija (69-maqsad-natija.js); savol raqami bosilsa — o'sha savol
+    goalCard(id, Q, st, (k) => {
+      st.i = k;
+      paint();
+      window.scrollTo(0, 0);
+    });
     if (drawn++) window.GRE.emit("render", state);
   };
   let drawn = 0;

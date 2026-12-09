@@ -11,6 +11,13 @@ const T = {
     ru: "Начните курс с первого урока — здесь появится ваш прогресс.",
     en: "Start the course with the first lesson — your progress will appear here.",
   },
+  startG: { uz: "Boshlash: maqsadingizni tanlang", ru: "Начать: выберите свою цель", en: "Start: choose your goal" },
+  startGTxt: {
+    uz: "Maqsadingizga qarab modullar qaysi tartibda o'qilishini ko'rsatamiz.",
+    ru: "Покажем, в каком порядке проходить модули под вашу цель.",
+    en: "We will show which order of modules suits your goal.",
+  },
+  orFirst: { uz: "yoki darhol birinchi darsdan", ru: "или сразу с первого урока", en: "or go straight to the first lesson" },
   cont: { uz: "Davom ettirish", ru: "Продолжить", en: "Continue" },
   nextL: { uz: "Keyingi dars", ru: "Следующий урок", en: "Next lesson" },
   contHere: {

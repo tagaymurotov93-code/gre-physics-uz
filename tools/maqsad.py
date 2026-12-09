@@ -9,10 +9,12 @@ Matnlar: tools/maqsad/<bosqich>.json (B0, B1, B1S, B2, B3, B4; B1U — uz_modul.
     "B2-L07": {
       "jadval": {"uz": [["Tushuncha", "Nimaga kerak"], ...], "ru": [...], "en": [...]},   # yoki faqat [[k, v], ...] — uz
       "qosh":   {"3": {"uz": "...", "ru": "...", "en": "..."}},   # 3-bo'limning birinchi abzatsi boshiga gap
-      "eslatma": {"uz": "...", "ru": "...", "en": "..."}          # jadval ostida qoladigan qisqa ko'rsatma
+      "eslatma": {"uz": "...", "ru": "...", "en": "..."},         # jadval ostida qoladigan qisqa ko'rsatma
+      "bolim":  [2, 3, 5, 6, 8],      # har qator qaysi bo'limga olib boradi (bo'lim raqami)
+      "test":   [0, 0, 1, 4, -1, ...] # test savollari tartibida: qaysi qatorga tegishli (-1 — hech qaysi)
     }
-    B1.json da "_manba": "B1S" — B1 darsida o'z yozuvi bo'lmasa, B1S dagi xuddi shu raqamli dars jadvali olinadi
-    («qosh» siz: u B1S matniga tegishli).
+    B1.json da "_manba": "B1S" — B1 darsida o'z "jadval"i bo'lmasa, B1S dagi xuddi shu raqamli dars jadvali olinadi
+    («qosh», «bolim», «test» siz: ular B1S matniga tegishli; B1 ning o'z «bolim»/«test»i B1.json da).
 
 Faqat darslar/<ID>/theory.json o'zgaradi (dars manbasi, theory.md va PDF o'zgarmaydi). Kirish qismidagi abzatslar
 o'rnida bitta "goal" bloki va ko'rinmas "x" bloklari qoladi: bloklar soni va tartibi O'ZGARMAYDI, chunki izohlar va
@@ -39,13 +41,23 @@ def table(g):
     return [{"k": {l: j[l][i][0] for l in j}, "v": {l: j[l][i][1] for l in j}} for i in range(n)]
 
 
-def apply(T, g, lid=""):
-    """theory bloklari ro'yxatiga jadvalni qo'yadi (joyida o'zgartiradi va qaytaradi)."""
+def apply(T, g, lid="", qids=None):
+    """theory bloklari ro'yxatiga jadvalni qo'yadi (joyida o'zgartiradi va qaytaradi).
+    qids — darsning test savollari ID lari (quiz.json tartibida); «test» bo'lsa kerak."""
     k = next(i for i, b in enumerate(T) if b["t"] == "h2")
     intro = range(1, k)
     texts = [i for i in intro if T[i]["t"] in ("p", "goal", "x")]
     assert texts, (lid, "kirish qismida abzats yo'q")
     rows = table(g)
+    if g.get("bolim"):                                  # qator -> bo'lim sarlavhasining ankeri (n<i>)
+        assert len(g["bolim"]) == len(rows), (lid, "bolim: qatorlar soni")
+        h2 = {b["uz"].split(". ")[0]: f"n{i}" for i, b in enumerate(T) if b["t"] == "h2" and ". " in b["uz"]}
+        for r, n in zip(rows, g["bolim"]):
+            r["a"] = h2[str(n)]
+    if g.get("test") and qids:                          # qator -> test savollari (Q01, Q05, ...)
+        assert len(g["test"]) == len(qids), (lid, "test: savollar soni quiz.json bilan bir xil emas")
+        for k, r in enumerate(rows):
+            r["q"] = [q.split("-")[-1] for q, t in zip(qids, g["test"]) if t == k]
     for n, i in enumerate(texts):
         if n == 0:
             T[i] = {"t": "goal", "rows": rows}
@@ -73,12 +85,13 @@ def load(stage):
 def entry(lid):
     stage = lid.split("-")[0]
     data = load(stage)
-    if lid in data:
+    if lid in data and "jadval" in data[lid]:
         return data[lid]
+    own = data.get(lid, {})                # B1: jadval B1S dan, bo'lim va test bog'lanishi o'ziniki
     src = data.get("_manba")
     g = load(src).get(lid.replace(stage + "-", src + "-", 1)) if src else None
     if g:                                  # boshqa modul jadvali: «qosh» o'sha modul matniga tegishli, bu yerda olinmaydi
-        return {k: v for k, v in g.items() if k != "qosh"}
+        return {**{k: v for k, v in g.items() if k not in ("qosh", "bolim", "test")}, **own}
     return None
 
 
@@ -90,7 +103,9 @@ def run(lid):
         return False
     T = json.load(open(p, encoding="utf-8"))
     old = json.dumps(T, ensure_ascii=False)
-    apply(T, g, lid)
+    qp = os.path.join(D, lid, "quiz.json")
+    qids = [q["id"] for q in json.load(open(qp, encoding="utf-8"))] if os.path.exists(qp) else None
+    apply(T, g, lid, qids)
     if json.dumps(T, ensure_ascii=False) == old:
         return False
     with open(p, "w", encoding="utf-8", newline="\n") as f:
