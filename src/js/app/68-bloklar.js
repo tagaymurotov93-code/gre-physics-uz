@@ -1,4 +1,4 @@
-/* Kontent bloklari (nazariya va «GRE haqida»): h2, p, li, formula, rasm, jadval, belgilar, havolalar.
+/* Kontent bloklari (nazariya va «GRE haqida»): h2, p, li, formula, rasm, dars maqsadi, jadval, belgilar, havolalar.
  * Yangi blok turi shu yerga qo'shiladi (data-a ankeri bilan — izoh tizimi uchun). */
 
 function blocks(list, figBase) {
@@ -27,6 +27,10 @@ function blocks(list, figBase) {
     else if (b.t === "fig")
       html += `<figure id="fig-${b.fig}" data-a="${a}" data-fig="${b.fig}"><img src="${figBase}${b.src[lang] || b.src.uz}?v=${VER}" alt="${esc(t(b.cap || {}) || b.fig)}">
           ${b.cap ? `<figcaption>${bi(b.cap, "span")}</figcaption>` : ""}</figure>`;
+    else if (b.t === "goal")
+      html += `<table class="goal" data-a="${a}"><caption>🎯 ${esc(t(T.goal))}</caption>
+        <thead><tr><th>${esc(t(T.goalK))}</th><th>${esc(t(T.goalV))}</th></tr></thead>
+        <tbody>${b.rows.map((r) => `<tr><th scope="row">${bi(r.k)}</th><td>${bi(r.v)}</td></tr>`).join("")}</tbody></table>`;
     else if (b.t === "tbl")
       html += `<div class="tbl">${b.rows
         .map(

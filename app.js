@@ -1,4 +1,4 @@
-/* AVTOMATIK YIG'ILGAN FAYL — bu yerda tahrirlamang. Manba: src/js/app/ · yig'ish: miniapp/yig.bat · nazorat: bd1261066f46 */
+/* AVTOMATIK YIG'ILGAN FAYL — bu yerda tahrirlamang. Manba: src/js/app/ · yig'ish: miniapp/yig.bat · nazorat: e04328a71f32 */
 /* GRE Physics Uz — Telegram Mini App.
  * Ma'lumotlar: moduller.json (modullar, "GRE haqida"), darslar/index.json,
  *              darslar/<ID>/{theory, solved, quiz, homework, glossary}.json
@@ -23,6 +23,9 @@ const T = {
   lessons: { uz: "dars", ru: "уроков", en: "lessons" },
   ready: { uz: "tayyor", ru: "готово", en: "ready" },
   planned: { uz: "rejada", ru: "в плане", en: "planned" },
+  goal: { uz: "Dars maqsadi", ru: "Цель урока", en: "Lesson goals" },
+  goalK: { uz: "Tushuncha", ru: "Понятие", en: "Concept" },
+  goalV: { uz: "Nimaga kerak", ru: "Для чего нужно", en: "What it is for" },
   unitL: { uz: "birligi", ru: "единица", en: "unit" },
   soon: { uz: "Darslar tez orada qo'shiladi.", ru: "Уроки скоро появятся.", en: "Lessons are coming soon." },
   sequence: { uz: "Darslar ketma-ketligi", ru: "Последовательность уроков", en: "Lesson sequence" },
@@ -613,7 +616,7 @@ async function about() {
 }
 
 /* ===== src/js/app/68-bloklar.js ===== */
-/* Kontent bloklari (nazariya va «GRE haqida»): h2, p, li, formula, rasm, jadval, belgilar, havolalar.
+/* Kontent bloklari (nazariya va «GRE haqida»): h2, p, li, formula, rasm, dars maqsadi, jadval, belgilar, havolalar.
  * Yangi blok turi shu yerga qo'shiladi (data-a ankeri bilan — izoh tizimi uchun). */
 
 function blocks(list, figBase) {
@@ -642,6 +645,10 @@ function blocks(list, figBase) {
     else if (b.t === "fig")
       html += `<figure id="fig-${b.fig}" data-a="${a}" data-fig="${b.fig}"><img src="${figBase}${b.src[lang] || b.src.uz}?v=${VER}" alt="${esc(t(b.cap || {}) || b.fig)}">
           ${b.cap ? `<figcaption>${bi(b.cap, "span")}</figcaption>` : ""}</figure>`;
+    else if (b.t === "goal")
+      html += `<table class="goal" data-a="${a}"><caption>🎯 ${esc(t(T.goal))}</caption>
+        <thead><tr><th>${esc(t(T.goalK))}</th><th>${esc(t(T.goalV))}</th></tr></thead>
+        <tbody>${b.rows.map((r) => `<tr><th scope="row">${bi(r.k)}</th><td>${bi(r.v)}</td></tr>`).join("")}</tbody></table>`;
     else if (b.t === "tbl")
       html += `<div class="tbl">${b.rows
         .map(
