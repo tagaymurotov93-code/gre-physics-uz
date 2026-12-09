@@ -11,10 +11,13 @@ darsining rasmlariga havola qilinadi (../B1S-LNN/figures/...). Lug'at o'rnida fo
 «Belgilar va birliklar» va «Asosiy formulalar» jadvallari.
 B1S dagi xato tuzatilsa, eksport.py bu skriptni o'zi chaqiradi — B1U qo'lda tahrirlanmaydi.
 
-Dars maqsadi: tools/maqsad/B1U.json da dars bo'lsa, nazariya boshidagi «Maqsad» matni o'rniga jadval qo'yiladi:
-    "jadval": [["Tushuncha", "Nimaga kerak"], ...]     "qosh": {"2": "2-bo'limning birinchi abzatsi boshiga gap"}
+Dars maqsadi: tools/maqsad/B1U.json da dars bo'lsa, nazariya boshidagi «Maqsad» matni o'rniga jadval qo'yiladi
+(tools/maqsad.py, format o'sha faylda): "jadval": [["Tushuncha", "Nimaga kerak"], ...], "qosh": {"2": "..."}
 """
 import glob, json, os, re, sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import maqsad                                                    # «Dars maqsadi» jadvali (tools/maqsad.py)
 
 APP = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 D = os.path.join(APP, "darslar")
@@ -71,6 +74,11 @@ def theory(T):
     out = []
     for b in T:
         n = {"t": b["t"]}
+        if b["t"] == "goal":                                     # B1S dagi jadval: faqat o'zbekchasi
+            n["rows"] = [{"k": {"uz": clean(r["k"]["uz"], r["k"].get("en", ""))}, "v": {"uz": clean(r["v"]["uz"], r["v"].get("en", ""))}}
+                         for r in b["rows"]]
+            out.append(n)
+            continue
         if "uz" in b:
             n["uz"] = clean(b["uz"], b.get("en", ""))
         if "m" in b:
@@ -96,19 +104,6 @@ def theory(T):
     return out
 
 
-def goal(T, g):
-    """Birinchi h2 gacha bo'lgan kirish matni -> maqsad jadvali. Bloklar soni o'zgarmaydi (izoh va progress
-    joylari n0, n1, ... blok tartibiga bog'langan), ortiqcha abzats o'rnida ko'rinmas {"t": "x"} qoladi."""
-    k = next(i for i, b in enumerate(T) if b["t"] == "h2")
-    assert k >= 2 and all(b["t"] == "p" for b in T[1:k]), (LID, "kirish qismi kutilgandek emas")
-    T[1:k] = [{"t": "goal", "rows": [{"k": {"uz": a}, "v": {"uz": b}} for a, b in g["jadval"]]}] + [{"t": "x"}] * (k - 2)
-    for n, txt in g.get("qosh", {}).items():
-        i = next(i for i, b in enumerate(T) if b["t"] == "h2" and b["uz"].startswith(n + ". ")) + 1
-        assert T[i]["t"] == "p", (LID, n, "bo'lim abzats bilan boshlanmaydi")
-        T[i]["uz"] = f"{txt} {T[i]['uz']}"
-    return T
-
-
 def o(x):                      # {uz, ru, en} -> {uz}
     return None if x is None else {"uz": clean(x["uz"], x.get("en", ""))}
 
@@ -129,7 +124,7 @@ def build(lid):
     T = theory(J("theory"))
     g = json.load(open(os.path.join(APP, "tools", "maqsad", "B1U.json"), encoding="utf-8")).get(new)
     if g:
-        T = goal(T, g)
+        T = maqsad.apply(T, g, new)
     S = [{"id": s["id"].replace("B1S", "B1U"), "difficulty": s["difficulty"], "statement": o(s["statement"]), "figure": fig(s.get("figure")),
           "solution": sol(s["solution"]), "rules": [o(r) for r in s["rules"]], "basis": o(s["basis"]), "answer": s["answer"],
           "source": s.get("source", "")} for s in J("solved")]

@@ -6,16 +6,72 @@
   "en": "Basics of electronics: diode, transistor, amplifier"
  },
  {
-  "t": "p",
-  "uz": "**Maqsad.** Dars oxirida siz o'zgarmas kuchlanish ulanganda RC va RL zanjirlarda tok va kuchlanish qanday o'zgarishini ($t=0$ va $t\\to\\infty$ qoidalari bilan) grafikdan taniysiz; impedans yordamida past va yuqori chastotalar filtrini tahlil qilib, kesish chastotasi, detsibellar va Bode diagrammasini o'qiysiz; diodning volt-amper xarakteristikasini (Shokli tenglamasi) va modellarini qo'llab, diodli zanjirlarni, to'g'rilagich va stabilitronni hisoblaysiz; bipolyar tranzistor toklari, ish rejimlari, umumiy emitterli kuchaytirgich va tranzistor kalitni tahlil qilasiz; ideal operatsion kuchaytirgich qoidalari bilan invertor, noinvertor, summator va integratorni yechasiz; mantiqiy elementlar, Bul algebrasi, ikkilik sanoq va analog-raqamli o'zgartirgich asoslarini bilasiz.",
-  "ru": "**Цель.** После урока вы будете узнавать по графику, как меняются ток и напряжение в цепях RC и RL при подключении постоянного напряжения (с помощью правил $t=0$ и $t\\to\\infty$); анализировать фильтры нижних и верхних частот через импеданс, читать частоту среза, децибелы и диаграмму Боде; применять вольт-амперную характеристику диода (уравнение Шокли) и его модели, рассчитывать диодные цепи, выпрямитель и стабилитрон; анализировать токи биполярного транзистора, режимы работы, усилитель с общим эмиттером и транзисторный ключ; решать инвертирующий, неинвертирующий усилители, сумматор и интегратор по правилам идеального операционного усилителя; знать основы логических элементов, булевой алгебры, двоичного счёта и аналого-цифрового преобразователя.",
-  "en": "**Goal.** After this lesson you will recognise from a graph how the current and voltage change in RC and RL circuits when a constant voltage is switched on (using the $t=0$ and $t\\to\\infty$ rules); analyse low-pass and high-pass filters with impedances and read the cutoff frequency, decibels and Bode plots; apply the diode current–voltage characteristic (the Shockley equation) and its models to compute diode circuits, rectifiers and Zener regulators; analyse bipolar transistor currents, operating modes, the common-emitter amplifier and the transistor switch; solve inverting and non-inverting amplifiers, summers and integrators with the ideal operational-amplifier rules; and know the basics of logic gates, Boolean algebra, binary counting and analog-to-digital converters."
+  "t": "goal",
+  "rows": [
+   {
+    "k": {
+     "uz": "Tevenin teoremasi",
+     "ru": "Теорема Тевенина",
+     "en": "Théven­in's theorem"
+    },
+    "v": {
+     "uz": "Zanjirni manba va qar­shi­likka keltirish",
+     "ru": "Свести цепь к источнику и сопро­тив­ле­нию",
+     "en": "Reduce a circuit to a source and a resistor"
+    }
+   },
+   {
+    "k": {
+     "uz": "Filtrlar va detsibel",
+     "ru": "Фильтры и децибелы",
+     "en": "Filters and decibels"
+    },
+    "v": {
+     "uz": "Chastota javobini o'qish",
+     "ru": "Читать частотную харак­те­ри­стику",
+     "en": "Read a frequency response"
+    }
+   },
+   {
+    "k": {
+     "uz": "Diod",
+     "ru": "Диод",
+     "en": "Diode"
+    },
+    "v": {
+     "uz": "To'g'­ri­la­gich va sta­bi­lit­ronni hisoblash",
+     "ru": "Рас­счи­тать выпря­ми­тель и ста­би­ли­трон",
+     "en": "Analyse a rectifier and a Zener diode"
+    }
+   },
+   {
+    "k": {
+     "uz": "Tran­zis­tor",
+     "ru": "Тран­зи­стор",
+     "en": "Tran­sis­tor"
+    },
+    "v": {
+     "uz": "Kuchay­ti­rish va kalit rejimini tushunish",
+     "ru": "Понять режимы усиления и ключа",
+     "en": "Under­stand amplifier and switch modes"
+    }
+   },
+   {
+    "k": {
+     "uz": "Ope­rat­sion kuchay­tir­gich",
+     "ru": "Опе­ра­ци­он­ный усилитель",
+     "en": "Op-amp"
+    },
+    "v": {
+     "uz": "Kuchay­ti­rish koef­fit­si­yen­tini topish",
+     "ru": "Найти коэф­фи­ци­ент усиления",
+     "en": "Find the gain"
+    }
+   }
+  ]
  },
  {
-  "t": "p",
-  "uz": "Elektr zanjirlari B2-L15, B2-L17 va B2-L18 da o'rganildi: o'zgarmas tok, Kirxgof qoidalari, induksiya va o'zgaruvchan tok. Elektronika shu yerdan davom etadi: bizni endi signal — vaqt bo'yicha o'zgaruvchi kuchlanish — va uni qayta ishlovchi qurilmalar qiziqtiradi. Rezistor, kondensator va g'altak — **passiv elementlar**: ular energiyani faqat sarflaydi yoki to'playdi. Diod, tranzistor va operatsion kuchaytirgich — **nochiziqli va aktiv elementlar**: ular tokni bir tomonga o'tkazadi, signalni kuchaytiradi yoki uni raqamli shaklga keltiradi. GRE da laboratoriya metodlari bo'limining sezilarli qismi aynan shu mavzular: RC zanjir grafigi, filtrning chastota xarakteristikasi, diod yo'nalishi, ideal operatsion kuchaytirgich va mantiqiy elementlar.",
-  "ru": "Электрические цепи изучены в B2-L15, B2-L17 и B2-L18: постоянный ток, правила Кирхгофа, индукция и переменный ток. Электроника продолжает отсюда: теперь нас интересует сигнал — меняющееся во времени напряжение — и устройства, которые его обрабатывают. Резистор, конденсатор и катушка — **пассивные элементы**: они только расходуют или запасают энергию. Диод, транзистор и операционный усилитель — **нелинейные и активные элементы**: они пропускают ток в одну сторону, усиливают сигнал или переводят его в цифровую форму. На GRE заметная часть раздела лабораторных методов — именно эти темы: график RC-цепи, частотная характеристика фильтра, направление диода, идеальный операционный усилитель и логические элементы.",
-  "en": "Electric circuits were studied in B2-L15, B2-L17 and B2-L18: direct current, Kirchhoff's rules, induction and alternating current. Electronics continues from there: we are now interested in a signal — a voltage that varies in time — and in the devices that process it. Resistors, capacitors and inductors are **passive elements**: they only dissipate or store energy. Diodes, transistors and operational amplifiers are **nonlinear and active elements**: they let current pass one way, amplify a signal or turn it into digital form. On the GRE a noticeable part of the laboratory-methods section is exactly these topics: the graph of an RC circuit, the frequency response of a filter, the direction of a diode, the ideal operational amplifier and logic gates."
+  "t": "x"
  },
  {
   "t": "h2",
