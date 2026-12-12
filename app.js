@@ -1,4 +1,4 @@
-/* AVTOMATIK YIG'ILGAN FAYL — bu yerda tahrirlamang. Manba: src/js/app/ · yig'ish: miniapp/yig.bat · nazorat: 99d58c50a111 */
+/* AVTOMATIK YIG'ILGAN FAYL — bu yerda tahrirlamang. Manba: src/js/app/ · yig'ish: miniapp/yig.bat · nazorat: 35f966964680 */
 /* GRE Physics Uz — Telegram Mini App.
  * Ma'lumotlar: moduller.json (modullar, "GRE haqida"), darslar/index.json,
  *              darslar/<ID>/{theory, solved, quiz, homework, glossary}.json
@@ -147,6 +147,8 @@ let lang = userLang;
 // faqat o'zbekcha modul (M9, B1U darslari, sinov testlari): tanlangan tildan qat'i nazar o'zbekcha ko'rsatiladi
 const isMono = (s) =>
   (s.view === "module" && s.mod === "M9") || (s.view === "lesson" && /^B1U-/.test(s.id || "")) || s.view === "sinov";
+// «Sinflar bo'yicha» moduli (M10, K… darslari): faqat o'zbekcha va ruscha (EN tugmasi yashiriladi)
+const isSinf = (s) => (s.view === "module" && s.mod === "M10") || (s.view === "lesson" && /^K\d/.test(s.id || ""));
 const cache = {};
 const $ = (s, el = document) => el.querySelector(s);
 const view = $("#view");
@@ -278,7 +280,8 @@ function bi(obj, tag = "div", cls = "") {
   if (!obj) return "";
   const main = obj[lang] ?? obj.uz ?? "";
   let html = `<${tag} class="${cls}">${rich(main, obj[lang] != null ? lang : "uz")}</${tag}>`;
-  if (lang !== "en" && obj.en && obj.en.trim() !== String(main).trim()) {
+  // «Sinflar bo'yicha» (M10) sahifalarida inglizcha tarjima ko'rsatilmaydi (modul faqat uz/ru)
+  if (lang !== "en" && obj.en && obj.en.trim() !== String(main).trim() && !isSinf(state)) {
     html += `<${tag} class="${cls} tr" lang="en">${rich(obj.en, "en")}</${tag}>`;
   }
   return `<div class="bi">${html}</div>`;
@@ -412,9 +415,13 @@ async function render() {
   netFail = false;
   const live = fresh();
   const mono = isMono(state);
-  lang = mono ? "uz" : userLang;
+  const sinf = !mono && isSinf(state);
+  lang = mono ? "uz" : sinf && userLang === "en" ? "uz" : userLang;
   document.documentElement.lang = lang;
   $(".langs").style.visibility = mono ? "hidden" : "";
+  const enB = $('.langs button[data-lang="en"]');
+  if (enB) enB.hidden = sinf;
+  document.querySelectorAll(".langs button").forEach((b) => b.classList.toggle("on", b.dataset.lang === lang));
   try {
     if (extViews[state.view]) {
       $("#tabs").hidden = true;
@@ -578,6 +585,10 @@ async function moduleView(mid) {
   let no = m.plan && m.plan[0] && /-L00$/.test(m.plan[0].id) && m.mono ? -1 : 0; // M9: raqam dars kodi bilan bir xil (L00 — 0)
   const rows = plan
     .map((p) => {
+      if (p.head) {
+        no = 0; // «Sinflar bo'yicha»: har bir sinf sarlavhasidan keyin raqamlash 1 dan
+        return `<div class="shead">${esc(t(p.head))}</div>`;
+      }
       if (p.sinov)
         return `<${p.ready ? "button" : "div"} class="lrow ${p.ready ? "sinov" : "off"}" data-sid="${p.sinov}">
           <div class="lnum sn-num">✍</div><div class="lbody"><div class="lhead"><span class="code">SINOV</span><span class="chip ${p.ready ? "ok" : ""}">${esc(t(p.ready ? T.ready : T.later))}</span></div>
@@ -866,18 +877,20 @@ async function glossary(id) {
   const live = fresh();
   const g = await getJSON(`${base(id)}glossary.json`);
   if (!live()) return;
+  const sinf = /^K\d/.test(id); // «Sinflar bo'yicha»: tarjima — ikkinchi til (uz ↔ ru), inglizcha emas
+  const alt = sinf ? (lang === "ru" ? "uz" : "ru") : "en";
   view.innerHTML = `<input class="search" type="search" placeholder="${esc(t(T.search))}"><div class="card" id="gl"></div>`;
   const box = $("#gl");
   const paint = (q) => {
     const rows = g
       .map((x, i) => ({ ...x, i }))
-      .filter((x) => !q || [x.en, x[lang]].join(" ").toLowerCase().includes(q));
+      .filter((x) => !q || [x.en, x[lang], x[alt]].join(" ").toLowerCase().includes(q));
     box.innerHTML =
       rows
         .map(
           (x) => `<div class="term" data-a="g${x.i}">
           <div class="tm">${esc(x[lang] || x.en)}</div>
-          ${lang !== "en" ? `<div class="tr" lang="en">${esc(x.en)}</div>` : ""}
+          ${lang !== "en" || sinf ? `<div class="tr" lang="${alt}">${esc(x[alt] || "")}</div>` : ""}
           ${x.formula ? `<div class="f">${tex(x.formula, false)}</div>` : ""}</div>`,
         )
         .join("") || `<div class="muted">—</div>`;
@@ -982,7 +995,7 @@ async function quiz(id) {
           )
           .join("")
       : "";
-    view.innerHTML = `${isExam ? `<p><button class="btn ghost wide" id="toExam">⏱ ${esc(t(XT.backExam))}</button></p>` : ""}<div class="muted">${esc(t(T.question))} ${st.i + 1} / ${Q.length}</div>
+    view.innerHTML = `${isExam ? `<p><button class="btn ghost wide" id="toExam">⏱ ${esc(t(XT.backExam))}</button></p>` : ""}<div class="muted">${esc(t(T.question))} ${st.i + 1} / ${Q.length}${q.difficulty ? ` <span class="chip ${q.difficulty}">${esc(t(T.diff[q.difficulty]))}</span>` : ""}</div>
         <div class="progress"><i style="width:${pct}%"></i></div>
         <section class="card" data-a="${a}">${A(bi(qObj(q), "p"), a + "s")}
           ${q.figure ? `<img class="fig" data-a="${a}f" src="${base(id)}${q.figure}?v=${VER}" alt="${q.id}">` : ""}
@@ -1442,13 +1455,16 @@ async function homework(id) {
 // Oldingi / keyingi dars (mustaqil ish oxirida)
 // Tartib: moduller.json dagi modullar ketma-ketligi, modul ichida `plan` tartibi; faqat tayyor (index.json dagi) darslar.
 // Modul chegarasida qo'shni modulning birinchi/oxirgi tayyor darsiga o'tadi (tugmada "Keyingi modul" deb yoziladi).
+// M9 (o'zbekcha) va M10 (sinflar bo'yicha) o'z ichida aylanadi; boshqa modullardan ularga o'tilmaydi
+const grpL = (id) => (/^B1U-/.test(id) ? "mono" : /^K\d/.test(id) ? "sinf" : "");
+const grpM = (m) => (m.mono ? "mono" : m.sinf ? "sinf" : "");
 async function lessonSeq(id) {
-  const own = isMono({ view: "lesson", id }); // M9 o'z ichida aylanadi; boshqa modullardan M9 ga o'tilmaydi
+  const own = grpL(id);
   const [M, idx] = await Promise.all([getJSON("moduller.json"), getJSON("darslar/index.json")]);
   const ready = Object.fromEntries(idx.map((L) => [L.id, L]));
   const seq = [];
   M.modules.forEach((m) => {
-    if (m.about || !!m.mono !== own) return;
+    if (m.about || grpM(m) !== own) return;
     const ids = (m.plan || []).map((p) => p.id).filter((x) => ready[x] && ready[x].module === m.id);
     idx.forEach((L) => {
       if (L.module === m.id && !ids.includes(L.id)) ids.push(L.id);

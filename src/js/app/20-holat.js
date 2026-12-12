@@ -23,6 +23,8 @@ let lang = userLang;
 // faqat o'zbekcha modul (M9, B1U darslari, sinov testlari): tanlangan tildan qat'i nazar o'zbekcha ko'rsatiladi
 const isMono = (s) =>
   (s.view === "module" && s.mod === "M9") || (s.view === "lesson" && /^B1U-/.test(s.id || "")) || s.view === "sinov";
+// «Sinflar bo'yicha» moduli (M10, K… darslari): faqat o'zbekcha va ruscha (EN tugmasi yashiriladi)
+const isSinf = (s) => (s.view === "module" && s.mod === "M10") || (s.view === "lesson" && /^K\d/.test(s.id || ""));
 const cache = {};
 const $ = (s, el = document) => el.querySelector(s);
 const view = $("#view");

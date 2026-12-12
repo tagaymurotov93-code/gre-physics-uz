@@ -69,9 +69,13 @@ async function render() {
   netFail = false;
   const live = fresh();
   const mono = isMono(state);
-  lang = mono ? "uz" : userLang;
+  const sinf = !mono && isSinf(state);
+  lang = mono ? "uz" : sinf && userLang === "en" ? "uz" : userLang;
   document.documentElement.lang = lang;
   $(".langs").style.visibility = mono ? "hidden" : "";
+  const enB = $('.langs button[data-lang="en"]');
+  if (enB) enB.hidden = sinf;
+  document.querySelectorAll(".langs button").forEach((b) => b.classList.toggle("on", b.dataset.lang === lang));
   try {
     if (extViews[state.view]) {
       $("#tabs").hidden = true;

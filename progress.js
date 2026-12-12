@@ -1,4 +1,4 @@
-/* AVTOMATIK YIG'ILGAN FAYL — bu yerda tahrirlamang. Manba: src/js/progress/ · yig'ish: miniapp/yig.bat · nazorat: 55274eaef475 */
+/* AVTOMATIK YIG'ILGAN FAYL — bu yerda tahrirlamang. Manba: src/js/progress/ · yig'ish: miniapp/yig.bat · nazorat: f30381ca1ee3 */
 /* GRE Physics Uz — shaxsiy progress va statistika (Mini App profili).
  *
  * Saqlash: localStorage["gre:pg"] (tezkor kesh, internetsiz ham ishlaydi) +
@@ -471,7 +471,12 @@ function order() {
   const ready = new Set(IDX.map((x) => x.id));
   const out = [];
   // faqat o'zbekcha modul (mono) oxirida: «keyingi dars» boshqa modullardan unga o'tib ketmasligi uchun
-  [...MODS.modules.filter((m) => !m.mono), ...MODS.modules.filter((m) => m.mono)].forEach((m) => {
+  // «Sinflar bo'yicha» (sinf) ham shunday — oxirida
+  [
+    ...MODS.modules.filter((m) => !m.mono && !m.sinf),
+    ...MODS.modules.filter((m) => m.mono),
+    ...MODS.modules.filter((m) => m.sinf),
+  ].forEach((m) => {
     const plan =
       m.plan && m.plan.length ? m.plan.map((p) => p.id) : IDX.filter((x) => x.module === m.id).map((x) => x.id);
     plan.forEach((id) => {
@@ -519,7 +524,8 @@ function accOf(q) {
 function totals() {
   // M9 — B1S ning o'zbekcha nusxasi: hisobga faqat foydalanuvchi uni boshlagan bo'lsa kiradi
   const monoOn = Object.keys(doc.L).some((id) => /^B1U-/.test(id));
-  const ids = order().filter((id) => monoOn || !/^B1U-/.test(id));
+  const sinfOn = Object.keys(doc.L).some((id) => /^K\d/.test(id)); // M10 ham faqat boshlangan bo'lsa
+  const ids = order().filter((id) => (monoOn || !/^B1U-/.test(id)) && (sinfOn || !/^K\d/.test(id)));
   let done = 0,
     started = 0,
     ok = 0,

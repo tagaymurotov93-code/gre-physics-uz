@@ -40,7 +40,7 @@ async function quiz(id) {
           )
           .join("")
       : "";
-    view.innerHTML = `${isExam ? `<p><button class="btn ghost wide" id="toExam">⏱ ${esc(t(XT.backExam))}</button></p>` : ""}<div class="muted">${esc(t(T.question))} ${st.i + 1} / ${Q.length}</div>
+    view.innerHTML = `${isExam ? `<p><button class="btn ghost wide" id="toExam">⏱ ${esc(t(XT.backExam))}</button></p>` : ""}<div class="muted">${esc(t(T.question))} ${st.i + 1} / ${Q.length}${q.difficulty ? ` <span class="chip ${q.difficulty}">${esc(t(T.diff[q.difficulty]))}</span>` : ""}</div>
         <div class="progress"><i style="width:${pct}%"></i></div>
         <section class="card" data-a="${a}">${A(bi(qObj(q), "p"), a + "s")}
           ${q.figure ? `<img class="fig" data-a="${a}f" src="${base(id)}${q.figure}?v=${VER}" alt="${q.id}">` : ""}

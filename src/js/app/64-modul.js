@@ -13,6 +13,10 @@ async function moduleView(mid) {
   let no = m.plan && m.plan[0] && /-L00$/.test(m.plan[0].id) && m.mono ? -1 : 0; // M9: raqam dars kodi bilan bir xil (L00 — 0)
   const rows = plan
     .map((p) => {
+      if (p.head) {
+        no = 0; // «Sinflar bo'yicha»: har bir sinf sarlavhasidan keyin raqamlash 1 dan
+        return `<div class="shead">${esc(t(p.head))}</div>`;
+      }
       if (p.sinov)
         return `<${p.ready ? "button" : "div"} class="lrow ${p.ready ? "sinov" : "off"}" data-sid="${p.sinov}">
           <div class="lnum sn-num">✍</div><div class="lbody"><div class="lhead"><span class="code">SINOV</span><span class="chip ${p.ready ? "ok" : ""}">${esc(t(p.ready ? T.ready : T.later))}</span></div>

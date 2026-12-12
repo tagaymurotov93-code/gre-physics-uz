@@ -1,13 +1,16 @@
 // Oldingi / keyingi dars (mustaqil ish oxirida)
 // Tartib: moduller.json dagi modullar ketma-ketligi, modul ichida `plan` tartibi; faqat tayyor (index.json dagi) darslar.
 // Modul chegarasida qo'shni modulning birinchi/oxirgi tayyor darsiga o'tadi (tugmada "Keyingi modul" deb yoziladi).
+// M9 (o'zbekcha) va M10 (sinflar bo'yicha) o'z ichida aylanadi; boshqa modullardan ularga o'tilmaydi
+const grpL = (id) => (/^B1U-/.test(id) ? "mono" : /^K\d/.test(id) ? "sinf" : "");
+const grpM = (m) => (m.mono ? "mono" : m.sinf ? "sinf" : "");
 async function lessonSeq(id) {
-  const own = isMono({ view: "lesson", id }); // M9 o'z ichida aylanadi; boshqa modullardan M9 ga o'tilmaydi
+  const own = grpL(id);
   const [M, idx] = await Promise.all([getJSON("moduller.json"), getJSON("darslar/index.json")]);
   const ready = Object.fromEntries(idx.map((L) => [L.id, L]));
   const seq = [];
   M.modules.forEach((m) => {
-    if (m.about || !!m.mono !== own) return;
+    if (m.about || grpM(m) !== own) return;
     const ids = (m.plan || []).map((p) => p.id).filter((x) => ready[x] && ready[x].module === m.id);
     idx.forEach((L) => {
       if (L.module === m.id && !ids.includes(L.id)) ids.push(L.id);
