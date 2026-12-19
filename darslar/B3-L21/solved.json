@@ -1,0 +1,884 @@
+[
+ {
+  "id": "B3-L21-S01",
+  "difficulty": "easy",
+  "statement": {
+   "uz": "Raketa Yerga nisbatan $0.6c$ bilan uchadi va o'ziga nisbatan $0.7c$ tezlikli zondni a) oldinga; b) orqaga otadi. Ikkala holda zondning Yerga nisbatan tezligini toping. c) Galiley formulasi qanday javob berardi?",
+   "ru": "Ракета летит относительно Земли со скоростью $0.6c$ и выпускает зонд со скоростью $0.7c$ относительно себя а) вперёд; б) назад. Найдите скорость зонда относительно Земли в обоих случаях. в) Что дала бы формула Галилея?",
+   "en": "A rocket flies at $0.6c$ relative to Earth and launches a probe at $0.7c$ relative to itself a) forward; b) backward. Find the probe's speed relative to Earth in both cases. c) What would the Galilean formula give?"
+  },
+  "figure": "figures/B3-L21-S01.png",
+  "solution": {
+   "uz": [
+    "a) $u'=0.7c$, $v=0.6c$: $$u=\\frac{0.7+0.6}{1+0.42}c=\\frac{1.3}{1.42}c=0.915c$$",
+    "b) $u'=-0.7c$: $$u=\\frac{-0.7+0.6}{1-0.42}c=\\frac{-0.1}{0.58}c=-0.172c$$",
+    "Zond Yerga nisbatan orqaga, ammo $0.1c$ emas, $0.172c$ bilan uchadi. c) Galiley: $1.3c$ — yorug'likdan tez, va $-0.1c$. Relyativistik natija har doim $\\left|u\\right|<c$."
+   ],
+   "ru": [
+    "а) $u'=0.7c$, $v=0.6c$: $$u=\\frac{0.7+0.6}{1+0.42}c=\\frac{1.3}{1.42}c=0.915c$$",
+    "б) $u'=-0.7c$: $$u=\\frac{-0.7+0.6}{1-0.42}c=\\frac{-0.1}{0.58}c=-0.172c$$",
+    "Зонд летит относительно Земли назад, но не со скоростью $0.1c$, а $0.172c$. в) Галилей: $1.3c$ — быстрее света, и $-0.1c$. Релятивистский результат всегда $\\left|u\\right|<c$."
+   ],
+   "en": [
+    "a) $u'=0.7c$, $v=0.6c$: $$u=\\frac{0.7+0.6}{1+0.42}c=\\frac{1.3}{1.42}c=0.915c$$",
+    "b) $u'=-0.7c$: $$u=\\frac{-0.7+0.6}{1-0.42}c=\\frac{-0.1}{0.58}c=-0.172c$$",
+    "The probe moves backward relative to Earth, but at $0.172c$, not $0.1c$. c) Galileo: $1.3c$ — faster than light — and $-0.1c$. The relativistic result always has $\\left|u\\right|<c$."
+   ]
+  },
+  "rules": [
+   {
+    "uz": "Tezliklarni qo'shish: $u=\\frac{u'+v}{1+\\frac{u'v}{c^2}}$",
+    "ru": "Сложение скоростей: $u=\\frac{u'+v}{1+\\frac{u'v}{c^2}}$",
+    "en": "Velocity addition: $u=\\frac{u'+v}{1+\\frac{u'v}{c^2}}$"
+   },
+   null,
+   null
+  ],
+  "basis": {
+   "uz": "Tezliklarni qo'shish",
+   "ru": "Сложение скоростей",
+   "en": "Velocity addition"
+  },
+  "answer": "0.915c;\\ -0.172c",
+  "verified_by_code": true,
+  "check": "_build/content.py::check_S01",
+  "source": "OpenStax University Physics, 3-jild, 5.6 g'oyasi asosida; sharti o'zgartirilgan"
+ },
+ {
+  "id": "B3-L21-S02",
+  "difficulty": "easy",
+  "statement": {
+   "uz": "a) $v$ tezlikli raketadan oldinga va orqaga yorug'lik chiqarilsa, Yerda uning tezligi qancha bo'ladi? b) Raketa ichida sindirish ko'rsatkichi $n=1.5$ bo'lgan shisha sterjen bo'ylab yorug'lik $\\frac{c}{n}$ bilan tarqaladi; raketa $0.5c$ bilan uchadi. Yerda yorug'lik tezligi qancha? c) Nima uchun birinchi tartibli Fizo formulasi bu yerda yaramaydi?",
+   "ru": "а) Какой будет скорость света на Земле, если его испускают вперёд и назад из ракеты со скоростью $v$? б) В ракете свет идёт вдоль стеклянного стержня с показателем преломления $n=1.5$ со скоростью $\\frac{c}{n}$; ракета летит со скоростью $0.5c$. Какова скорость света на Земле? в) Почему здесь не годится формула Физо первого порядка?",
+   "en": "a) If light is emitted forward and backward from a rocket moving at $v$, what is its speed on Earth? b) Inside the rocket light travels along a glass rod of refractive index $n=1.5$ at $\\frac{c}{n}$; the rocket flies at $0.5c$. What is the speed of light on Earth? c) Why does the first-order Fizeau formula fail here?"
+  },
+  "figure": "figures/B3-L21-S02.png",
+  "solution": {
+   "uz": [
+    "a) $u'=\\pm c$: $$u=\\frac{\\pm c+v}{1\\pm\\frac{v}{c}}=\\pm c$$",
+    "Ikkinchi postulat tezliklarni qo'shish formulasidan avtomatik chiqadi. b) $u'=\\frac{c}{1.5}=0.667c$: $$u=\\frac{0.667+0.5}{1+0.333}c=0.875c$$",
+    "c) Fizo formulasi $\\frac{c}{n}+v\\left(1-\\frac{1}{n^2}\\right)=0.944c$ faqat $v\\ll c$ uchun; bu yerda $v=0.5c$, ikkinchi tartibli hadlar katta."
+   ],
+   "ru": [
+    "а) $u'=\\pm c$: $$u=\\frac{\\pm c+v}{1\\pm\\frac{v}{c}}=\\pm c$$",
+    "Второй постулат автоматически следует из формулы сложения. б) $u'=\\frac{c}{1.5}=0.667c$: $$u=\\frac{0.667+0.5}{1+0.333}c=0.875c$$",
+    "в) Формула Физо $\\frac{c}{n}+v\\left(1-\\frac{1}{n^2}\\right)=0.944c$ верна лишь при $v\\ll c$; здесь $v=0.5c$, члены второго порядка велики."
+   ],
+   "en": [
+    "a) $u'=\\pm c$: $$u=\\frac{\\pm c+v}{1\\pm\\frac{v}{c}}=\\pm c$$",
+    "The second postulate follows automatically from the addition formula. b) $u'=\\frac{c}{1.5}=0.667c$: $$u=\\frac{0.667+0.5}{1+0.333}c=0.875c$$",
+    "c) The Fizeau formula $\\frac{c}{n}+v\\left(1-\\frac{1}{n^2}\\right)=0.944c$ holds only for $v\\ll c$; here $v=0.5c$ and second-order terms are large."
+   ]
+  },
+  "rules": [
+   {
+    "uz": "Tezliklarni qo'shish: $u=\\frac{u'+v}{1+\\frac{u'v}{c^2}}$",
+    "ru": "Сложение скоростей: $u=\\frac{u'+v}{1+\\frac{u'v}{c^2}}$",
+    "en": "Velocity addition: $u=\\frac{u'+v}{1+\\frac{u'v}{c^2}}$"
+   },
+   null,
+   {
+    "uz": "Fizo tajribasi: $u\\approx\\frac{c}{n}+v\\left(1-\\frac{1}{n^2}\\right)$",
+    "ru": "Опыт Физо: $u\\approx\\frac{c}{n}+v\\left(1-\\frac{1}{n^2}\\right)$",
+    "en": "Fizeau experiment: $u\\approx\\frac{c}{n}+v\\left(1-\\frac{1}{n^2}\\right)$"
+   }
+  ],
+  "basis": {
+   "uz": "Yorug'lik tezligining invariantligi, muhitdagi yorug'lik",
+   "ru": "Инвариантность скорости света, свет в среде",
+   "en": "Invariance of the speed of light, light in a medium"
+  },
+  "answer": "\\pm c;\\ 0.875c",
+  "verified_by_code": true,
+  "check": "_build/content.py::check_S02",
+  "source": "original (B3-L21, S02)"
+ },
+ {
+  "id": "B3-L21-S03",
+  "difficulty": "medium",
+  "statement": {
+   "uz": "Laboratoriyada ikki zarra bir-biriga qarab har biri $0.8c$ bilan uchadi. a) Ular orasidagi masofa qanday tezlikda kamayadi? b) Bir zarraning ikkinchisi sistemasidagi tezligini toping. c) Shu nisbiy harakatning Lorens omilini ikki usulda toping.",
+   "ru": "В лаборатории две частицы летят навстречу друг другу, каждая со скоростью $0.8c$. а) С какой скоростью уменьшается расстояние между ними? б) Найдите скорость одной частицы в системе другой. в) Найдите двумя способами множитель Лоренца этого относительного движения.",
+   "en": "In the lab two particles fly towards each other, each at $0.8c$. a) At what rate does the distance between them shrink? b) Find the speed of one particle in the frame of the other. c) Find the Lorentz factor of this relative motion in two ways."
+  },
+  "figure": "figures/B3-L21-S03.png",
+  "solution": {
+   "uz": [
+    "a) Laboratoriya sistemasida: $$v_{cl}=0.8c+0.8c=1.6c$$",
+    "Bu hech qaysi jismning tezligi emas — postulat buzilmaydi. b) Ikkinchi zarra sistemasi $v=-0.8c$ bilan harakatlanadi: $$v_{rel}=\\frac{0.8+0.8}{1+0.64}c=\\frac{40}{41}c=0.976c$$",
+    "c) To'g'ridan-to'g'ri va $\\gamma_u$ formulasi bilan ($\\gamma=\\frac{5}{3}$): $$\\gamma_{rel}=\\frac{1}{\\sqrt{1-\\left(40/41\\right)^2}}=\\frac{41}{9},\\qquad \\gamma^2\\left(1+0.64\\right)=\\frac{25}{9}\\cdot1.64=\\frac{41}{9}$$"
+   ],
+   "ru": [
+    "а) В лабораторной системе: $$v_{cl}=0.8c+0.8c=1.6c$$",
+    "Это не скорость какого-либо тела — постулат не нарушается. б) Система второй частицы движется со скоростью $v=-0.8c$: $$v_{rel}=\\frac{0.8+0.8}{1+0.64}c=\\frac{40}{41}c=0.976c$$",
+    "в) Напрямую и по формуле для $\\gamma_u$ ($\\gamma=\\frac{5}{3}$): $$\\gamma_{rel}=\\frac{1}{\\sqrt{1-\\left(40/41\\right)^2}}=\\frac{41}{9},\\qquad \\gamma^2\\left(1+0.64\\right)=\\frac{25}{9}\\cdot1.64=\\frac{41}{9}$$"
+   ],
+   "en": [
+    "a) In the lab frame: $$v_{cl}=0.8c+0.8c=1.6c$$",
+    "This is not the speed of any body — the postulate is not violated. b) The second particle's frame moves at $v=-0.8c$: $$v_{rel}=\\frac{0.8+0.8}{1+0.64}c=\\frac{40}{41}c=0.976c$$",
+    "c) Directly and with the $\\gamma_u$ formula ($\\gamma=\\frac{5}{3}$): $$\\gamma_{rel}=\\frac{1}{\\sqrt{1-\\left(40/41\\right)^2}}=\\frac{41}{9},\\qquad \\gamma^2\\left(1+0.64\\right)=\\frac{25}{9}\\cdot1.64=\\frac{41}{9}$$"
+   ]
+  },
+  "rules": [
+   null,
+   {
+    "uz": "Nisbiy tezlik: $v_{rel}=\\frac{u_1+u_2}{1+\\frac{u_1u_2}{c^2}}$",
+    "ru": "Относительная скорость: $v_{rel}=\\frac{u_1+u_2}{1+\\frac{u_1u_2}{c^2}}$",
+    "en": "Relative speed: $v_{rel}=\\frac{u_1+u_2}{1+\\frac{u_1u_2}{c^2}}$"
+   },
+   {
+    "uz": "Lorens omili almashinuvi: $\\gamma_u=\\gamma_v\\gamma_{u'}\\left(1+\\frac{u'_xv}{c^2}\\right)$",
+    "ru": "Преобразование множителя Лоренца: $\\gamma_u=\\gamma_v\\gamma_{u'}\\left(1+\\frac{u'_xv}{c^2}\\right)$",
+    "en": "Transforming γ: $\\gamma_u=\\gamma_v\\gamma_{u'}\\left(1+\\frac{u'_xv}{c^2}\\right)$"
+   }
+  ],
+  "basis": {
+   "uz": "Yaqinlashish tezligi va nisbiy tezlik",
+   "ru": "Скорость сближения и относительная скорость",
+   "en": "Closing speed and relative speed"
+  },
+  "answer": "1.6c;\\ \\frac{40}{41}c;\\ \\gamma=\\frac{41}{9}",
+  "verified_by_code": true,
+  "check": "_build/content.py::check_S03",
+  "source": "original (B3-L21, S03)"
+ },
+ {
+  "id": "B3-L21-S04",
+  "difficulty": "medium",
+  "statement": {
+   "uz": "$S'$ sistemada zarra $y'$ o'qi bo'ylab $0.6c$ bilan harakatlanadi. $S'$ esa $S$ ga nisbatan $x$ bo'ylab $0.8c$ bilan uchadi. a) Zarra tezligining $S$ dagi komponentalarini toping. b) Tezlik moduli va $x$ o'qi bilan burchagini toping. c) Zarraning Lorens omilini ikki usulda tekshiring.",
+   "ru": "В системе $S'$ частица движется вдоль оси $y'$ со скоростью $0.6c$. Система $S'$ летит относительно $S$ вдоль $x$ со скоростью $0.8c$. а) Найдите компоненты скорости частицы в $S$. б) Найдите модуль скорости и угол с осью $x$. в) Проверьте двумя способами множитель Лоренца частицы.",
+   "en": "In frame $S'$ a particle moves along the $y'$ axis at $0.6c$. $S'$ moves relative to $S$ along $x$ at $0.8c$. a) Find the components of the particle's velocity in $S$. b) Find the speed and the angle with the $x$ axis. c) Check the particle's Lorentz factor in two ways."
+  },
+  "figure": "figures/B3-L21-S04.png",
+  "solution": {
+   "uz": [
+    "a) $u'_x=0$, $\\gamma=\\frac{5}{3}$: $$u_x=v=0.8c,\\qquad u_y=\\frac{u'_y}{\\gamma}=\\frac{0.6c}{5/3}=0.36c$$",
+    "b) Modul va burchak: $$u=\\sqrt{0.64+0.1296}\\,c=0.877c,\\qquad \\tan\\alpha=\\frac{0.36}{0.8}\\ \\Rightarrow\\ \\alpha=24.2^\\circ$$",
+    "Galiley bo'yicha $u=1.0c$ bo'lardi. c) $\\gamma_u=\\gamma_v\\gamma_{u'}$ ($u'_x=0$): $$\\gamma_u=\\frac{5}{3}\\cdot1.25=2.083,\\qquad \\frac{1}{\\sqrt{1-0.877^2}}=2.083$$"
+   ],
+   "ru": [
+    "а) $u'_x=0$, $\\gamma=\\frac{5}{3}$: $$u_x=v=0.8c,\\qquad u_y=\\frac{u'_y}{\\gamma}=\\frac{0.6c}{5/3}=0.36c$$",
+    "б) Модуль и угол: $$u=\\sqrt{0.64+0.1296}\\,c=0.877c,\\qquad \\tan\\alpha=\\frac{0.36}{0.8}\\ \\Rightarrow\\ \\alpha=24.2^\\circ$$",
+    "По Галилею было бы $u=1.0c$. в) $\\gamma_u=\\gamma_v\\gamma_{u'}$ ($u'_x=0$): $$\\gamma_u=\\frac{5}{3}\\cdot1.25=2.083,\\qquad \\frac{1}{\\sqrt{1-0.877^2}}=2.083$$"
+   ],
+   "en": [
+    "a) $u'_x=0$, $\\gamma=\\frac{5}{3}$: $$u_x=v=0.8c,\\qquad u_y=\\frac{u'_y}{\\gamma}=\\frac{0.6c}{5/3}=0.36c$$",
+    "b) Magnitude and angle: $$u=\\sqrt{0.64+0.1296}\\,c=0.877c,\\qquad \\tan\\alpha=\\frac{0.36}{0.8}\\ \\Rightarrow\\ \\alpha=24.2^\\circ$$",
+    "Galileo would give $u=1.0c$. c) $\\gamma_u=\\gamma_v\\gamma_{u'}$ ($u'_x=0$): $$\\gamma_u=\\frac{5}{3}\\cdot1.25=2.083,\\qquad \\frac{1}{\\sqrt{1-0.877^2}}=2.083$$"
+   ]
+  },
+  "rules": [
+   {
+    "uz": "Ko'ndalang tezlik: $u_y=\\frac{u'_y}{\\gamma\\left(1+\\frac{u'_xv}{c^2}\\right)}$",
+    "ru": "Поперечная скорость: $u_y=\\frac{u'_y}{\\gamma\\left(1+\\frac{u'_xv}{c^2}\\right)}$",
+    "en": "Transverse velocity: $u_y=\\frac{u'_y}{\\gamma\\left(1+\\frac{u'_xv}{c^2}\\right)}$"
+   },
+   null,
+   {
+    "uz": "Lorens omili almashinuvi: $\\gamma_u=\\gamma_v\\gamma_{u'}\\left(1+\\frac{u'_xv}{c^2}\\right)$",
+    "ru": "Преобразование множителя Лоренца: $\\gamma_u=\\gamma_v\\gamma_{u'}\\left(1+\\frac{u'_xv}{c^2}\\right)$",
+    "en": "Transforming γ: $\\gamma_u=\\gamma_v\\gamma_{u'}\\left(1+\\frac{u'_xv}{c^2}\\right)$"
+   }
+  ],
+  "basis": {
+   "uz": "Ko'ndalang tezliklarni almashtirish",
+   "ru": "Преобразование поперечных скоростей",
+   "en": "Transforming transverse velocities"
+  },
+  "answer": "0.8c,\\ 0.36c;\\ 0.877c,\\ 24.2^\\circ;\\ \\gamma=2.08",
+  "verified_by_code": true,
+  "check": "_build/content.py::check_S04",
+  "source": "OpenStax University Physics, 3-jild, 5.6 g'oyasi asosida; sharti o'zgartirilgan"
+ },
+ {
+  "id": "B3-L21-S05",
+  "difficulty": "medium",
+  "statement": {
+   "uz": "Fizo tajribasida suv ($n=1.333$) quvurlarda $v=7.0\\ \\mathrm{m/s}$ bilan oqadi. a) Suv oqimi bo'ylab yorug'lik tezligi Galiley bo'yicha qanchaga, aslida qanchaga ortadi? b) Ikki nur suvda jami $\\ell=3.0\\ \\mathrm{m}$ yo'lni oqim bo'ylab va oqimga qarshi o'tadi. $\\lambda=530\\ \\mathrm{nm}$ da interferension polosalar qancha siljiydi? (B1-L44 bilan ko'prik.)",
+   "ru": "В опыте Физо вода ($n=1.333$) течёт в трубах со скоростью $v=7.0\\ \\mathrm{m/s}$. а) На сколько возрастает скорость света по течению по Галилею и на самом деле? б) Два луча проходят в воде путь $\\ell=3.0\\ \\mathrm{m}$ по течению и против течения. На сколько сместятся интерференционные полосы при $\\lambda=530\\ \\mathrm{nm}$? (Мост к B1-L44.)",
+   "en": "In the Fizeau experiment water ($n=1.333$) flows through tubes at $v=7.0\\ \\mathrm{m/s}$. a) By how much does the speed of light along the flow increase according to Galileo, and actually? b) Two beams travel a total path $\\ell=3.0\\ \\mathrm{m}$ in water, with and against the flow. By how many fringes does the pattern shift at $\\lambda=530\\ \\mathrm{nm}$? (Bridge to B1-L44.)"
+  },
+  "figure": "figures/B3-L21-S05.png",
+  "solution": {
+   "uz": [
+    "a) Galiley: $+7.0\\ \\mathrm{m/s}$. Qo'shish formulasining birinchi tartibli yoyilmasi: $$\\Delta u=v\\left(1-\\frac{1}{n^2}\\right)=7.0\\cdot0.437=3.06\\ \\mathrm{m/s}$$",
+    "b) Vaqtlar farqi $\\Delta t=\\ell\\left[\\frac{1}{c/n-fv}-\\frac{1}{c/n+fv}\\right]\\approx\\frac{2\\ell fvn^2}{c^2}$, $f=1-\\frac{1}{n^2}$, polosalar soni $\\frac{c\\Delta t}{\\lambda}$: $$\\Delta N=\\frac{2\\ell v\\left(n^2-1\\right)}{\\lambda c}=\\frac{2\\cdot3.0\\cdot7.0\\cdot0.777}{5.3\\cdot10^{-7}\\cdot3.0\\cdot10^8}=0.21$$",
+    "Galiley bo'yicha ($f=1$) siljish $2.3$ marta katta bo'lardi — Fizo o'lchagan qiymat Frenel koeffitsiyentini tasdiqlagan."
+   ],
+   "ru": [
+    "а) Галилей: $+7.0\\ \\mathrm{m/s}$. Разложение формулы сложения первого порядка: $$\\Delta u=v\\left(1-\\frac{1}{n^2}\\right)=7.0\\cdot0.437=3.06\\ \\mathrm{m/s}$$",
+    "б) Разность времён $\\Delta t=\\ell\\left[\\frac{1}{c/n-fv}-\\frac{1}{c/n+fv}\\right]\\approx\\frac{2\\ell fvn^2}{c^2}$, $f=1-\\frac{1}{n^2}$, число полос $\\frac{c\\Delta t}{\\lambda}$: $$\\Delta N=\\frac{2\\ell v\\left(n^2-1\\right)}{\\lambda c}=\\frac{2\\cdot3.0\\cdot7.0\\cdot0.777}{5.3\\cdot10^{-7}\\cdot3.0\\cdot10^8}=0.21$$",
+    "По Галилею ($f=1$) сдвиг был бы в $2.3$ раза больше — измерение Физо подтвердило коэффициент Френеля."
+   ],
+   "en": [
+    "a) Galileo: $+7.0\\ \\mathrm{m/s}$. First-order expansion of the addition formula: $$\\Delta u=v\\left(1-\\frac{1}{n^2}\\right)=7.0\\cdot0.437=3.06\\ \\mathrm{m/s}$$",
+    "b) The time difference is $\\Delta t=\\ell\\left[\\frac{1}{c/n-fv}-\\frac{1}{c/n+fv}\\right]\\approx\\frac{2\\ell fvn^2}{c^2}$, $f=1-\\frac{1}{n^2}$; the fringe count is $\\frac{c\\Delta t}{\\lambda}$: $$\\Delta N=\\frac{2\\ell v\\left(n^2-1\\right)}{\\lambda c}=\\frac{2\\cdot3.0\\cdot7.0\\cdot0.777}{5.3\\cdot10^{-7}\\cdot3.0\\cdot10^8}=0.21$$",
+    "By Galileo ($f=1$) the shift would be $2.3$ times larger — Fizeau's measurement confirmed the Fresnel coefficient."
+   ]
+  },
+  "rules": [
+   {
+    "uz": "Fizo tajribasi: $u\\approx\\frac{c}{n}+v\\left(1-\\frac{1}{n^2}\\right)$",
+    "ru": "Опыт Физо: $u\\approx\\frac{c}{n}+v\\left(1-\\frac{1}{n^2}\\right)$",
+    "en": "Fizeau experiment: $u\\approx\\frac{c}{n}+v\\left(1-\\frac{1}{n^2}\\right)$"
+   },
+   null,
+   null
+  ],
+  "basis": {
+   "uz": "Fizo tajribasi, Frenel sudrash koeffitsiyenti (B1-L44 bilan ko'prik)",
+   "ru": "Опыт Физо, коэффициент увлечения Френеля (мост к B1-L44)",
+   "en": "The Fizeau experiment, the Fresnel drag coefficient (bridge to B1-L44)"
+  },
+  "answer": "3.06\\ \\mathrm{m/s};\\ \\Delta N=0.21",
+  "verified_by_code": true,
+  "check": "_build/content.py::check_S05",
+  "source": "OpenStax University Physics, 3-jild, 5.6 g'oyasi asosida; sharti o'zgartirilgan"
+ },
+ {
+  "id": "B3-L21-S06",
+  "difficulty": "medium",
+  "statement": {
+   "uz": "Kosmik kema $0.3c$ bilan uchadi. Yulduz kemaning harakatiga perpendikulyar yo'nalishda (Yer bilan bog'liq tinch sistemada) turibdi. a) Kemadan qaraganda yulduz qaysi burchakda ko'rinadi? b) Klassik hisob ($\\tan\\alpha=\\beta$) bilan solishtiring. c) Yer orbitasidagi tezlik ($29.8\\ \\mathrm{km/s}$) uchun aberratsiya burchagi qancha?",
+   "ru": "Космический корабль летит со скоростью $0.3c$. Звезда находится в направлении, перпендикулярном движению корабля (в покоящейся системе, связанной с Землёй). а) Под каким углом видна звезда с корабля? б) Сравните с классическим расчётом ($\\tan\\alpha=\\beta$). в) Каков угол аберрации для орбитальной скорости Земли ($29.8\\ \\mathrm{km/s}$)?",
+   "en": "A spacecraft flies at $0.3c$. A star lies perpendicular to the ship's motion (in the rest frame tied to Earth). a) At what angle does the star appear from the ship? b) Compare with the classical calculation ($\\tan\\alpha=\\beta$). c) What is the aberration angle for the Earth's orbital speed ($29.8\\ \\mathrm{km/s}$)?"
+  },
+  "figure": "figures/B3-L21-S06.png",
+  "solution": {
+   "uz": [
+    "a) Kema sistemasi Yerga nisbatan $\\beta=0.3$; yulduzdan kelgan nur Yer sistemasida $\\theta'=90^\\circ$ (yulduzga yo'nalish): $$\\cos\\theta=\\frac{0+\\beta}{1+0}=0.3\\ \\Rightarrow\\ \\theta=72.5^\\circ$$",
+    "Yulduz harakat yo'nalishiga $17.5^\\circ$ yaqinlashgan ko'rinadi. b) Klassik: $$\\alpha=\\arctan0.3=16.7^\\circ$$",
+    "Farq $0.8^\\circ$ — ikkinchi tartibli effekt. c) $\\beta=9.9\\cdot10^{-5}$, burchak kichik: $$\\alpha\\approx\\beta=9.9\\cdot10^{-5}\\ \\mathrm{rad}=20.5''$$"
+   ],
+   "ru": [
+    "а) Система корабля движется относительно Земли с $\\beta=0.3$; для луча от звезды в системе Земли $\\theta'=90^\\circ$ (направление на звезду): $$\\cos\\theta=\\frac{0+\\beta}{1+0}=0.3\\ \\Rightarrow\\ \\theta=72.5^\\circ$$",
+    "Звезда кажется смещённой к направлению движения на $17.5^\\circ$. б) Классически: $$\\alpha=\\arctan0.3=16.7^\\circ$$",
+    "Разница $0.8^\\circ$ — эффект второго порядка. в) $\\beta=9.9\\cdot10^{-5}$, угол мал: $$\\alpha\\approx\\beta=9.9\\cdot10^{-5}\\ \\mathrm{rad}=20.5''$$"
+   ],
+   "en": [
+    "a) The ship frame moves at $\\beta=0.3$ relative to Earth; for the ray from the star, $\\theta'=90^\\circ$ in the Earth frame (direction to the star): $$\\cos\\theta=\\frac{0+\\beta}{1+0}=0.3\\ \\Rightarrow\\ \\theta=72.5^\\circ$$",
+    "The star appears shifted towards the direction of motion by $17.5^\\circ$. b) Classically: $$\\alpha=\\arctan0.3=16.7^\\circ$$",
+    "The difference of $0.8^\\circ$ is a second-order effect. c) $\\beta=9.9\\cdot10^{-5}$, a small angle: $$\\alpha\\approx\\beta=9.9\\cdot10^{-5}\\ \\mathrm{rad}=20.5''$$"
+   ]
+  },
+  "rules": [
+   {
+    "uz": "Aberratsiya: $\\cos\\theta=\\frac{\\cos\\theta'+\\beta}{1+\\beta\\cos\\theta'}$",
+    "ru": "Аберрация: $\\cos\\theta=\\frac{\\cos\\theta'+\\beta}{1+\\beta\\cos\\theta'}$",
+    "en": "Aberration: $\\cos\\theta=\\frac{\\cos\\theta'+\\beta}{1+\\beta\\cos\\theta'}$"
+   },
+   null,
+   null
+  ],
+  "basis": {
+   "uz": "Yorug'lik aberratsiyasi",
+   "ru": "Аберрация света",
+   "en": "Aberration of light"
+  },
+  "answer": "72.5^\\circ;\\ 16.7^\\circ;\\ 20.5''",
+  "verified_by_code": true,
+  "check": "_build/content.py::check_S06",
+  "source": "original (B3-L21, S06)"
+ },
+ {
+  "id": "B3-L21-S07",
+  "difficulty": "hard",
+  "statement": {
+   "uz": "Zarra o'z sistemasida izotrop nurlanadi va laboratoriyada $\\gamma=10$ bilan harakatlanadi. a) Zarra sistemasida harakatga perpendikulyar chiqqan nurlar laboratoriyada qanday burchak ostida ketadi? b) Nurlanishning qancha qismi shu burchakdan kichik konusga tushadi? c) Zarra sistemasida $150^\\circ$ ga (orqaga) chiqqan nur laboratoriyada qanday burchakda?",
+   "ru": "Частица излучает изотропно в своей системе и движется в лаборатории с $\\gamma=10$. а) Под каким углом в лаборатории идут лучи, испущенные в системе частицы перпендикулярно движению? б) Какая доля излучения попадает в конус с меньшим углом? в) Под каким углом в лаборатории идёт луч, испущенный в системе частицы под $150^\\circ$ (назад)?",
+   "en": "A particle radiates isotropically in its own frame and moves in the lab with $\\gamma=10$. a) At what lab angle do rays emitted perpendicular to the motion in the particle frame travel? b) What fraction of the radiation falls in the cone with a smaller angle? c) At what lab angle does a ray emitted at $150^\\circ$ (backward) in the particle frame travel?"
+  },
+  "figure": "figures/B3-L21-S07.png",
+  "solution": {
+   "uz": [
+    "a) $\\theta'=90^\\circ$: $$\\cos\\theta=\\beta,\\qquad \\sin\\theta=\\frac{1}{\\gamma}=0.1\\ \\Rightarrow\\ \\theta=5.74^\\circ$$",
+    "b) Zarra sistemasidagi oldingi yarim sfera ($\\theta'<90^\\circ$) laboratoriyada $\\theta<5.74^\\circ$ konusga o'tadi — nurlanishning yarmi. c) $\\cos150^\\circ=-0.866$, $\\beta=0.995$: $$\\cos\\theta=\\frac{-0.866+0.995}{1-0.995\\cdot0.866}=0.932\\ \\Rightarrow\\ \\theta=21.2^\\circ$$",
+    "Hatto orqaga chiqqan nur ham laboratoriyada oldinga ketadi — relyativistik zarra «fara» kabi nurlanadi."
+   ],
+   "ru": [
+    "а) $\\theta'=90^\\circ$: $$\\cos\\theta=\\beta,\\qquad \\sin\\theta=\\frac{1}{\\gamma}=0.1\\ \\Rightarrow\\ \\theta=5.74^\\circ$$",
+    "б) Передняя полусфера ($\\theta'<90^\\circ$) в системе частицы переходит в лаборатории в конус $\\theta<5.74^\\circ$ — половина излучения. в) $\\cos150^\\circ=-0.866$, $\\beta=0.995$: $$\\cos\\theta=\\frac{-0.866+0.995}{1-0.995\\cdot0.866}=0.932\\ \\Rightarrow\\ \\theta=21.2^\\circ$$",
+    "Даже луч, испущенный назад, в лаборатории идёт вперёд — релятивистская частица светит как «фара»."
+   ],
+   "en": [
+    "a) $\\theta'=90^\\circ$: $$\\cos\\theta=\\beta,\\qquad \\sin\\theta=\\frac{1}{\\gamma}=0.1\\ \\Rightarrow\\ \\theta=5.74^\\circ$$",
+    "b) The forward hemisphere ($\\theta'<90^\\circ$) in the particle frame maps into the lab cone $\\theta<5.74^\\circ$ — half of the radiation. c) $\\cos150^\\circ=-0.866$, $\\beta=0.995$: $$\\cos\\theta=\\frac{-0.866+0.995}{1-0.995\\cdot0.866}=0.932\\ \\Rightarrow\\ \\theta=21.2^\\circ$$",
+    "Even a backward-emitted ray goes forward in the lab — a relativistic particle shines like a «headlight»."
+   ]
+  },
+  "rules": [
+   {
+    "uz": "Fara effekti: $\\sin\\theta=\\frac{1}{\\gamma}$",
+    "ru": "Эффект фары: $\\sin\\theta=\\frac{1}{\\gamma}$",
+    "en": "Headlight effect: $\\sin\\theta=\\frac{1}{\\gamma}$"
+   },
+   {
+    "uz": "Aberratsiya: $\\cos\\theta=\\frac{\\cos\\theta'+\\beta}{1+\\beta\\cos\\theta'}$",
+    "ru": "Аберрация: $\\cos\\theta=\\frac{\\cos\\theta'+\\beta}{1+\\beta\\cos\\theta'}$",
+    "en": "Aberration: $\\cos\\theta=\\frac{\\cos\\theta'+\\beta}{1+\\beta\\cos\\theta'}$"
+   },
+   null
+  ],
+  "basis": {
+   "uz": "Fara effekti, aberratsiya",
+   "ru": "Эффект фары, аберрация",
+   "en": "The headlight effect, aberration"
+  },
+  "answer": "5.74^\\circ;\\ \\frac{1}{2};\\ 21.2^\\circ",
+  "verified_by_code": true,
+  "check": "_build/content.py::check_S07",
+  "source": "original (B3-L21, S07)"
+ },
+ {
+  "id": "B3-L21-S08",
+  "difficulty": "easy",
+  "statement": {
+   "uz": "Yulduz Yerga $0.2c$ bilan to'g'ri yaqinlashadi. a) Uning $H_\\alpha$ chizig'i ($656.3\\ \\mathrm{nm}$) qanday to'lqin uzunligida kuzatiladi? b) Xuddi shunday tezlikda uzoqlashsa-chi? c) Klassik birinchi tartibli formula yaqinlashish uchun qanday xato beradi?",
+   "ru": "Звезда приближается прямо к Земле со скоростью $0.2c$. а) На какой длине волны наблюдается её линия $H_\\alpha$ ($656.3\\ \\mathrm{nm}$)? б) А если она удаляется с той же скоростью? в) Какую ошибку для сближения даёт классическая формула первого порядка?",
+   "en": "A star approaches Earth head-on at $0.2c$. a) At what wavelength is its $H_\\alpha$ line ($656.3\\ \\mathrm{nm}$) observed? b) And if it recedes at the same speed? c) What error does the classical first-order formula give for approach?"
+  },
+  "figure": "figures/B3-L21-S08.png",
+  "solution": {
+   "uz": [
+    "a) Yaqinlashish — $\\lambda$ kamayadi: $$\\lambda=\\lambda_0\\sqrt{\\frac{1-\\beta}{1+\\beta}}=656.3\\sqrt{\\frac{0.8}{1.2}}=535.9\\ \\mathrm{nm}$$",
+    "Qizil chiziq yashil bo'lib ko'rinadi. b) Uzoqlashish: $$\\lambda=656.3\\sqrt{\\frac{1.2}{0.8}}=803.8\\ \\mathrm{nm}$$",
+    "c) Klassik $\\lambda_0\\left(1-\\beta\\right)=525.0\\ \\mathrm{nm}$ — $11\\ \\mathrm{nm}$ xato: $\\beta=0.2$ da ikkinchi tartib sezilarli."
+   ],
+   "ru": [
+    "а) Сближение — $\\lambda$ уменьшается: $$\\lambda=\\lambda_0\\sqrt{\\frac{1-\\beta}{1+\\beta}}=656.3\\sqrt{\\frac{0.8}{1.2}}=535.9\\ \\mathrm{nm}$$",
+    "Красная линия видна зелёной. б) Удаление: $$\\lambda=656.3\\sqrt{\\frac{1.2}{0.8}}=803.8\\ \\mathrm{nm}$$",
+    "в) Классически $\\lambda_0\\left(1-\\beta\\right)=525.0\\ \\mathrm{nm}$ — ошибка $11\\ \\mathrm{nm}$: при $\\beta=0.2$ второй порядок заметен."
+   ],
+   "en": [
+    "a) Approach — $\\lambda$ decreases: $$\\lambda=\\lambda_0\\sqrt{\\frac{1-\\beta}{1+\\beta}}=656.3\\sqrt{\\frac{0.8}{1.2}}=535.9\\ \\mathrm{nm}$$",
+    "The red line appears green. b) Recession: $$\\lambda=656.3\\sqrt{\\frac{1.2}{0.8}}=803.8\\ \\mathrm{nm}$$",
+    "c) Classically $\\lambda_0\\left(1-\\beta\\right)=525.0\\ \\mathrm{nm}$ — an $11\\ \\mathrm{nm}$ error: at $\\beta=0.2$ the second order matters."
+   ]
+  },
+  "rules": [
+   {
+    "uz": "Bo'ylama Doppler: $f=f_0\\sqrt{\\frac{1+\\beta}{1-\\beta}}$",
+    "ru": "Продольный Доплер: $f=f_0\\sqrt{\\frac{1+\\beta}{1-\\beta}}$",
+    "en": "Longitudinal Doppler: $f=f_0\\sqrt{\\frac{1+\\beta}{1-\\beta}}$"
+   },
+   null,
+   null
+  ],
+  "basis": {
+   "uz": "Bo'ylama Doppler effekti",
+   "ru": "Продольный эффект Доплера",
+   "en": "The longitudinal Doppler effect"
+  },
+  "answer": "535.9\\ \\mathrm{nm};\\ 803.8\\ \\mathrm{nm}",
+  "verified_by_code": true,
+  "check": "_build/content.py::check_S08",
+  "source": "OpenStax University Physics, 3-jild, 5.7 g'oyasi asosida; sharti o'zgartirilgan"
+ },
+ {
+  "id": "B3-L21-S09",
+  "difficulty": "medium",
+  "statement": {
+   "uz": "Bo'ylama Doppler formulasini ikki usulda keltirib chiqaring: a) kuzatuvchi sistemasida (manba $v$ bilan uzoqlashadi, uning soati sekin); b) manba sistemasida (kuzatuvchi $v$ bilan uzoqlashadi, uning soati sekin). Natijalar bir xilmi?",
+   "ru": "Выведите формулу продольного эффекта Доплера двумя способами: а) в системе наблюдателя (источник удаляется со скоростью $v$, его часы замедлены); б) в системе источника (наблюдатель удаляется со скоростью $v$, его часы замедлены). Совпадают ли результаты?",
+   "en": "Derive the longitudinal Doppler formula in two ways: a) in the observer's frame (the source recedes at $v$, its clock runs slow); b) in the source frame (the observer recedes at $v$, his clock runs slow). Do the results agree?"
+  },
+  "figure": "figures/B3-L21-S09.png",
+  "solution": {
+   "uz": [
+    "a) Ikki cho'qqi orasida manba sistemasida $T_0$, kuzatuvchida $\\gamma T_0$; bu vaqtda manba $v\\gamma T_0$ uzoqlashadi: $$T=\\gamma T_0+\\frac{v\\gamma T_0}{c}=\\gamma\\left(1+\\beta\\right)T_0$$",
+    "b) Manba sistemasida to'lqin uzunligi $cT_0$; kuzatuvchi $v$ bilan qochadi, keyingi cho'qqi uni $\\frac{cT_0}{c-v}$ da quvib yetadi; kuzatuvchi soati bu vaqtni $\\gamma$ marta qisqa ko'radi: $$T=\\frac{T_0}{\\gamma\\left(1-\\beta\\right)}=\\frac{\\sqrt{1-\\beta^2}}{1-\\beta}T_0=\\gamma\\left(1+\\beta\\right)T_0$$",
+    "Ikkala usul bir xil: $$f=f_0\\sqrt{\\frac{1-\\beta}{1+\\beta}}$$",
+    "Tovushdan farqli, yorug'lik uchun faqat nisbiy tezlik muhim — nisbiylik prinsipi talabi."
+   ],
+   "ru": [
+    "а) Между двумя гребнями в системе источника $T_0$, у наблюдателя $\\gamma T_0$; за это время источник удаляется на $v\\gamma T_0$: $$T=\\gamma T_0+\\frac{v\\gamma T_0}{c}=\\gamma\\left(1+\\beta\\right)T_0$$",
+    "б) В системе источника длина волны $cT_0$; наблюдатель убегает со скоростью $v$, следующий гребень догоняет его за $\\frac{cT_0}{c-v}$; часы наблюдателя показывают в $\\gamma$ раз меньше: $$T=\\frac{T_0}{\\gamma\\left(1-\\beta\\right)}=\\frac{\\sqrt{1-\\beta^2}}{1-\\beta}T_0=\\gamma\\left(1+\\beta\\right)T_0$$",
+    "Оба способа совпадают: $$f=f_0\\sqrt{\\frac{1-\\beta}{1+\\beta}}$$",
+    "В отличие от звука, для света важна лишь относительная скорость — требование принципа относительности."
+   ],
+   "en": [
+    "a) Between two crests the source frame has $T_0$, the observer $\\gamma T_0$; meanwhile the source moves away by $v\\gamma T_0$: $$T=\\gamma T_0+\\frac{v\\gamma T_0}{c}=\\gamma\\left(1+\\beta\\right)T_0$$",
+    "b) In the source frame the wavelength is $cT_0$; the observer runs away at $v$, and the next crest catches him after $\\frac{cT_0}{c-v}$; his clock shows $\\gamma$ times less: $$T=\\frac{T_0}{\\gamma\\left(1-\\beta\\right)}=\\frac{\\sqrt{1-\\beta^2}}{1-\\beta}T_0=\\gamma\\left(1+\\beta\\right)T_0$$",
+    "Both methods agree: $$f=f_0\\sqrt{\\frac{1-\\beta}{1+\\beta}}$$",
+    "Unlike sound, only the relative velocity matters for light — as the principle of relativity requires."
+   ]
+  },
+  "rules": [
+   {
+    "uz": "Vaqt sekinlashishi: $\\Delta t=\\gamma\\tau$",
+    "ru": "Замедление времени: $\\Delta t=\\gamma\\tau$",
+    "en": "Time dilation: $\\Delta t=\\gamma\\tau$"
+   },
+   null,
+   {
+    "uz": "Bo'ylama Doppler: $f=f_0\\sqrt{\\frac{1+\\beta}{1-\\beta}}$",
+    "ru": "Продольный Доплер: $f=f_0\\sqrt{\\frac{1+\\beta}{1-\\beta}}$",
+    "en": "Longitudinal Doppler: $f=f_0\\sqrt{\\frac{1+\\beta}{1-\\beta}}$"
+   },
+   null
+  ],
+  "basis": {
+   "uz": "Bo'ylama Doppler formulasini keltirib chiqarish",
+   "ru": "Вывод формулы продольного эффекта Доплера",
+   "en": "Deriving the longitudinal Doppler formula"
+  },
+  "answer": "f=f_0\\sqrt{\\frac{1-\\beta}{1+\\beta}}",
+  "verified_by_code": true,
+  "check": "_build/content.py::check_S09",
+  "source": "OpenStax University Physics, 3-jild, 5.7 g'oyasi asosida; sharti o'zgartirilgan"
+ },
+ {
+  "id": "B3-L21-S10",
+  "difficulty": "medium",
+  "statement": {
+   "uz": "Ayvs–Stiluell tajribasida vodorod atomlari dastasi $\\beta=0.005$ bilan uchadi; $H_\\beta$ chizig'i ($486.1\\ \\mathrm{nm}$) dasta bo'ylab oldinga va orqaga kuzatiladi. a) Birinchi tartibli siljishlar qancha? b) Ikki siljigan chiziq o'rtasi $\\lambda_0$ dan qancha siljiydi? c) Bu effektning klassik fizikada bo'lmasligini tushuntiring.",
+   "ru": "В опыте Айвса–Стилуэлла пучок атомов водорода летит с $\\beta=0.005$; линия $H_\\beta$ ($486.1\\ \\mathrm{nm}$) наблюдается вперёд и назад вдоль пучка. а) Каковы сдвиги первого порядка? б) На сколько середина двух смещённых линий сдвинута от $\\lambda_0$? в) Объясните, почему этого эффекта нет в классической физике.",
+   "en": "In the Ives–Stilwell experiment a beam of hydrogen atoms flies at $\\beta=0.005$; the $H_\\beta$ line ($486.1\\ \\mathrm{nm}$) is observed forward and backward along the beam. a) What are the first-order shifts? b) By how much is the midpoint of the two shifted lines displaced from $\\lambda_0$? c) Explain why this effect does not exist classically."
+  },
+  "figure": "figures/B3-L21-S10.png",
+  "solution": {
+   "uz": [
+    "a) Birinchi tartib: $$\\Delta\\lambda=\\pm\\beta\\lambda_0=\\pm2.43\\ \\mathrm{nm}$$",
+    "b) Aniq: $\\lambda_\\pm=\\lambda_0\\gamma\\left(1\\mp\\beta\\right)$, o'rtasi $\\gamma\\lambda_0$: $$\\frac{\\lambda_++\\lambda_-}{2}-\\lambda_0=\\lambda_0\\left(\\gamma-1\\right)\\approx\\lambda_0\\frac{\\beta^2}{2}=6.1\\cdot10^{-3}\\ \\mathrm{nm}$$",
+    "c) Klassik Doppler $\\lambda_0\\left(1\\pm\\beta\\right)$ simmetrik — o'rtasi aynan $\\lambda_0$. Siljish faqat atom soatining $\\gamma$ marta sekinlashishidan; tajriba uni $\\approx10$ foiz aniqlikda tasdiqlagan."
+   ],
+   "ru": [
+    "а) Первый порядок: $$\\Delta\\lambda=\\pm\\beta\\lambda_0=\\pm2.43\\ \\mathrm{nm}$$",
+    "б) Точно: $\\lambda_\\pm=\\lambda_0\\gamma\\left(1\\mp\\beta\\right)$, середина $\\gamma\\lambda_0$: $$\\frac{\\lambda_++\\lambda_-}{2}-\\lambda_0=\\lambda_0\\left(\\gamma-1\\right)\\approx\\lambda_0\\frac{\\beta^2}{2}=6.1\\cdot10^{-3}\\ \\mathrm{nm}$$",
+    "в) Классический Доплер $\\lambda_0\\left(1\\pm\\beta\\right)$ симметричен — середина ровно $\\lambda_0$. Сдвиг возникает только из-за замедления часов атома в $\\gamma$ раз; опыт подтвердил его с точностью $\\approx10$ процентов."
+   ],
+   "en": [
+    "a) First order: $$\\Delta\\lambda=\\pm\\beta\\lambda_0=\\pm2.43\\ \\mathrm{nm}$$",
+    "b) Exactly: $\\lambda_\\pm=\\lambda_0\\gamma\\left(1\\mp\\beta\\right)$, with midpoint $\\gamma\\lambda_0$: $$\\frac{\\lambda_++\\lambda_-}{2}-\\lambda_0=\\lambda_0\\left(\\gamma-1\\right)\\approx\\lambda_0\\frac{\\beta^2}{2}=6.1\\cdot10^{-3}\\ \\mathrm{nm}$$",
+    "c) The classical Doppler $\\lambda_0\\left(1\\pm\\beta\\right)$ is symmetric — the midpoint is exactly $\\lambda_0$. The shift arises solely from the atom's clock running $\\gamma$ times slow; the experiment confirmed it to $\\approx10$ percent."
+   ]
+  },
+  "rules": [
+   {
+    "uz": "Kichik tezliklar: $\\frac{\\Delta f}{f}\\approx\\beta\\cos\\theta$",
+    "ru": "Малые скорости: $\\frac{\\Delta f}{f}\\approx\\beta\\cos\\theta$",
+    "en": "Low speeds: $\\frac{\\Delta f}{f}\\approx\\beta\\cos\\theta$"
+   },
+   {
+    "uz": "Ko'ndalang Doppler: $f=\\frac{f_0}{\\gamma}$",
+    "ru": "Поперечный Доплер: $f=\\frac{f_0}{\\gamma}$",
+    "en": "Transverse Doppler: $f=\\frac{f_0}{\\gamma}$"
+   },
+   null
+  ],
+  "basis": {
+   "uz": "Ko'ndalang (ikkinchi tartibli) Doppler effekti",
+   "ru": "Поперечный (второго порядка) эффект Доплера",
+   "en": "The transverse (second-order) Doppler effect"
+  },
+  "answer": "\\pm2.43\\ \\mathrm{nm};\\ 6.1\\cdot10^{-3}\\ \\mathrm{nm}",
+  "verified_by_code": true,
+  "check": "_build/content.py::check_S10",
+  "source": "original (B3-L21, S10)"
+ },
+ {
+  "id": "B3-L21-S11",
+  "difficulty": "medium",
+  "statement": {
+   "uz": "Yo'l radari $24.15\\ \\mathrm{GHz}$ chastotada ishlaydi, unga avtomobil $30\\ \\mathrm{m/s}$ ($108\\ \\mathrm{km/h}$) bilan yaqinlashadi. a) Qaytgan signal chastotasi qanchaga o'zgaradi? b) Relyativistik tuzatma qancha? c) Nima uchun effekt ikki marta?",
+   "ru": "Дорожный радар работает на частоте $24.15\\ \\mathrm{GHz}$, к нему приближается автомобиль со скоростью $30\\ \\mathrm{m/s}$ ($108\\ \\mathrm{km/h}$). а) На сколько изменится частота отражённого сигнала? б) Какова релятивистская поправка? в) Почему эффект двойной?",
+   "en": "A traffic radar works at $24.15\\ \\mathrm{GHz}$, and a car approaches it at $30\\ \\mathrm{m/s}$ ($108\\ \\mathrm{km/h}$). a) By how much does the frequency of the reflected signal change? b) How big is the relativistic correction? c) Why is the effect doubled?"
+  },
+  "figure": "figures/B3-L21-S11.png",
+  "solution": {
+   "uz": [
+    "a) Harakatlanuvchi ko'zgu, $\\beta=1.0\\cdot10^{-7}$: $$\\Delta f=f\\left(\\frac{1+\\beta}{1-\\beta}-1\\right)\\approx2\\beta f=2\\cdot1.0\\cdot10^{-7}\\cdot24.15\\cdot10^9=4.83\\ \\mathrm{kHz}$$",
+    "b) Keyingi had $2\\beta^2f\\approx5\\cdot10^{-4}\\ \\mathrm{Hz}$ — nisbatan $10^{-7}$, amalda ahamiyatsiz.",
+    "c) Avtomobil to'lqinni siljigan chastotada «qabul qiladi», keyin harakatlanuvchi manba sifatida uni yana siljitib qaytaradi: $$f'=f\\sqrt{\\frac{1+\\beta}{1-\\beta}}\\cdot\\sqrt{\\frac{1+\\beta}{1-\\beta}}$$"
+   ],
+   "ru": [
+    "а) Движущееся зеркало, $\\beta=1.0\\cdot10^{-7}$: $$\\Delta f=f\\left(\\frac{1+\\beta}{1-\\beta}-1\\right)\\approx2\\beta f=2\\cdot1.0\\cdot10^{-7}\\cdot24.15\\cdot10^9=4.83\\ \\mathrm{kHz}$$",
+    "б) Следующий член $2\\beta^2f\\approx5\\cdot10^{-4}\\ \\mathrm{Hz}$ — относительно $10^{-7}$, практически несущественен.",
+    "в) Автомобиль «принимает» волну со сдвинутой частотой, затем как движущийся источник отражает её с ещё одним сдвигом: $$f'=f\\sqrt{\\frac{1+\\beta}{1-\\beta}}\\cdot\\sqrt{\\frac{1+\\beta}{1-\\beta}}$$"
+   ],
+   "en": [
+    "a) A moving mirror, $\\beta=1.0\\cdot10^{-7}$: $$\\Delta f=f\\left(\\frac{1+\\beta}{1-\\beta}-1\\right)\\approx2\\beta f=2\\cdot1.0\\cdot10^{-7}\\cdot24.15\\cdot10^9=4.83\\ \\mathrm{kHz}$$",
+    "b) The next term, $2\\beta^2f\\approx5\\cdot10^{-4}\\ \\mathrm{Hz}$, is $10^{-7}$ of the shift — practically negligible.",
+    "c) The car «receives» the wave at a shifted frequency and then, as a moving source, re-emits it with a second shift: $$f'=f\\sqrt{\\frac{1+\\beta}{1-\\beta}}\\cdot\\sqrt{\\frac{1+\\beta}{1-\\beta}}$$"
+   ]
+  },
+  "rules": [
+   {
+    "uz": "Harakatlanuvchi ko'zgu: $f'=f\\frac{1+\\beta}{1-\\beta}$",
+    "ru": "Движущееся зеркало: $f'=f\\frac{1+\\beta}{1-\\beta}$",
+    "en": "Moving mirror: $f'=f\\frac{1+\\beta}{1-\\beta}$"
+   },
+   null,
+   {
+    "uz": "Bo'ylama Doppler: $f=f_0\\sqrt{\\frac{1+\\beta}{1-\\beta}}$",
+    "ru": "Продольный Доплер: $f=f_0\\sqrt{\\frac{1+\\beta}{1-\\beta}}$",
+    "en": "Longitudinal Doppler: $f=f_0\\sqrt{\\frac{1+\\beta}{1-\\beta}}$"
+   }
+  ],
+  "basis": {
+   "uz": "Radar, harakatlanuvchi ko'zgudan qaytish",
+   "ru": "Радар, отражение от движущегося зеркала",
+   "en": "Radar, reflection from a moving mirror"
+  },
+  "answer": "4.83\\ \\mathrm{kHz}",
+  "verified_by_code": true,
+  "check": "_build/content.py::check_S11",
+  "source": "original (B3-L21, S11)"
+ },
+ {
+  "id": "B3-L21-S12",
+  "difficulty": "hard",
+  "statement": {
+   "uz": "Manba kuzatuvchi sistemasida $0.6c$ bilan to'g'ri chiziq bo'ylab harakatlanadi. Kuzatuvchiga kelayotgan nur va manba tezligi orasidagi burchak (kuzatuvchi sistemasida) $\\theta$. a) $\\theta=0^\\circ,\\ 90^\\circ,\\ 180^\\circ$ da $\\frac{f}{f_0}$ ni toping. b) Qaysi $\\theta$ da siljish yo'q? c) Manba sistemasida $90^\\circ$ ga chiqqan nur uchun $\\frac{f}{f_0}$ qancha?",
+   "ru": "Источник движется в системе наблюдателя прямолинейно со скоростью $0.6c$. Угол между приходящим к наблюдателю лучом и скоростью источника (в системе наблюдателя) равен $\\theta$. а) Найдите $\\frac{f}{f_0}$ при $\\theta=0^\\circ,\\ 90^\\circ,\\ 180^\\circ$. б) При каком $\\theta$ сдвига нет? в) Каково $\\frac{f}{f_0}$ для луча, испущенного под $90^\\circ$ в системе источника?",
+   "en": "A source moves in a straight line at $0.6c$ in the observer's frame. The angle between the ray reaching the observer and the source velocity (in the observer's frame) is $\\theta$. a) Find $\\frac{f}{f_0}$ for $\\theta=0^\\circ,\\ 90^\\circ,\\ 180^\\circ$. b) At what $\\theta$ is there no shift? c) What is $\\frac{f}{f_0}$ for a ray emitted at $90^\\circ$ in the source frame?"
+  },
+  "figure": "figures/B3-L21-S12.png",
+  "solution": {
+   "uz": [
+    "a) $\\gamma=1.25$: $$\\frac{f}{f_0}=\\frac{1}{1.25\\left(1-0.6\\cos\\theta\\right)}:\\qquad 2;\\quad 0.8;\\quad 0.5$$",
+    "$90^\\circ$ da faqat vaqt sekinlashishi — qizil siljish $0.8$. b) $f=f_0$: $$\\cos\\theta=\\frac{1-1/\\gamma}{\\beta}=\\frac{0.2}{0.6}=\\frac{1}{3}\\ \\Rightarrow\\ \\theta=70.5^\\circ$$",
+    "c) Manba sistemasidagi formula, $\\theta'=90^\\circ$: $$\\frac{f}{f_0}=\\gamma\\left(1+\\beta\\cos\\theta'\\right)=1.25$$",
+    "$90^\\circ$ — ikki sistemada ikki xil nur (aberratsiya): kuzatuvchida qizil, manbada ko'k siljish."
+   ],
+   "ru": [
+    "а) $\\gamma=1.25$: $$\\frac{f}{f_0}=\\frac{1}{1.25\\left(1-0.6\\cos\\theta\\right)}:\\qquad 2;\\quad 0.8;\\quad 0.5$$",
+    "При $90^\\circ$ только замедление времени — красное смещение $0.8$. б) $f=f_0$: $$\\cos\\theta=\\frac{1-1/\\gamma}{\\beta}=\\frac{0.2}{0.6}=\\frac{1}{3}\\ \\Rightarrow\\ \\theta=70.5^\\circ$$",
+    "в) Формула в системе источника, $\\theta'=90^\\circ$: $$\\frac{f}{f_0}=\\gamma\\left(1+\\beta\\cos\\theta'\\right)=1.25$$",
+    "$90^\\circ$ — в двух системах это разные лучи (аберрация): у наблюдателя красное, у источника синее смещение."
+   ],
+   "en": [
+    "a) $\\gamma=1.25$: $$\\frac{f}{f_0}=\\frac{1}{1.25\\left(1-0.6\\cos\\theta\\right)}:\\qquad 2;\\quad 0.8;\\quad 0.5$$",
+    "At $90^\\circ$ only time dilation acts — a redshift of $0.8$. b) $f=f_0$: $$\\cos\\theta=\\frac{1-1/\\gamma}{\\beta}=\\frac{0.2}{0.6}=\\frac{1}{3}\\ \\Rightarrow\\ \\theta=70.5^\\circ$$",
+    "c) The source-frame formula, $\\theta'=90^\\circ$: $$\\frac{f}{f_0}=\\gamma\\left(1+\\beta\\cos\\theta'\\right)=1.25$$",
+    "$90^\\circ$ in the two frames refers to different rays (aberration): a redshift for the observer, a blueshift for the source."
+   ]
+  },
+  "rules": [
+   {
+    "uz": "Ixtiyoriy burchakdagi Doppler: $f=\\frac{f_0}{\\gamma\\left(1-\\beta\\cos\\theta\\right)}$",
+    "ru": "Доплер под произвольным углом: $f=\\frac{f_0}{\\gamma\\left(1-\\beta\\cos\\theta\\right)}$",
+    "en": "General-angle Doppler: $f=\\frac{f_0}{\\gamma\\left(1-\\beta\\cos\\theta\\right)}$"
+   },
+   null,
+   null,
+   null
+  ],
+  "basis": {
+   "uz": "Ixtiyoriy burchakdagi Doppler effekti",
+   "ru": "Эффект Доплера под произвольным углом",
+   "en": "The Doppler effect at a general angle"
+  },
+  "answer": "2;\\ 0.8;\\ 0.5;\\ 70.5^\\circ;\\ 1.25",
+  "verified_by_code": true,
+  "check": "_build/content.py::check_S12",
+  "source": "original (B3-L21, S12)"
+ },
+ {
+  "id": "B3-L21-S13",
+  "difficulty": "easy",
+  "statement": {
+   "uz": "Kvazar spektrida vodorodning Layman-alfa chizig'i ($\\lambda_0=121.6\\ \\mathrm{nm}$, ultrabinafsha) $z=3.0$ qizil siljish bilan kuzatiladi. a) Chiziq qaysi to'lqin uzunligida ko'rinadi? b) Siljishni sof maxsus nisbiylik Doppler effekti deb hisoblab, uzoqlashish tezligini toping. c) Bu talqinning cheklovi nimada?",
+   "ru": "В спектре квазара линия Лайман-альфа водорода ($\\lambda_0=121.6\\ \\mathrm{nm}$, ультрафиолет) наблюдается с красным смещением $z=3.0$. а) На какой длине волны видна линия? б) Считая смещение чисто доплеровским в специальной теории относительности, найдите скорость удаления. в) В чём ограничение такой интерпретации?",
+   "en": "In a quasar spectrum the hydrogen Lyman-alpha line ($\\lambda_0=121.6\\ \\mathrm{nm}$, ultraviolet) is observed with redshift $z=3.0$. a) At what wavelength does the line appear? b) Treating the shift as a pure special-relativity Doppler shift, find the recession speed. c) What is the limitation of this interpretation?"
+  },
+  "figure": "figures/B3-L21-S13.png",
+  "solution": {
+   "uz": [
+    "a) $1+z=\\frac{\\lambda}{\\lambda_0}$: $$\\lambda=4.0\\cdot121.6=486.4\\ \\mathrm{nm}$$",
+    "Ultrabinafsha chiziq ko'k-yashil bo'lib ko'rinadi. b) $\\left(1+z\\right)^2=16$: $$\\beta=\\frac{16-1}{16+1}=\\frac{15}{17}=0.882$$",
+    "c) Kosmologik qizil siljish fazoning kengayishidan; uni umumiy nisbiylik va koinot modeli bilan hisoblash kerak. Maxsus nisbiylik formulasi faqat $z\\ll1$ da Xabbl qonuniga mos keladi; $z=3.0$ da «tezlik» tushunchasi ham bir ma'noli emas."
+   ],
+   "ru": [
+    "а) $1+z=\\frac{\\lambda}{\\lambda_0}$: $$\\lambda=4.0\\cdot121.6=486.4\\ \\mathrm{nm}$$",
+    "Ультрафиолетовая линия видна сине-зелёной. б) $\\left(1+z\\right)^2=16$: $$\\beta=\\frac{16-1}{16+1}=\\frac{15}{17}=0.882$$",
+    "в) Космологическое красное смещение — от расширения пространства; его нужно рассчитывать в общей теории относительности и модели Вселенной. Формула специальной теории совпадает с законом Хаббла лишь при $z\\ll1$; при $z=3.0$ само понятие «скорости» неоднозначно."
+   ],
+   "en": [
+    "a) $1+z=\\frac{\\lambda}{\\lambda_0}$: $$\\lambda=4.0\\cdot121.6=486.4\\ \\mathrm{nm}$$",
+    "The ultraviolet line appears blue-green. b) $\\left(1+z\\right)^2=16$: $$\\beta=\\frac{16-1}{16+1}=\\frac{15}{17}=0.882$$",
+    "c) Cosmological redshift comes from the expansion of space; it must be computed with general relativity and a model of the Universe. The special-relativity formula agrees with Hubble's law only for $z\\ll1$; at $z=3.0$ even the notion of «speed» is ambiguous."
+   ]
+  },
+  "rules": [
+   null,
+   {
+    "uz": "Qizil siljish: $1+z=\\sqrt{\\frac{1+\\beta}{1-\\beta}}$",
+    "ru": "Красное смещение: $1+z=\\sqrt{\\frac{1+\\beta}{1-\\beta}}$",
+    "en": "Redshift: $1+z=\\sqrt{\\frac{1+\\beta}{1-\\beta}}$"
+   },
+   null
+  ],
+  "basis": {
+   "uz": "Qizil siljish va tezlik",
+   "ru": "Красное смещение и скорость",
+   "en": "Redshift and speed"
+  },
+  "answer": "486.4\\ \\mathrm{nm};\\ \\beta=\\frac{15}{17}=0.882",
+  "verified_by_code": true,
+  "check": "_build/content.py::check_S13",
+  "source": "original (B3-L21, S13)"
+ },
+ {
+  "id": "B3-L21-S14",
+  "difficulty": "medium",
+  "statement": {
+   "uz": "Egizaklardan biri $4.0$ yorug'lik yili uzoqlikdagi yulduzga $0.8c$ bilan borib qaytadi (B3-L20). Har bir egizak o'z soati bo'yicha har yili bir yorug'lik signali yuboradi. a) Doppler ko'paytuvchisini toping. b) Sayohatchi ketishda va qaytishda Yerning nechta signalini oladi? c) Yer sayohatchining nechta signalini va qachon oladi? Natijani egizaklar yoshi bilan solishtiring.",
+   "ru": "Один из близнецов летит к звезде в $4.0$ световых годах со скоростью $0.8c$ и возвращается (B3-L20). Каждый близнец ежегодно по своим часам посылает световой сигнал. а) Найдите множитель Доплера. б) Сколько сигналов Земли получит путешественник на пути туда и обратно? в) Сколько сигналов путешественника и когда получит Земля? Сравните с возрастами близнецов.",
+   "en": "One twin flies to a star $4.0$ light-years away at $0.8c$ and returns (B3-L20). Each twin sends a light signal every year by their own clock. a) Find the Doppler factor. b) How many Earth signals does the traveller receive on the outbound and return legs? c) How many of the traveller's signals does Earth receive, and when? Compare with the twins' ages."
+  },
+  "figure": "figures/B3-L21-S14.png",
+  "solution": {
+   "uz": [
+    "a) Uzoqlashishda chastota $3$ marta kamayadi, yaqinlashishda $3$ marta ortadi: $$D=\\sqrt{\\frac{1+0.8}{1-0.8}}=3$$",
+    "b) Har bir yo'l sayohatchi soati bo'yicha $3$ yil: $$N=\\frac{3}{3}+3\\cdot3=1+9=10$$",
+    "c) Yer burilishni $5+4=9$ yilda ko'radi: shu vaqtgacha signallar $3$ yilda bir marta keladi, oxirgi $1$ yilda esa yiliga $3$ ta: $$N=\\frac{9}{3}+1\\cdot3=6$$",
+    "Signallar yoshlarni aniq beradi: Yerda $10$ yil, sayohatchida $6$ yil. Asimmetriya — burilishni Yer kech (9-yilda), sayohatchi esa darhol sezadi."
+   ],
+   "ru": [
+    "а) При удалении частота уменьшается в $3$ раза, при сближении увеличивается в $3$ раза: $$D=\\sqrt{\\frac{1+0.8}{1-0.8}}=3$$",
+    "б) Каждый участок по часам путешественника длится $3$ года: $$N=\\frac{3}{3}+3\\cdot3=1+9=10$$",
+    "в) Земля видит разворот через $5+4=9$ лет: до этого сигналы приходят раз в $3$ года, а за последний $1$ год — по $3$ в год: $$N=\\frac{9}{3}+1\\cdot3=6$$",
+    "Сигналы дают возрасты точно: на Земле $10$ лет, у путешественника $6$. Асимметрия — Земля замечает разворот поздно (на 9-м году), путешественник — сразу."
+   ],
+   "en": [
+    "a) Receding, the frequency drops by $3$; approaching, it rises by $3$: $$D=\\sqrt{\\frac{1+0.8}{1-0.8}}=3$$",
+    "b) Each leg lasts $3$ years by the traveller's clock: $$N=\\frac{3}{3}+3\\cdot3=1+9=10$$",
+    "c) Earth sees the turnaround at $5+4=9$ years: until then signals arrive once every $3$ years, and in the last $1$ year at $3$ per year: $$N=\\frac{9}{3}+1\\cdot3=6$$",
+    "The signals give the ages exactly: $10$ years on Earth, $6$ for the traveller. The asymmetry: Earth notices the turnaround late (in year 9), the traveller immediately."
+   ]
+  },
+  "rules": [
+   {
+    "uz": "Bo'ylama Doppler: $f=f_0\\sqrt{\\frac{1+\\beta}{1-\\beta}}$",
+    "ru": "Продольный Доплер: $f=f_0\\sqrt{\\frac{1+\\beta}{1-\\beta}}$",
+    "en": "Longitudinal Doppler: $f=f_0\\sqrt{\\frac{1+\\beta}{1-\\beta}}$"
+   },
+   {
+    "uz": "Doppler va tezkorlik: $D=e^{\\phi},\\ D_{12}=D_1D_2$",
+    "ru": "Доплер и быстрота: $D=e^{\\phi},\\ D_{12}=D_1D_2$",
+    "en": "Doppler and rapidity: $D=e^{\\phi},\\ D_{12}=D_1D_2$"
+   },
+   null,
+   null
+  ],
+  "basis": {
+   "uz": "Egizaklar paradoksi Doppler signallari orqali (B3-L20 bilan ko'prik)",
+   "ru": "Парадокс близнецов через доплеровские сигналы (мост к B3-L20)",
+   "en": "The twin paradox via Doppler signals (bridge to B3-L20)"
+  },
+  "answer": "D=3;\\ 10;\\ 6",
+  "verified_by_code": true,
+  "check": "_build/content.py::check_S14",
+  "source": "original (B3-L21, S14)"
+ },
+ {
+  "id": "B3-L21-S15",
+  "difficulty": "medium",
+  "statement": {
+   "uz": "Kosmik stansiya $S'$ Yerga nisbatan $0.28c$ bilan uchadi, zond esa stansiyaga nisbatan shu yo'nalishda $0.28c$ bilan. a) Har bir almashtirishning Doppler ko'paytuvchisini toping. b) Ko'paytuvchilarni ko'paytirib, zondning Yerga nisbatan tezligini toping. c) Tezliklarni qo'shish formulasi bilan tekshiring.",
+   "ru": "Космическая станция $S'$ летит относительно Земли со скоростью $0.28c$, а зонд относительно станции в том же направлении — $0.28c$. а) Найдите множитель Доплера каждого преобразования. б) Перемножив множители, найдите скорость зонда относительно Земли. в) Проверьте формулой сложения скоростей.",
+   "en": "A space station $S'$ flies at $0.28c$ relative to Earth, and a probe at $0.28c$ relative to the station in the same direction. a) Find the Doppler factor of each boost. b) By multiplying the factors, find the probe's speed relative to Earth. c) Check with the velocity-addition formula."
+  },
+  "figure": "figures/B3-L21-S15.png",
+  "solution": {
+   "uz": [
+    "a) $\\frac{1+0.28}{1-0.28}=\\frac{1.28}{0.72}=\\frac{16}{9}$: $$D_1=D_2=\\frac{4}{3}$$",
+    "b) Tezkorliklar qo'shiladi — ko'paytuvchilar ko'paytiriladi: $$D=\\frac{16}{9},\\qquad \\beta=\\frac{D^2-1}{D^2+1}=\\frac{256-81}{256+81}=\\frac{175}{337}=0.519$$",
+    "c) To'g'ridan-to'g'ri: $$u=\\frac{0.28+0.28}{1+0.0784}c=\\frac{0.56}{1.0784}c=0.519c$$"
+   ],
+   "ru": [
+    "а) $\\frac{1+0.28}{1-0.28}=\\frac{1.28}{0.72}=\\frac{16}{9}$: $$D_1=D_2=\\frac{4}{3}$$",
+    "б) Быстроты складываются — множители перемножаются: $$D=\\frac{16}{9},\\qquad \\beta=\\frac{D^2-1}{D^2+1}=\\frac{256-81}{256+81}=\\frac{175}{337}=0.519$$",
+    "в) Напрямую: $$u=\\frac{0.28+0.28}{1+0.0784}c=\\frac{0.56}{1.0784}c=0.519c$$"
+   ],
+   "en": [
+    "a) $\\frac{1+0.28}{1-0.28}=\\frac{1.28}{0.72}=\\frac{16}{9}$: $$D_1=D_2=\\frac{4}{3}$$",
+    "b) Rapidities add — the factors multiply: $$D=\\frac{16}{9},\\qquad \\beta=\\frac{D^2-1}{D^2+1}=\\frac{256-81}{256+81}=\\frac{175}{337}=0.519$$",
+    "c) Directly: $$u=\\frac{0.28+0.28}{1+0.0784}c=\\frac{0.56}{1.0784}c=0.519c$$"
+   ]
+  },
+  "rules": [
+   {
+    "uz": "Bo'ylama Doppler: $f=f_0\\sqrt{\\frac{1+\\beta}{1-\\beta}}$",
+    "ru": "Продольный Доплер: $f=f_0\\sqrt{\\frac{1+\\beta}{1-\\beta}}$",
+    "en": "Longitudinal Doppler: $f=f_0\\sqrt{\\frac{1+\\beta}{1-\\beta}}$"
+   },
+   {
+    "uz": "Doppler va tezkorlik: $D=e^{\\phi},\\ D_{12}=D_1D_2$",
+    "ru": "Доплер и быстрота: $D=e^{\\phi},\\ D_{12}=D_1D_2$",
+    "en": "Doppler and rapidity: $D=e^{\\phi},\\ D_{12}=D_1D_2$"
+   },
+   {
+    "uz": "Tezliklarni qo'shish: $u=\\frac{u'+v}{1+\\frac{u'v}{c^2}}$",
+    "ru": "Сложение скоростей: $u=\\frac{u'+v}{1+\\frac{u'v}{c^2}}$",
+    "en": "Velocity addition: $u=\\frac{u'+v}{1+\\frac{u'v}{c^2}}$"
+   }
+  ],
+  "basis": {
+   "uz": "Doppler ko'paytuvchisi va tezkorlik",
+   "ru": "Множитель Доплера и быстрота",
+   "en": "The Doppler factor and rapidity"
+  },
+  "answer": "\\frac{4}{3};\\ \\beta=\\frac{175}{337}=0.519",
+  "verified_by_code": true,
+  "check": "_build/content.py::check_S15",
+  "source": "original (B3-L21, S15)"
+ },
+ {
+  "id": "B3-L21-S16",
+  "difficulty": "medium",
+  "statement": {
+   "uz": "$S'$ da zarra $x'$ bo'ylab $0.6c$ bilan harakatlanadi, $S'$ esa $S$ ga nisbatan $0.8c$ bilan. a) Zarraning $S$ dagi tezligini toping. b) Uning Lorens omilini $\\gamma_u=\\gamma_v\\gamma_{u'}\\left(1+\\frac{u'v}{c^2}\\right)$ formulasi bilan toping va tekshiring. c) $S$ dagi to'rt-tezlik komponentalarini yozing va uning invariantini tekshiring.",
+   "ru": "В $S'$ частица движется вдоль $x'$ со скоростью $0.6c$, а $S'$ относительно $S$ — со скоростью $0.8c$. а) Найдите скорость частицы в $S$. б) Найдите её множитель Лоренца по формуле $\\gamma_u=\\gamma_v\\gamma_{u'}\\left(1+\\frac{u'v}{c^2}\\right)$ и проверьте. в) Запишите компоненты 4-скорости в $S$ и проверьте её инвариант.",
+   "en": "In $S'$ a particle moves along $x'$ at $0.6c$, and $S'$ moves at $0.8c$ relative to $S$. a) Find the particle's velocity in $S$. b) Find its Lorentz factor with $\\gamma_u=\\gamma_v\\gamma_{u'}\\left(1+\\frac{u'v}{c^2}\\right)$ and check it. c) Write the four-velocity components in $S$ and check its invariant."
+  },
+  "figure": "figures/B3-L21-S16.png",
+  "solution": {
+   "uz": [
+    "a) Qo'shish: $$u=\\frac{0.6+0.8}{1+0.48}c=\\frac{35}{37}c=0.946c$$",
+    "b) $\\gamma_{u'}=1.25$, $\\gamma_v=\\frac{5}{3}$: $$\\gamma_u=\\frac{5}{3}\\cdot1.25\\cdot1.48=\\frac{37}{12}=3.08,\\qquad \\frac{1}{\\sqrt{1-\\left(35/37\\right)^2}}=\\frac{37}{12}$$",
+    "c) $u^\\mu=\\gamma_u\\left(c,u\\right)$: $$u^\\mu=\\left(\\frac{37}{12}c,\\ \\frac{35}{12}c\\right),\\qquad \\left(\\frac{37}{12}\\right)^2-\\left(\\frac{35}{12}\\right)^2=\\frac{37^2-35^2}{144}=1$$"
+   ],
+   "ru": [
+    "а) Сложение: $$u=\\frac{0.6+0.8}{1+0.48}c=\\frac{35}{37}c=0.946c$$",
+    "б) $\\gamma_{u'}=1.25$, $\\gamma_v=\\frac{5}{3}$: $$\\gamma_u=\\frac{5}{3}\\cdot1.25\\cdot1.48=\\frac{37}{12}=3.08,\\qquad \\frac{1}{\\sqrt{1-\\left(35/37\\right)^2}}=\\frac{37}{12}$$",
+    "в) $u^\\mu=\\gamma_u\\left(c,u\\right)$: $$u^\\mu=\\left(\\frac{37}{12}c,\\ \\frac{35}{12}c\\right),\\qquad \\left(\\frac{37}{12}\\right)^2-\\left(\\frac{35}{12}\\right)^2=\\frac{37^2-35^2}{144}=1$$"
+   ],
+   "en": [
+    "a) Addition: $$u=\\frac{0.6+0.8}{1+0.48}c=\\frac{35}{37}c=0.946c$$",
+    "b) $\\gamma_{u'}=1.25$, $\\gamma_v=\\frac{5}{3}$: $$\\gamma_u=\\frac{5}{3}\\cdot1.25\\cdot1.48=\\frac{37}{12}=3.08,\\qquad \\frac{1}{\\sqrt{1-\\left(35/37\\right)^2}}=\\frac{37}{12}$$",
+    "c) $u^\\mu=\\gamma_u\\left(c,u\\right)$: $$u^\\mu=\\left(\\frac{37}{12}c,\\ \\frac{35}{12}c\\right),\\qquad \\left(\\frac{37}{12}\\right)^2-\\left(\\frac{35}{12}\\right)^2=\\frac{37^2-35^2}{144}=1$$"
+   ]
+  },
+  "rules": [
+   {
+    "uz": "Tezliklarni qo'shish: $u=\\frac{u'+v}{1+\\frac{u'v}{c^2}}$",
+    "ru": "Сложение скоростей: $u=\\frac{u'+v}{1+\\frac{u'v}{c^2}}$",
+    "en": "Velocity addition: $u=\\frac{u'+v}{1+\\frac{u'v}{c^2}}$"
+   },
+   {
+    "uz": "Lorens omili almashinuvi: $\\gamma_u=\\gamma_v\\gamma_{u'}\\left(1+\\frac{u'_xv}{c^2}\\right)$",
+    "ru": "Преобразование множителя Лоренца: $\\gamma_u=\\gamma_v\\gamma_{u'}\\left(1+\\frac{u'_xv}{c^2}\\right)$",
+    "en": "Transforming γ: $\\gamma_u=\\gamma_v\\gamma_{u'}\\left(1+\\frac{u'_xv}{c^2}\\right)$"
+   },
+   {
+    "uz": "To'rt-tezlik: $u^\\mu=\\gamma_u\\left(c,\\vec u\\right)$",
+    "ru": "4-скорость: $u^\\mu=\\gamma_u\\left(c,\\vec u\\right)$",
+    "en": "Four-velocity: $u^\\mu=\\gamma_u\\left(c,\\vec u\\right)$"
+   }
+  ],
+  "basis": {
+   "uz": "Lorens omilining almashinuvi, to'rt-tezlik",
+   "ru": "Преобразование множителя Лоренца, 4-скорость",
+   "en": "Transforming the Lorentz factor, four-velocity"
+  },
+  "answer": "\\frac{35}{37}c;\\ \\gamma=\\frac{37}{12};\\ \\left(\\frac{37}{12}c,\\ \\frac{35}{12}c\\right)",
+  "verified_by_code": true,
+  "check": "_build/content.py::check_S16",
+  "source": "original (B3-L21, S16)"
+ },
+ {
+  "id": "B3-L21-S17",
+  "difficulty": "medium",
+  "statement": {
+   "uz": "Natriy bug'i lampasida ($T=500\\ \\mathrm{K}$, $m=22.99\\ \\mathrm{u}$) $D_2$ chizig'i $589.0\\ \\mathrm{nm}$. a) Atomlarning ko'rish chizig'iga proyeksiyalangan tezliklari tarqoqligini toping. b) Doppler kengayishining yarim balandlikdagi to'liq kengligini toping. c) Uni tabiiy kenglik ($\\Delta f=9.8\\ \\mathrm{MHz}$) bilan solishtiring. (B3-L16 bilan ko'prik.)",
+   "ru": "В натриевой лампе ($T=500\\ \\mathrm{K}$, $m=22.99\\ \\mathrm{u}$) линия $D_2$ — $589.0\\ \\mathrm{nm}$. а) Найдите разброс проекций скоростей атомов на луч зрения. б) Найдите полную ширину доплеровского уширения на половине высоты. в) Сравните с естественной шириной ($\\Delta f=9.8\\ \\mathrm{MHz}$). (Мост к B3-L16.)",
+   "en": "In a sodium lamp ($T=500\\ \\mathrm{K}$, $m=22.99\\ \\mathrm{u}$) the $D_2$ line is at $589.0\\ \\mathrm{nm}$. a) Find the spread of the atoms' line-of-sight velocities. b) Find the full width at half maximum of the Doppler broadening. c) Compare it with the natural width ($\\Delta f=9.8\\ \\mathrm{MHz}$). (Bridge to B3-L16.)"
+  },
+  "figure": "figures/B3-L21-S17.png",
+  "solution": {
+   "uz": [
+    "a) Maksvell taqsimotida $v_x$ Gauss bo'yicha taqsimlangan: $$\\sigma_v=\\sqrt{\\frac{kT}{m}}=\\sqrt{\\frac{1.38\\cdot10^{-23}\\cdot500}{3.82\\cdot10^{-26}}}=425\\ \\mathrm{m/s}$$",
+    "b) Har bir atom chizig'i $\\frac{v_x}{c}$ ga siljiydi; Gaussning yarim balandlikdagi kengligi $2\\sqrt{2\\ln2}\\,\\sigma$: $$\\Delta\\lambda_{1/2}=\\lambda_0\\sqrt{\\frac{8kT\\ln2}{mc^2}}=589.0\\ \\mathrm{nm}\\cdot3.34\\cdot10^{-6}=1.97\\ \\mathrm{pm}$$",
+    "c) Tabiiy kenglik to'lqin uzunligida: $$\\Delta\\lambda_N=\\frac{\\lambda^2\\Delta f}{c}=0.0113\\ \\mathrm{pm},\\qquad \\frac{\\Delta\\lambda_{1/2}}{\\Delta\\lambda_N}\\approx170$$",
+    "Issiqlik harakati chiziqni tabiiy kenglikdan $170$ marta kengaytiradi — atom spektroskopiyasida atomlar shuning uchun sovutiladi."
+   ],
+   "ru": [
+    "а) В распределении Максвелла $v_x$ распределена по Гауссу: $$\\sigma_v=\\sqrt{\\frac{kT}{m}}=\\sqrt{\\frac{1.38\\cdot10^{-23}\\cdot500}{3.82\\cdot10^{-26}}}=425\\ \\mathrm{m/s}$$",
+    "б) Линия каждого атома смещается на $\\frac{v_x}{c}$; ширина гауссиана на половине высоты $2\\sqrt{2\\ln2}\\,\\sigma$: $$\\Delta\\lambda_{1/2}=\\lambda_0\\sqrt{\\frac{8kT\\ln2}{mc^2}}=589.0\\ \\mathrm{nm}\\cdot3.34\\cdot10^{-6}=1.97\\ \\mathrm{pm}$$",
+    "в) Естественная ширина в длинах волн: $$\\Delta\\lambda_N=\\frac{\\lambda^2\\Delta f}{c}=0.0113\\ \\mathrm{pm},\\qquad \\frac{\\Delta\\lambda_{1/2}}{\\Delta\\lambda_N}\\approx170$$",
+    "Тепловое движение уширяет линию в $170$ раз по сравнению с естественной — поэтому в атомной спектроскопии атомы охлаждают."
+   ],
+   "en": [
+    "a) In the Maxwell distribution $v_x$ is Gaussian: $$\\sigma_v=\\sqrt{\\frac{kT}{m}}=\\sqrt{\\frac{1.38\\cdot10^{-23}\\cdot500}{3.82\\cdot10^{-26}}}=425\\ \\mathrm{m/s}$$",
+    "b) Each atom's line shifts by $\\frac{v_x}{c}$; the Gaussian FWHM is $2\\sqrt{2\\ln2}\\,\\sigma$: $$\\Delta\\lambda_{1/2}=\\lambda_0\\sqrt{\\frac{8kT\\ln2}{mc^2}}=589.0\\ \\mathrm{nm}\\cdot3.34\\cdot10^{-6}=1.97\\ \\mathrm{pm}$$",
+    "c) The natural width in wavelength: $$\\Delta\\lambda_N=\\frac{\\lambda^2\\Delta f}{c}=0.0113\\ \\mathrm{pm},\\qquad \\frac{\\Delta\\lambda_{1/2}}{\\Delta\\lambda_N}\\approx170$$",
+    "Thermal motion broadens the line $170$ times beyond its natural width — which is why atoms are cooled in atomic spectroscopy."
+   ]
+  },
+  "rules": [
+   null,
+   {
+    "uz": "Issiqlik kengayishi: $\\frac{\\Delta\\lambda_{1/2}}{\\lambda_0}=\\sqrt{\\frac{8kT\\ln2}{mc^2}}$",
+    "ru": "Тепловое уширение: $\\frac{\\Delta\\lambda_{1/2}}{\\lambda_0}=\\sqrt{\\frac{8kT\\ln2}{mc^2}}$",
+    "en": "Thermal broadening: $\\frac{\\Delta\\lambda_{1/2}}{\\lambda_0}=\\sqrt{\\frac{8kT\\ln2}{mc^2}}$"
+   },
+   null,
+   null
+  ],
+  "basis": {
+   "uz": "Spektral chiziqlarning Doppler kengayishi (B3-L16 bilan ko'prik)",
+   "ru": "Доплеровское уширение спектральных линий (мост к B3-L16)",
+   "en": "Doppler broadening of spectral lines (bridge to B3-L16)"
+  },
+  "answer": "425\\ \\mathrm{m/s};\\ 1.97\\ \\mathrm{pm};\\ 170",
+  "verified_by_code": true,
+  "check": "_build/content.py::check_S17",
+  "source": "original (B3-L21, S17)"
+ },
+ {
+  "id": "B3-L21-S18",
+  "difficulty": "hard",
+  "statement": {
+   "uz": "Ideal ko'zgu yorug'lik manbaidan $0.6c$ bilan uzoqlashadi; unga chastotasi $f$ bo'lgan foton normal tushadi. a) Qaytgan foton chastotasini toping. b) Bitta fotondan ko'zguga qancha energiya va impuls o'tadi? c) Energiya o'tishi impuls o'tishi va ko'zgu tezligi bilan mos kelishini tekshiring.",
+   "ru": "Идеальное зеркало удаляется от источника света со скоростью $0.6c$; на него нормально падает фотон частоты $f$. а) Найдите частоту отражённого фотона. б) Какая энергия и какой импульс передаются зеркалу от одного фотона? в) Проверьте, что передача энергии согласуется с передачей импульса и скоростью зеркала.",
+   "en": "An ideal mirror recedes from a light source at $0.6c$; a photon of frequency $f$ strikes it at normal incidence. a) Find the frequency of the reflected photon. b) How much energy and momentum does one photon transfer to the mirror? c) Check that the energy transfer agrees with the momentum transfer and the mirror's speed."
+  },
+  "figure": "figures/B3-L21-S18.png",
+  "solution": {
+   "uz": [
+    "a) Ikki marta Doppler, uzoqlashish: $$f'=f\\frac{1-\\beta}{1+\\beta}=f\\cdot\\frac{0.4}{1.6}=\\frac{f}{4}$$",
+    "b) Laboratoriyada foton energiyasi $hf$ dan $\\frac{hf}{4}$ ga kamayadi, impulsi $\\frac{hf}{c}$ dan $-\\frac{hf}{4c}$ ga o'zgaradi: $$\\Delta E=\\frac{3}{4}hf,\\qquad \\Delta p=\\frac{5}{4}\\frac{hf}{c}$$",
+    "c) Ko'zguga berilgan ish — kuch impulsi ko'paytmasi tezlikka: $$\\Delta p\\cdot v=\\frac{5}{4}\\frac{hf}{c}\\cdot0.6c=\\frac{3}{4}hf=\\Delta E$$",
+    "Uzoqlashayotgan ko'zgu foton energiyasining $75$ foizini oladi — yorug'lik yelkanining samaradorligi tezlik ortishi bilan oshadi."
+   ],
+   "ru": [
+    "а) Двойной Доплер, удаление: $$f'=f\\frac{1-\\beta}{1+\\beta}=f\\cdot\\frac{0.4}{1.6}=\\frac{f}{4}$$",
+    "б) В лаборатории энергия фотона уменьшается с $hf$ до $\\frac{hf}{4}$, импульс меняется с $\\frac{hf}{c}$ на $-\\frac{hf}{4c}$: $$\\Delta E=\\frac{3}{4}hf,\\qquad \\Delta p=\\frac{5}{4}\\frac{hf}{c}$$",
+    "в) Работа над зеркалом — переданный импульс, умноженный на скорость: $$\\Delta p\\cdot v=\\frac{5}{4}\\frac{hf}{c}\\cdot0.6c=\\frac{3}{4}hf=\\Delta E$$",
+    "Удаляющееся зеркало забирает $75$ процентов энергии фотона — эффективность светового паруса растёт со скоростью."
+   ],
+   "en": [
+    "a) Double Doppler, receding: $$f'=f\\frac{1-\\beta}{1+\\beta}=f\\cdot\\frac{0.4}{1.6}=\\frac{f}{4}$$",
+    "b) In the lab the photon energy drops from $hf$ to $\\frac{hf}{4}$ and its momentum changes from $\\frac{hf}{c}$ to $-\\frac{hf}{4c}$: $$\\Delta E=\\frac{3}{4}hf,\\qquad \\Delta p=\\frac{5}{4}\\frac{hf}{c}$$",
+    "c) The work done on the mirror is the momentum transferred times its speed: $$\\Delta p\\cdot v=\\frac{5}{4}\\frac{hf}{c}\\cdot0.6c=\\frac{3}{4}hf=\\Delta E$$",
+    "The receding mirror takes $75$ percent of the photon's energy — a light sail's efficiency grows with its speed."
+   ]
+  },
+  "rules": [
+   {
+    "uz": "Harakatlanuvchi ko'zgu: $f'=f\\frac{1+\\beta}{1-\\beta}$",
+    "ru": "Движущееся зеркало: $f'=f\\frac{1+\\beta}{1-\\beta}$",
+    "en": "Moving mirror: $f'=f\\frac{1+\\beta}{1-\\beta}$"
+   },
+   {
+    "uz": "Energiya saqlanishi: $E=hf$",
+    "ru": "Сохранение энергии: $E=hf$",
+    "en": "Energy conservation: $E=hf$"
+   },
+   null,
+   null
+  ],
+  "basis": {
+   "uz": "Harakatlanuvchi ko'zgu, energiya va impuls saqlanishi",
+   "ru": "Движущееся зеркало, сохранение энергии и импульса",
+   "en": "A moving mirror, energy and momentum conservation"
+  },
+  "answer": "\\frac{f}{4};\\ \\frac{3}{4}hf,\\ \\frac{5}{4}\\frac{hf}{c}",
+  "verified_by_code": true,
+  "check": "_build/content.py::check_S18",
+  "source": "original (B3-L21, S18)"
+ }
+]

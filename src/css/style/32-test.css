@@ -1,0 +1,120 @@
+/* ---- test ---- */
+.progress {
+  height: 6px;
+  background: var(--bg2);
+  border-radius: 99px;
+  overflow: hidden;
+  margin: 4px 0 12px;
+}
+.progress > i {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  transition: width 0.3s;
+}
+.opts {
+  display: grid;
+  gap: 8px;
+  margin-top: 12px;
+}
+.opt {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  text-align: left;
+  width: 100%;
+  cursor: pointer;
+  border: 1.5px solid var(--line);
+  background: var(--card);
+  border-radius: 12px;
+  padding: 10px 12px;
+}
+.opt .ot {
+  flex: 1;
+  min-width: 0;
+}
+.opt .l {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  background: var(--bg2);
+  color: var(--hint);
+}
+.opt.ok {
+  border-color: var(--ok);
+  background: color-mix(in srgb, var(--ok) 9%, var(--card));
+}
+.opt.ok .l {
+  background: var(--ok);
+  color: #fff;
+}
+.opt.bad {
+  border-color: var(--bad);
+  background: color-mix(in srgb, var(--bad) 8%, var(--card));
+}
+.opt.bad .l {
+  background: var(--bad);
+  color: #fff;
+}
+.opt:disabled {
+  cursor: default;
+}
+.verdict {
+  font-weight: 700;
+  margin-top: 12px;
+}
+.verdict.ok {
+  color: var(--ok);
+}
+.verdict.bad {
+  color: var(--bad);
+}
+.distr {
+  font-size: 14px;
+  color: var(--hint);
+  margin-top: 10px;
+}
+.distr ul {
+  margin: 6px 0 0;
+  padding-left: 18px;
+}
+.distr li {
+  margin-bottom: 6px;
+}
+.score {
+  text-align: center;
+}
+.score .n {
+  font-size: 44px;
+  font-weight: 800;
+  color: var(--primary);
+  line-height: 1.1;
+}
+.dots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: center;
+  margin: 12px 0;
+}
+.dots span {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  font-weight: 700;
+  color: #fff;
+  background: var(--hint);
+}
+.dots span.ok {
+  background: var(--ok);
+}
+.dots span.bad {
+  background: var(--bad);
+}

@@ -1,0 +1,552 @@
+[
+ {
+  "t": "h1",
+  "uz": "To'g'ri tok, halqa va g'altakning magnit maydoni",
+  "ru": "Магнитное поле прямого тока, витка и катушки"
+ },
+ {
+  "t": "goal",
+  "rows": [
+   {
+    "k": {
+     "uz": "Bio–Savar–Laplas qonuni",
+     "ru": "Закон Био–Савара–Лапласа"
+    },
+    "v": {
+     "uz": "ΔB = μ₀IΔl sinα/(4πr²), harakatlanuvchi zaryad",
+     "ru": "ΔB = μ₀IΔl sinα/(4πr²), движущийся заряд"
+    },
+    "a": "n10",
+    "q": [
+     "Q01",
+     "Q08"
+    ]
+   },
+   {
+    "k": {
+     "uz": "Halqa va yoy",
+     "ru": "Виток и дуга"
+    },
+    "v": {
+     "uz": "B = μ₀NI/(2R), yoy μ₀Iθ/(4πR)",
+     "ru": "B = μ₀NI/(2R), дуга μ₀Iθ/(4πR)"
+    },
+    "a": "n25",
+    "q": [
+     "Q02",
+     "Q05",
+     "Q06",
+     "Q14"
+    ]
+   },
+   {
+    "k": {
+     "uz": "To'g'ri o'tkazgichlar",
+     "ru": "Прямые проводники"
+    },
+    "v": {
+     "uz": "μ₀I/(2πd), yarim cheksiz μ₀I/(4πd), kvadrat",
+     "ru": "μ₀I/(2πd), полубесконечный μ₀I/(4πd), квадрат"
+    },
+    "a": "n30",
+    "q": [
+     "Q04",
+     "Q09"
+    ]
+   },
+   {
+    "k": {
+     "uz": "Halqa o'qi va Gelmgols",
+     "ru": "Ось витка и Гельмгольц"
+    },
+    "v": {
+     "uz": "μ₀IR²/(2r³), uzoqda 1/x³, 0.716μ₀NI/R",
+     "ru": "μ₀IR²/(2r³), вдали 1/x³, 0.716μ₀NI/R"
+    },
+    "a": "n39",
+    "q": [
+     "Q07",
+     "Q12",
+     "Q15"
+    ]
+   },
+   {
+    "k": {
+     "uz": "Superpozitsiya va qo'llanish",
+     "ru": "Суперпозиция и применения"
+    },
+    "v": {
+     "uz": "vektor yig'indi, solenoid uchi, tanφ = B/Bₕ",
+     "ru": "векторная сумма, конец соленоида, tanφ = B/Bₕ"
+    },
+    "a": "n49",
+    "q": [
+     "Q03",
+     "Q10",
+     "Q11",
+     "Q13"
+    ]
+   }
+  ]
+ },
+ {
+  "t": "x"
+ },
+ {
+  "t": "h2",
+  "uz": "1. Nimani bilamiz va nima yangi",
+  "ru": "1. Что мы знаем и что нового"
+ },
+ {
+  "t": "li",
+  "uz": "K8-L16 da tok atrofida magnit maydon borligini (Ersted) va parma qoidasini, K10-L17 da tayyor formulalarni o'rgandik: to'g'ri tok $B=\\frac{\\mu_0I}{2\\pi d}$, aylana markazi $B=\\frac{\\mu_0NI}{2R}$, g'altak $B=\\mu_0nI$, toroid va ikki parallel tok maydonini qo'shish. Darslikning 3-mavzusi shu formulalarni yana beradi, ammo bitta muhim yangilik bilan: **Bio–Savar–Laplas qonuni** — har qanday shakldagi tok maydonini hisoblash qoidasi.",
+  "ru": "В K8-L16 мы узнали, что вокруг тока есть магнитное поле (Эрстед), и правило буравчика, в K10-L17 — готовые формулы: прямой ток $B=\\frac{\\mu_0I}{2\\pi d}$, центр кругового тока $B=\\frac{\\mu_0NI}{2R}$, катушка $B=\\mu_0nI$, тороид и сложение полей двух параллельных токов. Тема 3 учебника снова даёт эти формулы, но с одной важной новинкой: **законом Био–Савара–Лапласа** — правилом расчёта поля тока любой формы."
+ },
+ {
+  "t": "li",
+  "uz": "Bu darsda shu qonundan integralsiz, faqat simmetriya va yig'indi yordamida yangi natijalar olamiz: aylana markazi va yoy, yarim cheksiz o'tkazgich, kvadrat ramka, halqa o'qidagi maydon va uning uzoqdagi «dipol» ko'rinishi, Gelmgols g'altaklari, harakatlanayotgan bitta zaryad maydoni, solenoid uchidagi maydon va tangens-galvanometr.",
+  "ru": "В этом уроке из этого закона без интегралов, только с помощью симметрии и суммирования, получим новые результаты: центр витка и дуга, полубесконечный проводник, квадратная рамка, поле на оси витка и его «дипольный» вид вдали, катушки Гельмгольца, поле одного движущегося заряда, поле на конце соленоида и тангенс-гальванометр."
+ },
+ {
+  "t": "h2",
+  "uz": "2. To'g'ri tok maydonining ko'rinishi",
+  "ru": "2. Картина поля прямого тока"
+ },
+ {
+  "t": "li",
+  "uz": "Karton varag'idan tik o'tkazgich o'tkazib, ustiga temir kukuni sepamiz. Tok ulanib, karton yengil chertilsa, kukunlar kichik magnit strelkalar kabi tizilib, o'tkazgich atrofida **konsentrik aylanalar** hosil qiladi [[F01]]. Bu aylanalar o'tkazgichga perpendikulyar tekislikda yotadi, markazi o'tkazgichda.",
+  "ru": "Через лист картона пропустим вертикальный проводник и насыплем сверху железные опилки. Если включить ток и слегка постучать по картону, опилки выстраиваются, как маленькие магнитные стрелки, и образуют вокруг проводника **концентрические окружности** [[F01]]. Эти окружности лежат в плоскости, перпендикулярной проводнику, с центром на проводнике."
+ },
+ {
+  "t": "fig",
+  "fig": "F01",
+  "src": {
+   "uz": "figures/K11-L02-F01.png",
+   "ru": "figures/K11-L02-F01-ru.png"
+  },
+  "cap": {
+   "uz": "1-rasm. To'g'ri tok maydoni: konsentrik chiziqlar, B ~ 1/d",
+   "ru": "Рис. 1. Поле прямого тока: концентрические линии, B ~ 1/d"
+  }
+ },
+ {
+  "t": "li",
+  "uz": "Chiziqlar yo'nalishi **o'ng parma qoidasi** bilan topiladi: parma tok yo'nalishida ilgarilasa, dastasining aylanishi chiziqlar yo'nalishini ko'rsatadi. Har bir nuqtada $\\vec B$ chiziqqa urinma bo'ylab yo'nalgan va o'tkazgich hamda nuqtani tutashtiruvchi perpendikulyarga tik.",
+  "ru": "Направление линий находят по **правилу правого буравчика**: если буравчик поступательно движется по току, вращение рукоятки показывает направление линий. В каждой точке $\\vec B$ направлен по касательной к линии и перпендикулярен перпендикуляру, соединяющему проводник с точкой."
+ },
+ {
+  "t": "h2",
+  "uz": "3. Bio–Savar–Laplas qonuni",
+  "ru": "3. Закон Био–Савара–Лапласа"
+ },
+ {
+  "t": "li",
+  "uz": "1820-yilda fransuz olimlari Bio va Savar tajribalar o'tkazdi, Laplas ularni umumiy qonun ko'rinishiga keltirdi. Har qanday tokli o'tkazgichni kichik $\\Delta l$ bo'laklarga ajratamiz. Bitta bo'lak (tok elementi $I\\Delta l$) undan $r$ masofadagi $A$ nuqtada hosil qiladigan maydon [[F02]]:",
+  "ru": "В 1820 году французские учёные Био и Савар провели опыты, а Лаплас придал их результатам вид общего закона. Разобьём любой проводник с током на малые участки $\\Delta l$. Поле, которое один участок (элемент тока $I\\Delta l$) создаёт в точке $A$ на расстоянии $r$ [[F02]]:"
+ },
+ {
+  "t": "m",
+  "m": "\\Delta B=\\frac{\\mu_0}{4\\pi}\\cdot\\frac{I\\Delta l\\sin\\alpha}{r^2},\\qquad\\frac{\\mu_0}{4\\pi}=10^{-7}\\ \\mathrm{\\frac{N}{A^2}}"
+ },
+ {
+  "t": "leg",
+  "rows": [
+   {
+    "s": "\\alpha",
+    "uz": "Δl yo'nalishi va A ga o'tkazilgan r orasidagi burchak",
+    "ru": "угол между направлением Δl и r, проведённым к A",
+    "u": "",
+    "uu": "",
+    "ur": ""
+   },
+   {
+    "s": "r",
+    "uz": "elementdan nuqtagacha masofa",
+    "ru": "расстояние от элемента до точки",
+    "u": "\\mathrm{m}",
+    "uu": "",
+    "ur": ""
+   }
+  ]
+ },
+ {
+  "t": "fig",
+  "fig": "F02",
+  "src": {
+   "uz": "figures/K11-L02-F02.png",
+   "ru": "figures/K11-L02-F02-ru.png"
+  },
+  "cap": {
+   "uz": "2-rasm. Bio–Savar–Laplas qonuni: element hissasi sinα ga proporsional",
+   "ru": "Рис. 2. Закон Био–Савара–Лапласа: вклад элемента пропорционален sinα"
+  }
+ },
+ {
+  "t": "li",
+  "uz": "$\\Delta\\vec B$ ning yo'nalishi $\\Delta l$ ga ham, $\\vec r$ ga ham perpendikulyar va parma qoidasi bilan topiladi. Uchta muhim xulosa: 1) element o'zining davomida yotgan nuqtalarda ($\\alpha=0$ yoki $180^\\circ$) **maydon hosil qilmaydi**; 2) eng katta hissa — $\\alpha=90^\\circ$ da; 3) masofa ortishi bilan hissa $\\frac{1}{r^2}$ kabi kamayadi — xuddi Kulon qonunidagi kabi. Misol: $20\\ \\mathrm{A}$ tokli $1\\ \\mathrm{mm}$ bo'lak undan $10\\ \\mathrm{cm}$ masofada, $\\alpha=90^\\circ$ da $\\Delta B=10^{-7}\\cdot\\frac{20\\cdot10^{-3}}{0.01}=2\\cdot10^{-7}\\ \\mathrm{T}$ beradi; $\\alpha=30^\\circ$ da ikki marta kam.",
+  "ru": "Направление $\\Delta\\vec B$ перпендикулярно и $\\Delta l$, и $\\vec r$, его находят по правилу буравчика. Три важных вывода: 1) элемент **не создаёт поля** в точках на своём продолжении ($\\alpha=0$ или $180^\\circ$); 2) наибольший вклад — при $\\alpha=90^\\circ$; 3) с ростом расстояния вклад убывает как $\\frac{1}{r^2}$ — как в законе Кулона. Пример: участок $1\\ \\mathrm{mm}$ с током $20\\ \\mathrm{A}$ на расстоянии $10\\ \\mathrm{cm}$ при $\\alpha=90^\\circ$ даёт $\\Delta B=10^{-7}\\cdot\\frac{20\\cdot10^{-3}}{0.01}=2\\cdot10^{-7}\\ \\mathrm{T}$; при $\\alpha=30^\\circ$ — вдвое меньше."
+ },
+ {
+  "t": "li",
+  "uz": "Butun o'tkazgich maydoni barcha elementlar maydonlarining **vektor yig'indisi**; **superpozitsiya prinsipi** magnit maydonda ham bajariladi: $\\vec B=\\vec B_1+\\vec B_2+\\ldots$. Umumiy holda yig'indi integral bilan hisoblanadi, lekin ko'p muhim hollarda simmetriya yetarli — keyingi bo'limlarda shuni ko'ramiz.",
+  "ru": "Поле всего проводника — **векторная сумма** полей всех элементов: **принцип суперпозиции** для магнитного поля $\\vec B=\\vec B_1+\\vec B_2+\\ldots$. В общем случае сумму вычисляют интегралом, но во многих важных случаях достаточно симметрии — это мы увидим в следующих разделах."
+ },
+ {
+  "t": "h2",
+  "uz": "4. Harakatlanayotgan zaryadning maydoni",
+  "ru": "4. Поле движущегося заряда"
+ },
+ {
+  "t": "li",
+  "uz": "Tok elementi — harakatlanayotgan zaryadlar to'plami. $\\Delta l$ bo'lakda $N$ ta zaryad $v$ tezlik bilan harakatlansa, $I\\Delta l=Nqv$ (K10-L13 dagi $I=q_0nvS$ dan). Bitta zaryad hissasini ajratsak:",
+  "ru": "Элемент тока — совокупность движущихся зарядов. Если на участке $\\Delta l$ $N$ зарядов движутся со скоростью $v$, то $I\\Delta l=Nqv$ (из $I=q_0nvS$, K10-L13). Выделив вклад одного заряда, получим:"
+ },
+ {
+  "t": "m",
+  "m": "B=\\frac{\\mu_0}{4\\pi}\\cdot\\frac{qv\\sin\\alpha}{r^2}"
+ },
+ {
+  "t": "li",
+  "uz": "Bu yerda $\\alpha$ — $\\vec v$ va $\\vec r$ orasidagi burchak. Tinch zaryad faqat elektr maydon, harakatlanayotgan zaryad esa qo'shimcha magnit maydon ham hosil qiladi. Misol: vodorod atomida elektron ($r=5.3\\cdot10^{-11}\\ \\mathrm{m}$, $v\\approx2.2\\cdot10^6\\ \\mathrm{m/s}$) yadro joyida $B=10^{-7}\\cdot\\frac{1.6\\cdot10^{-19}\\cdot2.2\\cdot10^6}{(5.3\\cdot10^{-11})^2}\\approx12.5\\ \\mathrm{T}$ maydon hosil qiladi — MRT magnitidan bir necha marta kuchli! Xuddi shu natija K11-L01 dagi orbital tok $I\\approx1.1\\ \\mathrm{mA}$ bilan $\\frac{\\mu_0I}{2r}$ formulasidan ham chiqadi.",
+  "ru": "Здесь $\\alpha$ — угол между $\\vec v$ и $\\vec r$. Покоящийся заряд создаёт только электрическое поле, а движущийся — ещё и магнитное. Пример: электрон в атоме водорода ($r=5.3\\cdot10^{-11}\\ \\mathrm{m}$, $v\\approx2.2\\cdot10^6\\ \\mathrm{m/s}$) создаёт в месте ядра поле $B=10^{-7}\\cdot\\frac{1.6\\cdot10^{-19}\\cdot2.2\\cdot10^6}{(5.3\\cdot10^{-11})^2}\\approx12.5\\ \\mathrm{T}$ — в несколько раз сильнее магнита МРТ! Тот же результат даёт формула $\\frac{\\mu_0I}{2r}$ с орбитальным током $I\\approx1.1\\ \\mathrm{mA}$ из K11-L01."
+ },
+ {
+  "t": "h2",
+  "uz": "5. Aylana tok markazidagi maydon — keltirib chiqarish",
+  "ru": "5. Поле в центре кругового тока — вывод"
+ },
+ {
+  "t": "li",
+  "uz": "Radiusi $R$ bo'lgan halqani $\\Delta l$ bo'laklarga ajratamiz. Har bir bo'lak markazdan bir xil $r=R$ masofada, $\\vec r$ esa bo'lakka perpendikulyar ($\\alpha=90^\\circ$). Parma qoidasi bo'yicha **barcha** hissalar bir tomonga — halqa tekisligiga perpendikulyar. Shuning uchun modullarni oddiy qo'shish mumkin, $\\sum\\Delta l=2\\pi R$:",
+  "ru": "Разобьём виток радиусом $R$ на участки $\\Delta l$. Каждый участок находится на одинаковом расстоянии $r=R$ от центра, а $\\vec r$ перпендикулярен участку ($\\alpha=90^\\circ$). По правилу буравчика **все** вклады направлены в одну сторону — перпендикулярно плоскости витка. Поэтому модули можно просто сложить, $\\sum\\Delta l=2\\pi R$:"
+ },
+ {
+  "t": "m",
+  "m": "B=\\frac{\\mu_0}{4\\pi}\\cdot\\frac{I\\cdot2\\pi R}{R^2}=\\frac{\\mu_0I}{2R},\\qquad B=\\frac{\\mu_0NI}{2R}"
+ },
+ {
+  "t": "li",
+  "uz": "$N$ ta zich o'ramli yassi g'altakda maydon $N$ marta kuchli (darslikda o'ramlar soni $n$ harfi bilan). Misol: radiusi $20\\ \\mathrm{cm}$ bitta halqadan $10\\ \\mathrm{A}$ o'tsa, $B=\\frac{4\\pi\\cdot10^{-7}\\cdot10}{0.4}\\approx3.1\\cdot10^{-5}\\ \\mathrm{T}$ — Yer maydonining yarmicha. Shuning uchun Yer maydonini kompensatsiya qilish uchun katta halqalar kerak.",
+  "ru": "В плоской катушке из $N$ плотно намотанных витков поле в $N$ раз сильнее (в учебнике число витков обозначено $n$). Пример: по одному витку радиусом $20\\ \\mathrm{cm}$ идёт $10\\ \\mathrm{A}$: $B=\\frac{4\\pi\\cdot10^{-7}\\cdot10}{0.4}\\approx3.1\\cdot10^{-5}\\ \\mathrm{T}$ — около половины поля Земли. Поэтому для компенсации поля Земли нужны большие витки."
+ },
+ {
+  "t": "h2",
+  "uz": "6. Yoy va yarim halqa",
+  "ru": "6. Дуга и полувиток"
+ },
+ {
+  "t": "li",
+  "uz": "Xuddi shu mulohaza markaziy burchagi $\\theta$ (radianda) bo'lgan **yoyga** ham to'g'ri: yoy uzunligi $R\\theta$, barcha hissalar bir tomonga:",
+  "ru": "То же рассуждение справедливо для **дуги** с центральным углом $\\theta$ (в радианах): длина дуги $R\\theta$, все вклады направлены в одну сторону:"
+ },
+ {
+  "t": "m",
+  "m": "B=\\frac{\\mu_0I\\theta}{4\\pi R};\\quad\\theta=2\\pi:\\ \\frac{\\mu_0I}{2R};\\quad\\theta=\\pi:\\ \\frac{\\mu_0I}{4R}"
+ },
+ {
+  "t": "li",
+  "uz": "Yarim halqa to'liq halqaning yarmini, chorak yoy — to'rtdan birini beradi. Agar yoyga tok **radius bo'ylab** yo'nalgan to'g'ri simlar orqali kelsa, bu simlar markazda maydon bermaydi: markaz ularning davomida yotadi ($\\alpha=0$), F03. Misol: radiusi $2.5\\ \\mathrm{cm}$ yarim halqa, tok $5\\ \\mathrm{A}$: $B=\\frac{4\\pi\\cdot10^{-7}\\cdot5}{4\\cdot0.025}\\approx6.3\\cdot10^{-5}\\ \\mathrm{T}$.",
+  "ru": "Полувиток даёт половину поля полного витка, четверть дуги — четверть. Если ток подводится к дуге прямыми проводами **по радиусам**, эти провода поля в центре не дают: центр лежит на их продолжении ($\\alpha=0$), F03. Пример: полувиток радиусом $2.5\\ \\mathrm{cm}$, ток $5\\ \\mathrm{A}$: $B=\\frac{4\\pi\\cdot10^{-7}\\cdot5}{4\\cdot0.025}\\approx6.3\\cdot10^{-5}\\ \\mathrm{T}$."
+ },
+ {
+  "t": "fig",
+  "fig": "F03",
+  "src": {
+   "uz": "figures/K11-L02-F03.png",
+   "ru": "figures/K11-L02-F03-ru.png"
+  },
+  "cap": {
+   "uz": "3-rasm. Halqa, yarim halqa va chorak yoy markazidagi maydon",
+   "ru": "Рис. 3. Поле в центре витка, полувитка и четверти дуги"
+  }
+ },
+ {
+  "t": "h2",
+  "uz": "7. To'g'ri o'tkazgich: cheksiz, yarim cheksiz va chekli",
+  "ru": "7. Прямой проводник: бесконечный, полубесконечный и конечный"
+ },
+ {
+  "t": "li",
+  "uz": "Cheksiz uzun to'g'ri tokdan $d$ masofada (K10-L17, darslik): $B=\\frac{\\mu_0I}{2\\pi d}$. Bio–Savar–Laplas qonunidan bu natija integral bilan olinadi. Ammo undan simmetriya bilan yangi natija chiqadi. Nuqtadan o'tkazgichga perpendikulyar tushiramiz; asosi o'tkazgichni ikkita yarim cheksiz qismga ajratadi va ular nuqtada **bir xil** maydon beradi. Demak, uchi perpendikulyar asosida turgan **yarim cheksiz** o'tkazgich:",
+  "ru": "Поле бесконечного прямого тока на расстоянии $d$ (K10-L17, учебник): $B=\\frac{\\mu_0I}{2\\pi d}$. Из закона Био–Савара–Лапласа этот результат получают интегрированием. Но из него по симметрии следует новый результат. Опустим перпендикуляр из точки на проводник; его основание делит проводник на две полубесконечные части, которые дают в точке **одинаковое** поле. Значит, **полубесконечный** проводник, конец которого находится в основании перпендикуляра:"
+ },
+ {
+  "t": "m",
+  "m": "B=\\frac{\\mu_0I}{4\\pi d}"
+ },
+ {
+  "t": "li",
+  "uz": "Uzunligi chekli to'g'ri kesma uchun yig'indi natijasini tayyor olamiz: $B=\\frac{\\mu_0I}{4\\pi d}(\\cos\\theta_1-\\cos\\theta_2)$, bu yerda $\\theta_1$, $\\theta_2$ — kesma uchlaridan nuqtaga o'tkazilgan chiziqlarning tok yo'nalishi bilan burchaklari [[F04]]. Tekshiruv: cheksiz o'tkazgichda $\\theta_1=0$, $\\theta_2=180^\\circ$ — qavs $2$ ga teng va $\\frac{\\mu_0I}{2\\pi d}$ chiqadi; yarim cheksizda $\\theta_2=90^\\circ$ — qavs $1$. Misol: $20\\ \\mathrm{A}$ yarim cheksiz o'tkazgich uchidan $10\\ \\mathrm{cm}$ masofada (perpendikulyar bo'ylab) $B=10^{-7}\\cdot\\frac{20}{0.1}=2\\cdot10^{-5}\\ \\mathrm{T}$.",
+  "ru": "Для прямого отрезка конечной длины результат суммирования возьмём готовым: $B=\\frac{\\mu_0I}{4\\pi d}(\\cos\\theta_1-\\cos\\theta_2)$, где $\\theta_1$, $\\theta_2$ — углы между направлением тока и линиями, проведёнными от концов отрезка к точке [[F04]]. Проверка: для бесконечного проводника $\\theta_1=0$, $\\theta_2=180^\\circ$ — скобка равна $2$ и получается $\\frac{\\mu_0I}{2\\pi d}$; для полубесконечного $\\theta_2=90^\\circ$ — скобка равна $1$. Пример: на расстоянии $10\\ \\mathrm{cm}$ от конца полубесконечного проводника с током $20\\ \\mathrm{A}$ (по перпендикуляру) $B=10^{-7}\\cdot\\frac{20}{0.1}=2\\cdot10^{-5}\\ \\mathrm{T}$."
+ },
+ {
+  "t": "fig",
+  "fig": "F04",
+  "src": {
+   "uz": "figures/K11-L02-F04.png",
+   "ru": "figures/K11-L02-F04-ru.png"
+  },
+  "cap": {
+   "uz": "4-rasm. Chekli, yarim cheksiz va bukilgan to'g'ri o'tkazgich",
+   "ru": "Рис. 4. Конечный, полубесконечный и согнутый прямой проводник"
+  }
+ },
+ {
+  "t": "h2",
+  "uz": "8. Kvadrat ramka markazidagi maydon",
+  "ru": "8. Поле в центре квадратной рамки"
+ },
+ {
+  "t": "li",
+  "uz": "Tomoni $a$ bo'lgan kvadrat ramkaning har bir tomoni markazdan $d=\\frac{a}{2}$ masofada, uchlari $45^\\circ$ va $135^\\circ$ burchak ostida ko'rinadi: qavs $\\cos45^\\circ-\\cos135^\\circ=\\sqrt2$. To'rtala tomon maydoni bir tomonga yo'nalgan:",
+  "ru": "Каждая сторона квадратной рамки со стороной $a$ находится на расстоянии $d=\\frac{a}{2}$ от центра, её концы видны под углами $45^\\circ$ и $135^\\circ$: скобка $\\cos45^\\circ-\\cos135^\\circ=\\sqrt2$. Поля всех четырёх сторон направлены в одну сторону:"
+ },
+ {
+  "t": "m",
+  "m": "B=4\\cdot\\frac{\\mu_0I}{4\\pi\\cdot\\frac{a}{2}}\\cdot\\sqrt2=\\frac{2\\sqrt2\\,\\mu_0I}{\\pi a}\\approx0.90\\frac{\\mu_0I}{a}"
+ },
+ {
+  "t": "li",
+  "uz": "Taqqoslash: xuddi shu uzunlikdagi simdan ($4a$) aylana yasasak, $R=\\frac{2a}{\\pi}$ va $B=\\frac{\\mu_0I}{2R}=\\frac{\\pi\\mu_0I}{4a}\\approx0.79\\frac{\\mu_0I}{a}$. Kvadrat markazida maydon kuchliroq: uning tomonlari markazga yaqinroq keladi.",
+  "ru": "Сравнение: если из той же проволоки ($4a$) сделать окружность, $R=\\frac{2a}{\\pi}$ и $B=\\frac{\\mu_0I}{2R}=\\frac{\\pi\\mu_0I}{4a}\\approx0.79\\frac{\\mu_0I}{a}$. В центре квадрата поле сильнее: его стороны подходят ближе к центру."
+ },
+ {
+  "t": "h2",
+  "uz": "9. Halqa o'qidagi maydon",
+  "ru": "9. Поле на оси витка"
+ },
+ {
+  "t": "li",
+  "uz": "Halqa o'qida markazdan $x$ masofadagi nuqtani olaylik. Har bir element nuqtadan bir xil $r=\\sqrt{R^2+x^2}$ masofada va $\\vec r$ ga perpendikulyar, shuning uchun $\\Delta B=\\frac{\\mu_0}{4\\pi}\\frac{I\\Delta l}{r^2}$. Bu hissalar konus bo'ylab yo'nalgan [[F05]]: ularning o'qqa perpendikulyar tashkil etuvchilari qarama-qarshi elementlardan yo'qoladi, o'q bo'ylab tashkil etuvchilari $\\Delta B\\cdot\\frac{R}{r}$ qo'shiladi:",
+  "ru": "Возьмём точку на оси витка на расстоянии $x$ от центра. Каждый элемент находится на одинаковом расстоянии $r=\\sqrt{R^2+x^2}$ от точки и перпендикулярен $\\vec r$, поэтому $\\Delta B=\\frac{\\mu_0}{4\\pi}\\frac{I\\Delta l}{r^2}$. Эти вклады направлены по конусу [[F05]]: их составляющие, перпендикулярные оси, от противоположных элементов компенсируются, а составляющие вдоль оси $\\Delta B\\cdot\\frac{R}{r}$ складываются:"
+ },
+ {
+  "t": "m",
+  "m": "B=\\frac{\\mu_0}{4\\pi}\\cdot\\frac{I\\cdot2\\pi R}{r^2}\\cdot\\frac{R}{r}=\\frac{\\mu_0IR^2}{2(R^2+x^2)^{3/2}}"
+ },
+ {
+  "t": "fig",
+  "fig": "F05",
+  "src": {
+   "uz": "figures/K11-L02-F05.png",
+   "ru": "figures/K11-L02-F05-ru.png"
+  },
+  "cap": {
+   "uz": "5-rasm. Halqa o'qidagi maydon va uzoqdagi dipol ko'rinishi",
+   "ru": "Рис. 5. Поле на оси витка и дипольный вид вдали"
+  }
+ },
+ {
+  "t": "li",
+  "uz": "$x=0$ da markaz formulasi chiqadi. $x=\\sqrt3R$ da $r=2R$ va $B=\\frac{B_0}{8}$ ($B_0$ — markazdagi maydon). Halqadan uzoqda ($x\\gg R$): $B\\approx\\frac{\\mu_0IR^2}{2x^3}=\\frac{\\mu_0p_m}{2\\pi x^3}$, bu yerda $p_m=I\\pi R^2$ — K11-L01 dagi magnit moment. Maydon $\\frac{1}{x^3}$ kabi kamayadi — xuddi K8-L15 da doimiy magnit uchun kuzatilgandek. Uzoqdan halqa va magnit bir xil ko'rinadi: ikkalasi ham **magnit dipol**.",
+  "ru": "При $x=0$ получается формула для центра. При $x=\\sqrt3R$ $r=2R$ и $B=\\frac{B_0}{8}$ ($B_0$ — поле в центре). Вдали от витка ($x\\gg R$): $B\\approx\\frac{\\mu_0IR^2}{2x^3}=\\frac{\\mu_0p_m}{2\\pi x^3}$, где $p_m=I\\pi R^2$ — магнитный момент из K11-L01. Поле убывает как $\\frac{1}{x^3}$ — как наблюдалось для постоянного магнита в K8-L15. Издалека виток и магнит выглядят одинаково: оба — **магнитные диполи**."
+ },
+ {
+  "t": "h2",
+  "uz": "10. Gelmgols g'altaklari",
+  "ru": "10. Катушки Гельмгольца"
+ },
+ {
+  "t": "li",
+  "uz": "Bitta halqa maydoni o'q bo'ylab tez o'zgaradi. Agar ikkita bir xil koaksial g'altakni ular orasidagi masofa **radiusga teng** qilib qo'ysak va tokni bir yo'nalishda yuborsak, o'rtadagi katta sohada maydon deyarli bir jinsli bo'ladi [[F06]]: bir g'altak maydoni kamaygan joyda ikkinchisiniki ortadi. O'rtadagi nuqta har bir g'altakdan $x=\\frac{R}{2}$ masofada:",
+  "ru": "Поле одного витка быстро меняется вдоль оси. Если поставить две одинаковые соосные катушки на расстоянии, **равном радиусу**, и пустить ток в одном направлении, то в большой области между ними поле почти однородно [[F06]]: где поле одной катушки убывает, поле другой растёт. Средняя точка находится на расстоянии $x=\\frac{R}{2}$ от каждой катушки:"
+ },
+ {
+  "t": "m",
+  "m": "B=2\\cdot\\frac{\\mu_0NIR^2}{2\\left(R^2+\\frac{R^2}{4}\\right)^{3/2}}=\\left(\\frac45\\right)^{3/2}\\frac{\\mu_0NI}{R}\\approx0.716\\frac{\\mu_0NI}{R}"
+ },
+ {
+  "t": "fig",
+  "fig": "F06",
+  "src": {
+   "uz": "figures/K11-L02-F06.png",
+   "ru": "figures/K11-L02-F06-ru.png"
+  },
+  "cap": {
+   "uz": "6-rasm. Gelmgols g'altaklari: o'rtada bir jinsli maydon",
+   "ru": "Рис. 6. Катушки Гельмгольца: однородное поле в середине"
+  }
+ },
+ {
+  "t": "li",
+  "uz": "Gelmgols g'altaklari laboratoriyada bir jinsli kuchsiz maydon olish, Yer maydonini kompensatsiya qilish va asboblarni tekshirish uchun ishlatiladi; elektronning solishtirma zaryadini o'lchash tajribasi ham shular ichida o'tkaziladi. Misol: $N=200$, $R=20\\ \\mathrm{cm}$, $I=1\\ \\mathrm{A}$: $B\\approx0.716\\cdot\\frac{4\\pi\\cdot10^{-7}\\cdot200}{0.2}\\approx9\\cdot10^{-4}\\ \\mathrm{T}$.",
+  "ru": "Катушки Гельмгольца используют в лабораториях для получения слабого однородного поля, компенсации поля Земли и поверки приборов; в них же проводят опыт по измерению удельного заряда электрона. Пример: $N=200$, $R=20\\ \\mathrm{cm}$, $I=1\\ \\mathrm{A}$: $B\\approx0.716\\cdot\\frac{4\\pi\\cdot10^{-7}\\cdot200}{0.2}\\approx9\\cdot10^{-4}\\ \\mathrm{T}$."
+ },
+ {
+  "t": "h2",
+  "uz": "11. Bir nechta tok maydonini qo'shish",
+  "ru": "11. Сложение полей нескольких токов"
+ },
+ {
+  "t": "li",
+  "uz": "K10-L17 da bir chiziqdagi ikki parallel tok maydonlarini qo'shgan edik. Endi o'tkazgichlar ko'pburchak uchlarida bo'lsin. Har bir to'g'ri tok maydoni nuqtadan o'tkazgichga tushirilgan perpendikulyarga tik, moduli $\\frac{\\mu_0I}{2\\pi d}$; maydonlar vektor kabi qo'shiladi [[F07]]. Kvadrat uchlaridagi to'rtta bir xil tok markazda: hammasi bir yo'nalishda bo'lsa — $B=0$ (qarama-qarshi uchlar maydonlari yo'qoladi); toklar navbatma-navbat $\\odot\\otimes\\odot\\otimes$ bo'lsa ham $B=0$; qo'shni ikkitasi $\\odot$, qolgan ikkitasi $\\otimes$ bo'lsa — maydon nol emas.",
+  "ru": "В K10-L17 мы складывали поля двух параллельных токов на одной прямой. Теперь пусть проводники стоят в вершинах многоугольника. Поле каждого прямого тока перпендикулярно перпендикуляру, опущенному из точки на проводник, модуль $\\frac{\\mu_0I}{2\\pi d}$; поля складываются как векторы [[F07]]. Четыре одинаковых тока в вершинах квадрата дают в центре: если все в одном направлении — $B=0$ (поля противоположных вершин компенсируются); если токи чередуются $\\odot\\otimes\\odot\\otimes$ — тоже $B=0$; если два соседних $\\odot$, а два других $\\otimes$ — поле не равно нулю."
+ },
+ {
+  "t": "fig",
+  "fig": "F07",
+  "src": {
+   "uz": "figures/K11-L02-F07.png",
+   "ru": "figures/K11-L02-F07-ru.png"
+  },
+  "cap": {
+   "uz": "7-rasm. Kvadrat uchlaridagi toklar maydonini qo'shish",
+   "ru": "Рис. 7. Сложение полей токов в вершинах квадрата"
+  }
+ },
+ {
+  "t": "li",
+  "uz": "Turli shakldagi toklarni ham qo'shish mumkin: masalan, halqa tekisligida yotgan uzun to'g'ri sim va halqa markazdagi maydonlarni bir chiziqda beradi (ikkalasi tekislikka perpendikulyar) — ular qo'shiladi yoki ayiriladi.",
+  "ru": "Можно складывать и поля токов разной формы: например, длинный прямой провод, лежащий в плоскости витка, и сам виток дают в центре поля вдоль одной прямой (оба перпендикулярны плоскости) — они складываются или вычитаются."
+ },
+ {
+  "t": "h2",
+  "uz": "12. G'altak (solenoid) va uning uchidagi maydon",
+  "ru": "12. Катушка (соленоид) и поле на её конце"
+ },
+ {
+  "t": "li",
+  "uz": "Uzun g'altakni ko'plab yonma-yon halqalar yig'indisi deb qarash mumkin. Halqalar maydonlari ichkarida qo'shilib, deyarli bir jinsli maydon beradi (K10-L17): $B=\\mu_0nI$, $n=\\frac{N}{l}$. Tashqarida qo'shni halqalar maydonlari bir-birini deyarli yo'qotadi.",
+  "ru": "Длинную катушку можно рассматривать как сумму множества соседних витков. Поля витков внутри складываются и дают почти однородное поле (K10-L17): $B=\\mu_0nI$, $n=\\frac{N}{l}$. Снаружи поля соседних витков почти компенсируют друг друга."
+ },
+ {
+  "t": "li",
+  "uz": "Simmetriya yana yordam beradi: cheksiz g'altakni o'rtasidan ikkita yarim cheksiz g'altakka ajratsak, ularning har biri kesim markazida **bir xil** maydon beradi. Demak, uzun g'altakning **uchida** (o'qda) maydon ichkaridagining **yarmi**:",
+  "ru": "Снова помогает симметрия: если разделить бесконечную катушку посередине на две полубесконечные, каждая из них даёт в центре сечения **одинаковое** поле. Значит, на **конце** длинной катушки (на оси) поле равно **половине** внутреннего:"
+ },
+ {
+  "t": "m",
+  "m": "B=\\mu_0nI,\\qquad B\\,'=\\frac{\\mu_0nI}{2}"
+ },
+ {
+  "t": "li",
+  "uz": "Misol: $n=2000\\ \\mathrm{m^{-1}}$, $I=0.5\\ \\mathrm{A}$: ichkarida $B=4\\pi\\cdot10^{-7}\\cdot2000\\cdot0.5\\approx1.26\\ \\mathrm{mT}$, uchida $\\approx0.63\\ \\mathrm{mT}$. Shuning uchun g'altakdan chiqqan chiziqlar yoyiladi — magnit qutbining yonidagidek.",
+  "ru": "Пример: $n=2000\\ \\mathrm{m^{-1}}$, $I=0.5\\ \\mathrm{A}$: внутри $B=4\\pi\\cdot10^{-7}\\cdot2000\\cdot0.5\\approx1.26\\ \\mathrm{mT}$, на конце $\\approx0.63\\ \\mathrm{mT}$. Поэтому линии, выходящие из катушки, расходятся — как у полюса магнита."
+ },
+ {
+  "t": "h2",
+  "uz": "13. Tangens-galvanometr: Yer maydoni bilan solishtirish",
+  "ru": "13. Тангенс-гальванометр: сравнение с полем Земли"
+ },
+ {
+  "t": "li",
+  "uz": "Tik yassi g'altak magnit meridiani tekisligida turadi, markazida gorizontal kompas [[F08]]. Toksiz strelka $\\vec B_h$ (Yer maydonining gorizontal tashkil etuvchisi) bo'ylab turadi. Tok o'tganda g'altak markazda sharq–g'arb yo'nalishidagi $B=\\frac{\\mu_0NI}{2R}$ maydon hosil qiladi va strelka natijaviy maydon bo'ylab $\\varphi$ burchakka buriladi:",
+  "ru": "Вертикальная плоская катушка стоит в плоскости магнитного меридиана, в её центре горизонтальный компас [[F08]]. Без тока стрелка направлена вдоль $\\vec B_h$ (горизонтальной составляющей поля Земли). При токе катушка создаёт в центре поле $B=\\frac{\\mu_0NI}{2R}$ в направлении восток–запад, и стрелка поворачивается вдоль результирующего поля на угол $\\varphi$:"
+ },
+ {
+  "t": "m",
+  "m": "\\tan\\varphi=\\frac{B}{B_h}=\\frac{\\mu_0NI}{2RB_h}"
+ },
+ {
+  "t": "fig",
+  "fig": "F08",
+  "src": {
+   "uz": "figures/K11-L02-F08.png",
+   "ru": "figures/K11-L02-F08-ru.png"
+  },
+  "cap": {
+   "uz": "8-rasm. Tangens-galvanometr",
+   "ru": "Рис. 8. Тангенс-гальванометр"
+  }
+ },
+ {
+  "t": "li",
+  "uz": "Burchak tangensi tokka proporsional — asbob shu sababli **tangens-galvanometr** deyiladi. XIX asrda u tokni o'lchashning asosiy asbobi edi; hozir uni aksincha $B_h$ ni o'lchash uchun ishlatish mumkin. Misol: $N=10$, $R=10\\ \\mathrm{cm}$, $I=0.4\\ \\mathrm{A}$: $B\\approx2.5\\cdot10^{-5}\\ \\mathrm{T}$; $B_h=25\\ \\mathrm{\\mu T}$ bo'lsa, $\\varphi\\approx45^\\circ$.",
+  "ru": "Тангенс угла пропорционален току — поэтому прибор называют **тангенс-гальванометром**. В XIX веке это был основной прибор для измерения тока; сейчас им, наоборот, можно измерять $B_h$. Пример: $N=10$, $R=10\\ \\mathrm{cm}$, $I=0.4\\ \\mathrm{A}$: $B\\approx2.5\\cdot10^{-5}\\ \\mathrm{T}$; при $B_h=25\\ \\mathrm{\\mu T}$ $\\varphi\\approx45^\\circ$."
+ },
+ {
+  "t": "h2",
+  "uz": "14. Masala yechish namunasi va formulalar",
+  "ru": "14. Образец решения задачи и формулы"
+ },
+ {
+  "t": "li",
+  "uz": "**Masala.** Uzun sim to'g'ri burchak ostida bukilgan. $P$ nuqta burchak uchidan bitta yelka davomida $8\\ \\mathrm{cm}$ masofada yotibdi, ikkinchi yelka $P$ ga perpendikulyar yo'nalgan. Tok $16\\ \\mathrm{A}$. $P$ dagi maydonni toping. **Yechish.** $P$ birinchi yelka davomida yotadi — u maydon bermaydi ($\\alpha=0$). Ikkinchi yelka — yarim cheksiz o'tkazgich, $P$ uning uchidan o'tgan perpendikulyarda: $B=\\frac{\\mu_0I}{4\\pi d}=10^{-7}\\cdot\\frac{16}{0.08}=2\\cdot10^{-5}\\ \\mathrm{T}$. **Tekshiruv:** cheksiz sim bo'lganda $4\\cdot10^{-5}\\ \\mathrm{T}$ — ikki marta ko'p ✓.",
+  "ru": "**Задача.** Длинный провод согнут под прямым углом. Точка $P$ лежит на продолжении одного плеча на расстоянии $8\\ \\mathrm{cm}$ от вершины угла, второе плечо направлено перпендикулярно к $P$. Ток $16\\ \\mathrm{A}$. Найдите поле в $P$. **Решение.** $P$ лежит на продолжении первого плеча — оно поля не даёт ($\\alpha=0$). Второе плечо — полубесконечный проводник, $P$ на перпендикуляре через его конец: $B=\\frac{\\mu_0I}{4\\pi d}=10^{-7}\\cdot\\frac{16}{0.08}=2\\cdot10^{-5}\\ \\mathrm{T}$. **Проверка:** для бесконечного провода было бы $4\\cdot10^{-5}\\ \\mathrm{T}$ — вдвое больше ✓."
+ },
+ {
+  "t": "note",
+  "uz": "Darslik namunasida ($250\\ \\mathrm{mA}$, $4\\ \\mathrm{cm}$) hisob $B=\\frac{4\\pi\\cdot10^{-7}\\cdot0.25}{2\\pi\\cdot0.04}=1.25\\cdot10^{-6}\\ \\mathrm{T}$ beradi, javobda esa $12.5\\cdot10^{-6}\\ \\mathrm{T}$ deb yozilgan — bu xato; to'g'ri javob $1.25\\ \\mathrm{\\mu T}$.",
+  "ru": "В образце учебника ($250\\ \\mathrm{mA}$, $4\\ \\mathrm{cm}$) вычисление даёт $B=\\frac{4\\pi\\cdot10^{-7}\\cdot0.25}{2\\pi\\cdot0.04}=1.25\\cdot10^{-6}\\ \\mathrm{T}$, а в ответе написано $12.5\\cdot10^{-6}\\ \\mathrm{T}$ — это ошибка; правильный ответ $1.25\\ \\mathrm{\\mu T}$."
+ },
+ {
+  "t": "li",
+  "uz": "Tartib: 1) o'tkazgichni oddiy bo'laklarga ajrating (to'g'ri kesma, yoy); 2) nuqta davomida yotgan bo'laklarni tashlab yuboring; 3) har bir bo'lak maydonining modulini va yo'nalishini (parma qoidasi) toping; 4) vektor kabi qo'shing; 5) chegaraviy hol bilan tekshiring (cheksiz o'tkazgich, to'liq halqa).",
+  "ru": "Порядок: 1) разбейте проводник на простые части (прямой отрезок, дуга); 2) отбросьте части, на продолжении которых лежит точка; 3) найдите модуль и направление (правило буравчика) поля каждой части; 4) сложите как векторы; 5) проверьте предельным случаем (бесконечный проводник, полный виток)."
+ },
+ {
+  "t": "tbl",
+  "rows": [
+   {
+    "uz": "Bio–Savar–Laplas qonuni",
+    "ru": "Закон Био–Савара–Лапласа",
+    "m": "\\Delta B=\\frac{\\mu_0}{4\\pi}\\frac{I\\Delta l\\sin\\alpha}{r^2}"
+   },
+   {
+    "uz": "Harakatlanayotgan zaryad",
+    "ru": "Движущийся заряд",
+    "m": "B=\\frac{\\mu_0}{4\\pi}\\frac{qv\\sin\\alpha}{r^2}"
+   },
+   {
+    "uz": "Cheksiz to'g'ri tok",
+    "ru": "Бесконечный прямой ток",
+    "m": "B=\\frac{\\mu_0I}{2\\pi d}"
+   },
+   {
+    "uz": "Yarim cheksiz o'tkazgich",
+    "ru": "Полубесконечный проводник",
+    "m": "B=\\frac{\\mu_0I}{4\\pi d}"
+   },
+   {
+    "uz": "Chekli kesma",
+    "ru": "Конечный отрезок",
+    "m": "B=\\frac{\\mu_0I}{4\\pi d}(\\cos\\theta_1-\\cos\\theta_2)"
+   },
+   {
+    "uz": "Aylana markazi, yoy",
+    "ru": "Центр витка, дуга",
+    "m": "B=\\frac{\\mu_0NI}{2R},\\ \\ B=\\frac{\\mu_0I\\theta}{4\\pi R}"
+   },
+   {
+    "uz": "Kvadrat markazi",
+    "ru": "Центр квадрата",
+    "m": "B=\\frac{2\\sqrt2\\,\\mu_0I}{\\pi a}"
+   },
+   {
+    "uz": "Halqa o'qi",
+    "ru": "Ось витка",
+    "m": "B=\\frac{\\mu_0IR^2}{2(R^2+x^2)^{3/2}}"
+   },
+   {
+    "uz": "Gelmgols g'altaklari",
+    "ru": "Катушки Гельмгольца",
+    "m": "B=\\left(\\frac45\\right)^{3/2}\\frac{\\mu_0NI}{R}"
+   },
+   {
+    "uz": "Solenoid ichi va uchi",
+    "ru": "Соленоид внутри и на конце",
+    "m": "B=\\mu_0nI,\\ \\ \\frac{\\mu_0nI}{2}"
+   },
+   {
+    "uz": "Tangens-galvanometr",
+    "ru": "Тангенс-гальванометр",
+    "m": "\\tan\\varphi=\\frac{\\mu_0NI}{2RB_h}"
+   }
+  ]
+ },
+ {
+  "t": "h2",
+  "uz": "15. Testlarda",
+  "ru": "15. В тестах"
+ },
+ {
+  "t": "li",
+  "uz": "To'g'ri tokda $B\\sim\\frac{1}{d}$, element hissasi $\\sim\\frac{1}{r^2}$, halqadan uzoqda $\\sim\\frac{1}{x^3}$ — darajalarni adashtirmang. Nuqta o'tkazgich **davomida** yotsa, u maydon bermaydi. Yarim cheksiz o'tkazgich — cheksizning yarmi; yarim halqa — to'liq halqaning yarmi; solenoid uchi — ichkaridagining yarmi.",
+  "ru": "Для прямого тока $B\\sim\\frac{1}{d}$, вклад элемента $\\sim\\frac{1}{r^2}$, вдали от витка $\\sim\\frac{1}{x^3}$ — не путайте степени. Если точка лежит **на продолжении** проводника, он поля не даёт. Полубесконечный проводник — половина бесконечного; полувиток — половина полного витка; конец соленоида — половина внутреннего поля."
+ },
+ {
+  "t": "li",
+  "uz": "Halqa markazi formulasida $2R$ (diametr), to'g'ri tokda $2\\pi d$ — $\\pi$ ni unutmang. Maydonlar **vektor** kabi qo'shiladi: kvadrat uchlaridagi bir xil yo'nalgan to'rt tok markazda nol beradi. Tangens-galvanometrda tok burchakka emas, uning **tangensiga** proporsional.",
+  "ru": "В формуле центра витка $2R$ (диаметр), для прямого тока $2\\pi d$ — не забудьте $\\pi$. Поля складываются как **векторы**: четыре одинаково направленных тока в вершинах квадрата дают в центре ноль. В тангенс-гальванометре ток пропорционален не углу, а его **тангенсу**."
+ }
+]

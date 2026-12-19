@@ -1,0 +1,664 @@
+[
+ {
+  "t": "h1",
+  "uz": "Vektorlar (Vectors)",
+  "ru": "Векторы",
+  "en": "Vectors"
+ },
+ {
+  "t": "goal",
+  "rows": [
+   {
+    "k": {
+     "uz": "Vektor koor­di­na­ta­lari",
+     "ru": "Коор­ди­наты вектора",
+     "en": "Vector com­po­nents"
+    },
+    "v": {
+     "uz": "Vektorni o'qlar bo'yicha ajratish",
+     "ru": "Разложить вектор по осям",
+     "en": "Resolve a vector along the axes"
+    },
+    "a": "n24",
+    "q": [
+     "Q11"
+    ]
+   },
+   {
+    "k": {
+     "uz": "Qo'shish va ayirish",
+     "ru": "Сложение и вычитание",
+     "en": "Addition and sub­trac­tion"
+    },
+    "v": {
+     "uz": "Natijaviy kuch va ko'­chishni topish",
+     "ru": "Найти резуль­ти­ру­ю­щую силу и пере­ме­ще­ние",
+     "en": "Find a resultant force or dis­place­ment"
+    },
+    "a": "n14",
+    "q": [
+     "Q04"
+    ]
+   },
+   {
+    "k": {
+     "uz": "Skalyar ko'paytma",
+     "ru": "Скалярное про­из­ве­де­ние",
+     "en": "Dot product"
+    },
+    "v": {
+     "uz": "Ish va vektorlar orasidagi burchakni topish",
+     "ru": "Найти работу и угол между векторами",
+     "en": "Find work and the angle between vectors"
+    },
+    "a": "n37",
+    "q": [
+     "Q02",
+     "Q05",
+     "Q06",
+     "Q10",
+     "Q12"
+    ]
+   },
+   {
+    "k": {
+     "uz": "Vektor ko'paytma",
+     "ru": "Векторное про­из­ве­де­ние",
+     "en": "Cross product"
+    },
+    "v": {
+     "uz": "Kuch momenti va Lorens kuchini topish",
+     "ru": "Найти момент силы и силу Лоренца",
+     "en": "Find torque and the Lorentz force"
+    },
+    "a": "n51",
+    "q": [
+     "Q03",
+     "Q07",
+     "Q08",
+     "Q09"
+    ]
+   },
+   {
+    "k": {
+     "uz": "Tez tek­shi­rish",
+     "ru": "Быстрая проверка",
+     "en": "Quick checks"
+    },
+    "v": {
+     "uz": "Javobni o'lcham va sim­met­riya bilan sinash",
+     "ru": "Проверить ответ по раз­мер­но­сти и симметрии",
+     "en": "Test an answer by dimen­sions and symmetry"
+    },
+    "a": "n70",
+    "q": [
+     "Q01"
+    ]
+   }
+  ]
+ },
+ {
+  "t": "x"
+ },
+ {
+  "t": "h2",
+  "uz": "1. Skalyar va vektor kattaliklar (Scalar and vector quantities)",
+  "ru": "1. Скалярные и векторные величины",
+  "en": "1. Scalar and vector quantities"
+ },
+ {
+  "t": "li",
+  "uz": "**Skalyar kattalik (scalar)** faqat son qiymati (va o'lchov birligi) bilan to'liq aniqlanadi: massa, vaqt, temperatura, energiya, ish.",
+  "ru": "**Скалярная величина** полностью определяется числовым значением (и единицей измерения): масса, время, температура, энергия, работа.",
+  "en": "A **scalar quantity** is fully specified by a number (and a unit): mass, time, temperature, energy, work."
+ },
+ {
+  "t": "li",
+  "uz": "**Vektor kattalik (vector)** son qiymati (**modul, magnitude**) va **yo'nalishi (direction)** bilan aniqlanadi: ko'chish, tezlik, tezlanish, kuch, impuls, maydon kuchlanganligi.",
+  "ru": "**Векторная величина** определяется числовым значением (**модулем**) и **направлением**: перемещение, скорость, ускорение, сила, импульс, напряжённость поля.",
+  "en": "A **vector quantity** is specified by a numerical value (**magnitude**) and a **direction**: displacement, velocity, acceleration, force, momentum, field strength."
+ },
+ {
+  "t": "p",
+  "uz": "**Belgilash.** Bitta harf bilan belgilangan vektor ustiga strelka qo'yiladi: $\\vec a$ (kitoblarda qalin harf ham ishlatiladi: $\\mathbf{a}$). Vektorning moduli: $|\\vec a|=a\\ge 0$.",
+  "ru": "**Обозначение.** Над вектором, обозначенным одной буквой, ставится стрелка: $\\vec a$ (в книгах также используют жирную букву: $\\mathbf{a}$). Модуль вектора: $|\\vec a|=a\\ge 0$.",
+  "en": "**Notation.** A vector denoted by a single letter carries an arrow: $\\vec a$ (books also use a bold letter: $\\mathbf{a}$). The magnitude of the vector is $|\\vec a|=a\\ge 0$."
+ },
+ {
+  "t": "p",
+  "uz": "Fizik kattaliklar umumqabul qilingan belgisini saqlaydi: kuch $\\vec F$, magnit induksiya $\\vec B$, impuls momenti $\\vec L$; tezlik $\\vec v$, radius-vektor $\\vec r$ va impuls $\\vec p$ kichik harf bilan yoziladi.",
+  "ru": "Физические величины сохраняют общепринятые обозначения: сила $\\vec F$, магнитная индукция $\\vec B$, момент импульса $\\vec L$; скорость $\\vec v$, радиус-вектор $\\vec r$ и импульс $\\vec p$ записываются строчными буквами.",
+  "en": "Physical quantities keep their standard symbols: force $\\vec F$, magnetic field $\\vec B$, angular momentum $\\vec L$; velocity $\\vec v$, position vector $\\vec r$ and momentum $\\vec p$ are written in lowercase."
+ },
+ {
+  "t": "p",
+  "uz": "Boshi $A$ nuqtada, oxiri $B$ nuqtada bo'lgan vektor ikki katta harf ustiga strelka qo'yib belgilanadi: $\\overrightarrow{AB}$. Chizmada vektor yo'naltirilgan kesma bilan tasvirlanadi: **boshi (tail)** nuqta bilan, **uchi (head)** strelka bilan belgilanadi, uzunligi esa modulga proporsional ([[F01]]).",
+  "ru": "Вектор с началом в точке $A$ и концом в точке $B$ обозначается двумя заглавными буквами со стрелкой: $\\overrightarrow{AB}$. На рисунке вектор изображается направленным отрезком: **начало** отмечается точкой, **конец** — стрелкой, а длина пропорциональна модулю ([[F01]]).",
+  "en": "A vector with its tail at point $A$ and its head at point $B$ is written with two capital letters under an arrow: $\\overrightarrow{AB}$. In a figure a vector is drawn as a directed segment: the **tail** is marked with a dot, the **head** with an arrowhead, and the length is proportional to the magnitude ([[F01]])."
+ },
+ {
+  "t": "li",
+  "uz": "**Nol vektor (zero vector)** $\\vec 0$: moduli 0 ga teng, yo'nalishi aniqlanmagan.",
+  "ru": "**Нулевой вектор** $\\vec 0$: модуль равен 0, направление не определено.",
+  "en": "**Zero vector** $\\vec 0$: its magnitude is 0 and its direction is undefined."
+ },
+ {
+  "t": "li",
+  "uz": "**Teng vektorlar (equal vectors):** moduli va yo'nalishi bir xil; vektorni o'ziga parallel ko'chirish mumkin.",
+  "ru": "**Равные векторы:** одинаковые модуль и направление; вектор можно переносить параллельно самому себе.",
+  "en": "**Equal vectors:** the same magnitude and direction; a vector may be moved parallel to itself."
+ },
+ {
+  "t": "li",
+  "uz": "**Qarama-qarshi vektor (opposite vector)** $-\\vec a$: moduli bir xil, yo'nalishi teskari.",
+  "ru": "**Противоположный вектор** $-\\vec a$: тот же модуль, обратное направление.",
+  "en": "**Opposite vector** $-\\vec a$: the same magnitude, the opposite direction."
+ },
+ {
+  "t": "li",
+  "uz": "**Birlik vektor (unit vector)** $\\vec e_a=\\vec a/a$: moduli 1 ga teng, faqat yo'nalishni bildiradi.",
+  "ru": "**Единичный вектор (орт)** $\\vec e_a=\\vec a/a$: модуль равен 1, задаёт только направление.",
+  "en": "**Unit vector** $\\vec e_a=\\vec a/a$: its magnitude is 1; it specifies only a direction."
+ },
+ {
+  "t": "fig",
+  "fig": "F01",
+  "src": {
+   "uz": "figures/B0-L01-F01.png",
+   "ru": "figures/B0-L01-F01-ru.png",
+   "en": "figures/B0-L01-F01-en.png"
+  },
+  "cap": {
+   "uz": "1-rasm",
+   "ru": "Рис. 1",
+   "en": "Fig. 1"
+  }
+ },
+ {
+  "t": "h2",
+  "uz": "2. Vektorlarni qo'shish va ayirish (Vector addition and subtraction)",
+  "ru": "2. Сложение и вычитание векторов",
+  "en": "2. Vector addition and subtraction"
+ },
+ {
+  "t": "p",
+  "uz": "**Uchburchak qoidasi (triangle rule):** $\\vec b$ ning boshini $\\vec a$ ning uchiga qo'yamiz; $\\vec a+\\vec b$ — $\\vec a$ ning boshidan $\\vec b$ ning uchiga yo'nalgan vektor.",
+  "ru": "**Правило треугольника:** начало $\\vec b$ совмещаем с концом $\\vec a$; $\\vec a+\\vec b$ — вектор, направленный из начала $\\vec a$ в конец $\\vec b$.",
+  "en": "**Triangle (head-to-tail) rule:** place the tail of $\\vec b$ at the head of $\\vec a$; $\\vec a+\\vec b$ points from the tail of $\\vec a$ to the head of $\\vec b$."
+ },
+ {
+  "t": "p",
+  "uz": "**Parallelogramm qoidasi (parallelogram rule):** ikkala vektor bir nuqtadan qo'yiladi; yig'indi — shu nuqtadan chiqqan parallelogramm diagonali.",
+  "ru": "**Правило параллелограмма:** оба вектора откладываются от одной точки; сумма — диагональ параллелограмма, выходящая из этой точки.",
+  "en": "**Parallelogram rule:** both vectors are drawn from one point; the sum is the diagonal of the parallelogram that starts at that point."
+ },
+ {
+  "t": "p",
+  "uz": "**Ayirish (subtraction):** $\\vec a-\\vec b=\\vec a+(-\\vec b)$. Bir nuqtadan qo'yilgan vektorlar uchun $\\vec a-\\vec b$ — $\\vec b$ ning uchidan $\\vec a$ ning uchiga yo'nalgan vektor ([[F02]]).",
+  "ru": "**Вычитание:** $\\vec a-\\vec b=\\vec a+(-\\vec b)$. Для векторов, отложенных от одной точки, $\\vec a-\\vec b$ — вектор, направленный из конца $\\vec b$ в конец $\\vec a$ ([[F02]]).",
+  "en": "**Subtraction:** $\\vec a-\\vec b=\\vec a+(-\\vec b)$. For vectors drawn from one point, $\\vec a-\\vec b$ points from the head of $\\vec b$ to the head of $\\vec a$ ([[F02]])."
+ },
+ {
+  "t": "p",
+  "uz": "**Songa ko'paytirish (scalar multiplication):** $k\\vec a$ ning moduli $|k|a$ ga teng; $k>0$ bo'lsa yo'nalish saqlanadi, $k<0$ bo'lsa teskarisiga o'zgaradi.",
+  "ru": "**Умножение на число:** модуль $k\\vec a$ равен $|k|a$; при $k>0$ направление сохраняется, при $k<0$ меняется на противоположное.",
+  "en": "**Scalar multiplication:** the magnitude of $k\\vec a$ is $|k|a$; for $k>0$ the direction is kept, for $k<0$ it is reversed."
+ },
+ {
+  "t": "p",
+  "uz": "**Xossalar (properties):** $\\vec a+\\vec b=\\vec b+\\vec a$ (kommutativlik); $(\\vec a+\\vec b)+\\vec c=\\vec a+(\\vec b+\\vec c)$ (assotsiativlik); $k(\\vec a+\\vec b)=k\\vec a+k\\vec b$ (distributivlik).",
+  "ru": "**Свойства:** $\\vec a+\\vec b=\\vec b+\\vec a$ (коммутативность); $(\\vec a+\\vec b)+\\vec c=\\vec a+(\\vec b+\\vec c)$ (ассоциативность); $k(\\vec a+\\vec b)=k\\vec a+k\\vec b$ (дистрибутивность).",
+  "en": "**Properties:** $\\vec a+\\vec b=\\vec b+\\vec a$ (commutative); $(\\vec a+\\vec b)+\\vec c=\\vec a+(\\vec b+\\vec c)$ (associative); $k(\\vec a+\\vec b)=k\\vec a+k\\vec b$ (distributive)."
+ },
+ {
+  "t": "p",
+  "uz": "**Kosinuslar teoremasi (law of cosines).** $\\vec a$ va $\\vec b$ orasidagi burchak $\\theta$ bo'lsa:",
+  "ru": "**Теорема косинусов.** Если угол между $\\vec a$ и $\\vec b$ равен $\\theta$, то",
+  "en": "**Law of cosines.** If the angle between $\\vec a$ and $\\vec b$ is $\\theta$, then"
+ },
+ {
+  "t": "m",
+  "m": "|\\vec a+\\vec b|^2=a^2+b^2+2ab\\cos\\theta,\\qquad |\\vec a-\\vec b|^2=a^2+b^2-2ab\\cos\\theta"
+ },
+ {
+  "t": "p",
+  "uz": "**Uchburchak tengsizligi (triangle inequality):** $|a-b|\\le|\\vec a+\\vec b|\\le a+b$. GRE'dagi \"qaysi qiymat bo'lishi mumkin emas?\" turidagi savollar shunga asoslanadi.",
+  "ru": "**Неравенство треугольника:** $|a-b|\\le|\\vec a+\\vec b|\\le a+b$. На нём основаны вопросы GRE вида «какое значение невозможно?».",
+  "en": "**Triangle inequality:** $|a-b|\\le|\\vec a+\\vec b|\\le a+b$. GRE questions of the type \"which value is impossible?\" are based on it."
+ },
+ {
+  "t": "fig",
+  "fig": "F02",
+  "src": {
+   "uz": "figures/B0-L01-F02.png",
+   "ru": "figures/B0-L01-F02-ru.png",
+   "en": "figures/B0-L01-F02-en.png"
+  },
+  "cap": {
+   "uz": "2-rasm",
+   "ru": "Рис. 2",
+   "en": "Fig. 2"
+  }
+ },
+ {
+  "t": "h2",
+  "uz": "3. Vektorning koordinatalari (Components of a vector)",
+  "ru": "3. Координаты (компоненты) вектора",
+  "en": "3. Components of a vector"
+ },
+ {
+  "t": "p",
+  "uz": "Dekart koordinatalar sistemasida (Cartesian coordinates) $x,\\ y,\\ z$ o'qlari bo'ylab yo'nalgan birlik vektorlar **bazis vektorlar (basis vectors)** deyiladi: $\\vec i,\\ \\vec j,\\ \\vec k$. Har qanday vektor ular orqali yoziladi:",
+  "ru": "В декартовой системе координат единичные векторы, направленные вдоль осей $x,\\ y,\\ z$, называются **базисными векторами (ортами)**: $\\vec i,\\ \\vec j,\\ \\vec k$. Любой вектор записывается через них:",
+  "en": "In Cartesian coordinates the unit vectors along the $x,\\ y,\\ z$ axes are called the **basis vectors**: $\\vec i,\\ \\vec j,\\ \\vec k$. Any vector can be written in terms of them:"
+ },
+ {
+  "t": "m",
+  "m": "\\vec a=a_x\\vec i+a_y\\vec j+a_z\\vec k=(a_x,\\ a_y,\\ a_z)"
+ },
+ {
+  "t": "p",
+  "uz": "$a_x,\\ a_y,\\ a_z$ — vektorning **koordinatalari (components)**; ular skalyar sonlar va manfiy bo'lishi mumkin.",
+  "ru": "$a_x,\\ a_y,\\ a_z$ — **координаты (компоненты)** вектора; это скалярные числа, и они могут быть отрицательными.",
+  "en": "$a_x,\\ a_y,\\ a_z$ are the **components** of the vector; they are scalars and may be negative."
+ },
+ {
+  "t": "p",
+  "uz": "**Modul:** $a=\\sqrt{a_x^2+a_y^2+a_z^2}$.",
+  "ru": "**Модуль:** $a=\\sqrt{a_x^2+a_y^2+a_z^2}$.",
+  "en": "**Magnitude:** $a=\\sqrt{a_x^2+a_y^2+a_z^2}$."
+ },
+ {
+  "t": "p",
+  "uz": "**Tekislikda (2D):** vektor $x$ o'qi bilan $\\theta$ burchak hosil qilsa ([[F03]]):",
+  "ru": "**На плоскости (2D):** если вектор образует угол $\\theta$ с осью $x$ ([[F03]]), то",
+  "en": "**In a plane (2D):** if the vector makes an angle $\\theta$ with the $x$-axis ([[F03]]), then"
+ },
+ {
+  "t": "m",
+  "m": "a_x=a\\cos\\theta,\\qquad a_y=a\\sin\\theta,\\qquad \\tan\\theta=\\frac{a_y}{a_x}"
+ },
+ {
+  "t": "p",
+  "uz": "Diqqat: burchakni $\\tan\\theta=a_y/a_x$ dan topganda chorakni (quadrant) $a_x$ va $a_y$ ishoralariga qarab aniqlang.",
+  "ru": "Внимание: находя угол из $\\tan\\theta=a_y/a_x$, определяйте четверть по знакам $a_x$ и $a_y$.",
+  "en": "Caution: when finding the angle from $\\tan\\theta=a_y/a_x$, determine the quadrant from the signs of $a_x$ and $a_y$."
+ },
+ {
+  "t": "p",
+  "uz": "**Yo'naltiruvchi kosinuslar (direction cosines):** $\\cos\\alpha=a_x/a,\\ \\cos\\beta=a_y/a,\\ \\cos\\gamma=a_z/a$, bunda $\\cos^2\\alpha+\\cos^2\\beta+\\cos^2\\gamma=1$. Ular birlik vektorning koordinatalari: $\\vec e_a=(\\cos\\alpha,\\ \\cos\\beta,\\ \\cos\\gamma)$.",
+  "ru": "**Направляющие косинусы:** $\\cos\\alpha=a_x/a,\\ \\cos\\beta=a_y/a,\\ \\cos\\gamma=a_z/a$, причём $\\cos^2\\alpha+\\cos^2\\beta+\\cos^2\\gamma=1$. Они являются координатами единичного вектора: $\\vec e_a=(\\cos\\alpha,\\ \\cos\\beta,\\ \\cos\\gamma)$.",
+  "en": "**Direction cosines:** $\\cos\\alpha=a_x/a,\\ \\cos\\beta=a_y/a,\\ \\cos\\gamma=a_z/a$, with $\\cos^2\\alpha+\\cos^2\\beta+\\cos^2\\gamma=1$. They are the components of the unit vector: $\\vec e_a=(\\cos\\alpha,\\ \\cos\\beta,\\ \\cos\\gamma)$."
+ },
+ {
+  "t": "p",
+  "uz": "**Koordinatalarda amallar** har bir o'q bo'yicha alohida bajariladi: $\\vec a\\pm\\vec b=(a_x\\pm b_x,\\ a_y\\pm b_y,\\ a_z\\pm b_z)$, $\\ k\\vec a=(ka_x,\\ ka_y,\\ ka_z)$.",
+  "ru": "**Действия в координатах** выполняются по каждой оси отдельно: $\\vec a\\pm\\vec b=(a_x\\pm b_x,\\ a_y\\pm b_y,\\ a_z\\pm b_z)$, $\\ k\\vec a=(ka_x,\\ ka_y,\\ ka_z)$.",
+  "en": "**Operations in components** are carried out axis by axis: $\\vec a\\pm\\vec b=(a_x\\pm b_x,\\ a_y\\pm b_y,\\ a_z\\pm b_z)$, $\\ k\\vec a=(ka_x,\\ ka_y,\\ ka_z)$."
+ },
+ {
+  "t": "p",
+  "uz": "**Radius-vektor va ko'chish (position vector, displacement):** $P(x,\\,y,\\,z)$ nuqtaning radius-vektori $\\vec r=(x,\\ y,\\ z)$. $A$ nuqtadan $B$ nuqtaga ko'chish: $\\overrightarrow{AB}=\\vec r_B-\\vec r_A=(x_B-x_A,\\ y_B-y_A,\\ z_B-z_A)$ ([[F04]]).",
+  "ru": "**Радиус-вектор и перемещение:** радиус-вектор точки $P(x,\\,y,\\,z)$ равен $\\vec r=(x,\\ y,\\ z)$. Перемещение из точки $A$ в точку $B$: $\\overrightarrow{AB}=\\vec r_B-\\vec r_A=(x_B-x_A,\\ y_B-y_A,\\ z_B-z_A)$ ([[F04]]).",
+  "en": "**Position vector and displacement:** the position vector of the point $P(x,\\,y,\\,z)$ is $\\vec r=(x,\\ y,\\ z)$. The displacement from point $A$ to point $B$ is $\\overrightarrow{AB}=\\vec r_B-\\vec r_A=(x_B-x_A,\\ y_B-y_A,\\ z_B-z_A)$ ([[F04]])."
+ },
+ {
+  "t": "fig",
+  "fig": "F03",
+  "src": {
+   "uz": "figures/B0-L01-F03.png",
+   "ru": "figures/B0-L01-F03-ru.png",
+   "en": "figures/B0-L01-F03-en.png"
+  },
+  "cap": {
+   "uz": "3-rasm",
+   "ru": "Рис. 3",
+   "en": "Fig. 3"
+  }
+ },
+ {
+  "t": "fig",
+  "fig": "F04",
+  "src": {
+   "uz": "figures/B0-L01-F04.png",
+   "ru": "figures/B0-L01-F04-ru.png",
+   "en": "figures/B0-L01-F04-en.png"
+  },
+  "cap": {
+   "uz": "4-rasm",
+   "ru": "Рис. 4",
+   "en": "Fig. 4"
+  }
+ },
+ {
+  "t": "h2",
+  "uz": "4. Skalyar ko'paytma (Dot product, scalar product)",
+  "ru": "4. Скалярное произведение",
+  "en": "4. Dot (scalar) product"
+ },
+ {
+  "t": "p",
+  "uz": "**Ta'rif:**",
+  "ru": "**Определение:**",
+  "en": "**Definition:**"
+ },
+ {
+  "t": "m",
+  "m": "\\vec a\\cdot\\vec b=ab\\cos\\theta=a_xb_x+a_yb_y+a_zb_z"
+ },
+ {
+  "t": "p",
+  "uz": "Natija — **skalyar** son; $\\theta$ — vektorlar orasidagi burchak ($0\\le\\theta\\le180^\\circ$).",
+  "ru": "Результат — **скаляр**; $\\theta$ — угол между векторами ($0\\le\\theta\\le180^\\circ$).",
+  "en": "The result is a **scalar**; $\\theta$ is the angle between the vectors ($0\\le\\theta\\le180^\\circ$)."
+ },
+ {
+  "t": "p",
+  "uz": "**Xossalar (properties):**",
+  "ru": "**Свойства:**",
+  "en": "**Properties:**"
+ },
+ {
+  "t": "li",
+  "uz": "$\\vec a\\cdot\\vec b=\\vec b\\cdot\\vec a$; $\\ \\vec a\\cdot(\\vec b+\\vec c)=\\vec a\\cdot\\vec b+\\vec a\\cdot\\vec c$.",
+  "ru": "$\\vec a\\cdot\\vec b=\\vec b\\cdot\\vec a$; $\\ \\vec a\\cdot(\\vec b+\\vec c)=\\vec a\\cdot\\vec b+\\vec a\\cdot\\vec c$.",
+  "en": "$\\vec a\\cdot\\vec b=\\vec b\\cdot\\vec a$; $\\ \\vec a\\cdot(\\vec b+\\vec c)=\\vec a\\cdot\\vec b+\\vec a\\cdot\\vec c$."
+ },
+ {
+  "t": "li",
+  "uz": "$\\vec a\\cdot\\vec a=a^2$.",
+  "ru": "$\\vec a\\cdot\\vec a=a^2$.",
+  "en": "$\\vec a\\cdot\\vec a=a^2$."
+ },
+ {
+  "t": "li",
+  "uz": "$\\vec a\\perp\\vec b\\iff\\vec a\\cdot\\vec b=0$ (perpendikulyarlik sharti).",
+  "ru": "$\\vec a\\perp\\vec b\\iff\\vec a\\cdot\\vec b=0$ (условие перпендикулярности).",
+  "en": "$\\vec a\\perp\\vec b\\iff\\vec a\\cdot\\vec b=0$ (orthogonality condition)."
+ },
+ {
+  "t": "li",
+  "uz": "$\\vec i\\cdot\\vec i=\\vec j\\cdot\\vec j=\\vec k\\cdot\\vec k=1$, $\\ \\vec i\\cdot\\vec j=\\vec j\\cdot\\vec k=\\vec k\\cdot\\vec i=0$.",
+  "ru": "$\\vec i\\cdot\\vec i=\\vec j\\cdot\\vec j=\\vec k\\cdot\\vec k=1$, $\\ \\vec i\\cdot\\vec j=\\vec j\\cdot\\vec k=\\vec k\\cdot\\vec i=0$.",
+  "en": "$\\vec i\\cdot\\vec i=\\vec j\\cdot\\vec j=\\vec k\\cdot\\vec k=1$, $\\ \\vec i\\cdot\\vec j=\\vec j\\cdot\\vec k=\\vec k\\cdot\\vec i=0$."
+ },
+ {
+  "t": "li",
+  "uz": "Ishorasi: $\\theta<90^\\circ$ da musbat, $\\theta=90^\\circ$ da nol, $\\theta>90^\\circ$ da manfiy.",
+  "ru": "Знак: положительно при $\\theta<90^\\circ$, равно нулю при $\\theta=90^\\circ$, отрицательно при $\\theta>90^\\circ$.",
+  "en": "Sign: positive for $\\theta<90^\\circ$, zero for $\\theta=90^\\circ$, negative for $\\theta>90^\\circ$."
+ },
+ {
+  "t": "p",
+  "uz": "**Burchakni topish:** $\\cos\\theta=\\dfrac{\\vec a\\cdot\\vec b}{ab}$.",
+  "ru": "**Нахождение угла:** $\\cos\\theta=\\dfrac{\\vec a\\cdot\\vec b}{ab}$.",
+  "en": "**Finding the angle:** $\\cos\\theta=\\dfrac{\\vec a\\cdot\\vec b}{ab}$."
+ },
+ {
+  "t": "p",
+  "uz": "**Proyeksiya (projection, [[F05]]):** $\\vec a$ vektorning $\\vec b$ yo'nalishiga skalyar proyeksiyasi $a_b=\\vec a\\cdot\\vec e_b=a\\cos\\theta$, vektor proyeksiyasi esa $\\vec a_\\parallel=(\\vec a\\cdot\\vec e_b)\\,\\vec e_b$. Xususan, $a_x=\\vec a\\cdot\\vec i$.",
+  "ru": "**Проекция ([[F05]]):** скалярная проекция вектора $\\vec a$ на направление $\\vec b$ равна $a_b=\\vec a\\cdot\\vec e_b=a\\cos\\theta$, а векторная проекция — $\\vec a_\\parallel=(\\vec a\\cdot\\vec e_b)\\,\\vec e_b$. В частности, $a_x=\\vec a\\cdot\\vec i$.",
+  "en": "**Projection ([[F05]]):** the scalar projection of $\\vec a$ onto the direction of $\\vec b$ is $a_b=\\vec a\\cdot\\vec e_b=a\\cos\\theta$, and the vector projection is $\\vec a_\\parallel=(\\vec a\\cdot\\vec e_b)\\,\\vec e_b$. In particular, $a_x=\\vec a\\cdot\\vec i$."
+ },
+ {
+  "t": "p",
+  "uz": "**Fizikada:** o'zgarmas kuch ishi (work) $W=\\vec F\\cdot\\Delta\\vec r$; quvvat (power) $P=\\vec F\\cdot\\vec v$; magnit oqimi (magnetic flux) $\\Phi=\\vec B\\cdot\\vec S$.",
+  "ru": "**В физике:** работа постоянной силы $W=\\vec F\\cdot\\Delta\\vec r$; мощность $P=\\vec F\\cdot\\vec v$; магнитный поток $\\Phi=\\vec B\\cdot\\vec S$.",
+  "en": "**In physics:** the work done by a constant force $W=\\vec F\\cdot\\Delta\\vec r$; power $P=\\vec F\\cdot\\vec v$; magnetic flux $\\Phi=\\vec B\\cdot\\vec S$."
+ },
+ {
+  "t": "fig",
+  "fig": "F05",
+  "src": {
+   "uz": "figures/B0-L01-F05.png",
+   "ru": "figures/B0-L01-F05-ru.png",
+   "en": "figures/B0-L01-F05-en.png"
+  },
+  "cap": {
+   "uz": "5-rasm",
+   "ru": "Рис. 5",
+   "en": "Fig. 5"
+  }
+ },
+ {
+  "t": "h2",
+  "uz": "5. Vektor ko'paytma (Cross product, vector product)",
+  "ru": "5. Векторное произведение",
+  "en": "5. Cross (vector) product"
+ },
+ {
+  "t": "p",
+  "uz": "**Ta'rif:** $\\vec c=\\vec a\\times\\vec b$ — **vektor**, uning:",
+  "ru": "**Определение:** $\\vec c=\\vec a\\times\\vec b$ — **вектор**, у которого:",
+  "en": "**Definition:** $\\vec c=\\vec a\\times\\vec b$ is a **vector** whose"
+ },
+ {
+  "t": "li",
+  "uz": "moduli $|\\vec a\\times\\vec b|=ab\\sin\\theta$ — $\\vec a$ va $\\vec b$ ga qurilgan parallelogramm yuzasiga teng;",
+  "ru": "модуль $|\\vec a\\times\\vec b|=ab\\sin\\theta$ равен площади параллелограмма, построенного на $\\vec a$ и $\\vec b$;",
+  "en": "magnitude $|\\vec a\\times\\vec b|=ab\\sin\\theta$ equals the area of the parallelogram spanned by $\\vec a$ and $\\vec b$;"
+ },
+ {
+  "t": "li",
+  "uz": "yo'nalishi $\\vec a$ ga ham, $\\vec b$ ga ham perpendikulyar va **o'ng qo'l qoidasi (right-hand rule)** bilan aniqlanadi: o'ng qo'l barmoqlari $\\vec a$ dan $\\vec b$ ga (kichik burchak bo'ylab) bukilsa, bosh barmoq $\\vec c$ yo'nalishini ko'rsatadi ([[F06]]).",
+  "ru": "направление перпендикулярно и $\\vec a$, и $\\vec b$ и определяется **правилом правой руки**: если пальцы правой руки сгибаются от $\\vec a$ к $\\vec b$ (по меньшему углу), большой палец указывает направление $\\vec c$ ([[F06]]).",
+  "en": "direction is perpendicular to both $\\vec a$ and $\\vec b$ and is given by the **right-hand rule**: if the fingers of the right hand curl from $\\vec a$ to $\\vec b$ (through the smaller angle), the thumb points along $\\vec c$ ([[F06]])."
+ },
+ {
+  "t": "p",
+  "uz": "**Koordinatalarda (determinant ko'rinishi):**",
+  "ru": "**В координатах (через определитель):**",
+  "en": "**In components (determinant form):**"
+ },
+ {
+  "t": "m",
+  "m": "\\vec a\\times\\vec b=\\begin{vmatrix}\\vec i&\\vec j&\\vec k\\\\ a_x&a_y&a_z\\\\ b_x&b_y&b_z\\end{vmatrix}=(a_yb_z-a_zb_y)\\,\\vec i+(a_zb_x-a_xb_z)\\,\\vec j+(a_xb_y-a_yb_x)\\,\\vec k"
+ },
+ {
+  "t": "p",
+  "uz": "**Xossalar (properties):**",
+  "ru": "**Свойства:**",
+  "en": "**Properties:**"
+ },
+ {
+  "t": "li",
+  "uz": "$\\vec a\\times\\vec b=-\\vec b\\times\\vec a$ (antikommutativlik) — ko'paytuvchilar tartibi muhim!",
+  "ru": "$\\vec a\\times\\vec b=-\\vec b\\times\\vec a$ (антикоммутативность) — порядок множителей важен!",
+  "en": "$\\vec a\\times\\vec b=-\\vec b\\times\\vec a$ (anticommutative) — the order of the factors matters!"
+ },
+ {
+  "t": "li",
+  "uz": "$\\vec a\\times\\vec a=\\vec 0$; parallel vektorlar uchun $\\vec a\\times\\vec b=\\vec 0$.",
+  "ru": "$\\vec a\\times\\vec a=\\vec 0$; для параллельных векторов $\\vec a\\times\\vec b=\\vec 0$.",
+  "en": "$\\vec a\\times\\vec a=\\vec 0$; for parallel vectors $\\vec a\\times\\vec b=\\vec 0$."
+ },
+ {
+  "t": "li",
+  "uz": "$\\vec a\\times(\\vec b+\\vec c)=\\vec a\\times\\vec b+\\vec a\\times\\vec c$.",
+  "ru": "$\\vec a\\times(\\vec b+\\vec c)=\\vec a\\times\\vec b+\\vec a\\times\\vec c$.",
+  "en": "$\\vec a\\times(\\vec b+\\vec c)=\\vec a\\times\\vec b+\\vec a\\times\\vec c$."
+ },
+ {
+  "t": "li",
+  "uz": "$\\vec i\\times\\vec j=\\vec k,\\quad \\vec j\\times\\vec k=\\vec i,\\quad \\vec k\\times\\vec i=\\vec j$: siklik tartibda ($i\\to j\\to k\\to i$) ishora \"+\", teskari tartibda \"−\", masalan, $\\vec i\\times\\vec k=-\\vec j$.",
+  "ru": "$\\vec i\\times\\vec j=\\vec k,\\quad \\vec j\\times\\vec k=\\vec i,\\quad \\vec k\\times\\vec i=\\vec j$: в циклическом порядке ($i\\to j\\to k\\to i$) знак «+», в обратном — «−», например, $\\vec i\\times\\vec k=-\\vec j$.",
+  "en": "$\\vec i\\times\\vec j=\\vec k,\\quad \\vec j\\times\\vec k=\\vec i,\\quad \\vec k\\times\\vec i=\\vec j$: in cyclic order ($i\\to j\\to k\\to i$) the sign is \"+\", in reverse order \"−\"; for example, $\\vec i\\times\\vec k=-\\vec j$."
+ },
+ {
+  "t": "p",
+  "uz": "**Fizikada:** kuch momenti (torque) $\\vec\\tau=\\vec r\\times\\vec F$; impuls momenti (angular momentum) $\\vec L=\\vec r\\times\\vec p$; Lorens kuchi (Lorentz force) $\\vec F=q\\,\\vec v\\times\\vec B$; aylanma harakatdagi chiziqli tezlik $\\vec v=\\vec\\omega\\times\\vec r$.",
+  "ru": "**В физике:** момент силы $\\vec\\tau=\\vec r\\times\\vec F$; момент импульса $\\vec L=\\vec r\\times\\vec p$; сила Лоренца $\\vec F=q\\,\\vec v\\times\\vec B$; линейная скорость при вращении $\\vec v=\\vec\\omega\\times\\vec r$.",
+  "en": "**In physics:** torque $\\vec\\tau=\\vec r\\times\\vec F$; angular momentum $\\vec L=\\vec r\\times\\vec p$; the Lorentz force $\\vec F=q\\,\\vec v\\times\\vec B$; linear velocity in rotation $\\vec v=\\vec\\omega\\times\\vec r$."
+ },
+ {
+  "t": "fig",
+  "fig": "F06",
+  "src": {
+   "uz": "figures/B0-L01-F06.png",
+   "ru": "figures/B0-L01-F06-ru.png",
+   "en": "figures/B0-L01-F06-en.png"
+  },
+  "cap": {
+   "uz": "6-rasm",
+   "ru": "Рис. 6",
+   "en": "Fig. 6"
+  }
+ },
+ {
+  "t": "h2",
+  "uz": "6. Uchlik ko'paytmalar (Triple products)",
+  "ru": "6. Тройные произведения",
+  "en": "6. Triple products"
+ },
+ {
+  "t": "p",
+  "uz": "**Aralash ko'paytma (scalar triple product):**",
+  "ru": "**Смешанное произведение:**",
+  "en": "**Scalar triple product:**"
+ },
+ {
+  "t": "m",
+  "m": "\\vec a\\cdot(\\vec b\\times\\vec c)=\\begin{vmatrix}a_x&a_y&a_z\\\\ b_x&b_y&b_z\\\\ c_x&c_y&c_z\\end{vmatrix}"
+ },
+ {
+  "t": "p",
+  "uz": "Uning moduli uchta vektorga qurilgan parallelepiped hajmiga teng. U nolga teng bo'lsa, vektorlar bir tekislikda yotadi (komplanar, coplanar). Siklik almashtirishda qiymati o'zgarmaydi: $\\vec a\\cdot(\\vec b\\times\\vec c)=\\vec b\\cdot(\\vec c\\times\\vec a)=\\vec c\\cdot(\\vec a\\times\\vec b)$. Natija: $\\vec a\\cdot(\\vec a\\times\\vec b)=0$.",
+  "ru": "Его модуль равен объёму параллелепипеда, построенного на трёх векторах. Если оно равно нулю, векторы лежат в одной плоскости (компланарны). При циклической перестановке значение не меняется: $\\vec a\\cdot(\\vec b\\times\\vec c)=\\vec b\\cdot(\\vec c\\times\\vec a)=\\vec c\\cdot(\\vec a\\times\\vec b)$. Следствие: $\\vec a\\cdot(\\vec a\\times\\vec b)=0$.",
+  "en": "Its absolute value equals the volume of the parallelepiped spanned by the three vectors. If it is zero, the vectors lie in one plane (they are coplanar). Its value is unchanged by cyclic permutation: $\\vec a\\cdot(\\vec b\\times\\vec c)=\\vec b\\cdot(\\vec c\\times\\vec a)=\\vec c\\cdot(\\vec a\\times\\vec b)$. Consequence: $\\vec a\\cdot(\\vec a\\times\\vec b)=0$."
+ },
+ {
+  "t": "p",
+  "uz": "**Ikki karra vektor ko'paytma (vector triple product), «bac − cab» qoidasi:**",
+  "ru": "**Двойное векторное произведение, правило «bac − cab»:**",
+  "en": "**Vector triple product, the \"bac − cab\" rule:**"
+ },
+ {
+  "t": "m",
+  "m": "\\vec a\\times(\\vec b\\times\\vec c)=\\vec b\\,(\\vec a\\cdot\\vec c)-\\vec c\\,(\\vec a\\cdot\\vec b)"
+ },
+ {
+  "t": "h2",
+  "uz": "7. GRE uchun tez tekshirish usullari",
+  "ru": "7. Быстрые проверки для GRE",
+  "en": "7. Quick checks for the GRE"
+ },
+ {
+  "t": "li",
+  "uz": "**Ishorani tekshiring:** ish musbatmi yoki manfiy — burchak $90^\\circ$ dan kichikmi?",
+  "ru": "**Проверьте знак:** работа положительна или отрицательна — угол меньше $90^\\circ$?",
+  "en": "**Check the sign:** is the work positive or negative — is the angle less than $90^\\circ$?"
+ },
+ {
+  "t": "li",
+  "uz": "**Perpendikulyarlik:** vektor ko'paytma natijasini ikkala ko'paytuvchiga skalyar ko'paytiring — 0 chiqishi shart.",
+  "ru": "**Перпендикулярность:** умножьте результат векторного произведения скалярно на каждый множитель — должен получиться 0.",
+  "en": "**Perpendicularity:** take the dot product of the cross product with each factor — the result must be 0."
+ },
+ {
+  "t": "li",
+  "uz": "**Chegaraviy holatlar:** $\\theta=0$ da $|\\vec a\\times\\vec b|=0$, $\\theta=90^\\circ$ da $\\vec a\\cdot\\vec b=0$.",
+  "ru": "**Предельные случаи:** при $\\theta=0$ $|\\vec a\\times\\vec b|=0$, при $\\theta=90^\\circ$ $\\vec a\\cdot\\vec b=0$.",
+  "en": "**Limiting cases:** at $\\theta=0$, $|\\vec a\\times\\vec b|=0$; at $\\theta=90^\\circ$, $\\vec a\\cdot\\vec b=0$."
+ },
+ {
+  "t": "li",
+  "uz": "**Yig'indi moduli** har doim $[\\,|a-b|,\\ a+b\\,]$ oralig'ida bo'ladi.",
+  "ru": "**Модуль суммы** всегда лежит в промежутке $[\\,|a-b|,\\ a+b\\,]$.",
+  "en": "**The magnitude of a sum** always lies in the interval $[\\,|a-b|,\\ a+b\\,]$."
+ },
+ {
+  "t": "li",
+  "uz": "**\"Qulay\" sonlar:** $3$-$4$-$5$, $1$-$2$-$2$ (modul 3), $2$-$3$-$6$ (modul 7), $2$-$6$-$9$ (modul 11) — bunday sonlar hisobni osonlashtiradi va test masalalarida tez-tez uchraydi.",
+  "ru": "**«Удобные» числа:** $3$-$4$-$5$, $1$-$2$-$2$ (модуль 3), $2$-$3$-$6$ (модуль 7), $2$-$6$-$9$ (модуль 11) — такие числа упрощают вычисления и часто встречаются в тестовых задачах.",
+  "en": "**\"Nice\" numbers:** $3$-$4$-$5$, $1$-$2$-$2$ (magnitude 3), $2$-$3$-$6$ (magnitude 7), $2$-$6$-$9$ (magnitude 11) — such numbers simplify the arithmetic and often appear in test problems."
+ },
+ {
+  "t": "li",
+  "uz": "**Tartib:** $\\vec r\\times\\vec F$ va $q\\vec v\\times\\vec B$ da ko'paytuvchilar o'rnini almashtirsangiz, ishora o'zgaradi.",
+  "ru": "**Порядок:** если в $\\vec r\\times\\vec F$ и $q\\vec v\\times\\vec B$ поменять множители местами, знак изменится.",
+  "en": "**Order:** swapping the factors in $\\vec r\\times\\vec F$ and $q\\vec v\\times\\vec B$ changes the sign."
+ },
+ {
+  "t": "h2",
+  "uz": "Formulalar jamlanmasi (Formula sheet)",
+  "ru": "Сводка формул",
+  "en": "Formula sheet"
+ },
+ {
+  "t": "tbl",
+  "rows": [
+   {
+    "uz": "Modul",
+    "ru": "Модуль",
+    "en": "Magnitude",
+    "m": "a=\\sqrt{a_x^2+a_y^2+a_z^2}"
+   },
+   {
+    "uz": "Birlik vektor",
+    "ru": "Единичный вектор",
+    "en": "Unit vector",
+    "m": "\\vec e_a=\\vec a/a"
+   },
+   {
+    "uz": "Ikki nuqta bilan berilgan vektor",
+    "ru": "Вектор, заданный двумя точками",
+    "en": "Vector given by two points",
+    "m": "\\overrightarrow{AB}=(x_B-x_A,\\ y_B-y_A,\\ z_B-z_A)"
+   },
+   {
+    "uz": "Tekislikdagi koordinatalar",
+    "ru": "Координаты на плоскости",
+    "en": "Components in 2D",
+    "m": "a_x=a\\cos\\theta,\\ a_y=a\\sin\\theta"
+   },
+   {
+    "uz": "Yig'indi moduli",
+    "ru": "Модуль суммы",
+    "en": "Magnitude of a sum",
+    "m": "\\lvert\\vec a+\\vec b\\rvert^2=a^2+b^2+2ab\\cos\\theta"
+   },
+   {
+    "uz": "Skalyar ko'paytma",
+    "ru": "Скалярное произведение",
+    "en": "Dot product",
+    "m": "\\vec a\\cdot\\vec b=ab\\cos\\theta=a_xb_x+a_yb_y+a_zb_z"
+   },
+   {
+    "uz": "Vektorlar orasidagi burchak",
+    "ru": "Угол между векторами",
+    "en": "Angle between vectors",
+    "m": "\\cos\\theta=\\dfrac{\\vec a\\cdot\\vec b}{ab}"
+   },
+   {
+    "uz": "Proyeksiya",
+    "ru": "Проекция",
+    "en": "Projection",
+    "m": "a_b=\\vec a\\cdot\\vec e_b"
+   },
+   {
+    "uz": "Vektor ko'paytma moduli",
+    "ru": "Модуль векторного произведения",
+    "en": "Magnitude of the cross product",
+    "m": "\\lvert\\vec a\\times\\vec b\\rvert=ab\\sin\\theta"
+   },
+   {
+    "uz": "Bazis vektorlarning vektor ko'paytmasi",
+    "ru": "Векторные произведения ортов",
+    "en": "Cross products of basis vectors",
+    "m": "\\vec i\\times\\vec j=\\vec k,\\ \\vec j\\times\\vec k=\\vec i,\\ \\vec k\\times\\vec i=\\vec j"
+   },
+   {
+    "uz": "Aralash ko'paytma (hajm)",
+    "ru": "Смешанное произведение (объём)",
+    "en": "Scalar triple product (volume)",
+    "m": "V=\\lvert\\vec a\\cdot(\\vec b\\times\\vec c)\\rvert"
+   },
+   {
+    "uz": "«bac − cab» qoidasi",
+    "ru": "Правило «bac − cab»",
+    "en": "The \"bac − cab\" rule",
+    "m": "\\vec a\\times(\\vec b\\times\\vec c)=\\vec b(\\vec a\\cdot\\vec c)-\\vec c(\\vec a\\cdot\\vec b)"
+   }
+  ]
+ }
+]

@@ -1,0 +1,482 @@
+[
+ {
+  "id": "K11-L11-S01",
+  "difficulty": "easy",
+  "statement": {
+   "uz": "AM radiostansiyaning eltuvchi chastotasi $1.2\\ \\mathrm{MHz}$, uzatilayotgan tovush chastotasi $3\\ \\mathrm{kHz}$. Eltuvchi to'lqin uzunligini va tovushning bir davrida eltuvchi necha marta tebranishini toping.",
+   "ru": "Несущая частота АМ-радиостанции $1.2\\ \\mathrm{MHz}$, частота передаваемого звука $3\\ \\mathrm{kHz}$. Найдите длину несущей волны и число колебаний несущей за один период звука."
+  },
+  "figure": "figures/K11-L11-S01.png",
+  "solution": {
+   "uz": [
+    "To'lqin uzunligi (m): $$\\lambda=\\frac{c}{\\nu_0}=\\frac{3\\cdot10^{8}}{1.2\\cdot10^{6}}=250$$",
+    "Tovush davri (s): $$T_s=\\frac{1}{\\nu_s}\\approx3.3\\cdot10^{-4}$$",
+    "Tebranishlar soni: $$N=\\frac{\\nu_0}{\\nu_s}=\\frac{1.2\\cdot10^{6}}{3\\cdot10^{3}}=400$$"
+   ],
+   "ru": [
+    "Длина волны (m): $$\\lambda=\\frac{c}{\\nu_0}=\\frac{3\\cdot10^{8}}{1.2\\cdot10^{6}}=250$$",
+    "Период звука (s): $$T_s=\\frac{1}{\\nu_s}\\approx3.3\\cdot10^{-4}$$",
+    "Число колебаний: $$N=\\frac{\\nu_0}{\\nu_s}=\\frac{1.2\\cdot10^{6}}{3\\cdot10^{3}}=400$$"
+   ]
+  },
+  "rules": [
+   {
+    "uz": "λ = c/ν",
+    "ru": "λ = c/ν"
+   },
+   null,
+   {
+    "uz": "N = ν0/νs",
+    "ru": "N = ν0/νs"
+   }
+  ],
+  "basis": {
+   "uz": "Eltuvchi chastota tovush chastotasidan ko'p marta katta: tovushning bir davriga eltuvchining ko'p tebranishlari to'g'ri keladi.",
+   "ru": "Несущая частота во много раз больше звуковой: на один период звука приходится много колебаний несущей."
+  },
+  "answer": "250\\ \\mathrm{m};\\ 400",
+  "verified_by_code": true,
+  "check": "_build/content.py::S01",
+  "source": "11-sinf darsligi (IV bob, 23–24-mavzu) mavzusi va masala turlari asosida; sharti va sonlari o'zgartirilgan"
+ },
+ {
+  "id": "K11-L11-S02",
+  "difficulty": "easy",
+  "statement": {
+   "uz": "Radiolokator yuborgan impulsning aks-sadosi $120\\ \\mu\\mathrm{s}$ dan keyin qaytdi. Obyekt qanday masofada?",
+   "ru": "Эхо импульса, посланного радиолокатором, вернулось через $120\\ \\mu\\mathrm{s}$. На каком расстоянии объект?"
+  },
+  "figure": null,
+  "solution": {
+   "uz": [
+    "To'lqin bosib o'tgan yo'l (m): $$s=ct=3\\cdot10^{8}\\cdot1.2\\cdot10^{-4}=3.6\\cdot10^{4}$$",
+    "Yo'l ikki marta — borish va qaytish (km): $$l=\\frac{s}{2}=1.8\\cdot10^{4}\\ \\mathrm{m}=18$$"
+   ],
+   "ru": [
+    "Путь волны (m): $$s=ct=3\\cdot10^{8}\\cdot1.2\\cdot10^{-4}=3.6\\cdot10^{4}$$",
+    "Путь двойной — туда и обратно (km): $$l=\\frac{s}{2}=1.8\\cdot10^{4}\\ \\mathrm{m}=18$$"
+   ]
+  },
+  "rules": [
+   {
+    "uz": "s = ct",
+    "ru": "s = ct"
+   },
+   {
+    "uz": "l = ct/2",
+    "ru": "l = ct/2"
+   }
+  ],
+  "basis": {
+   "uz": "Radiolokatsiyada to'lqin obyektgacha va orqaga qaytadi, shuning uchun o'lchangan vaqt ikki karra masofaga to'g'ri keladi.",
+   "ru": "В радиолокации волна идёт до объекта и обратно, поэтому измеренное время соответствует удвоенному расстоянию."
+  },
+  "answer": "18\\ \\mathrm{km}",
+  "verified_by_code": true,
+  "check": "_build/content.py::S02",
+  "source": "11-sinf darsligi (IV bob, 23–24-mavzu) mavzusi va masala turlari asosida; sharti va sonlari o'zgartirilgan"
+ },
+ {
+  "id": "K11-L11-S03",
+  "difficulty": "easy",
+  "statement": {
+   "uz": "Priyomnik kirish konturidagi g'altakning induktivligi $0.2\\ \\mathrm{mH}$. To'lqin uzunligi $600\\ \\mathrm{m}$ bo'lgan stansiyani qabul qilish uchun kondensator sig'imi qanday bo'lishi kerak?",
+   "ru": "Индуктивность катушки входного контура приёмника $0.2\\ \\mathrm{mH}$. Какой должна быть ёмкость конденсатора для приёма станции с длиной волны $600\\ \\mathrm{m}$?"
+  },
+  "figure": "figures/K11-L11-S03.png",
+  "solution": {
+   "uz": [
+    "Shart — konturning to'lqin uzunligi: $$\\lambda=2\\pi c\\sqrt{LC}$$",
+    "Sig'imni ifodalaymiz: $$C=\\frac{\\lambda^2}{4\\pi^2c^2L}$$",
+    "Hisob (F), λ² = 3.6·10⁵ m²: $$C=\\frac{3.6\\cdot10^{5}}{7.11\\cdot10^{14}}\\approx5.1\\cdot10^{-10}$$"
+   ],
+   "ru": [
+    "Условие — длина волны контура: $$\\lambda=2\\pi c\\sqrt{LC}$$",
+    "Выражаем ёмкость: $$C=\\frac{\\lambda^2}{4\\pi^2c^2L}$$",
+    "Расчёт (F), λ² = 3.6·10⁵ m²: $$C=\\frac{3.6\\cdot10^{5}}{7.11\\cdot10^{14}}\\approx5.1\\cdot10^{-10}$$"
+   ]
+  },
+  "rules": [
+   {
+    "uz": "λ = 2πc√(LC)",
+    "ru": "λ = 2πc√(LC)"
+   },
+   null,
+   null
+  ],
+  "basis": {
+   "uz": "Kirish konturi rezonans chastotasi stansiya chastotasiga teng bo'lganda shu stansiyani tanlaydi.",
+   "ru": "Входной контур выбирает станцию, когда его резонансная частота равна частоте станции."
+  },
+  "answer": "\\approx510\\ \\mathrm{pF}",
+  "verified_by_code": true,
+  "check": "_build/content.py::S03",
+  "source": "11-sinf darsligi (IV bob, 23–24-mavzu) mavzusi va masala turlari asosida; sharti va sonlari o'zgartirilgan"
+ },
+ {
+  "id": "K11-L11-S04",
+  "difficulty": "easy",
+  "statement": {
+   "uz": "UQT uzatgich antennasi $100\\ \\mathrm{m}$ balandlikda. Yer radiusini $6400\\ \\mathrm{km}$ deb, Yer sirtidagi qabul qilgichgacha to'g'ri ko'rinish chegarasini toping.",
+   "ru": "Антенна УКВ-передатчика на высоте $100\\ \\mathrm{m}$. Считая радиус Земли $6400\\ \\mathrm{km}$, найдите дальность прямой видимости до приёмника на поверхности Земли."
+  },
+  "figure": "figures/K11-L11-S04.png",
+  "solution": {
+   "uz": [
+    "Pifagor teoremasi: $$(R+h)^2=R^2+d^2\\ \\Rightarrow\\ d^2=2Rh+h^2$$",
+    "h ≪ R (m): $$d\\approx\\sqrt{2\\cdot6.4\\cdot10^{6}\\cdot100}\\approx3.58\\cdot10^{4}$$"
+   ],
+   "ru": [
+    "Теорема Пифагора: $$(R+h)^2=R^2+d^2\\ \\Rightarrow\\ d^2=2Rh+h^2$$",
+    "h ≪ R (m): $$d\\approx\\sqrt{2\\cdot6.4\\cdot10^{6}\\cdot100}\\approx3.58\\cdot10^{4}$$"
+   ]
+  },
+  "rules": [
+   {
+    "uz": "Urinma radiusga perpendikulyar",
+    "ru": "Касательная перпендикулярна радиусу"
+   },
+   {
+    "uz": "d ≈ √(2Rh)",
+    "ru": "d ≈ √(2Rh)"
+   }
+  ],
+  "basis": {
+   "uz": "UQT ionosferadan qaytmaydi va Yer egriligini aylanib o'tmaydi: aloqa antennadan Yerga urinma chiziq chegarasida bo'ladi.",
+   "ru": "УКВ не отражаются от ионосферы и не огибают кривизну Земли: связь возможна в пределах касательной от антенны к Земле."
+  },
+  "answer": "\\approx36\\ \\mathrm{km}",
+  "verified_by_code": true,
+  "check": "_build/content.py::S04",
+  "source": "11-sinf darsligi (IV bob, 23–24-mavzu) mavzusi va masala turlari asosida; sharti va sonlari o'zgartirilgan"
+ },
+ {
+  "id": "K11-L11-S05",
+  "difficulty": "medium",
+  "statement": {
+   "uz": "Radiolokator to'lqin uzunligi $3\\ \\mathrm{cm}$ bo'lgan to'lqinda sekundiga $1000$ ta impuls yuboradi, impuls davomiyligi $1\\ \\mu\\mathrm{s}$. Bitta impulsdagi tebranishlar sonini, eng katta va eng kichik aniqlash masofasini toping.",
+   "ru": "Радиолокатор на волне длиной $3\\ \\mathrm{cm}$ посылает $1000$ импульсов в секунду, длительность импульса $1\\ \\mu\\mathrm{s}$. Найдите число колебаний в импульсе, наибольшую и наименьшую дальность обнаружения."
+  },
+  "figure": "figures/K11-L11-S05.png",
+  "solution": {
+   "uz": [
+    "Impulsdagi tebranishlar: $$N=\\frac{c\\tau}{\\lambda}=\\frac{3\\cdot10^{8}\\cdot10^{-6}}{0.03}=10^{4}$$",
+    "Eng katta masofa (km), lmax = (c/2)(1/n − τ): $$l_{max}=1.5\\cdot10^{8}\\cdot(10^{-3}-10^{-6})\\approx150$$",
+    "Eng kichik masofa (m): $$l_{min}=\\frac{c\\tau}{2}=150$$"
+   ],
+   "ru": [
+    "Колебаний в импульсе: $$N=\\frac{c\\tau}{\\lambda}=\\frac{3\\cdot10^{8}\\cdot10^{-6}}{0.03}=10^{4}$$",
+    "Наибольшая дальность (km), lmax = (c/2)(1/n − τ): $$l_{max}=1.5\\cdot10^{8}\\cdot(10^{-3}-10^{-6})\\approx150$$",
+    "Наименьшая дальность (m): $$l_{min}=\\frac{c\\tau}{2}=150$$"
+   ]
+  },
+  "rules": [
+   {
+    "uz": "N = cτ/λ",
+    "ru": "N = cτ/λ"
+   },
+   {
+    "uz": "Aks-sado keyingi impulsgacha",
+    "ru": "Эхо — до следующего импульса"
+   },
+   {
+    "uz": "Aks-sado impuls tugagach",
+    "ru": "Эхо — после конца импульса"
+   }
+  ],
+  "basis": {
+   "uz": "Aks-sado keyingi impuls chiqquncha va joriy impuls tugagandan keyin kelishi kerak; yo'l ikki karra.",
+   "ru": "Эхо должно прийти до выхода следующего импульса и после окончания текущего; путь двойной."
+  },
+  "answer": "10^{4};\\ \\approx150\\ \\mathrm{km};\\ 150\\ \\mathrm{m}",
+  "verified_by_code": true,
+  "check": "_build/content.py::S05",
+  "source": "11-sinf darsligi (IV bob, 23–24-mavzu) mavzusi va masala turlari asosida; sharti va sonlari o'zgartirilgan"
+ },
+ {
+  "id": "K11-L11-S06",
+  "difficulty": "medium",
+  "statement": {
+   "uz": "Detektorli priyomnikda telefon qarshiligi $2\\ \\mathrm{k\\Omega}$, eltuvchi chastota $600\\ \\mathrm{kHz}$. Eltuvchi chastotada $C_1$ kondensatorning sig'im qarshiligi $200\\ \\Omega$ bo'lishi uchun sig'im qanday bo'lishi kerak? Shu kondensatorning $3\\ \\mathrm{kHz}$ tovush chastotasidagi qarshiligi qancha?",
+   "ru": "В детекторном приёмнике сопротивление телефона $2\\ \\mathrm{k\\Omega}$, несущая частота $600\\ \\mathrm{kHz}$. Какой должна быть ёмкость $C_1$, чтобы её ёмкостное сопротивление на несущей частоте было $200\\ \\Omega$? Каково сопротивление этого конденсатора на звуковой частоте $3\\ \\mathrm{kHz}$?"
+  },
+  "figure": "figures/K11-L11-S06.png",
+  "solution": {
+   "uz": [
+    "Sig'im (F): $$C_1=\\frac{1}{2\\pi\\cdot6\\cdot10^{5}\\cdot200}\\approx1.33\\cdot10^{-9}$$",
+    "Chastota 200 marta kichik — qarshilik 200 marta katta (Ω): $$X_C'=200\\cdot200=4\\cdot10^{4}$$",
+    "Taqqoslash: $$200\\ \\Omega\\ll2\\ \\mathrm{k\\Omega}\\ll40\\ \\mathrm{k\\Omega}$$"
+   ],
+   "ru": [
+    "Ёмкость (F): $$C_1=\\frac{1}{2\\pi\\cdot6\\cdot10^{5}\\cdot200}\\approx1.33\\cdot10^{-9}$$",
+    "Частота в 200 раз меньше — сопротивление в 200 раз больше (Ω): $$X_C'=200\\cdot200=4\\cdot10^{4}$$",
+    "Сравнение: $$200\\ \\Omega\\ll2\\ \\mathrm{k\\Omega}\\ll40\\ \\mathrm{k\\Omega}$$"
+   ]
+  },
+  "rules": [
+   {
+    "uz": "XC = 1/(2πνC)",
+    "ru": "XC = 1/(2πνC)"
+   },
+   {
+    "uz": "XC ~ 1/ν",
+    "ru": "XC ~ 1/ν"
+   },
+   null
+  ],
+  "basis": {
+   "uz": "Detektordan keyin yuqori chastotali qism kondensator orqali o'tadi, tovush chastotali qism esa telefon orqali, chunki kondensator past chastotaga katta qarshilik ko'rsatadi.",
+   "ru": "После детектора высокочастотная часть идёт через конденсатор, а звуковая — через телефон, так как конденсатор оказывает низкой частоте большое сопротивление."
+  },
+  "answer": "\\approx1.3\\ \\mathrm{nF};\\ 40\\ \\mathrm{k\\Omega}",
+  "verified_by_code": true,
+  "check": "_build/content.py::S06",
+  "source": "original"
+ },
+ {
+  "id": "K11-L11-S07",
+  "difficulty": "medium",
+  "statement": {
+   "uz": "Ossillografda AM signal o'ramasining eng katta amplitudasi $6\\ \\mathrm{V}$, eng kichigi $2\\ \\mathrm{V}$. Modulyatsiya chuqurligini va modulyatsiyasiz eltuvchi amplitudasini toping. Eltuvchi $900\\ \\mathrm{kHz}$, tovush $4\\ \\mathrm{kHz}$ bo'lsa, yon chastotalar va egallangan chastota oralig'i qanday?",
+   "ru": "На осциллографе наибольшая амплитуда огибающей АМ-сигнала $6\\ \\mathrm{V}$, наименьшая $2\\ \\mathrm{V}$. Найдите глубину модуляции и амплитуду несущей без модуляции. Если несущая $900\\ \\mathrm{kHz}$, звук $4\\ \\mathrm{kHz}$, каковы боковые частоты и занимаемая полоса?"
+  },
+  "figure": "figures/K11-L11-S07.png",
+  "solution": {
+   "uz": [
+    "Modulyatsiya chuqurligi: $$m=\\frac{6-2}{6+2}=0.5$$",
+    "Eltuvchi amplitudasi (V): $$U_0=\\frac{U_{max}+U_{min}}{2}=4$$",
+    "Yon chastotalar (kHz): $$\\nu_0\\pm\\nu_s=896;\\ 904$$",
+    "Chastota oralig'i (kHz): $$\\Delta\\nu=2\\nu_s=8$$"
+   ],
+   "ru": [
+    "Глубина модуляции: $$m=\\frac{6-2}{6+2}=0.5$$",
+    "Амплитуда несущей (V): $$U_0=\\frac{U_{max}+U_{min}}{2}=4$$",
+    "Боковые частоты (kHz): $$\\nu_0\\pm\\nu_s=896;\\ 904$$",
+    "Полоса (kHz): $$\\Delta\\nu=2\\nu_s=8$$"
+   ]
+  },
+  "rules": [
+   {
+    "uz": "m = (Umax − Umin)/(Umax + Umin)",
+    "ru": "m = (Umax − Umin)/(Umax + Umin)"
+   },
+   null,
+   {
+    "uz": "ν0 ± νs",
+    "ru": "ν0 ± νs"
+   },
+   null
+  ],
+  "basis": {
+   "uz": "AM tebranish eltuvchi va ikki yon chastotali tebranishlar yig'indisi; o'rama amplitudasi U0(1 ± m) oralig'ida o'zgaradi.",
+   "ru": "АМ-колебание — сумма несущей и двух колебаний боковых частот; амплитуда огибающей меняется в пределах U0(1 ± m)."
+  },
+  "answer": "0.5;\\ 4\\ \\mathrm{V};\\ 896,\\ 904\\ \\mathrm{kHz};\\ 8\\ \\mathrm{kHz}",
+  "verified_by_code": true,
+  "check": "_build/content.py::S07",
+  "source": "original"
+ },
+ {
+  "id": "K11-L11-S08",
+  "difficulty": "medium",
+  "statement": {
+   "uz": "Toshkentdan telefon qo'ng'irog'i geostatsionar yo'ldosh ($h\\approx35\\,800\\ \\mathrm{km}$) orqali uzatiladi. Yer stansiyalari yo'ldosh ostida deb hisoblab, signal bir tomonga necha sekundda yetishini toping. Suhbatdosh javobini eshitish uchun eng kamida qancha kutish kerak?",
+   "ru": "Телефонный звонок из Ташкента передаётся через геостационарный спутник ($h\\approx35\\,800\\ \\mathrm{km}$). Считая земные станции под спутником, найдите время прохождения сигнала в одну сторону. Сколько минимум нужно ждать, чтобы услышать ответ собеседника?"
+  },
+  "figure": null,
+  "solution": {
+   "uz": [
+    "Bir tomonga: yuqoriga va pastga (s): $$t_1=\\frac{2h}{c}=\\frac{7.16\\cdot10^{7}}{3\\cdot10^{8}}\\approx0.24$$",
+    "Savol va javob (s): $$t_2=2t_1\\approx0.48$$"
+   ],
+   "ru": [
+    "В одну сторону: вверх и вниз (s): $$t_1=\\frac{2h}{c}=\\frac{7.16\\cdot10^{7}}{3\\cdot10^{8}}\\approx0.24$$",
+    "Вопрос и ответ (s): $$t_2=2t_1\\approx0.48$$"
+   ]
+  },
+  "rules": [
+   {
+    "uz": "t = s/c",
+    "ru": "t = s/c"
+   },
+   null
+  ],
+  "basis": {
+   "uz": "Radioto'lqin c tezlikda tarqaladi; geostatsionar yo'ldosh juda baland bo'lgani uchun kechikish sezilarli.",
+   "ru": "Радиоволна распространяется со скоростью c; геостационарный спутник очень высоко, поэтому задержка заметна."
+  },
+  "answer": "\\approx0.24\\ \\mathrm{s};\\ \\approx0.48\\ \\mathrm{s}",
+  "verified_by_code": true,
+  "check": "_build/content.py::S08",
+  "source": "original"
+ },
+ {
+  "id": "K11-L11-S09",
+  "difficulty": "medium",
+  "statement": {
+   "uz": "Teleminora antennasi $245\\ \\mathrm{m}$ balandlikda, qabul antennasi $20\\ \\mathrm{m}$ balandlikda. Ular orasidagi to'g'ri ko'rinish chegarasini toping ($R=6400\\ \\mathrm{km}$).",
+   "ru": "Антенна телебашни на высоте $245\\ \\mathrm{m}$, приёмная антенна — на высоте $20\\ \\mathrm{m}$. Найдите дальность прямой видимости между ними ($R=6400\\ \\mathrm{km}$)."
+  },
+  "figure": "figures/K11-L11-S09.png",
+  "solution": {
+   "uz": [
+    "Minoradan gorizontgacha (km): $$d_1=\\sqrt{2Rh_1}=\\sqrt{1.28\\cdot10^{7}\\cdot245}\\approx56.0$$",
+    "Qabul antennasidan (km): $$d_2=\\sqrt{1.28\\cdot10^{7}\\cdot20}\\approx16.0$$",
+    "Jami (km): $$d=d_1+d_2\\approx72$$"
+   ],
+   "ru": [
+    "От башни до горизонта (km): $$d_1=\\sqrt{2Rh_1}=\\sqrt{1.28\\cdot10^{7}\\cdot245}\\approx56.0$$",
+    "От приёмной антенны (km): $$d_2=\\sqrt{1.28\\cdot10^{7}\\cdot20}\\approx16.0$$",
+    "Всего (km): $$d=d_1+d_2\\approx72$$"
+   ]
+  },
+  "rules": [
+   {
+    "uz": "d ≈ √(2Rh)",
+    "ru": "d ≈ √(2Rh)"
+   },
+   null,
+   {
+    "uz": "Ikki urinma umumiy gorizont nuqtasida",
+    "ru": "Две касательные в общей точке горизонта"
+   }
+  ],
+  "basis": {
+   "uz": "Ikkala antennadan Yerga o'tkazilgan urinmalar bitta nuqtada tutashsa, signal yetadi; masofalar qo'shiladi.",
+   "ru": "Сигнал доходит, если касательные от обеих антенн к Земле сходятся в одной точке; расстояния складываются."
+  },
+  "answer": "\\approx72\\ \\mathrm{km}",
+  "verified_by_code": true,
+  "check": "_build/content.py::S09",
+  "source": "11-sinf darsligi (IV bob, 23–24-mavzu) mavzusi va masala turlari asosida; sharti va sonlari o'zgartirilgan"
+ },
+ {
+  "id": "K11-L11-S10",
+  "difficulty": "hard",
+  "statement": {
+   "uz": "Radiolokatorga to'g'ridan-to'g'ri yaqinlashayotgan samolyotdan aks-sado birinchi o'lchashda $200\\ \\mu\\mathrm{s}$ dan, $10\\ \\mathrm{s}$ dan keyingi o'lchashda $180\\ \\mu\\mathrm{s}$ dan keyin qaytdi. Samolyot tezligini $\\mathrm{m/s}$ va $\\mathrm{km/h}$ da toping. Shu tezlikda radiolokatorgacha qancha vaqt qoladi?",
+   "ru": "Эхо от самолёта, летящего прямо на радиолокатор, при первом измерении вернулось через $200\\ \\mu\\mathrm{s}$, при измерении через $10\\ \\mathrm{s}$ — через $180\\ \\mu\\mathrm{s}$. Найдите скорость самолёта в $\\mathrm{m/s}$ и $\\mathrm{km/h}$. Сколько времени при этой скорости осталось до радиолокатора?"
+  },
+  "figure": "figures/K11-L11-S10.png",
+  "solution": {
+   "uz": [
+    "Masofalar (km): $$l_1=\\frac{ct_1}{2}=30,\\ \\ l_2=\\frac{ct_2}{2}=27$$",
+    "Tezlik (m/s): $$\\upsilon=\\frac{l_1-l_2}{\\Delta t}=\\frac{3000}{10}=300$$",
+    "km/h ga: $$300\\cdot3.6=1080$$",
+    "Qolgan vaqt (s): $$t=\\frac{l_2}{\\upsilon}=\\frac{27\\,000}{300}=90$$"
+   ],
+   "ru": [
+    "Расстояния (km): $$l_1=\\frac{ct_1}{2}=30,\\ \\ l_2=\\frac{ct_2}{2}=27$$",
+    "Скорость (m/s): $$\\upsilon=\\frac{l_1-l_2}{\\Delta t}=\\frac{3000}{10}=300$$",
+    "В km/h: $$300\\cdot3.6=1080$$",
+    "Оставшееся время (s): $$t=\\frac{l_2}{\\upsilon}=\\frac{27\\,000}{300}=90$$"
+   ]
+  },
+  "rules": [
+   {
+    "uz": "l = ct/2",
+    "ru": "l = ct/2"
+   },
+   {
+    "uz": "υ = Δl/Δt",
+    "ru": "υ = Δl/Δt"
+   },
+   null,
+   null
+  ],
+  "basis": {
+   "uz": "Har bir aks-sadodan masofa topiladi; masofaning vaqt bo'yicha o'zgarishi samolyotning radiolokatorga nisbatan tezligini beradi.",
+   "ru": "По каждому эху находят расстояние; изменение расстояния со временем даёт скорость самолёта относительно радиолокатора."
+  },
+  "answer": "300\\ \\mathrm{m/s}=1080\\ \\mathrm{km/h};\\ 90\\ \\mathrm{s}",
+  "verified_by_code": true,
+  "check": "_build/content.py::S10",
+  "source": "original"
+ },
+ {
+  "id": "K11-L11-S11",
+  "difficulty": "hard",
+  "statement": {
+   "uz": "Veneraga yuborilgan radioimpulsning aks-sadosi $5\\ \\mathrm{min}\\ 10\\ \\mathrm{s}$ dan keyin qabul qilindi. Veneragacha masofani astronomik birlikda ($1.5\\cdot10^{11}\\ \\mathrm{m}$) toping. Aks-sadolar aralashmasligi uchun radiolokator impulslarni eng ko'pi bilan qanday chastotada yuborishi mumkin?",
+   "ru": "Эхо радиоимпульса, посланного к Венере, принято через $5\\ \\mathrm{min}\\ 10\\ \\mathrm{s}$. Найдите расстояние до Венеры в астрономических единицах ($1.5\\cdot10^{11}\\ \\mathrm{m}$). С какой наибольшей частотой радиолокатор может посылать импульсы, чтобы эхо не путалось?"
+  },
+  "figure": "figures/K11-L11-S11.png",
+  "solution": {
+   "uz": [
+    "Masofa (m): $$l=\\frac{ct}{2}=\\frac{3\\cdot10^{8}\\cdot310}{2}=4.65\\cdot10^{10}$$",
+    "Astronomik birlikda: $$\\frac{4.65\\cdot10^{10}}{1.5\\cdot10^{11}}=0.31$$",
+    "Impulslar orasidagi vaqt ≥ t (Hz): $$n\\leq\\frac{1}{t}=\\frac{1}{310}\\approx3.2\\cdot10^{-3}$$"
+   ],
+   "ru": [
+    "Расстояние (m): $$l=\\frac{ct}{2}=\\frac{3\\cdot10^{8}\\cdot310}{2}=4.65\\cdot10^{10}$$",
+    "В астрономических единицах: $$\\frac{4.65\\cdot10^{10}}{1.5\\cdot10^{11}}=0.31$$",
+    "Интервал между импульсами ≥ t (Hz): $$n\\leq\\frac{1}{t}=\\frac{1}{310}\\approx3.2\\cdot10^{-3}$$"
+   ]
+  },
+  "rules": [
+   {
+    "uz": "l = ct/2",
+    "ru": "l = ct/2"
+   },
+   null,
+   {
+    "uz": "lmax = c/(2n)",
+    "ru": "lmax = c/(2n)"
+   }
+  ],
+  "basis": {
+   "uz": "Aks-sado keyingi impuls chiqquncha qaytishi kerak, shuning uchun uzoq obyektlarni o'rganishda impulslar juda siyrak yuboriladi.",
+   "ru": "Эхо должно вернуться до выхода следующего импульса, поэтому при изучении далёких объектов импульсы посылают очень редко."
+  },
+  "answer": "4.65\\cdot10^{10}\\ \\mathrm{m}\\approx0.31;\\ \\approx3.2\\cdot10^{-3}\\ \\mathrm{Hz}",
+  "verified_by_code": true,
+  "check": "_build/content.py::S11",
+  "source": "original"
+ },
+ {
+  "id": "K11-L11-S12",
+  "difficulty": "hard",
+  "statement": {
+   "uz": "Kirish konturida $0.25\\ \\mathrm{mH}$ g'altak va sig'imi $25\\ \\mathrm{pF}$ dan $400\\ \\mathrm{pF}$ gacha o'zgaradigan kondensator bor. Qabul qilinadigan chastotalar va to'lqin uzunliklari diapazonini toping. Stansiyalar $9\\ \\mathrm{kHz}$ qadam bilan joylashsa, diapazonga taxminan nechta stansiya sig'adi?",
+   "ru": "Во входном контуре катушка $0.25\\ \\mathrm{mH}$ и конденсатор, ёмкость которого меняется от $25\\ \\mathrm{pF}$ до $400\\ \\mathrm{pF}$. Найдите диапазон принимаемых частот и длин волн. Сколько примерно станций поместится в диапазоне при шаге $9\\ \\mathrm{kHz}$?"
+  },
+  "figure": null,
+  "solution": {
+   "uz": [
+    "Eng past chastota (kHz): $$\\nu_1=\\frac{1}{2\\pi\\sqrt{0.25\\cdot10^{-3}\\cdot4\\cdot10^{-10}}}\\approx503$$",
+    "C 16 marta kichik — ν 4 marta katta (kHz): $$\\nu_2=4\\nu_1\\approx2013$$",
+    "To'lqin uzunliklari (m): $$\\lambda_1=\\frac{c}{\\nu_1}\\approx596,\\ \\ \\lambda_2\\approx149$$",
+    "Stansiyalar soni: $$\\frac{2013-503}{9}\\approx168$$"
+   ],
+   "ru": [
+    "Наименьшая частота (kHz): $$\\nu_1=\\frac{1}{2\\pi\\sqrt{0.25\\cdot10^{-3}\\cdot4\\cdot10^{-10}}}\\approx503$$",
+    "C в 16 раз меньше — ν в 4 раза больше (kHz): $$\\nu_2=4\\nu_1\\approx2013$$",
+    "Длины волн (m): $$\\lambda_1=\\frac{c}{\\nu_1}\\approx596,\\ \\ \\lambda_2\\approx149$$",
+    "Число станций: $$\\frac{2013-503}{9}\\approx168$$"
+   ]
+  },
+  "rules": [
+   {
+    "uz": "ν = 1/(2π√(LC))",
+    "ru": "ν = 1/(2π√(LC))"
+   },
+   {
+    "uz": "ν ~ 1/√C",
+    "ru": "ν ~ 1/√C"
+   },
+   null,
+   {
+    "uz": "Kanal kengligi 2νs",
+    "ru": "Ширина канала 2νs"
+   }
+  ],
+  "basis": {
+   "uz": "Kontur chastotasi sig'im ildiziga teskari proporsional; har bir AM stansiya kanal kengligiga teng chastota oralig'ini egallaydi.",
+   "ru": "Частота контура обратно пропорциональна корню из ёмкости; каждая АМ-станция занимает полосу, равную ширине канала."
+  },
+  "answer": "\\approx0.50\\ldots2.0\\ \\mathrm{MHz};\\ \\approx149\\ldots596\\ \\mathrm{m};\\ \\approx168",
+  "verified_by_code": true,
+  "check": "_build/content.py::S12",
+  "source": "original"
+ }
+]

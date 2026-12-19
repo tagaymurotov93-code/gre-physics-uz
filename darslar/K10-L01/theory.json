@@ -1,0 +1,628 @@
+[
+ {
+  "t": "h1",
+  "uz": "Kuchlarni qo'shish",
+  "ru": "Сложение сил"
+ },
+ {
+  "t": "goal",
+  "rows": [
+   {
+    "k": {
+     "uz": "Teng ta'sir etuvchi",
+     "ru": "Равнодействующая"
+    },
+    "v": {
+     "uz": "vektor yig'indi; bir chiziqda — ishoralar bilan",
+     "ru": "векторная сумма; на одной прямой — со знаками"
+    },
+    "a": "n13",
+    "q": [
+     "Q02",
+     "Q04",
+     "Q15"
+    ]
+   },
+   {
+    "k": {
+     "uz": "Geometrik qo'shish",
+     "ru": "Геометрическое сложение"
+    },
+    "v": {
+     "uz": "parallelogramm, uchburchak, ko'pburchak qoidalari",
+     "ru": "правила параллелограмма, треугольника, многоугольника"
+    },
+    "a": "n18",
+    "q": [
+     "Q01",
+     "Q09",
+     "Q14"
+    ]
+   },
+   {
+    "k": {
+     "uz": "Ikki kuch",
+     "ru": "Две силы"
+    },
+    "v": {
+     "uz": "F² = F₁² + F₂² + 2F₁F₂cosα; |F₁ − F₂| ≤ F ≤ F₁ + F₂",
+     "ru": "F² = F₁² + F₂² + 2F₁F₂cosα; |F₁ − F₂| ≤ F ≤ F₁ + F₂"
+    },
+    "a": "n29",
+    "q": [
+     "Q03",
+     "Q06",
+     "Q07",
+     "Q10",
+     "Q12"
+    ]
+   },
+   {
+    "k": {
+     "uz": "Proyeksiyalar",
+     "ru": "Проекции"
+    },
+    "v": {
+     "uz": "Fₓ = Fcosα, Fy = Fsinα; Fₓ = ΣFₖₓ",
+     "ru": "Fₓ = Fcosα, Fy = Fsinα; Fₓ = ΣFₖₓ"
+    },
+    "a": "n50",
+    "q": [
+     "Q05",
+     "Q08",
+     "Q11"
+    ]
+   },
+   {
+    "k": {
+     "uz": "Muvozanat",
+     "ru": "Равновесие"
+    },
+    "v": {
+     "uz": "ΣFₓ = 0, ΣFy = 0; T = mg/(2cosα)",
+     "ru": "ΣFₓ = 0, ΣFy = 0; T = mg/(2cosα)"
+    },
+    "a": "n61",
+    "q": [
+     "Q13"
+    ]
+   }
+  ]
+ },
+ {
+  "t": "x"
+ },
+ {
+  "t": "h2",
+  "uz": "1. Kuch — vektor kattalik",
+  "ru": "1. Сила — векторная величина"
+ },
+ {
+  "t": "p",
+  "uz": "Arqon tortish musobaqasida qaysi jamoa yutishini hal qilish uchun o'yinchilarning kuchlarini oddiygina qo'shib bo'lmaydi: kim qaysi tomonga tortayotganini ham bilish kerak. Kema ikki yedak bilan har xil yo'nalishda tortilsa, u qayoqqa suzishini aniqlash uchun esa kuchlar orasidagi burchak ham kerak bo'ladi.",
+  "ru": "Чтобы решить, какая команда победит в перетягивании каната, нельзя просто сложить силы игроков: нужно знать, кто в какую сторону тянет. А если судно тянут два буксира в разных направлениях, то, чтобы понять, куда оно поплывёт, нужен ещё и угол между силами."
+ },
+ {
+  "t": "note",
+  "uz": "**Kuch** — vektor kattalik (K7-L07, K10-L00): u **moduli** (son qiymati, $\\mathrm{N}$ da), **yo'nalishi** va **qo'yilish nuqtasi** bilan aniqlanadi. Shuning uchun kuchlar sonlar kabi emas, **vektorlar kabi** qo'shiladi.",
+  "ru": "**Сила** — векторная величина (K7-L07, K10-L00): она задаётся **модулем** (числом, в $\\mathrm{N}$), **направлением** и **точкой приложения**. Поэтому силы складывают не как числа, а **как векторы**."
+ },
+ {
+  "t": "li",
+  "uz": "Bu darsda bitta nuqtaga qo'yilgan (yoki moddiy nuqta deb qaraladigan jismga ta'sir etuvchi) va bitta tekislikda yotgan kuchlarni qo'shamiz. Bunday kuchlar **bir nuqtada kesishuvchi** kuchlar deyiladi. Parallel kuchlar va kuch momenti — 10-sinfning 12-mavzusi (K10-L07).",
+  "ru": "В этом уроке складываем силы, приложенные к одной точке (или действующие на тело, которое можно считать материальной точкой) и лежащие в одной плоскости. Такие силы называют **сходящимися**. Параллельные силы и момент силы — тема 12 в 10 классе (K10-L07)."
+ },
+ {
+  "t": "li",
+  "uz": "Kerakli matematika 9-sinf geometriyasidan: vektorlarni qo'shish, vektor koordinatalari, $0^\\circ$ dan $180^\\circ$ gacha burchaklar sinusi va kosinusi, kosinuslar teoremasi. Eslatma: $\\cos(180^\\circ-\\alpha)=-\\cos\\alpha$, $\\cos60^\\circ=\\frac12$, $\\cos120^\\circ=-\\frac12$, $\\cos30^\\circ=\\frac{\\sqrt3}{2}\\approx0.866$.",
+  "ru": "Нужная математика — из геометрии 9 класса: сложение векторов, координаты вектора, синус и косинус углов от $0^\\circ$ до $180^\\circ$, теорема косинусов. Напоминание: $\\cos(180^\\circ-\\alpha)=-\\cos\\alpha$, $\\cos60^\\circ=\\frac12$, $\\cos120^\\circ=-\\frac12$, $\\cos30^\\circ=\\frac{\\sqrt3}{2}\\approx0.866$."
+ },
+ {
+  "t": "h2",
+  "uz": "2. Muvozanatlashgan va muvozanatlashmagan kuchlar",
+  "ru": "2. Уравновешенные и неуравновешенные силы"
+ },
+ {
+  "t": "note",
+  "uz": "Jismning tinch holatini yoki tezligini o'zgartirmaydigan kuchlar **muvozanatlashgan** kuchlar deyiladi: ularning vektor yig'indisi nolga teng. Jism tezligini o'zgartiradigan kuchlar — **muvozanatlashmagan** kuchlar.",
+  "ru": "Силы, которые не меняют состояния покоя или скорости тела, называют **уравновешенными**: их векторная сумма равна нулю. Силы, изменяющие скорость тела, — **неуравновешенные**."
+ },
+ {
+  "t": "li",
+  "uz": "**Muvozanat misollari** (F01, a): stol ustidagi kitob — og'irlik kuchi va stolning reaksiya kuchi; suv ichida muallaq turgan baliq — og'irlik va Arximed kuchi (K7-L09); bir tekis tushayotgan parashyutchi. Nyutonning birinchi qonuni bo'yicha bunday jism tinch turadi yoki to'g'ri chiziqli tekis harakatlanadi (K10-L00).",
+  "ru": "**Примеры равновесия** (F01, a): книга на столе — сила тяжести и сила реакции стола; рыба, неподвижно висящая в воде, — сила тяжести и архимедова сила (K7-L09); равномерно спускающийся парашютист. По первому закону Ньютона такое тело покоится или движется прямолинейно равномерно (K10-L00)."
+ },
+ {
+  "t": "li",
+  "uz": "**Muvozanatlashmagan kuchlar misollari** (F01, b): suvga cho'kayotgan tosh — og'irlik Arximed kuchidan katta; joyidan qo'zg'alayotgan avtomobil; burilishda tezlik yo'nalishi o'zgarayotgan velosipedchi. Ikkinchi qonun bo'yicha tezlanish natijaviy kuch tomonga yo'naladi: $\\vec a=\\frac{\\vec F}{m}$.",
+  "ru": "**Примеры неуравновешенных сил** (F01, b): тонущий в воде камень — сила тяжести больше архимедовой; трогающийся с места автомобиль; велосипедист на повороте, у которого меняется направление скорости. По второму закону ускорение направлено по равнодействующей: $\\vec a=\\frac{\\vec F}{m}$."
+ },
+ {
+  "t": "fig",
+  "fig": "F01",
+  "src": {
+   "uz": "figures/K10-L01-F01.png",
+   "ru": "figures/K10-L01-F01-ru.png"
+  },
+  "cap": {
+   "uz": "1-rasm. Muvozanatlashgan va muvozanatlashmagan kuchlar: kitob, baliq, tosh, avtomobil",
+   "ru": "Рис. 1. Уравновешенные и неуравновешенные силы: книга, рыба, камень, автомобиль"
+  }
+ },
+ {
+  "t": "h2",
+  "uz": "3. Teng ta'sir etuvchi kuch. Bir chiziqdagi kuchlar",
+  "ru": "3. Равнодействующая. Силы вдоль одной прямой"
+ },
+ {
+  "t": "note",
+  "uz": "**Teng ta'sir etuvchi** (natijaviy) kuch — jismga ta'sir etuvchi barcha kuchlarning vektor yig'indisi. U yolg'iz o'zi jismga barcha kuchlar birgalikda bergan tezlanishni beradi. Qo'shiluvchi kuchlar uning **tashkil etuvchilari** deyiladi:",
+  "ru": "**Равнодействующая** сила — векторная сумма всех сил, действующих на тело. Она одна сообщает телу такое же ускорение, как все силы вместе. Складываемые силы называют её **составляющими**:"
+ },
+ {
+  "t": "m",
+  "m": "\\vec F=\\vec F_1+\\vec F_2+\\ldots+\\vec F_n"
+ },
+ {
+  "t": "li",
+  "uz": "**Bir to'g'ri chiziqdagi kuchlar** (K7-L07 dan): chiziq bo'ylab $Ox$ o'qi tanlanadi, o'q bo'ylab yo'nalgan kuch «+», qarshi — «−» ishora bilan qo'shiladi. Bir tomonga yo'nalgan ikki kuch: $F=F_1+F_2$; qarama-qarshi: $F=|F_1-F_2|$, yo'nalishi kattasi tomonga.",
+  "ru": "**Силы вдоль одной прямой** (из K7-L07): вдоль прямой выбирают ось $Ox$; сила по оси берётся со знаком «+», против — со знаком «−». Две силы в одну сторону: $F=F_1+F_2$; в противоположные: $F=|F_1-F_2|$, направлена в сторону большей."
+ },
+ {
+  "t": "li",
+  "uz": "**Misol.** Arqon tortishda o'ngga $200\\ \\mathrm{N}$ va $250\\ \\mathrm{N}$, chapga $180\\ \\mathrm{N}$ va $220\\ \\mathrm{N}$ kuch bilan tortilmoqda. $Ox$ o'ngga: $F=200+250-180-220=50\\ \\mathrm{N}$ — o'ngga. Jamoalarning «kuchi» deyarli teng bo'lsa ham, $50\\ \\mathrm{N}$ farq arqonni o'ng tomonga tezlatadi.",
+  "ru": "**Пример.** В перетягивании каната вправо тянут с силами $200\\ \\mathrm{N}$ и $250\\ \\mathrm{N}$, влево — $180\\ \\mathrm{N}$ и $220\\ \\mathrm{N}$. $Ox$ вправо: $F=200+250-180-220=50\\ \\mathrm{N}$ — вправо. Хотя «силы» команд почти равны, разница $50\\ \\mathrm{N}$ разгоняет канат вправо."
+ },
+ {
+  "t": "h2",
+  "uz": "4. Parallelogramm va uchburchak qoidalari",
+  "ru": "4. Правила параллелограмма и треугольника"
+ },
+ {
+  "t": "li",
+  "uz": "Kuchlar bir chiziqda yotmasa, ularni geometrik qo'shamiz. **Parallelogramm qoidasi** (F02, a): ikki kuch vektori bir nuqtadan chiqariladi va ular asosida parallelogramm chiziladi; teng ta'sir etuvchi — shu nuqtadan chiqqan diagonal. Bu qoidani tajribada XVI asr oxirida gollandiyalik muhandis Simon Stevin asoslagan.",
+  "ru": "Если силы не лежат на одной прямой, их складывают геометрически. **Правило параллелограмма** (F02, a): векторы двух сил откладывают из одной точки и строят на них параллелограмм; равнодействующая — диагональ, выходящая из этой точки. Это правило в конце XVI века обосновал опытом голландский инженер Симон Стевин."
+ },
+ {
+  "t": "li",
+  "uz": "**Uchburchak qoidasi** (F02, b) — o'sha natija: ikkinchi vektorning boshi birinchisining uchiga ko'chiriladi; teng ta'sir etuvchi birinchisining boshidan ikkinchisining uchiga boradi. Vektorni o'ziga parallel ko'chirish mumkin — u o'zgarmaydi.",
+  "ru": "**Правило треугольника** (F02, b) даёт тот же результат: начало второго вектора переносят в конец первого; равнодействующая идёт из начала первого в конец второго. Вектор можно переносить параллельно самому себе — он не меняется."
+ },
+ {
+  "t": "li",
+  "uz": "**Tajriba.** Halqaga uchta dinamometr ilinadi: ikkitasi burchak ostida tortadi, uchinchisi halqani ular bilan muvozanatda ushlab turadi. Uchinchi dinamometr ko'rsatishi va yo'nalishi birinchi ikki kuch ustiga qurilgan parallelogramm diagonaliga teng va qarama-qarshi chiqadi — qoida tajribada tasdiqlanadi.",
+  "ru": "**Опыт.** К кольцу цепляют три динамометра: два тянут под углом, третий удерживает кольцо в равновесии с ними. Показание и направление третьего динамометра оказываются равными и противоположными диагонали параллелограмма, построенного на первых двух силах, — правило подтверждается опытом."
+ },
+ {
+  "t": "li",
+  "uz": "**Misol.** O'zaro perpendikulyar $6\\ \\mathrm{N}$ va $8\\ \\mathrm{N}$ kuchlar uchun parallelogramm — to'g'ri to'rtburchak, diagonal Pifagor teoremasi bilan: $F=\\sqrt{36+64}=10\\ \\mathrm{N}$.",
+  "ru": "**Пример.** Для взаимно перпендикулярных сил $6\\ \\mathrm{N}$ и $8\\ \\mathrm{N}$ параллелограмм — прямоугольник, диагональ по теореме Пифагора: $F=\\sqrt{36+64}=10\\ \\mathrm{N}$."
+ },
+ {
+  "t": "fig",
+  "fig": "F02",
+  "src": {
+   "uz": "figures/K10-L01-F02.png",
+   "ru": "figures/K10-L01-F02-ru.png"
+  },
+  "cap": {
+   "uz": "2-rasm. Ikki kuchni qo'shish: parallelogramm va uchburchak qoidalari",
+   "ru": "Рис. 2. Сложение двух сил: правила параллелограмма и треугольника"
+  }
+ },
+ {
+  "t": "h2",
+  "uz": "5. Ko'pburchak qoidasi",
+  "ru": "5. Правило многоугольника"
+ },
+ {
+  "t": "li",
+  "uz": "Uch va undan ortiq kuchni qo'shishda uchburchak qoidasi takrorlanadi [[F03]]: har bir keyingi vektor oldingisining uchidan boshlanadi; teng ta'sir etuvchi — birinchi vektor boshidan oxirgi vektor uchigacha. Qo'shish tartibi natijaga ta'sir qilmaydi.",
+  "ru": "При сложении трёх и более сил правило треугольника повторяют [[F03]]: каждый следующий вектор начинают из конца предыдущего; равнодействующая — от начала первого вектора до конца последнего. Порядок сложения на результат не влияет."
+ },
+ {
+  "t": "note",
+  "uz": "Agar kuchlar ko'pburchagi **yopiq** bo'lsa (oxirgi vektor uchi birinchi vektor boshiga tushsa), teng ta'sir etuvchi nolga teng — kuchlar **muvozanatlashgan**.",
+  "ru": "Если многоугольник сил **замкнут** (конец последнего вектора совпадает с началом первого), равнодействующая равна нулю — силы **уравновешены**."
+ },
+ {
+  "t": "li",
+  "uz": "Masalan, kattaligi bir xil uchta kuch o'zaro $120^\\circ$ burchak ostida yo'nalgan bo'lsa, ulardan teng tomonli uchburchak hosil bo'ladi — yig'indi nol. Uchta kuch muvozanatda bo'lishi uchun ulardan **uchburchak yasash mumkin** bo'lishi kerak: eng katta kuch qolgan ikkitasi yig'indisidan katta bo'lmasligi lozim.",
+  "ru": "Например, если три одинаковые по модулю силы направлены под углами $120^\\circ$ друг к другу, из них складывается равносторонний треугольник — сумма равна нулю. Чтобы три силы были в равновесии, из них должен **получаться треугольник**: наибольшая сила не должна превышать сумму двух других."
+ },
+ {
+  "t": "fig",
+  "fig": "F03",
+  "src": {
+   "uz": "figures/K10-L01-F03.png",
+   "ru": "figures/K10-L01-F03-ru.png"
+  },
+  "cap": {
+   "uz": "3-rasm. Ko'pburchak qoidasi; yopiq kuchlar uchburchagi — muvozanat",
+   "ru": "Рис. 3. Правило многоугольника; замкнутый треугольник сил — равновесие"
+  }
+ },
+ {
+  "t": "h2",
+  "uz": "6. Ikki kuchning teng ta'sir etuvchisi: formula",
+  "ru": "6. Равнодействующая двух сил: формула"
+ },
+ {
+  "t": "li",
+  "uz": "Parallelogramm diagonali uchburchakning tomoni: uchburchakning ikki tomoni $F_1$ va $F_2$, ular orasidagi burchak $180^\\circ-\\alpha$, bunda $\\alpha$ — kuchlar orasidagi burchak (F04, a). Kosinuslar teoremasi va $\\cos(180^\\circ-\\alpha)=-\\cos\\alpha$ dan:",
+  "ru": "Диагональ параллелограмма — сторона треугольника со сторонами $F_1$ и $F_2$ и углом $180^\\circ-\\alpha$ между ними, где $\\alpha$ — угол между силами (F04, a). По теореме косинусов и $\\cos(180^\\circ-\\alpha)=-\\cos\\alpha$:"
+ },
+ {
+  "t": "m",
+  "m": "F=\\sqrt{F_1^2+F_2^2+2F_1F_2\\cos\\alpha}"
+ },
+ {
+  "t": "leg",
+  "rows": [
+   {
+    "s": "F_1,\\ F_2",
+    "uz": "qo'shiluvchi kuchlar modullari",
+    "ru": "модули складываемых сил",
+    "u": "\\mathrm{N}",
+    "uu": "musbat sonlar",
+    "ur": "положительные числа"
+   },
+   {
+    "s": "\\alpha",
+    "uz": "kuchlar orasidagi burchak",
+    "ru": "угол между силами",
+    "u": "^\\circ",
+    "uu": "vektorlar bir nuqtadan chiqarilganda",
+    "ur": "при векторах из одной точки"
+   },
+   {
+    "s": "F",
+    "uz": "teng ta'sir etuvchi moduli",
+    "ru": "модуль равнодействующей",
+    "u": "\\mathrm{N}",
+    "uu": "diagonal uzunligi",
+    "ur": "длина диагонали"
+   }
+  ]
+ },
+ {
+  "t": "li",
+  "uz": "**Xususiy hollar:** $\\alpha=0^\\circ$ — $F=F_1+F_2$; $\\alpha=90^\\circ$ — $F=\\sqrt{F_1^2+F_2^2}$; $\\alpha=180^\\circ$ — $F=|F_1-F_2|$. Formula 0°, 90° va 180° uchun 3-bo'lim va Pifagor natijalarini beradi.",
+  "ru": "**Частные случаи:** $\\alpha=0^\\circ$ — $F=F_1+F_2$; $\\alpha=90^\\circ$ — $F=\\sqrt{F_1^2+F_2^2}$; $\\alpha=180^\\circ$ — $F=|F_1-F_2|$. Для 0°, 90° и 180° формула даёт результаты раздела 3 и теоремы Пифагора."
+ },
+ {
+  "t": "li",
+  "uz": "**Misol.** $5\\ \\mathrm{N}$ va $8\\ \\mathrm{N}$ kuchlar orasidagi burchak $60^\\circ$: $F=\\sqrt{25+64+2\\cdot5\\cdot8\\cdot0.5}=\\sqrt{129}\\approx11.4\\ \\mathrm{N}$. Bir xil $F_0$ kuchlar uchun: $60^\\circ$ da $F=F_0\\sqrt3$, $90^\\circ$ da $F_0\\sqrt2$, $120^\\circ$ da $F=F_0$ — har biriga teng!",
+  "ru": "**Пример.** Угол между силами $5\\ \\mathrm{N}$ и $8\\ \\mathrm{N}$ равен $60^\\circ$: $F=\\sqrt{25+64+2\\cdot5\\cdot8\\cdot0.5}=\\sqrt{129}\\approx11.4\\ \\mathrm{N}$. Для одинаковых сил $F_0$: при $60^\\circ$ $F=F_0\\sqrt3$, при $90^\\circ$ $F_0\\sqrt2$, при $120^\\circ$ $F=F_0$ — равна каждой из них!"
+ },
+ {
+  "t": "li",
+  "uz": "Teskari masala: $F$ ma'lum bo'lsa, burchak kosinusi topiladi: $\\cos\\alpha=\\frac{F^2-F_1^2-F_2^2}{2F_1F_2}$. Musbat natija — o'tkir burchak, manfiy — o'tmas.",
+  "ru": "Обратная задача: если известна $F$, находят косинус угла: $\\cos\\alpha=\\frac{F^2-F_1^2-F_2^2}{2F_1F_2}$. Положительный результат — острый угол, отрицательный — тупой."
+ },
+ {
+  "t": "h2",
+  "uz": "7. Teng ta'sir etuvchi burchakka qanday bog'liq",
+  "ru": "7. Как равнодействующая зависит от угла"
+ },
+ {
+  "t": "li",
+  "uz": "Burchak $0^\\circ$ dan $180^\\circ$ gacha ortganda $\\cos\\alpha$ $1$ dan $-1$ gacha kamayadi, shuning uchun teng ta'sir etuvchi ham **kamayadi** (F04, b). Demak, uning qiymati doim chegaralangan:",
+  "ru": "При увеличении угла от $0^\\circ$ до $180^\\circ$ $\\cos\\alpha$ убывает от $1$ до $-1$, поэтому равнодействующая тоже **уменьшается** (F04, b). Значит, её значение всегда ограничено:"
+ },
+ {
+  "t": "m",
+  "m": "|F_1-F_2|\\leq F\\leq F_1+F_2"
+ },
+ {
+  "t": "li",
+  "uz": "**Misol.** $7\\ \\mathrm{N}$ va $3\\ \\mathrm{N}$ kuchlarning teng ta'sir etuvchisi $4\\ \\mathrm{N}$ dan kichik ham, $10\\ \\mathrm{N}$ dan katta ham bo'la olmaydi. Testlarda ko'p so'raladigan savol: «qaysi qiymatni qabul qila olmaydi?» — chegaradan tashqaridagi son.",
+  "ru": "**Пример.** Равнодействующая сил $7\\ \\mathrm{N}$ и $3\\ \\mathrm{N}$ не может быть ни меньше $4\\ \\mathrm{N}$, ни больше $10\\ \\mathrm{N}$. Частый вопрос в тестах: «какое значение она не может принимать?» — число вне этих границ."
+ },
+ {
+  "t": "li",
+  "uz": "**Teng ta'sir etuvchining yo'nalishi.** U doim katta kuchga yaqinroq bo'ladi. Perpendikulyar kuchlarda $F_1$ bilan hosil qilgan burchagi $\\tan\\beta=\\frac{F_2}{F_1}$ dan topiladi; teng kuchlarda teng ta'sir etuvchi ular orasidagi burchakni teng ikkiga bo'ladi (rombning diagonali).",
+  "ru": "**Направление равнодействующей.** Она всегда ближе к большей силе. Для перпендикулярных сил её угол с $F_1$ находят из $\\tan\\beta=\\frac{F_2}{F_1}$; для равных сил равнодействующая делит угол между ними пополам (диагональ ромба)."
+ },
+ {
+  "t": "li",
+  "uz": "Shuning uchun ikki kishi og'ir yukni ikki tomondan arqon bilan ko'targanda arqonlar orasidagi burchakni kichik qilishga harakat qiladi: burchak qancha katta bo'lsa, bir xil foydali natija uchun har birining kuchi shuncha katta bo'lishi kerak.",
+  "ru": "Поэтому двое, поднимая тяжёлый груз на двух верёвках, стараются, чтобы угол между верёвками был мал: чем больше угол, тем большей должна быть сила каждого для того же полезного результата."
+ },
+ {
+  "t": "fig",
+  "fig": "F04",
+  "src": {
+   "uz": "figures/K10-L01-F04.png",
+   "ru": "figures/K10-L01-F04-ru.png"
+  },
+  "cap": {
+   "uz": "4-rasm. Kosinuslar teoremasi va teng ta'sir etuvchining burchakka bog'liqligi",
+   "ru": "Рис. 4. Теорема косинусов и зависимость равнодействующей от угла"
+  }
+ },
+ {
+  "t": "h2",
+  "uz": "8. Kuchning o'qqa proyeksiyasi",
+  "ru": "8. Проекция силы на ось"
+ },
+ {
+  "t": "note",
+  "uz": "Kuch vektorining $Ox$ o'qiga **proyeksiyasi** $F_x$ — vektor boshi va uchidan o'qqa tushirilgan perpendikulyarlar asoslari orasidagi kesma uzunligi, ishorasi bilan: $F_x=x_2-x_1$. Vektor o'q bilan $\\alpha$ burchak hosil qilsa:",
+  "ru": "**Проекция** вектора силы на ось $Ox$ $F_x$ — длина отрезка между основаниями перпендикуляров, опущенных из начала и конца вектора на ось, со знаком: $F_x=x_2-x_1$. Если вектор образует с осью угол $\\alpha$:"
+ },
+ {
+  "t": "m",
+  "m": "F_x=F\\cos\\alpha,\\qquad F_y=F\\sin\\alpha,\\qquad F=\\sqrt{F_x^2+F_y^2}"
+ },
+ {
+  "t": "li",
+  "uz": "**Ishora** [[F05]]: vektor o'q yo'nalishiga o'tkir burchak ostida bo'lsa, proyeksiya musbat; o'tmas burchakda — manfiy; o'qqa perpendikulyar bo'lsa — nol. Proyeksiya — skalyar son, lekin u vektor haqidagi to'liq ma'lumotni saqlaydi: $F_x$ va $F_y$ ma'lum bo'lsa, vektorning moduli ham, yo'nalishi ham topiladi.",
+  "ru": "**Знак** [[F05]]: если вектор образует с направлением оси острый угол, проекция положительна; тупой — отрицательна; если вектор перпендикулярен оси — ноль. Проекция — скалярное число, но она сохраняет полную информацию о векторе: зная $F_x$ и $F_y$, находят и модуль, и направление вектора."
+ },
+ {
+  "t": "li",
+  "uz": "**Misol.** Gorizontga $30^\\circ$ burchak ostida yo'nalgan $20\\ \\mathrm{N}$ kuch: $F_x=20\\cdot0.866\\approx17.3\\ \\mathrm{N}$, $F_y=20\\cdot0.5=10\\ \\mathrm{N}$. **Tekshiruv:** $\\sqrt{17.3^2+10^2}\\approx20\\ \\mathrm{N}$.",
+  "ru": "**Пример.** Сила $20\\ \\mathrm{N}$ под углом $30^\\circ$ к горизонту: $F_x=20\\cdot0.866\\approx17.3\\ \\mathrm{N}$, $F_y=20\\cdot0.5=10\\ \\mathrm{N}$. **Проверка:** $\\sqrt{17.3^2+10^2}\\approx20\\ \\mathrm{N}$."
+ },
+ {
+  "t": "li",
+  "uz": "Burchakni qaysi o'qdan o'lchaganingizga e'tibor bering: vektor $Oy$ o'qi bilan $\\varphi$ burchak hosil qilsa, $F_y=F\\cos\\varphi$, $F_x=F\\sin\\varphi$. Eng ko'p xato shu yerda — kosinus doim burchak **qo'shni** bo'lgan o'qqa olinadi.",
+  "ru": "Обращайте внимание, от какой оси отсчитан угол: если вектор образует угол $\\varphi$ с осью $Oy$, то $F_y=F\\cos\\varphi$, $F_x=F\\sin\\varphi$. Больше всего ошибок именно здесь — косинус всегда берут для оси, **прилежащей** к углу."
+ },
+ {
+  "t": "fig",
+  "fig": "F05",
+  "src": {
+   "uz": "figures/K10-L01-F05.png",
+   "ru": "figures/K10-L01-F05-ru.png"
+  },
+  "cap": {
+   "uz": "5-rasm. Kuchning o'qlarga proyeksiyalari va ularning ishorasi",
+   "ru": "Рис. 5. Проекции силы на оси и их знак"
+  }
+ },
+ {
+  "t": "h2",
+  "uz": "9. Proyeksiyalar usuli",
+  "ru": "9. Метод проекций"
+ },
+ {
+  "t": "note",
+  "uz": "Teng ta'sir etuvchining har bir o'qqa proyeksiyasi tashkil etuvchilar proyeksiyalari yig'indisiga teng. Bu usul istalgan sondagi kuch uchun ishlaydi va chizmasiz hisoblash imkonini beradi:",
+  "ru": "Проекция равнодействующей на каждую ось равна сумме проекций составляющих. Этот метод работает для любого числа сил и позволяет вычислять без построения:"
+ },
+ {
+  "t": "m",
+  "m": "F_x=\\sum F_{kx},\\qquad F_y=\\sum F_{ky},\\qquad F=\\sqrt{F_x^2+F_y^2},\\qquad \\tan\\theta=\\frac{F_y}{F_x}"
+ },
+ {
+  "t": "li",
+  "uz": "**Tartib:** 1) o'qlarni qulay tanlang (kuchlarning ko'pi o'qlar bo'ylab yotsin); 2) har bir kuchning $x$ va $y$ proyeksiyasini ishorasi bilan yozing; 3) har bir o'q bo'yicha qo'shing; 4) modulni Pifagor bilan, yo'nalishni $\\tan\\theta$ bilan toping, proyeksiyalar ishorasiga qarab chorakni aniqlang.",
+  "ru": "**Порядок:** 1) удобно выберите оси (пусть большинство сил лежит вдоль осей); 2) запишите проекции каждой силы на $x$ и $y$ со знаком; 3) сложите по каждой оси; 4) модуль найдите по Пифагору, направление — по $\\tan\\theta$, четверть определите по знакам проекций."
+ },
+ {
+  "t": "li",
+  "uz": "**Misol** [[F06]]. Nuqtaga $F_1=7\\ \\mathrm{N}$ ($Ox$ bo'ylab), $F_2=4\\ \\mathrm{N}$ ($Oy$ bo'ylab) va $F_3=4\\ \\mathrm{N}$ ($Ox$ ga qarshi) kuchlar ta'sir qiladi. $F_x=7-4=3\\ \\mathrm{N}$, $F_y=4\\ \\mathrm{N}$, $F=\\sqrt{9+16}=5\\ \\mathrm{N}$, $\\tan\\theta=\\frac43$, $\\theta\\approx53^\\circ$ — $Ox$ dan yuqoriga.",
+  "ru": "**Пример** [[F06]]. На точку действуют $F_1=7\\ \\mathrm{N}$ (вдоль $Ox$), $F_2=4\\ \\mathrm{N}$ (вдоль $Oy$) и $F_3=4\\ \\mathrm{N}$ (против $Ox$). $F_x=7-4=3\\ \\mathrm{N}$, $F_y=4\\ \\mathrm{N}$, $F=\\sqrt{9+16}=5\\ \\mathrm{N}$, $\\tan\\theta=\\frac43$, $\\theta\\approx53^\\circ$ — вверх от $Ox$."
+ },
+ {
+  "t": "li",
+  "uz": "Ikki kuch formulasi (6-bo'lim) ham shu usuldan kelib chiqadi: $F_1$ ni $Ox$ bo'ylab olsak, $F_x=F_1+F_2\\cos\\alpha$, $F_y=F_2\\sin\\alpha$, va $F_x^2+F_y^2=F_1^2+F_2^2+2F_1F_2\\cos\\alpha$ (chunki $\\sin^2\\alpha+\\cos^2\\alpha=1$).",
+  "ru": "Формула для двух сил (раздел 6) тоже следует из этого метода: если $F_1$ направить по $Ox$, то $F_x=F_1+F_2\\cos\\alpha$, $F_y=F_2\\sin\\alpha$, и $F_x^2+F_y^2=F_1^2+F_2^2+2F_1F_2\\cos\\alpha$ (так как $\\sin^2\\alpha+\\cos^2\\alpha=1$)."
+ },
+ {
+  "t": "fig",
+  "fig": "F06",
+  "src": {
+   "uz": "figures/K10-L01-F06.png",
+   "ru": "figures/K10-L01-F06-ru.png"
+  },
+  "cap": {
+   "uz": "6-rasm. Proyeksiyalar usulida uchta kuchni qo'shish",
+   "ru": "Рис. 6. Сложение трёх сил методом проекций"
+  }
+ },
+ {
+  "t": "h2",
+  "uz": "10. Kuchni tashkil etuvchilarga ajratish",
+  "ru": "10. Разложение силы на составляющие"
+ },
+ {
+  "t": "li",
+  "uz": "Qo'shishning teskarisi — bitta kuchni ikki yo'nalish bo'yicha **tashkil etuvchilarga ajratish**: berilgan kuch diagonal bo'lgan parallelogramm quriladi. Odatda o'zaro perpendikulyar yo'nalishlar olinadi — u holda tashkil etuvchilar proyeksiyalarga teng.",
+  "ru": "Обратная к сложению задача — **разложение** одной силы на составляющие по двум направлениям: строят параллелограмм, диагональ которого — данная сила. Обычно берут взаимно перпендикулярные направления — тогда составляющие равны проекциям."
+ },
+ {
+  "t": "li",
+  "uz": "**Chana** (F07, a). Chanani gorizontga $\\alpha$ burchak ostida arqon bilan tortganda kuchning faqat gorizontal tashkil etuvchisi $F\\cos\\alpha$ chanani oldinga tezlatadi, vertikal tashkil etuvchisi $F\\sin\\alpha$ esa uni biroz ko'taradi va qorga bosim kamayadi: $N=mg-F\\sin\\alpha$. **Misol.** $50\\ \\mathrm{N}$, $30^\\circ$: oldinga $\\approx43.3\\ \\mathrm{N}$, yuqoriga $25\\ \\mathrm{N}$. Ishqalanish bilan bunday harakat — 10-sinf 6-mavzusi (K10-L05).",
+  "ru": "**Санки** (F07, a). Когда санки тянут верёвкой под углом $\\alpha$ к горизонту, вперёд их разгоняет только горизонтальная составляющая $F\\cos\\alpha$, а вертикальная $F\\sin\\alpha$ немного приподнимает их, и давление на снег уменьшается: $N=mg-F\\sin\\alpha$. **Пример.** $50\\ \\mathrm{N}$, $30^\\circ$: вперёд $\\approx43.3\\ \\mathrm{N}$, вверх $25\\ \\mathrm{N}$. Такое движение с трением — тема 6 в 10 классе (K10-L05)."
+ },
+ {
+  "t": "li",
+  "uz": "Kuchni ajratish ko'p muammoni tushuntiradi: shamol yelkanga qiya tushsa ham qayiqni oldinga suradi; qiya tekislikda og'irlik kuchining bir qismi jismni pastga suradi (K10-L06); kemani qirg'oqdan arqon bilan tortganda faqat kanal bo'ylab tashkil etuvchi foydali.",
+  "ru": "Разложение силы объясняет многое: ветер, падающий на парус наискось, всё равно толкает лодку вперёд; на наклонной плоскости часть силы тяжести тянет тело вниз (K10-L06); когда судно тянут с берега верёвкой, полезна только составляющая вдоль канала."
+ },
+ {
+  "t": "h2",
+  "uz": "11. Nuqtaning muvozanat sharti",
+  "ru": "11. Условие равновесия точки"
+ },
+ {
+  "t": "note",
+  "uz": "Bir nuqtaga qo'yilgan kuchlar ta'siridagi jism muvozanatda bo'lishi uchun teng ta'sir etuvchi nolga teng bo'lishi, ya'ni har bir o'q bo'yicha proyeksiyalar yig'indisi nol bo'lishi kerak:",
+  "ru": "Чтобы тело под действием сил, приложенных к одной точке, было в равновесии, равнодействующая должна быть равна нулю, то есть сумма проекций на каждую ось равна нулю:"
+ },
+ {
+  "t": "m",
+  "m": "\\sum\\vec F_k=0\\quad\\Leftrightarrow\\quad\\sum F_{kx}=0,\\quad\\sum F_{ky}=0"
+ },
+ {
+  "t": "li",
+  "uz": "**Osilgan chiroq** (F07, b). Massasi $m$ chiroq ikki simga osilgan, har bir sim vertikal bilan $\\alpha$ burchak hosil qiladi. Gorizontal bo'yicha taranglik kuchlarining proyeksiyalari o'zaro yo'qoladi, vertikal bo'yicha $2T\\cos\\alpha=mg$:",
+  "ru": "**Подвешенный фонарь** (F07, b). Фонарь массой $m$ висит на двух проводах, каждый образует с вертикалью угол $\\alpha$. По горизонтали проекции сил натяжения взаимно уничтожаются, по вертикали $2T\\cos\\alpha=mg$:"
+ },
+ {
+  "t": "m",
+  "m": "T=\\frac{mg}{2\\cos\\alpha}"
+ },
+ {
+  "t": "li",
+  "uz": "**Misol.** $2\\ \\mathrm{kg}$ chiroq, simlar vertikaldan $60^\\circ$ ($g=10\\ \\mathrm{m/s^2}$): $T=\\frac{20}{2\\cdot0.5}=20\\ \\mathrm{N}$ — har bir sim butun og'irlikka teng kuch bilan tortilgan. Simlar gorizontalga yaqinlashgan sari ($\\alpha\\to90^\\circ$) $\\cos\\alpha\\to0$ va taranglik cheksiz ortadi: **simni yoki arqonni mutlaqo to'g'ri tortib bo'lmaydi** (F08, b).",
+  "ru": "**Пример.** Фонарь $2\\ \\mathrm{kg}$, провода под $60^\\circ$ к вертикали ($g=10\\ \\mathrm{m/s^2}$): $T=\\frac{20}{2\\cdot0.5}=20\\ \\mathrm{N}$ — каждый провод натянут силой, равной всему весу. Когда провода приближаются к горизонтали ($\\alpha\\to90^\\circ$), $\\cos\\alpha\\to0$, и натяжение неограниченно растёт: **провод или верёвку нельзя натянуть абсолютно прямо** (F08, b)."
+ },
+ {
+  "t": "li",
+  "uz": "Uch kuch muvozanatida har bir kuch qolgan ikkitasining teng ta'sir etuvchisiga teng va qarama-qarshi. Shu sababli uchinchi kuchni topish uchun qolgan ikkitasini qo'shib, ishorasini almashtirish kifoya.",
+  "ru": "При равновесии трёх сил каждая равна и противоположна равнодействующей двух других. Поэтому, чтобы найти третью силу, достаточно сложить две остальные и сменить знак."
+ },
+ {
+  "t": "fig",
+  "fig": "F07",
+  "src": {
+   "uz": "figures/K10-L01-F07.png",
+   "ru": "figures/K10-L01-F07-ru.png"
+  },
+  "cap": {
+   "uz": "7-rasm. Chanani tortuvchi kuchni ajratish; ikki simga osilgan chiroqning muvozanati",
+   "ru": "Рис. 7. Разложение силы тяги санок; равновесие фонаря на двух проводах"
+  }
+ },
+ {
+  "t": "h2",
+  "uz": "12. Teng ta'sir etuvchi va harakat",
+  "ru": "12. Равнодействующая и движение"
+ },
+ {
+  "t": "li",
+  "uz": "Nyutonning ikkinchi qonunida $\\vec F$ — aynan teng ta'sir etuvchi (K10-L00): $\\vec a=\\frac{\\vec F_1+\\vec F_2+\\ldots}{m}$. Tezlanish teng ta'sir etuvchi yo'nalishida, lekin **tezlik** boshqa tomonga yo'nalgan bo'lishi mumkin: jism tezlanish yo'nalishida emas, oldingi tezligi va tezlanish birgalikda belgilagan yo'l bo'ylab harakatlanadi.",
+  "ru": "Во втором законе Ньютона $\\vec F$ — именно равнодействующая (K10-L00): $\\vec a=\\frac{\\vec F_1+\\vec F_2+\\ldots}{m}$. Ускорение направлено по равнодействующей, но **скорость** может быть направлена иначе: тело движется не по направлению ускорения, а по пути, который определяют вместе прежняя скорость и ускорение."
+ },
+ {
+  "t": "li",
+  "uz": "**Misol.** $2\\ \\mathrm{kg}$ jismga o'zaro perpendikulyar $6\\ \\mathrm{N}$ va $8\\ \\mathrm{N}$ kuchlar ta'sir qiladi: $F=10\\ \\mathrm{N}$, $a=5\\ \\mathrm{m/s^2}$, tezlanish $6\\ \\mathrm{N}$ li kuch bilan $\\approx53^\\circ$ burchak hosil qiladi.",
+  "ru": "**Пример.** На тело $2\\ \\mathrm{kg}$ действуют взаимно перпендикулярные силы $6\\ \\mathrm{N}$ и $8\\ \\mathrm{N}$: $F=10\\ \\mathrm{N}$, $a=5\\ \\mathrm{m/s^2}$, ускорение образует с силой $6\\ \\mathrm{N}$ угол $\\approx53^\\circ$."
+ },
+ {
+  "t": "li",
+  "uz": "**Qayiqni ikki qirg'oqdan tortish** (F08, a). Kanaldagi qayiqni ikki qirg'oqdan ikki kishi bir xil $T$ kuch bilan, kanal o'qiga $\\beta$ burchak ostida tortadi. Ko'ndalang tashkil etuvchilar o'zaro yo'qoladi, qayiqni oldinga $2T\\cos\\beta$ kuch tortadi. Qadimda daryo bo'ylab kemalarni shu tarzda (burlaklar, otlar) tortishgan.",
+  "ru": "**Буксировка лодки с двух берегов** (F08, a). Лодку в канале двое тянут с двух берегов одинаковыми силами $T$ под углом $\\beta$ к оси канала. Поперечные составляющие взаимно уничтожаются, вперёд лодку тянет сила $2T\\cos\\beta$. В старину так (бурлаки, лошади) тянули суда по рекам."
+ },
+ {
+  "t": "fig",
+  "fig": "F08",
+  "src": {
+   "uz": "figures/K10-L01-F08.png",
+   "ru": "figures/K10-L01-F08-ru.png"
+  },
+  "cap": {
+   "uz": "8-rasm. Qayiqni ikki qirg'oqdan tortish; arqon tarangligining osilish burchagiga bog'liqligi",
+   "ru": "Рис. 8. Буксировка лодки с двух берегов; зависимость натяжения каната от угла провиса"
+  }
+ },
+ {
+  "t": "h2",
+  "uz": "13. Turmush va texnikada",
+  "ru": "13. В быту и технике"
+ },
+ {
+  "t": "li",
+  "uz": "**Osma ko'prik va elektr liniyalari.** Simlar ma'lum egilish bilan tortiladi: to'g'ri tortishga urinish taranglikni keskin oshiradi va qishda sovuqdan qisqargan sim uzilishi mumkin. Sim egilishi yozda kattaroq, qishda kichikroq — bu hisob-kitobda inobatga olinadi.",
+  "ru": "**Подвесные мосты и линии электропередачи.** Провода натягивают с определённым провисанием: попытка натянуть их прямо резко увеличивает натяжение, и зимой провод, укоротившийся от холода, может лопнуть. Летом провисание больше, зимой меньше — это учитывают в расчётах."
+ },
+ {
+  "t": "li",
+  "uz": "**Dorboz va gamak.** O'zbek xalq san'ati dorbozlari arqonni juda tarang qilib tortadi; arqon dorboz og'irligi ostida ozgina egiladi, lekin bu kichik burchakda arqondagi taranglik dorboz og'irligidan bir necha marta katta bo'ladi. Gamakni ham haddan tashqari tarang bog'lash xavfli — daraxtlar va arqonlarga katta kuch tushadi.",
+  "ru": "**Канатоходец и гамак.** Узбекские канатоходцы-дорбозы натягивают канат очень туго; под весом канатоходца канат лишь немного прогибается, но при таком малом угле натяжение каната в несколько раз больше веса канатоходца. Гамак тоже опасно натягивать слишком туго — на деревья и верёвки приходятся большие силы."
+ },
+ {
+  "t": "li",
+  "uz": "**Yelkan, kran, kronshteyn.** Kran trosini, uy tomini ushlab turgan to'sinlarni, devordagi kronshteynlarni hisoblashda muhandislar kuchlarni tashkil etuvchilarga ajratadi va har bir o'q bo'yicha muvozanat shartini yozadi — statikaning asosi shu.",
+  "ru": "**Парус, кран, кронштейн.** Рассчитывая трос крана, балки, держащие крышу, кронштейны на стене, инженеры раскладывают силы на составляющие и записывают условие равновесия по каждой оси — в этом основа статики."
+ },
+ {
+  "t": "h2",
+  "uz": "14. Namuna masala, tartib va formulalar",
+  "ru": "14. Пример задачи, порядок и формулы"
+ },
+ {
+  "t": "li",
+  "uz": "**Masala.** Massasi $14\\ \\mathrm{kg}$ jismga orasidagi burchak $60^\\circ$ bo'lgan $30\\ \\mathrm{N}$ va $50\\ \\mathrm{N}$ kuchlar ta'sir qiladi. Teng ta'sir etuvchini, uning $30\\ \\mathrm{N}$ li kuch bilan hosil qilgan burchagini va jism tezlanishini toping.",
+  "ru": "**Задача.** На тело массой $14\\ \\mathrm{kg}$ действуют силы $30\\ \\mathrm{N}$ и $50\\ \\mathrm{N}$, угол между которыми $60^\\circ$. Найдите равнодействующую, её угол с силой $30\\ \\mathrm{N}$ и ускорение тела."
+ },
+ {
+  "t": "li",
+  "uz": "**Yechish.** $F=\\sqrt{900+2500+2\\cdot30\\cdot50\\cdot0.5}=\\sqrt{4900}=70\\ \\mathrm{N}$. Proyeksiyalar ($Ox$ — $30\\ \\mathrm{N}$ li kuch bo'ylab): $F_x=30+50\\cdot0.5=55\\ \\mathrm{N}$, $F_y=50\\cdot0.866\\approx43.3\\ \\mathrm{N}$; $\\tan\\theta=\\frac{43.3}{55}\\approx0.79$, $\\theta\\approx38^\\circ$. Tezlanish $a=\\frac{70}{14}=5\\ \\mathrm{m/s^2}$. **Tekshiruv:** $\\sqrt{55^2+43.3^2}\\approx70\\ \\mathrm{N}$; $\\theta<60^\\circ$ va teng ta'sir etuvchi katta kuch ($50\\ \\mathrm{N}$) tomonga yaqinroq — mos.",
+  "ru": "**Решение.** $F=\\sqrt{900+2500+2\\cdot30\\cdot50\\cdot0.5}=\\sqrt{4900}=70\\ \\mathrm{N}$. Проекции ($Ox$ — вдоль силы $30\\ \\mathrm{N}$): $F_x=30+50\\cdot0.5=55\\ \\mathrm{N}$, $F_y=50\\cdot0.866\\approx43.3\\ \\mathrm{N}$; $\\tan\\theta=\\frac{43.3}{55}\\approx0.79$, $\\theta\\approx38^\\circ$. Ускорение $a=\\frac{70}{14}=5\\ \\mathrm{m/s^2}$. **Проверка:** $\\sqrt{55^2+43.3^2}\\approx70\\ \\mathrm{N}$; $\\theta<60^\\circ$, и равнодействующая ближе к большей силе ($50\\ \\mathrm{N}$) — сходится."
+ },
+ {
+  "t": "li",
+  "uz": "**Tartib.** 1) Chizma: barcha kuchlarni bitta nuqtadan chiqaring. 2) Ikki kuch bo'lsa — $F^2=F_1^2+F_2^2+2F_1F_2\\cos\\alpha$ ($\\alpha$ — vektorlar orasidagi burchak, ular bir nuqtadan chiqarilganda!). 3) Uch va undan ortiq kuch — proyeksiyalar usuli. 4) Muvozanatda — har bir o'q bo'yicha yig'indi nol. 5) Javobni chegaralar $|F_1-F_2|\\leq F\\leq F_1+F_2$ bilan tekshiring.",
+  "ru": "**Порядок.** 1) Чертёж: все силы из одной точки. 2) Для двух сил — $F^2=F_1^2+F_2^2+2F_1F_2\\cos\\alpha$ ($\\alpha$ — угол между векторами, отложенными из одной точки!). 3) Для трёх и более сил — метод проекций. 4) При равновесии — сумма по каждой оси равна нулю. 5) Проверьте ответ границами $|F_1-F_2|\\leq F\\leq F_1+F_2$."
+ },
+ {
+  "t": "tbl",
+  "rows": [
+   {
+    "uz": "Teng ta'sir etuvchi",
+    "ru": "Равнодействующая",
+    "m": "\\vec F=\\vec F_1+\\vec F_2+\\ldots+\\vec F_n"
+   },
+   {
+    "uz": "Ikki kuch",
+    "ru": "Две силы",
+    "m": "F^2=F_1^2+F_2^2+2F_1F_2\\cos\\alpha"
+   },
+   {
+    "uz": "Xususiy hollar",
+    "ru": "Частные случаи",
+    "m": "F_1+F_2;\\ \\sqrt{F_1^2+F_2^2};\\ |F_1-F_2|"
+   },
+   {
+    "uz": "Chegaralar",
+    "ru": "Границы",
+    "m": "|F_1-F_2|\\leq F\\leq F_1+F_2"
+   },
+   {
+    "uz": "Proyeksiyalar",
+    "ru": "Проекции",
+    "m": "F_x=F\\cos\\alpha,\\ F_y=F\\sin\\alpha"
+   },
+   {
+    "uz": "Proyeksiyalar usuli",
+    "ru": "Метод проекций",
+    "m": "F_x=\\sum F_{kx},\\ F=\\sqrt{F_x^2+F_y^2}"
+   },
+   {
+    "uz": "Muvozanat",
+    "ru": "Равновесие",
+    "m": "\\sum F_{kx}=0,\\ \\sum F_{ky}=0"
+   },
+   {
+    "uz": "Ikki simdagi yuk",
+    "ru": "Груз на двух нитях",
+    "m": "T=\\frac{mg}{2\\cos\\alpha}"
+   },
+   {
+    "uz": "Ikkinchi qonun",
+    "ru": "Второй закон",
+    "m": "\\vec a=\\frac{\\vec F}{m}"
+   }
+  ]
+ },
+ {
+  "t": "h2",
+  "uz": "15. Testlarda bu mavzu",
+  "ru": "15. Эта тема в тестах"
+ },
+ {
+  "t": "li",
+  "uz": "Ko'p uchraydi: bir chiziqdagi va perpendikulyar kuchlar yig'indisi; ikki kuch formulasi va xususiy hollar ($60^\\circ$, $90^\\circ$, $120^\\circ$, teng kuchlar); «teng ta'sir etuvchi qaysi qiymatni qabul qila olmaydi»; kuchlar orasidagi burchakni topish; proyeksiyalar va ularning ishorasi; uch-to'rt kuchning teng ta'sir etuvchisi; muvozanatdagi uchinchi kuch; ikki ipga osilgan yuk; natijaviy kuch va tezlanish.",
+  "ru": "Часто встречается: сумма сил вдоль одной прямой и перпендикулярных; формула для двух сил и частные случаи ($60^\\circ$, $90^\\circ$, $120^\\circ$, равные силы); «какое значение не может принимать равнодействующая»; нахождение угла между силами; проекции и их знаки; равнодействующая трёх-четырёх сил; третья сила при равновесии; груз на двух нитях; равнодействующая и ускорение."
+ },
+ {
+  "t": "li",
+  "uz": "Tuzoq: kuch modullarini oddiy qo'shish; formulada $\\cos\\alpha$ oldidagi «+» ni «−» deb yozish (kosinuslar teoremasidagi uchburchak burchagi bilan adashtirish); $\\alpha$ ni kuchlar orasidagi emas, o'q bilan burchak deb olish; $\\cos120^\\circ$ ni musbat deb hisoblash; proyeksiyada sinus va kosinusni almashtirish; manfiy proyeksiya ishorasini tashlab ketish; uch kuch muvozanatida «uchburchak sharti»ni tekshirmaslik; teng ta'sir etuvchini tezlik yo'nalishi deb o'ylash.",
+  "ru": "Ловушка: просто складывать модули сил; писать в формуле перед $\\cos\\alpha$ «−» вместо «+» (путать с углом треугольника в теореме косинусов); брать $\\alpha$ не между силами, а между силой и осью; считать $\\cos120^\\circ$ положительным; путать синус и косинус в проекциях; терять знак отрицательной проекции; не проверять «условие треугольника» при равновесии трёх сил; думать, что равнодействующая задаёт направление скорости."
+ }
+]

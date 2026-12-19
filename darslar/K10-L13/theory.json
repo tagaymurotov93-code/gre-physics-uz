@@ -1,0 +1,543 @@
+[
+ {
+  "t": "h1",
+  "uz": "Tok kuchi va tok zichligi. To'liq zanjir uchun Om qonuni",
+  "ru": "Сила и плотность тока. Закон Ома для полной цепи"
+ },
+ {
+  "t": "goal",
+  "rows": [
+   {
+    "k": {
+     "uz": "Tok kuchi va zichligi",
+     "ru": "Сила и плотность тока"
+    },
+    "v": {
+     "uz": "I = q₀nvS, j = I/S, I(t) ostidagi yuza",
+     "ru": "I = q₀nvS, j = I/S, площадь под I(t)"
+    },
+    "a": "n11",
+    "q": [
+     "Q01",
+     "Q05",
+     "Q06",
+     "Q15"
+    ]
+   },
+   {
+    "k": {
+     "uz": "Dreyf tezligi",
+     "ru": "Скорость дрейфа"
+    },
+    "v": {
+     "uz": "v = I/(enS) ~ 0.1 mm/s, maydon ~ c tezlikda",
+     "ru": "v = I/(enS) ~ 0.1 mm/s, поле со скоростью ~ c"
+    },
+    "a": "n17",
+    "q": [
+     "Q08"
+    ]
+   },
+   {
+    "k": {
+     "uz": "EYuK",
+     "ru": "ЭДС"
+    },
+    "v": {
+     "uz": "chet kuchlar, ℰ = A/q, ochiq zanjirda U = ℰ",
+     "ru": "сторонние силы, ℰ = A/q, в разомкнутой цепи U = ℰ"
+    },
+    "a": "n27",
+    "q": [
+     "Q02"
+    ]
+   },
+   {
+    "k": {
+     "uz": "To'liq zanjir",
+     "ru": "Полная цепь"
+    },
+    "v": {
+     "uz": "I = ℰ/(R + r), U = ℰ − Ir, qisqa tutashuv ℰ/r",
+     "ru": "I = ℰ/(R + r), U = ℰ − Ir, короткое замыкание ℰ/r"
+    },
+    "a": "n31",
+    "q": [
+     "Q03",
+     "Q04",
+     "Q07",
+     "Q09",
+     "Q12"
+    ]
+   },
+   {
+    "k": {
+     "uz": "Manbalar va quvvat",
+     "ru": "Источники и мощность"
+    },
+    "v": {
+     "uz": "ketma-ket/parallel, η = R/(R + r), Pmax da R = r",
+     "ru": "последовательно/параллельно, η = R/(R + r), Pmax при R = r"
+    },
+    "a": "n46",
+    "q": [
+     "Q10",
+     "Q11",
+     "Q13",
+     "Q14"
+    ]
+   }
+  ]
+ },
+ {
+  "t": "x"
+ },
+ {
+  "t": "h2",
+  "uz": "1. Elektr toki: qisqa eslatma",
+  "ru": "1. Электрический ток: краткое напоминание"
+ },
+ {
+  "t": "p",
+  "uz": "Telefonni quvvatlash, elektromobilni yurgizish, chiroqni yoqish — hammasi zaryadli zarralarning **tartibli** harakatiga asoslangan. Erkin harakatlana oladigan zaryadli zarralar **zaryad tashuvchilar** deyiladi: metallarda — erkin elektronlar, elektrolitlarda — musbat va manfiy ionlar, gazlarda — elektronlar bilan ionlar, yarimo'tkazgichlarda esa elektronlar bilan birga kovaklar ham. Tok borligini uning ta'sirlaridan bilamiz: **issiqlik** (sim qiziydi), **kimyoviy** (elektrolitdan modda ajraladi — faqat elektrolitlarda) va **magnit** (tok yonidagi kompas strelkasi buriladi — har qanday muhitda) ta'sirlari.",
+  "ru": "Зарядка телефона, движение электромобиля, включение лампы — всё основано на **упорядоченном** движении заряженных частиц. Заряженные частицы, способные свободно перемещаться, называют **носителями заряда**: в металлах — свободные электроны, в электролитах — положительные и отрицательные ионы, в газах — электроны и ионы, в полупроводниках — электроны и дырки. О наличии тока узнаём по его действиям: **тепловому** (провод нагревается), **химическому** (из электролита выделяется вещество — только в электролитах) и **магнитному** (стрелка компаса рядом с током поворачивается — в любой среде)."
+ },
+ {
+  "t": "li",
+  "uz": "Tokning yo'nalishi sifatida **musbat** zaryadlarning harakat yo'nalishi qabul qilingan: tashqi zanjirda tok manbaning «$+$» qutbidan «$-$» qutbiga oqadi. Metallda elektronlar teskari tomonga harakatlanadi. Vaqt davomida kattaligi ham, yo'nalishi ham o'zgarmay qoladigan tok **o'zgarmas tok** deb ataladi.",
+  "ru": "За направление тока принято направление движения **положительных** зарядов: во внешней цепи ток течёт от полюса «$+$» источника к полюсу «$-$». В металле электроны движутся в противоположную сторону. Ток, сила и направление которого не меняются со временем, называют **постоянным током**."
+ },
+ {
+  "t": "h2",
+  "uz": "2. Tok kuchi va I(t) grafigi",
+  "ru": "2. Сила тока и график I(t)"
+ },
+ {
+  "t": "li",
+  "uz": "**Tok kuchi** — o'tkazgich ko'ndalang kesimidan vaqt birligida o'tgan zaryad (K8-L05):",
+  "ru": "**Сила тока** — заряд, проходящий через поперечное сечение проводника за единицу времени (K8-L05):"
+ },
+ {
+  "t": "m",
+  "m": "I=\\frac{\\Delta q}{\\Delta t},\\qquad1\\ \\mathrm{A}=1\\ \\mathrm{\\frac{C}{s}},\\qquad\\bar I=\\frac{I_0+I}{2}"
+ },
+ {
+  "t": "li",
+  "uz": "Tok o'zgaruvchan bo'lsa, o'tgan zaryad $I(t)$ grafigi ostidagi **yuzaga** teng [[F01]] — xuddi $v(t)$ grafigi ostidagi yuza yo'lni berganidek. Tok chiziqli o'zgarsa, yuza trapetsiya bo'ladi va o'rtacha tokni olish kifoya. **Misol:** tok $3\\ \\mathrm{s}$ da $2\\ \\mathrm{A}$ dan $8\\ \\mathrm{A}$ gacha tekis ortsa, $\\bar I=5\\ \\mathrm{A}$, $q=5\\cdot3=15\\ \\mathrm{C}$, bu $\\frac{15}{1.6\\cdot10^{-19}}\\approx9.4\\cdot10^{19}$ ta elektron.",
+  "ru": "Если ток переменный, прошедший заряд равен **площади** под графиком $I(t)$ [[F01]] — так же, как площадь под графиком $v(t)$ даёт путь. Если ток меняется линейно, площадь — трапеция, и достаточно взять средний ток. **Пример:** если ток за $3\\ \\mathrm{s}$ равномерно растёт от $2\\ \\mathrm{A}$ до $8\\ \\mathrm{A}$, $\\bar I=5\\ \\mathrm{A}$, $q=5\\cdot3=15\\ \\mathrm{C}$, это $\\frac{15}{1.6\\cdot10^{-19}}\\approx9.4\\cdot10^{19}$ электронов."
+ },
+ {
+  "t": "fig",
+  "fig": "F01",
+  "src": {
+   "uz": "figures/K10-L13-F01.png",
+   "ru": "figures/K10-L13-F01-ru.png"
+  },
+  "cap": {
+   "uz": "1-rasm. O'tgan zaryad — I(t) grafigi ostidagi yuza",
+   "ru": "Рис. 1. Прошедший заряд — площадь под графиком I(t)"
+  }
+ },
+ {
+  "t": "h2",
+  "uz": "3. Tok kuchi va zaryad tashuvchilar. Tok zichligi",
+  "ru": "3. Сила тока и носители заряда. Плотность тока"
+ },
+ {
+  "t": "li",
+  "uz": "Kesimi $S$ bo'lgan o'tkazgichda hajm birligida $n$ ta tashuvchi bor (**konsentratsiya**, $\\mathrm{m^{-3}}$), har birining zaryadi $q_0$, tartibli harakat tezligi $v$. $\\Delta t$ vaqtda kesimdan uzunligi $v\\Delta t$, hajmi $Sv\\Delta t$ bo'lgan silindrdagi barcha tashuvchilar o'tadi [[F02]] — xuddi K10-L10 dagi suyuqlik sarfi kabi. Ularning zaryadi $\\Delta q=q_0nSv\\Delta t$, demak:",
+  "ru": "В проводнике сечением $S$ в единице объёма находится $n$ носителей (**концентрация**, $\\mathrm{m^{-3}}$), заряд каждого $q_0$, скорость упорядоченного движения $v$. За время $\\Delta t$ через сечение проходят все носители из цилиндра длиной $v\\Delta t$ и объёмом $Sv\\Delta t$ [[F02]] — как расход жидкости в K10-L10. Их заряд $\\Delta q=q_0nSv\\Delta t$, значит:"
+ },
+ {
+  "t": "m",
+  "m": "I=q_0nvS,\\qquad j=\\frac{I}{S}=q_0nv"
+ },
+ {
+  "t": "leg",
+  "rows": [
+   {
+    "s": "j",
+    "uz": "tok zichligi",
+    "ru": "плотность тока",
+    "u": "\\mathrm{A/m^2}",
+    "uu": "amalda A/mm²",
+    "ur": "на практике A/mm²"
+   },
+   {
+    "s": "n",
+    "uz": "tashuvchilar konsentratsiyasi",
+    "ru": "концентрация носителей",
+    "u": "\\mathrm{m^{-3}}",
+    "uu": "mis: 8.5·10²⁸",
+    "ur": "медь: 8.5·10²⁸"
+   },
+   {
+    "s": "v",
+    "uz": "tartibli (dreyf) tezlik",
+    "ru": "скорость упорядоченного (дрейфового) движения",
+    "u": "\\mathrm{m/s}",
+    "uu": "juda kichik",
+    "ur": "очень мала"
+   },
+   {
+    "s": "q_0",
+    "uz": "bitta tashuvchi zaryadi",
+    "ru": "заряд одного носителя",
+    "u": "\\mathrm{C}",
+    "uu": "elektron: e",
+    "ur": "электрон: e"
+   }
+  ]
+ },
+ {
+  "t": "li",
+  "uz": "**Tok zichligi** — kesim birligidan o'tadigan tok; u vektor kattalik bo'lib, musbat tashuvchilar tezligi bo'ylab yo'naladi. **Misol:** diametri $1.5\\ \\mathrm{mm}$ bo'lgan simdan $6\\ \\mathrm{A}$ tok o'tsa, $S=\\frac{\\pi d^2}{4}\\approx1.77\\ \\mathrm{mm^2}$, $j=\\frac{6}{1.77}\\approx3.4\\ \\mathrm{A/mm^2}=3.4\\cdot10^6\\ \\mathrm{A/m^2}$.",
+  "ru": "**Плотность тока** — ток, проходящий через единицу площади сечения; это векторная величина, направленная по скорости положительных носителей. **Пример:** если по проводу диаметром $1.5\\ \\mathrm{mm}$ идёт ток $6\\ \\mathrm{A}$, то $S=\\frac{\\pi d^2}{4}\\approx1.77\\ \\mathrm{mm^2}$, $j=\\frac{6}{1.77}\\approx3.4\\ \\mathrm{A/mm^2}=3.4\\cdot10^6\\ \\mathrm{A/m^2}$."
+ },
+ {
+  "t": "fig",
+  "fig": "F02",
+  "src": {
+   "uz": "figures/K10-L13-F02.png",
+   "ru": "figures/K10-L13-F02-ru.png"
+  },
+  "cap": {
+   "uz": "2-rasm. Tok kuchi va tok zichligi zaryad tashuvchilar orqali",
+   "ru": "Рис. 2. Сила и плотность тока через носители заряда"
+  }
+ },
+ {
+  "t": "h2",
+  "uz": "4. Elektronlar sekin, signal tez",
+  "ru": "4. Электроны медленные, сигнал быстрый"
+ },
+ {
+  "t": "li",
+  "uz": "Mis simda har bir atom bitta erkin elektron beradi: $n\\approx8.5\\cdot10^{28}\\ \\mathrm{m^{-3}}$. Kesimi $2.5\\ \\mathrm{mm^2}$ bo'lgan simda $10\\ \\mathrm{A}$ tok uchun dreyf tezligi:",
+  "ru": "В медном проводе каждый атом отдаёт один свободный электрон: $n\\approx8.5\\cdot10^{28}\\ \\mathrm{m^{-3}}$. В проводе сечением $2.5\\ \\mathrm{mm^2}$ при токе $10\\ \\mathrm{A}$ скорость дрейфа:"
+ },
+ {
+  "t": "m",
+  "m": "v=\\frac{I}{enS}=\\frac{10}{1.6\\cdot10^{-19}\\cdot8.5\\cdot10^{28}\\cdot2.5\\cdot10^{-6}}\\approx3\\cdot10^{-4}\\ \\mathrm{\\frac{m}{s}}"
+ },
+ {
+  "t": "li",
+  "uz": "Atigi $0.3\\ \\mathrm{mm/s}$ — elektron $1\\ \\mathrm{m}$ simni taxminan bir soatda o'tadi! Elektronlarning tartibsiz issiqlik harakati tezligi esa $10^5\\ \\mathrm{m/s}$ tartibida, lekin u tok hosil qilmaydi. Nega chiroq kalit bosilishi bilan yonadi? Kalit ulanganda butun sim bo'ylab **elektr maydon** taxminan yorug'lik tezligida ($\\sim3\\cdot10^8\\ \\mathrm{m/s}$) tarqaladi va hamma joydagi elektronlar deyarli bir vaqtda harakatga keladi. Suv bilan to'la shlang o'xshatishi: kranni ochganda uchidan suv darhol chiqadi, garchi kran yonidagi suv u yerga ancha keyin yetib borsa ham.",
+  "ru": "Всего $0.3\\ \\mathrm{mm/s}$ — электрон проходит $1\\ \\mathrm{m}$ провода примерно за час! Скорость хаотического теплового движения электронов порядка $10^5\\ \\mathrm{m/s}$, но она тока не создаёт. Почему же лампа загорается сразу при щелчке выключателя? При замыкании по всему проводу примерно со скоростью света ($\\sim3\\cdot10^8\\ \\mathrm{m/s}$) распространяется **электрическое поле**, и электроны везде приходят в движение почти одновременно. Аналогия — шланг, полный воды: когда открываешь кран, вода из конца выходит сразу, хотя вода у крана дойдёт туда намного позже."
+ },
+ {
+  "t": "h2",
+  "uz": "5. Tok zichligi texnikada",
+  "ru": "5. Плотность тока в технике"
+ },
+ {
+  "t": "li",
+  "uz": "Simning qizishi va xavfsizligi aynan tok zichligiga bog'liq: bir xil tokda ingichka simda $j$ katta va u kuchliroq qiziydi. Shuning uchun simlar kesimi ruxsat etilgan tok zichligiga qarab tanlanadi: uy elektr tarmog'idagi mis simlarda u bir necha $\\mathrm{A/mm^2}$ dan oshirilmaydi (masalan, $2.5\\ \\mathrm{mm^2}$ mis sim — rozetkalar uchun). Elektr pechi, choynak, konditsioner kabi kuchli iste'molchilar uchun yo'g'onroq sim kerak. Uzaytirgichni o'ralgan holda kuchli asbob bilan ishlatish xavfli: sim soviy olmaydi. Saqlagich (avtomat) esa tok chegaradan oshganda zanjirni uzadi.",
+  "ru": "Нагрев и безопасность провода зависят именно от плотности тока: при одном и том же токе в тонком проводе $j$ больше и он греется сильнее. Поэтому сечение проводов выбирают по допустимой плотности тока: в медных проводах домашней сети она не превышает нескольких $\\mathrm{A/mm^2}$ (например, медный провод $2.5\\ \\mathrm{mm^2}$ — для розеток). Мощным потребителям — электропечи, чайнику, кондиционеру — нужен более толстый провод. Пользоваться смотанным удлинителем с мощным прибором опасно: провод не успевает остывать. А предохранитель (автомат) размыкает цепь, когда ток превышает предел."
+ },
+ {
+  "t": "h2",
+  "uz": "6. Tok manbai va chet kuchlar",
+  "ru": "6. Источник тока и сторонние силы"
+ },
+ {
+  "t": "li",
+  "uz": "O'tkazgichda tok uzoq vaqt oqishi uchun uning uchlarida potensiallar farqi doim saqlanib turishi kerak. Faqat elektrostatik kuchlar bilan buni qilib bo'lmaydi: ular musbat zaryadni faqat yuqori potensialdan pastga suradi, yopiq zanjirda esa elektrostatik maydon ishi nolga teng (K10-L12). Tok manbai ichida zaryadlarni elektr maydonga **qarshi** — past potensialli qutbdan yuqorisiga — ko'taradigan boshqa tabiatli kuchlar ta'sir qiladi. Ular **chet kuchlar** deyiladi [[F03]]. Bu xuddi suvni pastdan yuqoriga ko'taradigan nasosga o'xshaydi: tashqi zanjirda suv (zaryad) o'zi pastga oqadi, nasos (manba) uni qaytadan ko'taradi.",
+  "ru": "Чтобы ток в проводнике шёл долго, на его концах должна постоянно поддерживаться разность потенциалов. Одними электростатическими силами этого не сделать: они двигают положительный заряд только от высокого потенциала к низкому, а на замкнутом пути работа электростатического поля равна нулю (K10-L12). Внутри источника тока действуют силы иной природы, которые поднимают заряды **против** электрического поля — от полюса с низким потенциалом к полюсу с высоким. Их называют **сторонними силами** [[F03]]. Это похоже на насос, поднимающий воду снизу вверх: во внешней цепи вода (заряд) сама стекает вниз, насос (источник) снова поднимает её."
+ },
+ {
+  "t": "li",
+  "uz": "Chet kuchlar ishi hisobiga boshqa turdagi energiyadan elektr energiyasi olinadi: galvanik element va akkumulyatorda — kimyoviy, generatorda — mexanik, quyosh batareyasida — yorug'lik, termoelementda — ichki energiya. Galvanik elementda elektrodlar asta-sekin sarflanadi, akkumulyatorni esa qayta zaryadlash mumkin: zaryadlashda elektr energiya kimyoviy energiyaga aylanadi.",
+  "ru": "За счёт работы сторонних сил энергия другого вида превращается в электрическую: в гальваническом элементе и аккумуляторе — химическая, в генераторе — механическая, в солнечной батарее — световая, в термоэлементе — внутренняя. В гальваническом элементе электроды постепенно расходуются, а аккумулятор можно заряжать снова: при зарядке электрическая энергия переходит в химическую."
+ },
+ {
+  "t": "fig",
+  "fig": "F03",
+  "src": {
+   "uz": "figures/K10-L13-F03.png",
+   "ru": "figures/K10-L13-F03-ru.png"
+  },
+  "cap": {
+   "uz": "3-rasm. Tok manbai ichida chet kuchlar zaryadni maydonga qarshi ko'taradi",
+   "ru": "Рис. 3. Внутри источника сторонние силы поднимают заряд против поля"
+  }
+ },
+ {
+  "t": "h2",
+  "uz": "7. Elektr yurituvchi kuch (EYuK)",
+  "ru": "7. Электродвижущая сила (ЭДС)"
+ },
+ {
+  "t": "li",
+  "uz": "Manbaning asosiy tavsifi — **elektr yurituvchi kuch** (darslikda EYK): chet kuchlarning birlik musbat zaryadni berk zanjir bo'ylab ko'chirishda bajargan ishi ($A$ — chet kuchlar ishi):",
+  "ru": "Основная характеристика источника — **электродвижущая сила** (ЭДС): работа сторонних сил по перемещению единичного положительного заряда по замкнутой цепи ($A$ — работа сторонних сил):"
+ },
+ {
+  "t": "m",
+  "m": "\\mathcal{E}=\\frac{A}{q},\\qquad[\\mathcal{E}]=\\mathrm{\\frac{J}{C}}=\\mathrm{V}"
+ },
+ {
+  "t": "li",
+  "uz": "Nomi «kuch» bo'lsa ham, EYuK kuch emas — u voltlarda o'lchanadi. Zanjir ochiq bo'lganda (tok yo'q) manba qutblaridagi kuchlanish EYuK ga teng, shuning uchun uni yuqori qarshilikli voltmetr bilan taxminan o'lchash mumkin. Misollar: AA element — $1.5\\ \\mathrm{V}$, litiy-ion akkumulyator — $3.7\\ \\mathrm{V}$, avtomobil akkumulyatori — $12.6\\ \\mathrm{V}$. EYuK manbaning har bir kulon zaryadga qancha energiya «beradi»ni ko'rsatadi: $3.7\\ \\mathrm{V}$ li telefon batareyasi $1\\ \\mathrm{C}$ ga $3.7\\ \\mathrm{J}$ beradi.",
+  "ru": "Хотя в названии есть слово «сила», ЭДС — не сила: она измеряется в вольтах. Когда цепь разомкнута (тока нет), напряжение на полюсах источника равно ЭДС, поэтому её можно приближённо измерить вольтметром с большим сопротивлением. Примеры: элемент AA — $1.5\\ \\mathrm{V}$, литий-ионный аккумулятор — $3.7\\ \\mathrm{V}$, автомобильный аккумулятор — $12.6\\ \\mathrm{V}$. ЭДС показывает, сколько энергии источник «отдаёт» каждому кулону заряда: аккумулятор телефона $3.7\\ \\mathrm{V}$ отдаёт $3.7\\ \\mathrm{J}$ на $1\\ \\mathrm{C}$."
+ },
+ {
+  "t": "h2",
+  "uz": "8. Ichki qarshilik. Butun zanjir uchun Om qonuni",
+  "ru": "8. Внутреннее сопротивление и закон Ома для полной цепи"
+ },
+ {
+  "t": "li",
+  "uz": "Tok manba ichidan ham o'tadi: elektrolit, elektrodlar, generator chulg'amlari qarshilik ko'rsatadi. Bu **ichki qarshilik** $r$. Iste'molchilar, simlar va asboblar zanjirning **tashqi** qismi ($R$), manba — **ichki** qismi [[F04]]. Energiya saqlanishidan: $t$ vaqtda chet kuchlar ishi $\\mathcal{E}It$ tashqi va ichki qismlarda ajralgan issiqlikka teng: $\\mathcal{E}It=I^2Rt+I^2rt$. Bundan:",
+  "ru": "Ток идёт и через сам источник: сопротивление оказывают электролит, электроды, обмотки генератора. Это **внутреннее сопротивление** $r$. Потребители, провода и приборы — **внешняя** часть цепи ($R$), источник — **внутренняя** [[F04]]. Из сохранения энергии: работа сторонних сил за время $t$ $\\mathcal{E}It$ равна теплу, выделившемуся во внешней и внутренней частях: $\\mathcal{E}It=I^2Rt+I^2rt$. Отсюда:"
+ },
+ {
+  "t": "m",
+  "m": "\\mathcal{E}=IR+Ir,\\qquad I=\\frac{\\mathcal{E}}{R+r}"
+ },
+ {
+  "t": "note",
+  "uz": "**Om qonuni (yopiq zanjir):** yopiq zanjirdagi tok kuchi manbaning EYuK iga to'g'ri proporsional va zanjirning to'liq qarshiligi $R+r$ ga teskari proporsional. Zanjir qismi uchun Om qonunidan ($I=U/R$) farqi: bu yerda manba ham hisobga olinadi.",
+  "ru": "**Закон Ома для полной цепи:** сила тока в замкнутой цепи прямо пропорциональна ЭДС источника и обратно пропорциональна полному сопротивлению цепи $R+r$. Отличие от закона Ома для участка ($I=U/R$): здесь учитывается и источник."
+ },
+ {
+  "t": "li",
+  "uz": "**Misol:** $\\mathcal{E}=9\\ \\mathrm{V}$, $r=1.5\\ \\Omega$ bo'lgan batareyaga $R=7.5\\ \\Omega$ ulansa, $I=\\frac{9}{7.5+1.5}=1\\ \\mathrm{A}$; tashqi qismdagi kuchlanish $U=IR=7.5\\ \\mathrm{V}$, manba ichida $Ir=1.5\\ \\mathrm{V}$ «yo'qoladi».",
+  "ru": "**Пример:** если к батарее с $\\mathcal{E}=9\\ \\mathrm{V}$, $r=1.5\\ \\Omega$ подключить $R=7.5\\ \\Omega$, то $I=\\frac{9}{7.5+1.5}=1\\ \\mathrm{A}$; напряжение на внешней части $U=IR=7.5\\ \\mathrm{V}$, внутри источника «теряется» $Ir=1.5\\ \\mathrm{V}$."
+ },
+ {
+  "t": "fig",
+  "fig": "F04",
+  "src": {
+   "uz": "figures/K10-L13-F04.png",
+   "ru": "figures/K10-L13-F04-ru.png"
+  },
+  "cap": {
+   "uz": "4-rasm. To'liq zanjir: ichki va tashqi qismlar",
+   "ru": "Рис. 4. Полная цепь: внутренняя и внешняя части"
+  }
+ },
+ {
+  "t": "h2",
+  "uz": "9. Qisqichlardagi kuchlanish",
+  "ru": "9. Напряжение на зажимах"
+ },
+ {
+  "t": "li",
+  "uz": "Voltmetr manba qisqichlariga ulansa, tashqi zanjirdagi kuchlanishni ko'rsatadi:",
+  "ru": "Вольтметр, подключённый к зажимам источника, показывает напряжение на внешней цепи:"
+ },
+ {
+  "t": "m",
+  "m": "U=IR=\\mathcal{E}-Ir"
+ },
+ {
+  "t": "li",
+  "uz": "Tok qancha katta bo'lsa, qisqichlardagi kuchlanish shuncha kichik. $U(I)$ grafigi — pasayuvchi to'g'ri chiziq [[F05]]: u $U$ o'qini $\\mathcal{E}$ da, $I$ o'qini qisqa tutashuv tokida kesadi, qiyaligi esa $r$ ga teng. Kundalik misol: avtomobil dvigateli o't oldirilayotganda starter juda katta tok oladi, akkumulyator kuchlanishi pasayadi va faralar biroz xiralashadi. Tashqi qarshilik ortsa ($R\\gg r$), tok kamayadi va $U\\to\\mathcal{E}$.",
+  "ru": "Чем больше ток, тем меньше напряжение на зажимах. График $U(I)$ — убывающая прямая [[F05]]: она пересекает ось $U$ в точке $\\mathcal{E}$, ось $I$ — в точке тока короткого замыкания, а её наклон равен $r$. Пример из жизни: при запуске двигателя автомобиля стартер берёт очень большой ток, напряжение аккумулятора падает и фары немного тускнеют. Если внешнее сопротивление растёт ($R\\gg r$), ток уменьшается и $U\\to\\mathcal{E}$."
+ },
+ {
+  "t": "fig",
+  "fig": "F05",
+  "src": {
+   "uz": "figures/K10-L13-F05.png",
+   "ru": "figures/K10-L13-F05-ru.png"
+  },
+  "cap": {
+   "uz": "5-rasm. Manbaning U(I) grafigi",
+   "ru": "Рис. 5. График U(I) источника"
+  }
+ },
+ {
+  "t": "h2",
+  "uz": "10. Qisqa tutashuv",
+  "ru": "10. Короткое замыкание"
+ },
+ {
+  "t": "li",
+  "uz": "Agar manba qutblari qarshiligi juda kichik o'tkazgich bilan tutashtirilsa ($R\\to0$), **qisqa tutashuv** yuz beradi — manba bera oladigan eng katta tok:",
+  "ru": "Если полюса источника соединить проводником с очень малым сопротивлением ($R\\to0$), происходит **короткое замыкание** — наибольший ток, который может дать источник:"
+ },
+ {
+  "t": "m",
+  "m": "I_{max}=\\frac{\\mathcal{E}}{r}"
+ },
+ {
+  "t": "li",
+  "uz": "AA elementda ($r\\approx0.3\\ \\Omega$) $I_{max}\\approx5\\ \\mathrm{A}$ — element qiziydi va tez ishdan chiqadi. Avtomobil akkumulyatorida ($r\\approx0.02\\ \\Omega$) $I_{max}\\approx630\\ \\mathrm{A}$ — kalit yoki sim bir zumda qizib eriydi, akkumulyator portlashi mumkin. Shuning uchun metall asboblar bilan akkumulyator qutblarini tutashtirish qat'iyan man etiladi. Uy tarmog'ida qisqa tutashuv simlar izolyatsiyasini yondiradi va yong'inga sabab bo'lishi mumkin — avtomatik saqlagichlar aynan shundan himoya qiladi.",
+  "ru": "У элемента AA ($r\\approx0.3\\ \\Omega$) $I_{max}\\approx5\\ \\mathrm{A}$ — элемент нагревается и быстро выходит из строя. У автомобильного аккумулятора ($r\\approx0.02\\ \\Omega$) $I_{max}\\approx630\\ \\mathrm{A}$ — ключ или провод мгновенно раскаляется и плавится, аккумулятор может взорваться. Поэтому замыкать полюса аккумулятора металлическими инструментами строго запрещено. В домашней сети короткое замыкание сжигает изоляцию проводов и может вызвать пожар — автоматические предохранители защищают именно от этого."
+ },
+ {
+  "t": "h2",
+  "uz": "11. Bir xil manbalarni ulash",
+  "ru": "11. Соединение одинаковых источников"
+ },
+ {
+  "t": "li",
+  "uz": "$n$ ta bir xil element ($\\mathcal{E}$, $r$) **ketma-ket** ulansa (1), EYuK lar ham, ichki qarshiliklar ham qo'shiladi; **parallel** ulansa (2), EYuK o'zgarmaydi, ichki qarshilik $n$ marta kamayadi [[F06]]:",
+  "ru": "Если $n$ одинаковых элементов ($\\mathcal{E}$, $r$) соединить **последовательно** (1), складываются и ЭДС, и внутренние сопротивления; при **параллельном** соединении (2) ЭДС не меняется, а внутреннее сопротивление уменьшается в $n$ раз [[F06]]:"
+ },
+ {
+  "t": "m",
+  "m": "(1)\\ \\ I=\\frac{n\\mathcal{E}}{R+nr},\\qquad(2)\\ \\ I=\\frac{\\mathcal{E}}{R+r/n}"
+ },
+ {
+  "t": "li",
+  "uz": "Ketma-ket ulash katta kuchlanish kerak bo'lganda (fonar, pult), parallel ulash katta tok yoki uzoq ishlash kerak bo'lganda qo'llanadi. Elektromobil batareyasi minglab litiy-ion elementlardan ham ketma-ket, ham parallel yig'ilgan. **Misol:** $4$ ta element ($1.5\\ \\mathrm{V}$, $0.5\\ \\Omega$) ketma-ket ulanib, $R=4\\ \\Omega$ ga ulansa: $I=\\frac{6}{4+2}=1\\ \\mathrm{A}$.",
+  "ru": "Последовательное соединение применяют, когда нужно большое напряжение (фонарь, пульт), параллельное — когда нужен большой ток или долгая работа. Батарея электромобиля собрана из тысяч литий-ионных элементов, соединённых и последовательно, и параллельно. **Пример:** $4$ элемента ($1.5\\ \\mathrm{V}$, $0.5\\ \\Omega$) соединены последовательно и подключены к $R=4\\ \\Omega$: $I=\\frac{6}{4+2}=1\\ \\mathrm{A}$."
+ },
+ {
+  "t": "fig",
+  "fig": "F06",
+  "src": {
+   "uz": "figures/K10-L13-F06.png",
+   "ru": "figures/K10-L13-F06-ru.png"
+  },
+  "cap": {
+   "uz": "6-rasm. Bir xil elementlarni ketma-ket va parallel ulash",
+   "ru": "Рис. 6. Последовательное и параллельное соединение одинаковых элементов"
+  }
+ },
+ {
+  "t": "h2",
+  "uz": "12. Manba quvvati va FIK",
+  "ru": "12. Мощность источника и КПД"
+ },
+ {
+  "t": "li",
+  "uz": "Manbaning to'liq quvvati $P=\\mathcal{E}I$, tashqi zanjirdagi foydali quvvat $P_1=UI=I^2R$ (K8-L11), qolgani manba ichida issiqlikka aylanadi. FIK:",
+  "ru": "Полная мощность источника $P=\\mathcal{E}I$, полезная мощность во внешней цепи $P_1=UI=I^2R$ (K8-L11), остальное превращается в тепло внутри источника. КПД:"
+ },
+ {
+  "t": "m",
+  "m": "\\eta=\\frac{P_1}{P}=\\frac{U}{\\mathcal{E}}=\\frac{R}{R+r},\\qquad P_1=\\frac{\\mathcal{E}^2R}{(R+r)^2}"
+ },
+ {
+  "t": "li",
+  "uz": "Foydali quvvat $R=0$ da (qisqa tutashuv) ham, $R\\to\\infty$ da (zanjir uzilgan) ham nolga teng, demak oraliqda eng katta qiymati bor. Hisob va grafik [[F07]] ko'rsatadiki, u $R=r$ da erishiladi: $P_{max}=\\frac{\\mathcal{E}^2}{4r}$, bunda $\\eta=50\\,\\%$. **Misol:** $\\mathcal{E}=6\\ \\mathrm{V}$, $r=1.5\\ \\Omega$: $R=1.5\\ \\Omega$ da $P_1=6\\ \\mathrm{W}$; $R=4.5\\ \\Omega$ da $I=1\\ \\mathrm{A}$, $P_1=4.5\\ \\mathrm{W}$, lekin $\\eta=75\\,\\%$. Elektr stansiyalarida yuqori FIK muhim, shuning uchun $R\\gg r$ rejimda ishlaydi.",
+  "ru": "Полезная мощность равна нулю и при $R=0$ (короткое замыкание), и при $R\\to\\infty$ (цепь разомкнута), значит, между ними есть максимум. Расчёт и график [[F07]] показывают, что он достигается при $R=r$: $P_{max}=\\frac{\\mathcal{E}^2}{4r}$, при этом $\\eta=50\\,\\%$. **Пример:** $\\mathcal{E}=6\\ \\mathrm{V}$, $r=1.5\\ \\Omega$: при $R=1.5\\ \\Omega$ $P_1=6\\ \\mathrm{W}$; при $R=4.5\\ \\Omega$ $I=1\\ \\mathrm{A}$, $P_1=4.5\\ \\mathrm{W}$, но $\\eta=75\\,\\%$. На электростанциях важен высокий КПД, поэтому работают в режиме $R\\gg r$."
+ },
+ {
+  "t": "fig",
+  "fig": "F07",
+  "src": {
+   "uz": "figures/K10-L13-F07.png",
+   "ru": "figures/K10-L13-F07-ru.png"
+  },
+  "cap": {
+   "uz": "7-rasm. Foydali quvvat va FIK ning tashqi qarshilikka bog'liqligi",
+   "ru": "Рис. 7. Зависимость полезной мощности и КПД от внешнего сопротивления"
+  }
+ },
+ {
+  "t": "h2",
+  "uz": "13. Laboratoriya ishi: EYuK va ichki qarshilikni aniqlash",
+  "ru": "13. Лабораторная работа: определение ЭДС и внутреннего сопротивления"
+ },
+ {
+  "t": "li",
+  "uz": "Jihozlar: batareya (yoki laboratoriya manbai), ampermetr, voltmetr, kalit, ikkita rezistor (masalan, $5\\ \\Omega$ va $12\\ \\Omega$), simlar. Sxema F08 da. 1) Kalit ochiq holda voltmetr ko'rsatishini yozing: $U_0\\approx\\mathcal{E}$. 2) Birinchi rezistor bilan kalitni ulang, $U_1$ va $I_1$ ni yozing. 3) Ikkinchi rezistor bilan $U_2$, $I_2$ ni yozing. 4) Ichki qarshilik va EYuK:",
+  "ru": "Оборудование: батарея (или лабораторный источник), амперметр, вольтметр, ключ, два резистора (например, $5\\ \\Omega$ и $12\\ \\Omega$), провода. Схема на F08. 1) При разомкнутом ключе запишите показание вольтметра: $U_0\\approx\\mathcal{E}$. 2) С первым резистором замкните ключ, запишите $U_1$ и $I_1$. 3) Со вторым резистором запишите $U_2$, $I_2$. 4) Внутреннее сопротивление и ЭДС:"
+ },
+ {
+  "t": "m",
+  "m": "r=\\frac{U_2-U_1}{I_1-I_2},\\qquad\\mathcal{E}=U_1+I_1r"
+ },
+ {
+  "t": "li",
+  "uz": "Namunaviy o'lchash: $U_1=1.30\\ \\mathrm{V}$, $I_1=0.26\\ \\mathrm{A}$; $U_2=1.44\\ \\mathrm{V}$, $I_2=0.12\\ \\mathrm{A}$. Unda $r=\\frac{0.14}{0.14}=1.0\\ \\Omega$, $\\mathcal{E}=1.30+0.26=1.56\\ \\mathrm{V}$ — ochiq zanjirdagi voltmetr ko'rsatishi bilan solishtiring. Yangi va eski batareyalarni sinab ko'ring: eskisida EYuK deyarli bir xil, ichki qarshilik esa ancha katta bo'ladi — shuning uchun «o'tirgan» batareya yuklama ostida kuchlanishni ushlab tura olmaydi. Ehtiyot bo'ling: ampermetrni hech qachon to'g'ridan-to'g'ri manba qutblariga ulamang (qisqa tutashuv).",
+  "ru": "Пример измерений: $U_1=1.30\\ \\mathrm{V}$, $I_1=0.26\\ \\mathrm{A}$; $U_2=1.44\\ \\mathrm{V}$, $I_2=0.12\\ \\mathrm{A}$. Тогда $r=\\frac{0.14}{0.14}=1.0\\ \\Omega$, $\\mathcal{E}=1.30+0.26=1.56\\ \\mathrm{V}$ — сравните с показанием вольтметра в разомкнутой цепи. Испытайте новую и старую батарейки: у старой ЭДС почти та же, а внутреннее сопротивление намного больше — поэтому «севшая» батарейка не держит напряжение под нагрузкой. Осторожно: никогда не подключайте амперметр прямо к полюсам источника (короткое замыкание)."
+ },
+ {
+  "t": "fig",
+  "fig": "F08",
+  "src": {
+   "uz": "figures/K10-L13-F08.png",
+   "ru": "figures/K10-L13-F08-ru.png"
+  },
+  "cap": {
+   "uz": "8-rasm. Laboratoriya ishi sxemasi va U(I) to'g'ri chizig'i",
+   "ru": "Рис. 8. Схема лабораторной работы и прямая U(I)"
+  }
+ },
+ {
+  "t": "h2",
+  "uz": "14. Namuna masala va formulalar",
+  "ru": "14. Пример решения и формулы"
+ },
+ {
+  "t": "li",
+  "uz": "**Masala.** Manbaga $2\\ \\Omega$ rezistor ulanganda tok $2\\ \\mathrm{A}$, $5\\ \\Omega$ rezistor ulanganda $1\\ \\mathrm{A}$. Manbaning EYuK, ichki qarshiligi va qisqa tutashuv tokini toping. **Yechish.** Ikkala holda EYuK bir xil: $2\\cdot(2+r)=1\\cdot(5+r)$, bundan $r=1\\ \\Omega$, $\\mathcal{E}=2\\cdot3=6\\ \\mathrm{V}$, $I_{max}=\\frac{6}{1}=6\\ \\mathrm{A}$. Tekshiruv: $\\frac{6}{5+1}=1\\ \\mathrm{A}$ ✓.",
+  "ru": "**Задача.** При подключении к источнику резистора $2\\ \\Omega$ ток $2\\ \\mathrm{A}$, резистора $5\\ \\Omega$ — $1\\ \\mathrm{A}$. Найдите ЭДС, внутреннее сопротивление источника и ток короткого замыкания. **Решение.** ЭДС в обоих случаях одна и та же: $2\\cdot(2+r)=1\\cdot(5+r)$, откуда $r=1\\ \\Omega$, $\\mathcal{E}=2\\cdot3=6\\ \\mathrm{V}$, $I_{max}=\\frac{6}{1}=6\\ \\mathrm{A}$. Проверка: $\\frac{6}{5+1}=1\\ \\mathrm{A}$ ✓."
+ },
+ {
+  "t": "tbl",
+  "rows": [
+   {
+    "uz": "Tok kuchi",
+    "ru": "Сила тока",
+    "m": "I=\\frac{\\Delta q}{\\Delta t}"
+   },
+   {
+    "uz": "Tashuvchilar orqali",
+    "ru": "Через носители",
+    "m": "I=q_0nvS"
+   },
+   {
+    "uz": "Tok zichligi",
+    "ru": "Плотность тока",
+    "m": "j=\\frac{I}{S}=q_0nv"
+   },
+   {
+    "uz": "EYuK",
+    "ru": "ЭДС",
+    "m": "\\mathcal{E}=\\frac{A}{q}"
+   },
+   {
+    "uz": "Om qonuni — yopiq zanjir",
+    "ru": "Закон Ома для полной цепи",
+    "m": "I=\\frac{\\mathcal{E}}{R+r}"
+   },
+   {
+    "uz": "Qisqichlardagi kuchlanish",
+    "ru": "Напряжение на зажимах",
+    "m": "U=\\mathcal{E}-Ir"
+   },
+   {
+    "uz": "Qisqa tutashuv",
+    "ru": "Короткое замыкание",
+    "m": "I_{max}=\\frac{\\mathcal{E}}{r}"
+   },
+   {
+    "uz": "Ketma-ket / parallel $n$ element",
+    "ru": "Последовательно / параллельно $n$ элементов",
+    "m": "n\\mathcal{E},\\ nr;\\ \\ \\mathcal{E},\\ \\frac{r}{n}"
+   },
+   {
+    "uz": "FIK va eng katta quvvat",
+    "ru": "КПД и наибольшая мощность",
+    "m": "\\eta=\\frac{R}{R+r};\\ \\ P_{max}=\\frac{\\mathcal{E}^2}{4r}"
+   }
+  ]
+ },
+ {
+  "t": "h2",
+  "uz": "15. Testlarda",
+  "ru": "15. В тестах"
+ },
+ {
+  "t": "li",
+  "uz": "EYuK va qisqichlardagi kuchlanishni farqlang: $U=\\mathcal{E}$ faqat tok bo'lmaganda. Tashqi qarshilik ortsa, tok kamayadi, lekin $U$ **ortadi**. Ikki holat berilgan masalada $\\mathcal{E}$ va $r$ ni ikki tenglama sistemasidan toping.",
+  "ru": "Различайте ЭДС и напряжение на зажимах: $U=\\mathcal{E}$ только при отсутствии тока. При росте внешнего сопротивления ток уменьшается, а $U$ **растёт**. В задаче с двумя режимами находите $\\mathcal{E}$ и $r$ из системы двух уравнений."
+ },
+ {
+  "t": "li",
+  "uz": "Tok zichligida yuzani diametrdan to'g'ri hisoblang: $S=\\frac{\\pi d^2}{4}$, $1\\ \\mathrm{mm^2}=10^{-6}\\ \\mathrm{m^2}$. Dreyf tezligi millimetrning ulushlari darajasida — $\\mathrm{km/s}$ tartibidagi javob xato.",
+  "ru": "В плотности тока правильно считайте площадь по диаметру: $S=\\frac{\\pi d^2}{4}$, $1\\ \\mathrm{mm^2}=10^{-6}\\ \\mathrm{m^2}$. Скорость дрейфа — порядка долей миллиметра в секунду; ответ порядка $\\mathrm{km/s}$ ошибочен."
+ },
+ {
+  "t": "li",
+  "uz": "Ketma-ket ulangan elementlarda ichki qarshiliklarni ham qo'shishni unutmang. Eng katta foydali quvvat — $R=r$ da, bunda FIK atigi $50\\,\\%$; eng katta FIK — $R\\gg r$ da.",
+  "ru": "В последовательно соединённых элементах не забывайте складывать и внутренние сопротивления. Наибольшая полезная мощность — при $R=r$, КПД при этом всего $50\\,\\%$; наибольший КПД — при $R\\gg r$."
+ }
+]

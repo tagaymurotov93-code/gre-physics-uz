@@ -1,0 +1,497 @@
+[
+ {
+  "id": "K11-L06-S01",
+  "difficulty": "easy",
+  "statement": {
+   "uz": "Induktivligi $45\\ \\mathrm{mH}$ bo'lgan $150$ o'ramli g'altakdan $1.2\\ \\mathrm{A}$ tok o'tmoqda. To'liq magnit oqimini va bitta o'ram orqali o'tuvchi oqimni toping.",
+   "ru": "Через катушку из $150$ витков индуктивностью $45\\ \\mathrm{mH}$ идёт ток $1.2\\ \\mathrm{A}$. Найдите потокосцепление и поток через один виток."
+  },
+  "figure": null,
+  "solution": {
+   "uz": [
+    "To'liq oqim (Wb): $$\\Psi=LI=0.045\\cdot1.2=0.054$$",
+    "Bitta o'ram orqali (Wb): $$\\Phi_1=\\frac{\\Psi}{N}=\\frac{0.054}{150}=3.6\\cdot10^{-4}$$"
+   ],
+   "ru": [
+    "Потокосцепление (Wb): $$\\Psi=LI=0.045\\cdot1.2=0.054$$",
+    "Через один виток (Wb): $$\\Phi_1=\\frac{\\Psi}{N}=\\frac{0.054}{150}=3.6\\cdot10^{-4}$$"
+   ]
+  },
+  "rules": [
+   {
+    "uz": "Ψ = LI",
+    "ru": "Ψ = LI"
+   },
+   {
+    "uz": "Ψ = NΦ₁",
+    "ru": "Ψ = NΦ₁"
+   }
+  ],
+  "basis": {
+   "uz": "Induktivlik to'liq oqimni tok bilan bog'laydi; to'liq oqim barcha o'ramlar oqimlarining yig'indisi.",
+   "ru": "Индуктивность связывает с током потокосцепление; потокосцепление — сумма потоков через все витки."
+  },
+  "answer": "0.054\\ \\mathrm{Wb};\\ 0.36\\ \\mathrm{mWb}",
+  "verified_by_code": true,
+  "check": "_build/content.py::S01",
+  "source": "11-sinf darsligi (II bob, 8–10-mavzu) mavzusi va masala turlari asosida; sharti va sonlari o'zgartirilgan"
+ },
+ {
+  "id": "K11-L06-S02",
+  "difficulty": "easy",
+  "statement": {
+   "uz": "Induktivligi $0.15\\ \\mathrm{H}$ g'altakdagi tokning vaqtga bog'liqligi grafikda berilgan: $0$–$0.05\\ \\mathrm{s}$ da $0$ dan $2\\ \\mathrm{A}$ gacha, $0.05$–$0.15\\ \\mathrm{s}$ da o'zgarmas, $0.15$–$0.25\\ \\mathrm{s}$ da $0$ gacha tekis o'zgaradi. Har bir oraliqdagi o'zinduksiya EYuK ini toping.",
+   "ru": "Зависимость тока в катушке индуктивностью $0.15\\ \\mathrm{H}$ от времени дана на графике: за $0$–$0.05\\ \\mathrm{s}$ от $0$ до $2\\ \\mathrm{A}$, за $0.05$–$0.15\\ \\mathrm{s}$ постоянен, за $0.15$–$0.25\\ \\mathrm{s}$ равномерно до $0$. Найдите ЭДС самоиндукции на каждом интервале."
+  },
+  "figure": "figures/K11-L06-S02.png",
+  "solution": {
+   "uz": [
+    "1-oraliq (V): $$\\mathcal{E}_1=-0.15\\cdot\\frac{2}{0.05}=-6$$",
+    "2-oraliq — tok o'zgarmas: $$\\mathcal{E}_2=0$$",
+    "3-oraliq (V): $$\\mathcal{E}_3=-0.15\\cdot\\frac{-2}{0.1}=3$$"
+   ],
+   "ru": [
+    "Интервал 1 (V): $$\\mathcal{E}_1=-0.15\\cdot\\frac{2}{0.05}=-6$$",
+    "Интервал 2 — ток постоянен: $$\\mathcal{E}_2=0$$",
+    "Интервал 3 (V): $$\\mathcal{E}_3=-0.15\\cdot\\frac{-2}{0.1}=3$$"
+   ]
+  },
+  "rules": [
+   {
+    "uz": "ℰs = −LΔI/Δt",
+    "ru": "ℰs = −LΔI/Δt"
+   },
+   null,
+   null
+  ],
+  "basis": {
+   "uz": "O'zinduksiya EYuK tokning o'zgarish tezligiga proporsional; tok ortsa — tokka qarshi, kamaysa — tok bo'ylab.",
+   "ru": "ЭДС самоиндукции пропорциональна скорости изменения тока; при росте тока — против тока, при убывании — по току."
+  },
+  "answer": "-6\\ \\mathrm{V};\\ 0;\\ 3\\ \\mathrm{V}",
+  "verified_by_code": true,
+  "check": "_build/content.py::S02",
+  "source": "11-sinf darsligi (II bob, 8–10-mavzu) mavzusi va masala turlari asosida; sharti va sonlari o'zgartirilgan"
+ },
+ {
+  "id": "K11-L06-S03",
+  "difficulty": "easy",
+  "statement": {
+   "uz": "Uzunligi $30\\ \\mathrm{cm}$, kesimi $6\\ \\mathrm{cm^2}$ bo'lgan solenoid $750$ o'ramdan iborat. Uning induktivligini toping. Ichiga magnit singdiruvchanligi $300$ bo'lgan o'zak kiritilsa-chi? $\\mu_0=4\\pi\\cdot10^{-7}\\ \\mathrm{H/m}$.",
+   "ru": "Соленоид длиной $30\\ \\mathrm{cm}$ и сечением $6\\ \\mathrm{cm^2}$ состоит из $750$ витков. Найдите его индуктивность. А если внести сердечник с магнитной проницаемостью $300$? $\\mu_0=4\\pi\\cdot10^{-7}\\ \\mathrm{H/m}$."
+  },
+  "figure": "figures/K11-L06-S03.png",
+  "solution": {
+   "uz": [
+    "Havo bilan, N²S/l = 5.625·10⁵·2·10⁻³ = 1125 m (H): $$L_0=1.257\\cdot10^{-6}\\cdot1125\\approx1.41\\cdot10^{-3}$$",
+    "O'zak bilan (H): $$L=\\mu L_0=300\\cdot1.41\\cdot10^{-3}\\approx0.42$$"
+   ],
+   "ru": [
+    "С воздухом, N²S/l = 5.625·10⁵·2·10⁻³ = 1125 m (H): $$L_0=1.257\\cdot10^{-6}\\cdot1125\\approx1.41\\cdot10^{-3}$$",
+    "С сердечником (H): $$L=\\mu L_0=300\\cdot1.41\\cdot10^{-3}\\approx0.42$$"
+   ]
+  },
+  "rules": [
+   {
+    "uz": "L = μ₀μN²S/l",
+    "ru": "L = μ₀μN²S/l"
+   },
+   null
+  ],
+  "basis": {
+   "uz": "Solenoid induktivligi o'ramlar soni kvadratiga, kesimga va o'zak singdiruvchanligiga proporsional, uzunlikka teskari proporsional.",
+   "ru": "Индуктивность соленоида пропорциональна квадрату числа витков, сечению и проницаемости сердечника, обратно пропорциональна длине."
+  },
+  "answer": "\\approx1.41\\ \\mathrm{mH};\\ \\approx0.42\\ \\mathrm{H}",
+  "verified_by_code": true,
+  "check": "_build/content.py::S03",
+  "source": "11-sinf darsligi (II bob, 8–10-mavzu) mavzusi va masala turlari asosida; sharti va sonlari o'zgartirilgan"
+ },
+ {
+  "id": "K11-L06-S04",
+  "difficulty": "easy",
+  "statement": {
+   "uz": "O'zaksiz g'altak ichidagi induksiya $2.5\\ \\mathrm{mT}$. Shu tokda g'altakka o'zak kiritilganda induksiya $0.9\\ \\mathrm{T}$ bo'ldi. O'zak moddasining magnit singdiruvchanligini toping. Bu modda qaysi turga kiradi: 1) diamagnetik; 2) paramagnetik; 3) ferromagnetik?",
+   "ru": "Индукция внутри катушки без сердечника $2.5\\ \\mathrm{mT}$. При том же токе после внесения сердечника индукция стала $0.9\\ \\mathrm{T}$. Найдите магнитную проницаемость вещества сердечника. К какому виду оно относится: 1) диамагнетик; 2) парамагнетик; 3) ферромагнетик?"
+  },
+  "figure": null,
+  "solution": {
+   "uz": [
+    "Singdiruvchanlik: $$\\mu=\\frac{B}{B_0}=\\frac{0.9}{2.5\\cdot10^{-3}}=360$$",
+    "μ ≫ 1: $$\\Rightarrow\\ 3$$"
+   ],
+   "ru": [
+    "Проницаемость: $$\\mu=\\frac{B}{B_0}=\\frac{0.9}{2.5\\cdot10^{-3}}=360$$",
+    "μ ≫ 1: $$\\Rightarrow\\ 3$$"
+   ]
+  },
+  "rules": [
+   {
+    "uz": "μ = B/B₀",
+    "ru": "μ = B/B₀"
+   },
+   null
+  ],
+  "basis": {
+   "uz": "Magnit singdiruvchanlik moddadagi induksiya vakuumdagidan necha marta katta ekanini ko'rsatadi; μ ≫ 1 — ferromagnetik.",
+   "ru": "Магнитная проницаемость показывает, во сколько раз индукция в веществе больше, чем в вакууме; μ ≫ 1 — ферромагнетик."
+  },
+  "answer": "360;\\ 3",
+  "verified_by_code": true,
+  "check": "_build/content.py::S04",
+  "source": "11-sinf darsligi (II bob, 8–10-mavzu) mavzusi va masala turlari asosida; sharti va sonlari o'zgartirilgan"
+ },
+ {
+  "id": "K11-L06-S05",
+  "difficulty": "medium",
+  "statement": {
+   "uz": "Induktivligi $0.4\\ \\mathrm{H}$ g'altak EYuK i $12\\ \\mathrm{V}$ manbaga ulandi; zanjirning to'liq qarshiligi $6\\ \\Omega$. Ulanish onidagi tokning o'sish tezligini, qaror topgan tokni, tok $0.5\\ \\mathrm{A}$ bo'lgan ondagi o'sish tezligini va vaqt doimiysini toping.",
+   "ru": "Катушку индуктивностью $0.4\\ \\mathrm{H}$ подключили к источнику с ЭДС $12\\ \\mathrm{V}$; полное сопротивление цепи $6\\ \\Omega$. Найдите скорость роста тока в момент включения, установившийся ток, скорость роста в момент, когда ток $0.5\\ \\mathrm{A}$, и постоянную времени."
+  },
+  "figure": "figures/K11-L06-S05.png",
+  "solution": {
+   "uz": [
+    "Ulanish onida I = 0 (A/s): $$\\frac{\\Delta I}{\\Delta t}=\\frac{\\mathcal{E}}{L}=\\frac{12}{0.4}=30$$",
+    "Qaror topgan tok (A): $$I_0=\\frac{\\mathcal{E}}{R}=\\frac{12}{6}=2$$",
+    "I = 0.5 A da (A/s): $$\\frac{\\Delta I}{\\Delta t}=\\frac{12-0.5\\cdot6}{0.4}=22.5$$",
+    "Vaqt doimiysi (s): $$\\tau=\\frac{L}{R}=\\frac{0.4}{6}\\approx0.067$$"
+   ],
+   "ru": [
+    "В момент включения I = 0 (A/s): $$\\frac{\\Delta I}{\\Delta t}=\\frac{\\mathcal{E}}{L}=\\frac{12}{0.4}=30$$",
+    "Установившийся ток (A): $$I_0=\\frac{\\mathcal{E}}{R}=\\frac{12}{6}=2$$",
+    "При I = 0.5 A (A/s): $$\\frac{\\Delta I}{\\Delta t}=\\frac{12-0.5\\cdot6}{0.4}=22.5$$",
+    "Постоянная времени (s): $$\\tau=\\frac{L}{R}=\\frac{0.4}{6}\\approx0.067$$"
+   ]
+  },
+  "rules": [
+   {
+    "uz": "ℰ = IR + LΔI/Δt",
+    "ru": "ℰ = IR + LΔI/Δt"
+   },
+   null,
+   null,
+   {
+    "uz": "τ = L/R",
+    "ru": "τ = L/R"
+   }
+  ],
+  "basis": {
+   "uz": "Manba EYuK i rezistordagi kuchlanish va o'zinduksiya EYuK ini yengishga sarflanadi; tok ortgan sari o'sish sekinlashadi.",
+   "ru": "ЭДС источника идёт на напряжение на резисторе и на преодоление ЭДС самоиндукции; с ростом тока рост замедляется."
+  },
+  "answer": "30\\ \\mathrm{A/s};\\ 2\\ \\mathrm{A};\\ 22.5\\ \\mathrm{A/s};\\ \\approx0.067\\ \\mathrm{s}",
+  "verified_by_code": true,
+  "check": "_build/content.py::S05",
+  "source": "original"
+ },
+ {
+  "id": "K11-L06-S06",
+  "difficulty": "medium",
+  "statement": {
+   "uz": "G'altakning to'liq magnit oqimi tokka to'g'ri proporsional: grafikda $I=4\\ \\mathrm{A}$ da $\\Psi=0.36\\ \\mathrm{Wb}$. Induktivlikni, $4\\ \\mathrm{A}$ dagi maydon energiyasini va energiya $2\\ \\mathrm{J}$ bo'lishi uchun kerakli tokni toping.",
+   "ru": "Потокосцепление катушки прямо пропорционально току: на графике при $I=4\\ \\mathrm{A}$ $\\Psi=0.36\\ \\mathrm{Wb}$. Найдите индуктивность, энергию поля при $4\\ \\mathrm{A}$ и ток, при котором энергия равна $2\\ \\mathrm{J}$."
+  },
+  "figure": "figures/K11-L06-S06.png",
+  "solution": {
+   "uz": [
+    "Induktivlik — grafik qiyaligi (H): $$L=\\frac{\\Psi}{I}=\\frac{0.36}{4}=0.09$$",
+    "Energiya — uchburchak yuzasi (J): $$W=\\frac{\\Psi I}{2}=\\frac{0.36\\cdot4}{2}=0.72$$",
+    "Kerakli tok (A): $$I=\\sqrt{\\frac{2W}{L}}=\\sqrt{\\frac{4}{0.09}}\\approx6.67$$"
+   ],
+   "ru": [
+    "Индуктивность — наклон графика (H): $$L=\\frac{\\Psi}{I}=\\frac{0.36}{4}=0.09$$",
+    "Энергия — площадь треугольника (J): $$W=\\frac{\\Psi I}{2}=\\frac{0.36\\cdot4}{2}=0.72$$",
+    "Нужный ток (A): $$I=\\sqrt{\\frac{2W}{L}}=\\sqrt{\\frac{4}{0.09}}\\approx6.67$$"
+   ]
+  },
+  "rules": [
+   {
+    "uz": "Ψ = LI",
+    "ru": "Ψ = LI"
+   },
+   {
+    "uz": "W = ΨI/2",
+    "ru": "W = ΨI/2"
+   },
+   {
+    "uz": "W = LI²/2",
+    "ru": "W = LI²/2"
+   }
+  ],
+  "basis": {
+   "uz": "Magnit maydon energiyasi Ψ(I) grafigi ostidagi yuzaga teng va tok kvadratiga proporsional.",
+   "ru": "Энергия магнитного поля равна площади под графиком Ψ(I) и пропорциональна квадрату тока."
+  },
+  "answer": "0.09\\ \\mathrm{H};\\ 0.72\\ \\mathrm{J};\\ \\approx6.67\\ \\mathrm{A}",
+  "verified_by_code": true,
+  "check": "_build/content.py::S06",
+  "source": "11-sinf darsligi (II bob, 8–10-mavzu) mavzusi va masala turlari asosida; sharti va sonlari o'zgartirilgan"
+ },
+ {
+  "id": "K11-L06-S07",
+  "difficulty": "medium",
+  "statement": {
+   "uz": "EYuK i $12\\ \\mathrm{V}$ batareyaga (ichki qarshiligi hisobga olinmaydi) kalit orqali induktivligi $1.2\\ \\mathrm{H}$, qarshiligi $4\\ \\Omega$ g'altak va unga parallel $200\\ \\Omega$ rezistor ulangan. Qaror topgan holatda g'altak tokini, kalit uzilgan ondagi rezistor kuchlanishini va uzilgandan keyin rezistorda ajraladigan issiqlikni toping.",
+   "ru": "К батарее с ЭДС $12\\ \\mathrm{V}$ (внутреннее сопротивление не учитывать) через ключ подключены катушка индуктивностью $1.2\\ \\mathrm{H}$ и сопротивлением $4\\ \\Omega$ и параллельно ей резистор $200\\ \\Omega$. Найдите ток катушки в установившемся режиме, напряжение на резисторе в момент размыкания ключа и тепло, выделившееся в резисторе после размыкания."
+  },
+  "figure": "figures/K11-L06-S07.png",
+  "solution": {
+   "uz": [
+    "G'altak toki (A): $$I=\\frac{12}{4}=3$$",
+    "Uzilgan onda g'altak toki rezistor orqali (V): $$U=IR'=3\\cdot200=600$$",
+    "G'altak energiyasi (J): $$W=\\frac{1.2\\cdot3^2}{2}=5.4$$",
+    "Ketma-ket: issiqlik qarshilikka proporsional (J): $$Q_R=5.4\\cdot\\frac{200}{204}\\approx5.3$$"
+   ],
+   "ru": [
+    "Ток катушки (A): $$I=\\frac{12}{4}=3$$",
+    "В момент размыкания ток катушки идёт через резистор (V): $$U=IR'=3\\cdot200=600$$",
+    "Энергия катушки (J): $$W=\\frac{1.2\\cdot3^2}{2}=5.4$$",
+    "Последовательно: тепло пропорционально сопротивлению (J): $$Q_R=5.4\\cdot\\frac{200}{204}\\approx5.3$$"
+   ]
+  },
+  "rules": [
+   {
+    "uz": "I = U/R",
+    "ru": "I = U/R"
+   },
+   {
+    "uz": "tok sakramaydi",
+    "ru": "ток не скачет"
+   },
+   {
+    "uz": "W = LI²/2",
+    "ru": "W = LI²/2"
+   },
+   {
+    "uz": "Q = I²Rt",
+    "ru": "Q = I²Rt"
+   }
+  ],
+  "basis": {
+   "uz": "G'altakdagi tok bir zumda o'zgarmaydi; uzilgandan keyin g'altak energiyasi g'altak va rezistorda issiqlikka aylanadi.",
+   "ru": "Ток в катушке не меняется мгновенно; после размыкания энергия катушки переходит в тепло в катушке и резисторе."
+  },
+  "answer": "3\\ \\mathrm{A};\\ 600\\ \\mathrm{V};\\ \\approx5.3\\ \\mathrm{J}",
+  "verified_by_code": true,
+  "check": "_build/content.py::S07",
+  "source": "original"
+ },
+ {
+  "id": "K11-L06-S08",
+  "difficulty": "medium",
+  "statement": {
+   "uz": "Elektromagnit o'zagidagi havo tirqishining qalinligi $4\\ \\mathrm{mm}$, qutb yuzasi $20\\ \\mathrm{cm^2}$, tirqishdagi induksiya $0.8\\ \\mathrm{T}$. Tirqishdagi magnit maydon energiyasining zichligini va to'liq energiyasini toping. $\\mu_0=4\\pi\\cdot10^{-7}\\ \\mathrm{H/m}$.",
+   "ru": "Толщина воздушного зазора в сердечнике электромагнита $4\\ \\mathrm{mm}$, площадь полюса $20\\ \\mathrm{cm^2}$, индукция в зазоре $0.8\\ \\mathrm{T}$. Найдите плотность энергии магнитного поля в зазоре и полную энергию в нём. $\\mu_0=4\\pi\\cdot10^{-7}\\ \\mathrm{H/m}$."
+  },
+  "figure": "figures/K11-L06-S08.png",
+  "solution": {
+   "uz": [
+    "Energiya zichligi (J/m³): $$w=\\frac{B^2}{2\\mu_0}=\\frac{0.64}{2.51\\cdot10^{-6}}\\approx2.55\\cdot10^5$$",
+    "Tirqish hajmi (m³): $$V=Sd=20\\cdot10^{-4}\\cdot4\\cdot10^{-3}=8\\cdot10^{-6}$$",
+    "Energiya (J): $$W=wV\\approx2.04$$"
+   ],
+   "ru": [
+    "Плотность энергии (J/m³): $$w=\\frac{B^2}{2\\mu_0}=\\frac{0.64}{2.51\\cdot10^{-6}}\\approx2.55\\cdot10^5$$",
+    "Объём зазора (m³): $$V=Sd=20\\cdot10^{-4}\\cdot4\\cdot10^{-3}=8\\cdot10^{-6}$$",
+    "Энергия (J): $$W=wV\\approx2.04$$"
+   ]
+  },
+  "rules": [
+   {
+    "uz": "w = B²/(2μ₀μ)",
+    "ru": "w = B²/(2μ₀μ)"
+   },
+   null,
+   null
+  ],
+  "basis": {
+   "uz": "Magnit maydon energiyasi maydon egallagan hajmda joylashgan; havoda zichlik B²/(2μ₀).",
+   "ru": "Энергия магнитного поля распределена по объёму поля; в воздухе плотность B²/(2μ₀)."
+  },
+  "answer": "\\approx2.55\\cdot10^5\\ \\mathrm{J/m^3};\\ \\approx2.0\\ \\mathrm{J}",
+  "verified_by_code": true,
+  "check": "_build/content.py::S08",
+  "source": "original"
+ },
+ {
+  "id": "K11-L06-S09",
+  "difficulty": "medium",
+  "statement": {
+   "uz": "Temir o'zakning magnitlanish egri chizig'i grafikda berilgan: $B_0=0.5\\ \\mathrm{mT}$ da $B=0.6\\ \\mathrm{T}$, $B_0=2\\ \\mathrm{mT}$ da $B=1.4\\ \\mathrm{T}$, $B_0=5\\ \\mathrm{mT}$ da $B=1.6\\ \\mathrm{T}$. Shu nuqtalardagi magnit singdiruvchanlikni toping. Nima uchun u kamayadi?",
+   "ru": "Кривая намагничивания железного сердечника дана на графике: при $B_0=0.5\\ \\mathrm{mT}$ $B=0.6\\ \\mathrm{T}$, при $B_0=2\\ \\mathrm{mT}$ $B=1.4\\ \\mathrm{T}$, при $B_0=5\\ \\mathrm{mT}$ $B=1.6\\ \\mathrm{T}$. Найдите магнитную проницаемость в этих точках. Почему она уменьшается?"
+  },
+  "figure": "figures/K11-L06-S09.png",
+  "solution": {
+   "uz": [
+    "1-nuqta: $$\\mu_1=\\frac{0.6}{0.5\\cdot10^{-3}}=1200$$",
+    "2-nuqta: $$\\mu_2=\\frac{1.4}{2\\cdot10^{-3}}=700$$",
+    "3-nuqta: $$\\mu_3=\\frac{1.6}{5\\cdot10^{-3}}=320$$",
+    "Domenlar deyarli hammasi burilgan — to'yinish: $$\\mu\\downarrow$$"
+   ],
+   "ru": [
+    "Точка 1: $$\\mu_1=\\frac{0.6}{0.5\\cdot10^{-3}}=1200$$",
+    "Точка 2: $$\\mu_2=\\frac{1.4}{2\\cdot10^{-3}}=700$$",
+    "Точка 3: $$\\mu_3=\\frac{1.6}{5\\cdot10^{-3}}=320$$",
+    "Почти все домены повернулись — насыщение: $$\\mu\\downarrow$$"
+   ]
+  },
+  "rules": [
+   {
+    "uz": "μ = B/B₀",
+    "ru": "μ = B/B₀"
+   },
+   null,
+   null,
+   {
+    "uz": "to'yinish",
+    "ru": "насыщение"
+   }
+  ],
+  "basis": {
+   "uz": "Ferromagnetikda μ o'zgarmas emas: domenlar maydon bo'ylab burilib bo'lgach, B deyarli oshmaydi.",
+   "ru": "У ферромагнетика μ непостоянна: когда домены повернулись вдоль поля, B почти не растёт."
+  },
+  "answer": "1200;\\ 700;\\ 320",
+  "verified_by_code": true,
+  "check": "_build/content.py::S09",
+  "source": "original"
+ },
+ {
+  "id": "K11-L06-S10",
+  "difficulty": "hard",
+  "statement": {
+   "uz": "Taqasimon elektromagnitning ikkala qutbi yuzasi $12\\ \\mathrm{cm^2}$ dan. Yakor qutblarga tekkanda tutashish joyidagi induksiya $1.1\\ \\mathrm{T}$. Elektromagnitning ko'tarish kuchini va u ko'tara oladigan eng katta yuk massasini toping (yakor massasi hisobga olinmaydi). $g=10\\ \\mathrm{m/s^2}$. $\\mu_0=4\\pi\\cdot10^{-7}\\ \\mathrm{H/m}$.",
+   "ru": "Площадь каждого из двух полюсов подковообразного электромагнита $12\\ \\mathrm{cm^2}$. Когда якорь касается полюсов, индукция в месте контакта $1.1\\ \\mathrm{T}$. Найдите подъёмную силу электромагнита и наибольшую массу груза, которую он поднимет (массу якоря не учитывать). $g=10\\ \\mathrm{m/s^2}$. $\\mu_0=4\\pi\\cdot10^{-7}\\ \\mathrm{H/m}$."
+  },
+  "figure": "figures/K11-L06-S10.png",
+  "solution": {
+   "uz": [
+    "Bitta qutb — energiya usuli: $$F\\Delta x=wS\\Delta x\\ \\Rightarrow\\ F_1=\\frac{B^2S}{2\\mu_0}$$",
+    "Bitta qutb (N): $$F_1=\\frac{1.21\\cdot12\\cdot10^{-4}}{2.51\\cdot10^{-6}}\\approx578$$",
+    "Ikki qutb (N): $$F=2F_1\\approx1.16\\cdot10^3$$",
+    "Yuk massasi (kg): $$m=\\frac{F}{g}\\approx116$$"
+   ],
+   "ru": [
+    "Один полюс — энергетический метод: $$F\\Delta x=wS\\Delta x\\ \\Rightarrow\\ F_1=\\frac{B^2S}{2\\mu_0}$$",
+    "Один полюс (N): $$F_1=\\frac{1.21\\cdot12\\cdot10^{-4}}{2.51\\cdot10^{-6}}\\approx578$$",
+    "Два полюса (N): $$F=2F_1\\approx1.16\\cdot10^3$$",
+    "Масса груза (kg): $$m=\\frac{F}{g}\\approx116$$"
+   ]
+  },
+  "rules": [
+   {
+    "uz": "w = B²/(2μ₀)",
+    "ru": "w = B²/(2μ₀)"
+   },
+   null,
+   null,
+   {
+    "uz": "F = mg",
+    "ru": "F = mg"
+   }
+  ],
+  "basis": {
+   "uz": "Yakorni Δx ga uzoqlashtirish uchun tirqishda yangi maydon hosil qilish kerak; bajarilgan ish shu maydon energiyasiga teng.",
+   "ru": "Чтобы отодвинуть якорь на Δx, нужно создать новое поле в зазоре; совершённая работа равна энергии этого поля."
+  },
+  "answer": "\\approx1.16\\ \\mathrm{kN};\\ \\approx116\\ \\mathrm{kg}",
+  "verified_by_code": true,
+  "check": "_build/content.py::S10",
+  "source": "original"
+ },
+ {
+  "id": "K11-L06-S11",
+  "difficulty": "hard",
+  "statement": {
+   "uz": "Induktivligi $0.45\\ \\mathrm{H}$ g'altak EYuK i $9\\ \\mathrm{V}$ manbaga ulangan, zanjirning to'liq qarshiligi $15\\ \\Omega$. Tok $0.4\\ \\mathrm{A}$ ga yetgan onda tokning o'sish tezligini, manba quvvatini, issiqlik ajralish quvvatini va magnit maydon energiyasining ortish tezligini toping.",
+   "ru": "Катушка индуктивностью $0.45\\ \\mathrm{H}$ подключена к источнику с ЭДС $9\\ \\mathrm{V}$, полное сопротивление цепи $15\\ \\Omega$. В момент, когда ток достиг $0.4\\ \\mathrm{A}$, найдите скорость роста тока, мощность источника, мощность тепловыделения и скорость роста энергии магнитного поля."
+  },
+  "figure": "figures/K11-L06-S11.png",
+  "solution": {
+   "uz": [
+    "O'sish tezligi (A/s): $$\\frac{\\Delta I}{\\Delta t}=\\frac{9-0.4\\cdot15}{0.45}\\approx6.67$$",
+    "Manba va issiqlik quvvati (W): $$P=\\mathcal{E}I=3.6,\\ \\ P_Q=I^2R=2.4$$",
+    "Energiya ortish tezligi (W): $$\\frac{\\Delta W}{\\Delta t}=0.45\\cdot0.4\\cdot6.67=1.2$$",
+    "Tekshiruv — energiya balansi (W): $$3.6=2.4+1.2$$"
+   ],
+   "ru": [
+    "Скорость роста (A/s): $$\\frac{\\Delta I}{\\Delta t}=\\frac{9-0.4\\cdot15}{0.45}\\approx6.67$$",
+    "Мощность источника и тепла (W): $$P=\\mathcal{E}I=3.6,\\ \\ P_Q=I^2R=2.4$$",
+    "Скорость роста энергии (W): $$\\frac{\\Delta W}{\\Delta t}=0.45\\cdot0.4\\cdot6.67=1.2$$",
+    "Проверка — баланс энергии (W): $$3.6=2.4+1.2$$"
+   ]
+  },
+  "rules": [
+   {
+    "uz": "ℰ = IR + LΔI/Δt",
+    "ru": "ℰ = IR + LΔI/Δt"
+   },
+   {
+    "uz": "P = ℰI",
+    "ru": "P = ℰI"
+   },
+   {
+    "uz": "ΔW/Δt = LI·ΔI/Δt",
+    "ru": "ΔW/Δt = LI·ΔI/Δt"
+   },
+   null
+  ],
+  "basis": {
+   "uz": "Manba quvvatining bir qismi issiqlikka, qolgani g'altak magnit maydonini kuchaytirishga sarflanadi.",
+   "ru": "Часть мощности источника идёт в тепло, остальное — на усиление магнитного поля катушки."
+  },
+  "answer": "\\approx6.7\\ \\mathrm{A/s};\\ 3.6\\ \\mathrm{W};\\ 2.4\\ \\mathrm{W};\\ 1.2\\ \\mathrm{W}",
+  "verified_by_code": true,
+  "check": "_build/content.py::S11",
+  "source": "original"
+ },
+ {
+  "id": "K11-L06-S12",
+  "difficulty": "hard",
+  "statement": {
+   "uz": "Uzunligi $40\\ \\mathrm{cm}$, kesimi $8\\ \\mathrm{cm^2}$, $500$ o'ramli solenoid magnit singdiruvchanligi $800$ bo'lgan o'zakni to'ldirib turadi, tok $1\\ \\mathrm{A}$. Induktivlikni, o'zakdagi induksiyani va maydon energiyasini toping; energiyani zichlik orqali tekshiring. $\\mu_0=4\\pi\\cdot10^{-7}\\ \\mathrm{H/m}$.",
+   "ru": "Соленоид длиной $40\\ \\mathrm{cm}$, сечением $8\\ \\mathrm{cm^2}$, из $500$ витков целиком заполнен сердечником с магнитной проницаемостью $800$, ток $1\\ \\mathrm{A}$. Найдите индуктивность, индукцию в сердечнике и энергию поля; проверьте энергию через плотность. $\\mu_0=4\\pi\\cdot10^{-7}\\ \\mathrm{H/m}$."
+  },
+  "figure": null,
+  "solution": {
+   "uz": [
+    "Induktivlik, μN²S/l = 800·2.5·10⁵·8·10⁻⁴/0.4 (H): $$L=4\\pi\\cdot10^{-7}\\cdot4\\cdot10^5\\approx0.503$$",
+    "Induksiya (T): $$B=\\frac{4\\pi\\cdot10^{-7}\\cdot800\\cdot500\\cdot1}{0.4}\\approx1.26$$",
+    "Energiya (J): $$W=\\frac{LI^2}{2}\\approx0.251$$",
+    "Tekshiruv, V = Sl = 3.2·10⁻⁴ m³ (J): $$wV=\\frac{B^2}{2\\mu_0\\mu}V\\approx785\\cdot3.2\\cdot10^{-4}\\approx0.251$$"
+   ],
+   "ru": [
+    "Индуктивность, μN²S/l = 800·2.5·10⁵·8·10⁻⁴/0.4 (H): $$L=4\\pi\\cdot10^{-7}\\cdot4\\cdot10^5\\approx0.503$$",
+    "Индукция (T): $$B=\\frac{4\\pi\\cdot10^{-7}\\cdot800\\cdot500\\cdot1}{0.4}\\approx1.26$$",
+    "Энергия (J): $$W=\\frac{LI^2}{2}\\approx0.251$$",
+    "Проверка, V = Sl = 3.2·10⁻⁴ m³ (J): $$wV=\\frac{B^2}{2\\mu_0\\mu}V\\approx785\\cdot3.2\\cdot10^{-4}\\approx0.251$$"
+   ]
+  },
+  "rules": [
+   {
+    "uz": "L = μ₀μN²S/l",
+    "ru": "L = μ₀μN²S/l"
+   },
+   {
+    "uz": "B = μ₀μNI/l",
+    "ru": "B = μ₀μNI/l"
+   },
+   {
+    "uz": "W = LI²/2",
+    "ru": "W = LI²/2"
+   },
+   {
+    "uz": "w = B²/(2μ₀μ)",
+    "ru": "w = B²/(2μ₀μ)"
+   }
+  ],
+  "basis": {
+   "uz": "Solenoid energiyasini induktivlik orqali ham, maydon energiyasi zichligi orqali ham hisoblash mumkin — natija bir xil.",
+   "ru": "Энергию соленоида можно найти и через индуктивность, и через плотность энергии поля — результат одинаков."
+  },
+  "answer": "\\approx0.50\\ \\mathrm{H};\\ \\approx1.26\\ \\mathrm{T};\\ \\approx0.25\\ \\mathrm{J}",
+  "verified_by_code": true,
+  "check": "_build/content.py::S12",
+  "source": "original"
+ }
+]

@@ -1,0 +1,621 @@
+[
+ {
+  "t": "h1",
+  "uz": "Gaz va vakuumda tok, yarimo'tkazgichlar va yarimo'tkazgichli asboblar",
+  "ru": "Ток в газах и вакууме, полупроводники и полупроводниковые приборы"
+ },
+ {
+  "t": "goal",
+  "rows": [
+   {
+    "k": {
+     "uz": "Gaz va vakuum",
+     "ru": "Газ и вакуум"
+    },
+    "v": {
+     "uz": "Wᵢ = eUᵢ, eEλ ≥ Wᵢ, razryad turlari, I = Ne/t",
+     "ru": "Wᵢ = eUᵢ, eEλ ≥ Wᵢ, виды разряда, I = Ne/t"
+    },
+    "a": "n6",
+    "q": [
+     "Q06",
+     "Q11",
+     "Q14"
+    ]
+   },
+   {
+    "k": {
+     "uz": "Yarimo'tkazgich",
+     "ru": "Полупроводник"
+    },
+    "v": {
+     "uz": "elektronlar va kovaklar, qizdirilganda R kamayadi",
+     "ru": "электроны и дырки, при нагревании R уменьшается"
+    },
+    "a": "n24",
+    "q": [
+     "Q01",
+     "Q02"
+    ]
+   },
+   {
+    "k": {
+     "uz": "Aralashmalar",
+     "ru": "Примеси"
+    },
+    "v": {
+     "uz": "donor — n tur, akseptor — p tur",
+     "ru": "донор — n-тип, акцептор — p-тип"
+    },
+    "a": "n34",
+    "q": [
+     "Q03",
+     "Q05",
+     "Q13"
+    ]
+   },
+   {
+    "k": {
+     "uz": "p–n o'tish va diod",
+     "ru": "p–n-переход и диод"
+    },
+    "v": {
+     "uz": "berkituvchi qatlam, VAX, I = (U − Ud)/R",
+     "ru": "запирающий слой, ВАХ, I = (U − Ud)/R"
+    },
+    "a": "n41",
+    "q": [
+     "Q04",
+     "Q07",
+     "Q09",
+     "Q10"
+    ]
+   },
+   {
+    "k": {
+     "uz": "Asboblar",
+     "ru": "Приборы"
+    },
+    "v": {
+     "uz": "to'g'rilagich, LED, quyosh elementi, tranzistor IE = IB + IK",
+     "ru": "выпрямитель, LED, солнечный элемент, транзистор IE = IB + IK"
+    },
+    "a": "n53",
+    "q": [
+     "Q08",
+     "Q12",
+     "Q15"
+    ]
+   }
+  ]
+ },
+ {
+  "t": "x"
+ },
+ {
+  "t": "h2",
+  "uz": "1. Turli muhitlarda tokni kim tashiydi",
+  "ru": "1. Кто переносит ток в разных средах"
+ },
+ {
+  "t": "li",
+  "uz": "Tok — zaryadli zarralarning tartibli harakati. Muhit qanday bo'lsa, tashuvchilar ham shunday: **metallda** — erkin elektronlar (K10-L13, K10-L14); **elektrolitda** — musbat va manfiy ionlar (K10-L15); **gazda** — ionlar va elektronlar; **vakuumda** — qizigan katoddan chiqqan elektronlar; **yarimo'tkazgichda** — elektronlar va «kovaklar» [[F01]]. Bu darsda gaz va vakuumni K8-L14 dagi bilimlar asosida qisqa umumlashtiramiz, asosiy e'tiborni esa zamonaviy elektronikaning negizi — yarimo'tkazgichlarga qaratamiz.",
+  "ru": "Ток — упорядоченное движение заряженных частиц. Какова среда, таковы и носители: в **металле** — свободные электроны (K10-L13, K10-L14); в **электролите** — положительные и отрицательные ионы (K10-L15); в **газе** — ионы и электроны; в **вакууме** — электроны, вылетевшие из нагретого катода; в **полупроводнике** — электроны и «дырки» [[F01]]. В этом уроке газ и вакуум кратко обобщим на основе K8-L14, а основное внимание уделим полупроводникам — основе современной электроники."
+ },
+ {
+  "t": "fig",
+  "fig": "F01",
+  "src": {
+   "uz": "figures/K10-L16-F01.png",
+   "ru": "figures/K10-L16-F01-ru.png"
+  },
+  "cap": {
+   "uz": "1-rasm. Metall, elektrolit, gaz, vakuum va yarimo'tkazgichda tok tashuvchilar",
+   "ru": "Рис. 1. Носители тока в металле, электролите, газе, вакууме и полупроводнике"
+  }
+ },
+ {
+  "t": "h2",
+  "uz": "2. Gazning ionlanishi va ionlanish energiyasi",
+  "ru": "2. Ионизация газа и энергия ионизации"
+ },
+ {
+  "t": "li",
+  "uz": "Odatdagi sharoitda havo dielektrik: zaryadlangan kondensator elektrometri ko'rsatishi deyarli o'zgarmaydi. Qoplamalar orasiga sham alangasi tutilsa, kondensator tez zaryadsizlanadi — qizigan havo tok o'tkazadi. Gazni qizdirish, ultrabinafsha yoki rentgen nurlari, radioaktiv nurlanish (**ionizatorlar**) atom va molekulalardan elektronlarni urib chiqaradi: $\\mathrm{Ar}\\to\\mathrm{Ar^+}+e^-$. Ayrim neytral atomlar esa erkin elektronni o'ziga qo'shib oladi va manfiy zaryadlanadi. Ionizator to'xtasa, ionlar va elektronlar qayta qo'shiladi (**rekombinatsiya**), gaz yana dielektrik bo'ladi.",
+  "ru": "В обычных условиях воздух — диэлектрик: показание электрометра заряженного конденсатора почти не меняется. Если внести между обкладками пламя свечи, конденсатор быстро разряжается — нагретый воздух проводит ток. Нагрев, ультрафиолетовое или рентгеновское излучение, радиоактивное излучение (**ионизаторы**) выбивают электроны из атомов и молекул: $\\mathrm{Ar}\\to\\mathrm{Ar^+}+e^-$. Некоторые нейтральные атомы присоединяют электрон и становятся отрицательными ионами. Если ионизатор прекращает действие, ионы и электроны снова соединяются (**рекомбинация**), и газ снова становится диэлектриком."
+ },
+ {
+  "t": "li",
+  "uz": "Atomdan bitta elektronni ajratish uchun kerakli eng kichik energiya — **ionlanish energiyasi** $W_i$. Uni ko'pincha elektronvoltda yoki **ionlanish potensiali** $U_i$ orqali beriladi: elektron $U_i$ potensiallar farqini o'tib, aynan $W_i$ energiya oladi (K10-L12):",
+  "ru": "Наименьшая энергия, нужная, чтобы оторвать от атома один электрон, — **энергия ионизации** $W_i$. Её часто дают в электронвольтах или через **потенциал ионизации** $U_i$: пройдя разность потенциалов $U_i$, электрон получает ровно энергию $W_i$ (K10-L12):"
+ },
+ {
+  "t": "m",
+  "m": "W_i=eU_i=\\frac{m_ev^2}{2},\\qquad v=\\sqrt{\\frac{2eU_i}{m_e}}"
+ },
+ {
+  "t": "li",
+  "uz": "Misol: azot molekulasi uchun $W_i\\approx15.6\\ \\mathrm{eV}=2.5\\cdot10^{-18}\\ \\mathrm{J}$; uni ionlay oladigan elektronning eng kichik tezligi $v=\\sqrt{\\frac{2\\cdot2.5\\cdot10^{-18}}{9.1\\cdot10^{-31}}}\\approx2.3\\cdot10^6\\ \\mathrm{m/s}$.",
+  "ru": "Пример: для молекулы азота $W_i\\approx15.6\\ \\mathrm{eV}=2.5\\cdot10^{-18}\\ \\mathrm{J}$; наименьшая скорость электрона, способного её ионизовать, $v=\\sqrt{\\frac{2\\cdot2.5\\cdot10^{-18}}{9.1\\cdot10^{-31}}}\\approx2.3\\cdot10^6\\ \\mathrm{m/s}$."
+ },
+ {
+  "t": "h2",
+  "uz": "3. Razryad turlari. Gaz Om qonuniga bo'ysunadimi",
+  "ru": "3. Виды разряда. Подчиняется ли газ закону Ома"
+ },
+ {
+  "t": "li",
+  "uz": "Faqat tashqi ionizator bor paytda yashaydigan razryad — **nomustaqil**, ionizatorsiz ham davom etadigani — **mustaqil** (K8-L14). Mustaqil razryad kuchli maydonda boshlanadi: elektron ikki to'qnashuv orasidagi erkin yugurish yo'li $\\lambda$ da $eE\\lambda\\geq W_i$ energiya olsa, atomni o'zi ionlaydi va elektronlar ko'chkisi hosil bo'ladi. Normal sharoitda havo uchun bu $E\\approx3\\cdot10^6\\ \\mathrm{V/m}$ (ya'ni $30\\ \\mathrm{kV/cm}$): $1\\ \\mathrm{mm}$ havo oralig'ini teshish uchun $\\approx3\\ \\mathrm{kV}$ kerak.",
+  "ru": "Разряд, существующий только при действии внешнего ионизатора, — **несамостоятельный**, продолжающийся и без ионизатора — **самостоятельный** (K8-L14). Самостоятельный разряд начинается в сильном поле: если на длине свободного пробега $\\lambda$ между двумя столкновениями электрон получает энергию $eE\\lambda\\geq W_i$, он сам ионизует атом, и возникает лавина электронов. Для воздуха при нормальных условиях это $E\\approx3\\cdot10^6\\ \\mathrm{V/m}$ (т. е. $30\\ \\mathrm{kV/cm}$): чтобы пробить воздушный промежуток $1\\ \\mathrm{mm}$, нужно $\\approx3\\ \\mathrm{kV}$."
+ },
+ {
+  "t": "m",
+  "m": "eE\\lambda\\geq W_i,\\qquad U=Ed"
+ },
+ {
+  "t": "li",
+  "uz": "Mustaqil razryad turlari: **miltillama** (siyraklashgan gazda, reklama naylari, kunduzgi lampalar), **uchqun** (chaqmoq: kuchlanish $10^8\\ \\mathrm{V}$ gacha, tok o'n minglab amper), **toj** (o'tkir uchlar va yuqori kuchlanishli simlar atrofida; elektrofiltrlar), **yoy** (bir necha o'n volt, katta tok, juda yuqori temperatura — payvandlash, po'lat eritish). Kuchli ionlangan gaz — **plazma** — moddaning to'rtinchi holati: Quyosh, chaqmoq kanali, gaz razryad lampalari.",
+  "ru": "Виды самостоятельного разряда: **тлеющий** (в разреженном газе, рекламные трубки, лампы дневного света), **искровой** (молния: напряжение до $10^8\\ \\mathrm{V}$, ток — десятки тысяч ампер), **коронный** (у острий и проводов высокого напряжения; электрофильтры), **дуговой** (несколько десятков вольт, большой ток, очень высокая температура — сварка, выплавка стали). Сильно ионизованный газ — **плазма** — четвёртое состояние вещества: Солнце, канал молнии, газоразрядные лампы."
+ },
+ {
+  "t": "note",
+  "uz": "Darslikdagi savol: gazdagi tok uchun $I\\sim U$ bajariladimi? **Yo'q.** Nomustaqil razryadda kuchlanish ortganda tok avval ortadi, keyin barcha hosil bo'layotgan ionlar elektrodlarga yetib borgach **to'yinadi** — $U$ ortsa ham $I$ o'zgarmaydi. Mustaqil razryad boshlanganda esa tok keskin ortadi, kuchlanish hatto kamayishi mumkin. $I$ va $U$ proporsional emas — gaz chiziqli bo'lmagan o'tkazgich.",
+  "ru": "Вопрос учебника: выполняется ли для тока в газе $I\\sim U$? **Нет.** В несамостоятельном разряде при росте напряжения ток сначала растёт, затем, когда все образующиеся ионы доходят до электродов, **насыщается** — $U$ растёт, а $I$ не меняется. При начале самостоятельного разряда ток резко растёт, а напряжение может даже уменьшиться. $I$ и $U$ не пропорциональны — газ является нелинейным проводником."
+ },
+ {
+  "t": "h2",
+  "uz": "4. Vakuumda tok",
+  "ru": "4. Ток в вакууме"
+ },
+ {
+  "t": "li",
+  "uz": "Vakuumda zaryad tashuvchilar o'z-o'zidan yo'q — ularni olib kirish kerak. Metall qizdirilsa, eng tez elektronlar sirtdan uchib chiqadi — **termoelektron emissiya** (K8-L14). Buning uchun elektron **chiqish ishi** $A$ ga teng energiya sarflaydi (volfram uchun $\\approx4.5\\ \\mathrm{eV}$, oksid qoplamali katodda $\\approx1$–$2\\ \\mathrm{eV}$). Vakuumli diodda tok faqat katod qizigan va anod musbat bo'lganda o'tadi; anod toki $I=\\frac{Ne}{t}$, anodga yetgan elektron energiyasi $eU$.",
+  "ru": "В вакууме носителей заряда сами по себе нет — их нужно ввести. Если нагреть металл, самые быстрые электроны вылетают с поверхности — **термоэлектронная эмиссия** (K8-L14). Для этого электрон тратит энергию, равную **работе выхода** $A$ (для вольфрама $\\approx4.5\\ \\mathrm{eV}$, у катода с оксидным покрытием $\\approx1$–$2\\ \\mathrm{eV}$). В вакуумном диоде ток идёт только при нагретом катоде и положительном аноде; анодный ток $I=\\frac{Ne}{t}$, энергия электрона у анода $eU$."
+ },
+ {
+  "t": "li",
+  "uz": "XX asr o'rtalarigacha radio va birinchi kompyuterlar elektron lampalarda ishlagan: ENIAC (1946) $\\approx18\\ 000$ lampadan iborat bo'lib, $150\\ \\mathrm{kW}$ quvvat iste'mol qilgan va $30$ tonna kelgan. Lampalar katta, issiq va tez kuyadi. Ularning o'rnini yarimo'tkazgichli asboblar egalladi.",
+  "ru": "До середины XX века радио и первые компьютеры работали на электронных лампах: ENIAC (1946) состоял из $\\approx18\\ 000$ ламп, потреблял $150\\ \\mathrm{kW}$ и весил $30$ тонн. Лампы большие, горячие и быстро перегорают. Их место заняли полупроводниковые приборы."
+ },
+ {
+  "t": "h2",
+  "uz": "5. Yarimo'tkazgich nima va u metalldan nimasi bilan farq qiladi",
+  "ru": "5. Что такое полупроводник и чем он отличается от металла"
+ },
+ {
+  "t": "li",
+  "uz": "**Yarimo'tkazgichlar** — solishtirma qarshiligi metallardan ancha katta, dielektriklardan esa ancha kichik bo'lgan moddalar: kremniy ($\\mathrm{Si}$), germaniy ($\\mathrm{Ge}$), galliy arsenidi ($\\mathrm{GaAs}$) va boshqalar. Ammo asosiy farq qiymatda emas, **xossalarda**:",
+  "ru": "**Полупроводники** — вещества, удельное сопротивление которых намного больше, чем у металлов, и намного меньше, чем у диэлектриков: кремний ($\\mathrm{Si}$), германий ($\\mathrm{Ge}$), арсенид галлия ($\\mathrm{GaAs}$) и другие. Но главное отличие не в значении, а в **свойствах**:"
+ },
+ {
+  "t": "li",
+  "uz": "qizdirilganda qarshiligi **keskin kamayadi** (metallda ortadi, K10-L14); yoritilganda qarshiligi kamayadi; juda oz miqdordagi aralashma o'tkazuvchanlikni million marta o'zgartira oladi. Darslikdagi tajribada metall qizdirilganda milliampermetr ko'rsatishi kamayadi, yarimo'tkazgich qizdirilganda — ortadi.",
+  "ru": "при нагревании сопротивление **резко уменьшается** (у металла растёт, K10-L14); при освещении сопротивление уменьшается; ничтожная примесь может изменить проводимость в миллион раз. В опыте учебника при нагревании металла показание миллиамперметра уменьшается, при нагревании полупроводника — растёт."
+ },
+ {
+  "t": "tbl",
+  "rows": [
+   {
+    "uz": "Mis",
+    "ru": "Медь",
+    "m": "1.7\\cdot10^{-8}"
+   },
+   {
+    "uz": "Nixrom",
+    "ru": "Нихром",
+    "m": "1.1\\cdot10^{-6}"
+   },
+   {
+    "uz": "Sof germaniy",
+    "ru": "Чистый германий",
+    "m": "\\approx0.5"
+   },
+   {
+    "uz": "Sof kremniy",
+    "ru": "Чистый кремний",
+    "m": "\\approx2\\cdot10^{3}"
+   },
+   {
+    "uz": "Shisha",
+    "ru": "Стекло",
+    "m": "10^{10}\\ …\\ 10^{12}"
+   },
+   {
+    "uz": "Chinni",
+    "ru": "Фарфор",
+    "m": "\\sim10^{13}"
+   }
+  ]
+ },
+ {
+  "t": "li",
+  "uz": "Jadvalda xona temperaturasidagi solishtirma qarshilik $\\Omega\\cdot\\mathrm{m}$ da (taxminiy). Kremniy Yer qobig'ining $\\approx28\\ \\%$ ini tashkil etadi (qum — $\\mathrm{SiO_2}$), zaharli emas va unga ishlov berish oson — shuning uchun u elektronikaning asosiy moddasi.",
+  "ru": "В таблице удельное сопротивление при комнатной температуре в $\\Omega\\cdot\\mathrm{m}$ (примерно). Кремний составляет $\\approx28\\ \\%$ земной коры (песок — $\\mathrm{SiO_2}$), он нетоксичен и легко обрабатывается — поэтому это основное вещество электроники."
+ },
+ {
+  "t": "h2",
+  "uz": "6. Kremniy kristali va xususiy o'tkazuvchanlik",
+  "ru": "6. Кристалл кремния и собственная проводимость"
+ },
+ {
+  "t": "li",
+  "uz": "Kremniy atomining tashqi qobig'ida $4$ ta valent elektron bor. Kristallda har bir atom to'rt qo'shnisi bilan **kovalent bog'** hosil qiladi: har bir bog'da ikki atomga umumiy bo'lgan juft elektron [[F02]]. Past temperaturada barcha elektronlar bog'larda «band» — kremniy dielektrik kabi.",
+  "ru": "На внешней оболочке атома кремния $4$ валентных электрона. В кристалле каждый атом образует с четырьмя соседями **ковалентные связи**: в каждой связи — пара электронов, общая для двух атомов [[F02]]. При низкой температуре все электроны «заняты» в связях — кремний ведёт себя как диэлектрик."
+ },
+ {
+  "t": "li",
+  "uz": "Temperatura ortganda ba'zi bog'lar issiqlik harakati tufayli uziladi: elektron bo'shab, kristall bo'ylab erkin harakatlana boshlaydi, uning o'rnida esa bo'sh joy — **kovak** qoladi. Shunday qilib, sof yarimo'tkazgichda erkin elektronlar va kovaklar **juft-juft** hosil bo'ladi, ularning soni teng. Bu **xususiy o'tkazuvchanlik**. Xona temperaturasida kremniyda $1\\ \\mathrm{m^3}$ da $\\approx10^{16}$ ta juft bor, atomlar esa $5\\cdot10^{28}$ ta — taxminan $5\\cdot10^{12}$ atomdan bittasida bog' uzilgan. Qizdirilganda juftlar soni tez ortadi — shuning uchun qarshilik kamayadi.",
+  "ru": "С ростом температуры некоторые связи рвутся из-за теплового движения: электрон освобождается и начинает свободно двигаться по кристаллу, а на его месте остаётся пустое место — **дырка**. Так в чистом полупроводнике свободные электроны и дырки рождаются **парами**, их число одинаково. Это **собственная проводимость**. При комнатной температуре в кремнии в $1\\ \\mathrm{m^3}$ $\\approx10^{16}$ пар, а атомов $5\\cdot10^{28}$ — связь разорвана примерно у одного из $5\\cdot10^{12}$ атомов. При нагревании число пар быстро растёт — поэтому сопротивление уменьшается."
+ },
+ {
+  "t": "fig",
+  "fig": "F02",
+  "src": {
+   "uz": "figures/K10-L16-F02.png",
+   "ru": "figures/K10-L16-F02-ru.png"
+  },
+  "cap": {
+   "uz": "2-rasm. Kremniy kristali: bog' uzilganda elektron va kovak juft hosil bo'ladi",
+   "ru": "Рис. 2. Кристалл кремния: при разрыве связи рождаются электрон и дырка"
+  }
+ },
+ {
+  "t": "h2",
+  "uz": "7. Kovak — musbat zaryadli «bo'sh joy»",
+  "ru": "7. Дырка — положительно заряженное «пустое место»"
+ },
+ {
+  "t": "li",
+  "uz": "Elektroni ketgan joyda atom musbat bo'lib qoladi, shuning uchun kovak $+e$ zaryadli zarra kabi tutadi o'zini. Qo'shni bog'dagi elektron bu bo'sh joyga sakrab o'tsa, kovak qarama-qarshi tomonga «ko'chadi» [[F03]]. Maydon bor bo'lsa, elektronlar maydonga qarshi, kovaklar esa maydon yo'nalishida siljiydi — ikkalasi ham bir yo'nalishdagi tok beradi:",
+  "ru": "На месте ушедшего электрона атом остаётся положительным, поэтому дырка ведёт себя как частица с зарядом $+e$. Если электрон из соседней связи перескакивает на это пустое место, дырка «перемещается» в противоположную сторону [[F03]]. При наличии поля электроны смещаются против поля, а дырки — по полю — и те и другие дают ток одного направления:"
+ },
+ {
+  "t": "m",
+  "m": "I=I_e+I_p,\\qquad\\frac{1}{\\rho}=e\\,(nb_n+pb_p)"
+ },
+ {
+  "t": "leg",
+  "rows": [
+   {
+    "s": "n,\\ p",
+    "uz": "elektronlar va kovaklar konsentratsiyasi",
+    "ru": "концентрации электронов и дырок",
+    "u": "\\mathrm{m^{-3}}",
+    "uu": "sofda n = p",
+    "ur": "в чистом n = p"
+   },
+   {
+    "s": "b_n,\\ b_p",
+    "uz": "elektron va kovak harakatchanligi",
+    "ru": "подвижности электрона и дырки",
+    "u": "\\mathrm{\\frac{m^2}{V\\cdot s}}",
+    "uu": "Si: 0.14 va 0.05",
+    "ur": "Si: 0.14 и 0.05"
+   }
+  ]
+ },
+ {
+  "t": "fig",
+  "fig": "F03",
+  "src": {
+   "uz": "figures/K10-L16-F03.png",
+   "ru": "figures/K10-L16-F03-ru.png"
+  },
+  "cap": {
+   "uz": "3-rasm. Kovak maydon yo'nalishida, elektronlar qarshi tomonga siljiydi",
+   "ru": "Рис. 3. Дырка смещается по полю, электроны — против"
+  }
+ },
+ {
+  "t": "li",
+  "uz": "Kovak elektronlar «estafetasi» bilan siljigani uchun erkin elektrondan sekinroq: kremniyda $b_n\\approx0.14$, $b_p\\approx0.05\\ \\mathrm{m^2/(V\\cdot s)}$. Bu ionlar harakatchanligidan (K10-L15) millionlab marta katta.",
+  "ru": "Так как дырка смещается за счёт «эстафеты» электронов, она медленнее свободного электрона: в кремнии $b_n\\approx0.14$, $b_p\\approx0.05\\ \\mathrm{m^2/(V\\cdot s)}$. Это в миллионы раз больше подвижности ионов (K10-L15)."
+ },
+ {
+  "t": "h2",
+  "uz": "8. Donor aralashma: n tur yarimo'tkazgich",
+  "ru": "8. Донорная примесь: полупроводник n-типа"
+ },
+ {
+  "t": "li",
+  "uz": "Kremniyga V guruh elementi — fosfor ($\\mathrm{P}$), mishyak ($\\mathrm{As}$) yoki surma ($\\mathrm{Sb}$) atomlarini kiritamiz. Fosforning $5$ ta valent elektronidan $4$ tasi qo'shni kremniy atomlari bilan bog' hosil qiladi, **beshinchisi ortiqcha** — u osongina ajralib, erkin elektronga aylanadi [[F04]]. Fosfor atomi qo'zg'almas musbat ionga aylanadi, kovak paydo bo'lmaydi. Elektron beruvchi aralashma — **donor**, unda asosiy tashuvchilar elektronlar — **n tur** (negativus — manfiy).",
+  "ru": "Введём в кремний атомы элемента V группы — фосфора ($\\mathrm{P}$), мышьяка ($\\mathrm{As}$) или сурьмы ($\\mathrm{Sb}$). Из $5$ валентных электронов фосфора $4$ образуют связи с соседними атомами кремния, **пятый лишний** — он легко отрывается и становится свободным электроном [[F04]]. Атом фосфора превращается в неподвижный положительный ион, дырка не появляется. Примесь, отдающая электрон, — **донор**, в ней основные носители — электроны — **n-тип** (negativus — отрицательный)."
+ },
+ {
+  "t": "li",
+  "uz": "Miqdoriy baho: har million kremniy atomiga bitta fosfor atomi kiritilsa, $n\\approx\\frac{5\\cdot10^{28}}{10^6}=5\\cdot10^{22}\\ \\mathrm{m^{-3}}$ — xususiy konsentratsiyadan million martadan ko'p. O'tkazuvchanlik shuncha marta ortadi. Shuning uchun asboblar uchun kremniy avval juda toza qilinadi (aralashma milliarddan bir ulushgacha), so'ng kerakli aralashma aniq miqdorda kiritiladi.",
+  "ru": "Количественная оценка: если на миллион атомов кремния ввести один атом фосфора, $n\\approx\\frac{5\\cdot10^{28}}{10^6}=5\\cdot10^{22}\\ \\mathrm{m^{-3}}$ — более чем в миллион раз больше собственной концентрации. Во столько же раз растёт проводимость. Поэтому для приборов кремний сначала очищают очень тщательно (примеси до миллиардных долей), а затем вводят нужную примесь в точном количестве."
+ },
+ {
+  "t": "h2",
+  "uz": "9. Akseptor aralashma: p tur yarimo'tkazgich",
+  "ru": "9. Акцепторная примесь: полупроводник p-типа"
+ },
+ {
+  "t": "li",
+  "uz": "Endi III guruh elementi — bor ($\\mathrm{B}$), alyuminiy, galliy yoki indiy ($\\mathrm{In}$) kiritamiz. Borda $3$ ta valent elektron bor — to'rtinchi bog'ga **bitta elektron yetishmaydi**. Bor uni qo'shni kremniy bog'idan tortib oladi va qo'zg'almas manfiy ionga aylanadi, kremniyda esa kovak paydo bo'ladi [[F04]]. Elektron qabul qiluvchi aralashma — **akseptor**, asosiy tashuvchilar kovaklar — **p tur** (positivus — musbat).",
+  "ru": "Теперь введём элемент III группы — бор ($\\mathrm{B}$), алюминий, галлий или индий ($\\mathrm{In}$). У бора $3$ валентных электрона — для четвёртой связи **не хватает одного электрона**. Бор забирает его из соседней связи кремния и становится неподвижным отрицательным ионом, а в кремнии появляется дырка [[F04]]. Примесь, принимающая электрон, — **акцептор**, основные носители — дырки — **p-тип** (positivus — положительный)."
+ },
+ {
+  "t": "fig",
+  "fig": "F04",
+  "src": {
+   "uz": "figures/K10-L16-F04.png",
+   "ru": "figures/K10-L16-F04-ru.png"
+  },
+  "cap": {
+   "uz": "4-rasm. Donor (fosfor) — n tur, akseptor (bor) — p tur",
+   "ru": "Рис. 4. Донор (фосфор) — n-тип, акцептор (бор) — p-тип"
+  }
+ },
+ {
+  "t": "note",
+  "uz": "n tur yarimo'tkazgich manfiy zaryadlangan emas, p tur — musbat emas! Har ikkalasi ham elektroneytral: n turda erkin elektronlar zaryadi qo'zg'almas donor ionlari zaryadi bilan, p turda kovaklar zaryadi akseptor ionlari bilan muvozanatlashgan. Harflar faqat **asosiy tashuvchi** ishorasini bildiradi. Asosiy bo'lmagan tashuvchilar ham bor (n turda kovaklar, p turda elektronlar), lekin ular juda kam.",
+  "ru": "Полупроводник n-типа не заряжен отрицательно, а p-типа — не заряжен положительно! Оба электронейтральны: в n-типе заряд свободных электронов скомпенсирован неподвижными ионами донора, в p-типе заряд дырок — ионами акцептора. Буквы обозначают только знак **основного носителя**. Есть и неосновные носители (в n-типе дырки, в p-типе электроны), но их очень мало."
+ },
+ {
+  "t": "h2",
+  "uz": "10. p–n o'tish",
+  "ru": "10. p–n-переход"
+ },
+ {
+  "t": "li",
+  "uz": "Bitta kristallning bir qismi p tur, ikkinchisi n tur bo'lsin. Chegarada elektronlar n sohadan p ga, kovaklar p dan n ga diffuziyalanadi (K9-L01) va bir-biri bilan **rekombinatsiyalanadi**. Natijada chegarada erkin tashuvchilari deyarli yo'q yupqa qatlam — **berkituvchi qatlam** hosil bo'ladi (qalinligi mikrometrning ulushlari). Unda faqat qo'zg'almas ionlar qoladi: p tomonda manfiy akseptor ionlari, n tomonda musbat donor ionlari [[F05]].",
+  "ru": "Пусть одна часть кристалла p-типа, другая — n-типа. У границы электроны диффундируют из n-области в p, дырки — из p в n (K9-L01) и **рекомбинируют** друг с другом. В результате у границы образуется тонкий слой почти без свободных носителей — **запирающий слой** (толщиной в доли микрометра). В нём остаются только неподвижные ионы: со стороны p — отрицательные ионы акцептора, со стороны n — положительные ионы донора [[F05]]."
+ },
+ {
+  "t": "li",
+  "uz": "Bu ionlar **ichki elektr maydon** hosil qiladi — u n sohadan p sohaga yo'nalgan va keyingi diffuziyaga to'sqinlik qiladi. Maydon potensial to'siq yaratadi: kremniyda $\\approx0.6$–$0.7\\ \\mathrm{V}$, germaniyda $\\approx0.2$–$0.3\\ \\mathrm{V}$. Muvozanatda diffuziya va maydon ta'siri tenglashadi, tok o'tmaydi.",
+  "ru": "Эти ионы создают **внутреннее электрическое поле** — оно направлено от n-области к p-области и препятствует дальнейшей диффузии. Поле создаёт потенциальный барьер: в кремнии $\\approx0.6$–$0.7\\ \\mathrm{V}$, в германии $\\approx0.2$–$0.3\\ \\mathrm{V}$. В равновесии действие диффузии и поля уравновешиваются, ток не идёт."
+ },
+ {
+  "t": "fig",
+  "fig": "F05",
+  "src": {
+   "uz": "figures/K10-L16-F05.png",
+   "ru": "figures/K10-L16-F05-ru.png"
+  },
+  "cap": {
+   "uz": "5-rasm. p–n o'tish: berkituvchi qatlam va ichki maydon",
+   "ru": "Рис. 5. p–n-переход: запирающий слой и внутреннее поле"
+  }
+ },
+ {
+  "t": "note",
+  "uz": "p–n o'tishni ikki bo'lak yarimo'tkazgichni bir-biriga tegizib hosil qilib bo'lmaydi — sirtlar orasidagi masofa atomlararo masofadan juda katta. O'tish bitta kristall ichida hosil qilinadi: n germaniy ustiga indiy qo'yib vakuumda qizdiriladi yoki kremniyga aralashma yuqori temperaturada diffuziya qildiriladi.",
+  "ru": "p–n-переход нельзя получить, прижав друг к другу два куска полупроводника, — расстояние между поверхностями намного больше межатомного. Переход создают внутри одного кристалла: на n-германий кладут индий и нагревают в вакууме или примесь при высокой температуре диффундирует в кремний."
+ },
+ {
+  "t": "h2",
+  "uz": "11. To'g'ri va teskari ulash. Diodning VAX",
+  "ru": "11. Прямое и обратное включение. ВАХ диода"
+ },
+ {
+  "t": "li",
+  "uz": "**To'g'ri ulash:** p soha manbaning musbat qutbiga, n soha manfiy qutbiga. Tashqi maydon ichki maydonga qarshi — asosiy tashuvchilar chegaraga itariladi, berkituvchi qatlam torayadi va $U$ potensial to'siqdan oshgach katta tok o'tadi. **Teskari ulash:** p — manfiyga, n — musbatga. Asosiy tashuvchilar chegaradan uzoqlashadi, qatlam kengayadi, faqat asosiy bo'lmagan tashuvchilarning juda kichik teskari toki (mikroamperlar) qoladi.",
+  "ru": "**Прямое включение:** p-область — к плюсу источника, n-область — к минусу. Внешнее поле направлено против внутреннего — основные носители выталкиваются к границе, запирающий слой сужается, и когда $U$ превышает потенциальный барьер, идёт большой ток. **Обратное включение:** p — к минусу, n — к плюсу. Основные носители уходят от границы, слой расширяется, остаётся лишь очень малый обратный ток неосновных носителей (микроамперы)."
+ },
+ {
+  "t": "li",
+  "uz": "Bitta p–n o'tishli asbob — **yarimo'tkazgichli diod**. Uning volt-amper xarakteristikasi [[F06]] to'g'ri chiziq emas: kremniy diodda $0.6\\ \\mathrm{V}$ gacha tok deyarli yo'q, keyin u keskin ortadi; teskari yo'nalishda tok juda kichik, faqat juda katta kuchlanishda **teshilish** sodir bo'ladi. Diod belgisidagi uchburchak to'g'ri tok yo'nalishini ko'rsatadi: anod (p) → katod (n).",
+  "ru": "Прибор с одним p–n-переходом — **полупроводниковый диод**. Его вольт-амперная характеристика [[F06]] не прямая: в кремниевом диоде до $0.6\\ \\mathrm{V}$ тока почти нет, затем он резко растёт; в обратном направлении ток очень мал, лишь при очень большом напряжении происходит **пробой**. Треугольник в обозначении диода показывает направление прямого тока: анод (p) → катод (n)."
+ },
+ {
+  "t": "fig",
+  "fig": "F06",
+  "src": {
+   "uz": "figures/K10-L16-F06.png",
+   "ru": "figures/K10-L16-F06-ru.png"
+  },
+  "cap": {
+   "uz": "6-rasm. Diodning volt-amper xarakteristikasi",
+   "ru": "Рис. 6. Вольт-амперная характеристика диода"
+  }
+ },
+ {
+  "t": "li",
+  "uz": "Hisoblashda ochiq kremniy diodni o'zgarmas kuchlanish tushuvchi element deb olamiz: $U_d\\approx0.7\\ \\mathrm{V}$. Diod va rezistor manbaga ketma-ket ulansa:",
+  "ru": "В расчётах открытый кремниевый диод считаем элементом с постоянным падением напряжения: $U_d\\approx0.7\\ \\mathrm{V}$. Если диод и резистор последовательно подключены к источнику:"
+ },
+ {
+  "t": "m",
+  "m": "I=\\frac{U-U_d}{R}\\qquad(U>U_d)"
+ },
+ {
+  "t": "li",
+  "uz": "Misol: $5\\ \\mathrm{V}$ manba, $430\\ \\Omega$ rezistor: $I=\\frac{5-0.7}{430}=0.01\\ \\mathrm{A}=10\\ \\mathrm{mA}$. Manba qutblari almashtirilsa — tok deyarli nol. Bu formula K10-L15 dagi qutblanishli vanna formulasiga o'xshaydi.",
+  "ru": "Пример: источник $5\\ \\mathrm{V}$, резистор $430\\ \\Omega$: $I=\\frac{5-0.7}{430}=0.01\\ \\mathrm{A}=10\\ \\mathrm{mA}$. Если поменять полюса источника — ток почти нулевой. Эта формула похожа на формулу ванны с поляризацией из K10-L15."
+ },
+ {
+  "t": "h2",
+  "uz": "12. Diodlar qayerda ishlaydi",
+  "ru": "12. Где работают диоды"
+ },
+ {
+  "t": "li",
+  "uz": "**To'g'rilagich.** Tarmoqdagi tok o'zgaruvchan — yo'nalishi sekundiga $100$ marta almashadi (11-sinfda batafsil). Diod tokni faqat bir yo'nalishda o'tkazgani uchun yuklamada bir yo'nalishli (pulsatsiyalanuvchi) tok qoladi [[F07]]. To'rt dioddan yig'ilgan **ko'prik sxemasi** ikkala yarim davrni ham ishlatadi; kondensator pulsatsiyani tekislaydi. Telefon zaryadlovchisi, noutbuk bloki shunday ishlaydi.",
+  "ru": "**Выпрямитель.** Ток в сети переменный — направление меняется $100$ раз в секунду (подробно в 11 классе). Так как диод пропускает ток только в одну сторону, в нагрузке остаётся однонаправленный (пульсирующий) ток [[F07]]. **Мостовая схема** из четырёх диодов использует оба полупериода; конденсатор сглаживает пульсации. Так работают зарядное устройство телефона и блок питания ноутбука."
+ },
+ {
+  "t": "fig",
+  "fig": "F07",
+  "src": {
+   "uz": "figures/K10-L16-F07.png",
+   "ru": "figures/K10-L16-F07-ru.png"
+  },
+  "cap": {
+   "uz": "7-rasm. Bir yarim davrli to'g'rilagich",
+   "ru": "Рис. 7. Однополупериодный выпрямитель"
+  }
+ },
+ {
+  "t": "li",
+  "uz": "**Yorug'lik diodi (LED).** To'g'ri ulangan p–n o'tishda elektron va kovak rekombinatsiyalanganda energiya yorug'lik kvanti sifatida chiqadi. Rang moddaga bog'liq; ochilish kuchlanishi qizil LED da $\\approx1.8$–$2\\ \\mathrm{V}$, ko'k va oq LED da $\\approx3\\ \\mathrm{V}$. LED lampa cho'g'lanma lampaga qaraganda bir xil yorug'likni $6$–$8$ marta kam energiya bilan beradi (K8-L11). Ko'k LED yaratilgani uchun 2014-yilda I. Akasaki, H. Amano va S. Nakamuraga Nobel mukofoti berilgan — oq LED shu tufayli paydo bo'ldi.",
+  "ru": "**Светодиод (LED).** В прямо включённом p–n-переходе при рекомбинации электрона и дырки энергия выделяется в виде кванта света. Цвет зависит от вещества; напряжение открывания у красного LED $\\approx1.8$–$2\\ \\mathrm{V}$, у синего и белого $\\approx3\\ \\mathrm{V}$. Светодиодная лампа даёт тот же свет при затрате энергии в $6$–$8$ раз меньше, чем лампа накаливания (K8-L11). За создание синего светодиода в 2014 году И. Акасаки, Х. Амано и С. Накамура получили Нобелевскую премию — благодаря этому появился белый LED."
+ },
+ {
+  "t": "li",
+  "uz": "**Fotodiod va quyosh elementi.** Teskari jarayon: p–n o'tishga tushgan yorug'lik elektron–kovak juftlarini hosil qiladi, ichki maydon ularni ajratadi — elektronlar n sohaga, kovaklar p sohaga. Natijada EYuK paydo bo'ladi: bitta kremniy quyosh elementi $\\approx0.5$–$0.6\\ \\mathrm{V}$ beradi, panellarda o'nlab element ketma-ket ulanadi. Zamonaviy kremniy panellarining FIK i $\\approx18$–$23\\ \\%$. O'zbekistonda quyoshli kunlar ko'p (K9-L18), yirik quyosh elektr stansiyalari qurilmoqda; quyosh energetikasi bo'yicha ilmiy ishlar Fizika-Quyosh institutida olib boriladi.",
+  "ru": "**Фотодиод и солнечный элемент.** Обратный процесс: свет, попавший в p–n-переход, рождает электронно-дырочные пары, внутреннее поле их разделяет — электроны в n-область, дырки в p-область. В результате возникает ЭДС: один кремниевый солнечный элемент даёт $\\approx0.5$–$0.6\\ \\mathrm{V}$, в панелях десятки элементов соединяют последовательно. КПД современных кремниевых панелей $\\approx18$–$23\\ \\%$. В Узбекистане много солнечных дней (K9-L18), строятся крупные солнечные электростанции; научные работы по солнечной энергетике ведутся в институте «Физика-Солнце»."
+ },
+ {
+  "t": "li",
+  "uz": "**Termistor va fotorezistor** — aralashmasiz yarimo'tkazgich xossalaridan foydalanadi: birinchisining qarshiligi qizdirilganda, ikkinchisiniki yoritilganda keskin kamayadi. Ular elektron termometrlar, yong'in signalizatsiyasi, ko'cha chiroqlarini avtomatik yoqish qurilmalarida ishlatiladi.",
+  "ru": "**Термистор и фоторезистор** используют свойства полупроводника без p–n-перехода: сопротивление первого резко уменьшается при нагревании, второго — при освещении. Их применяют в электронных термометрах, пожарной сигнализации, устройствах автоматического включения уличного освещения."
+ },
+ {
+  "t": "h2",
+  "uz": "13. Tranzistor va integral mikrosxemalar",
+  "ru": "13. Транзистор и интегральные микросхемы"
+ },
+ {
+  "t": "li",
+  "uz": "**Tranzistor** — ikki p–n o'tishli, uch sohali asbob: **emitter**, juda yupqa **baza** (bir necha mikrometr) va **kollektor** [[F08]]. Tuzilishiga ko'ra n–p–n va p–n–p tranzistorlar bor. Ishlash rejimida emitter–baza o'tishi to'g'ri, baza–kollektor o'tishi teskari ulanadi. n–p–n tranzistorda emitterdan bazaga o'tgan elektronlarning faqat oz qismi bazadagi kovaklar bilan rekombinatsiyalanadi; ko'pchiligi yupqa bazadan o'tib, kollektor maydoni tomonidan tortib olinadi.",
+  "ru": "**Транзистор** — прибор с двумя p–n-переходами и тремя областями: **эмиттер**, очень тонкая **база** (несколько микрометров) и **коллектор** [[F08]]. По строению бывают n–p–n и p–n–p транзисторы. В рабочем режиме переход эмиттер–база включён в прямом, переход база–коллектор — в обратном направлении. В n–p–n транзисторе лишь малая часть электронов, перешедших из эмиттера в базу, рекомбинирует с дырками базы; большинство проходит тонкую базу и забирается полем коллектора."
+ },
+ {
+  "t": "m",
+  "m": "I_E=I_B+I_K,\\qquad I_K=\\beta I_B"
+ },
+ {
+  "t": "leg",
+  "rows": [
+   {
+    "s": "I_E",
+    "uz": "emitter toki",
+    "ru": "ток эмиттера",
+    "u": "\\mathrm{A}",
+    "uu": "",
+    "ur": ""
+   },
+   {
+    "s": "I_B,\\ I_K",
+    "uz": "baza va kollektor toklari",
+    "ru": "токи базы и коллектора",
+    "u": "\\mathrm{A}",
+    "uu": "",
+    "ur": ""
+   },
+   {
+    "s": "\\beta",
+    "uz": "tok bo'yicha kuchaytirish koeffitsiyenti",
+    "ru": "коэффициент усиления по току",
+    "u": "",
+    "uu": "≈ 50 … 300",
+    "ur": "≈ 50 … 300"
+   }
+  ]
+ },
+ {
+  "t": "li",
+  "uz": "Kichik baza toki katta kollektor tokini boshqaradi: masalan, $\\beta=100$ da $I_B=0.1\\ \\mathrm{mA}$ o'zgarsa, $I_K$ $10\\ \\mathrm{mA}$ ga o'zgaradi. Shu sababli tranzistor **kuchaytirgich** (mikrofon signalini karnaygacha) va **kalit** (baza toki bor — «ulangan», yo'q — «uzilgan») vazifasini bajaradi. Kompyuterdagi barcha hisob-kitob ana shunday kalitlarning «0» va «1» holatlariga asoslangan. Tranzistor 1947-yilda J. Bardin, U. Bratteyn va U. Shokli tomonidan yaratilgan (Nobel mukofoti, 1956).",
+  "ru": "Малый ток базы управляет большим током коллектора: например, при $\\beta=100$ изменение $I_B=0.1\\ \\mathrm{mA}$ меняет $I_K$ на $10\\ \\mathrm{mA}$. Поэтому транзистор работает как **усилитель** (от сигнала микрофона до громкоговорителя) и как **ключ** (есть ток базы — «включено», нет — «выключено»). Все вычисления в компьютере основаны на состояниях «0» и «1» таких ключей. Транзистор создали в 1947 году Дж. Бардин, У. Браттейн и У. Шокли (Нобелевская премия, 1956)."
+ },
+ {
+  "t": "fig",
+  "fig": "F08",
+  "src": {
+   "uz": "figures/K10-L16-F08.png",
+   "ru": "figures/K10-L16-F08-ru.png"
+  },
+  "cap": {
+   "uz": "8-rasm. n–p–n tranzistorning tuzilishi va belgisi",
+   "ru": "Рис. 8. Устройство и обозначение транзистора n–p–n"
+  }
+ },
+ {
+  "t": "li",
+  "uz": "**Integral mikrosxema** — bitta kremniy kristallida tranzistorlar, diodlar, rezistorlar va ular orasidagi ulanishlar birga yasalgan sxema (J. Kilbi va R. Noys, 1958–1959). Birinchi mikroprotsessor (1971) $\\approx2300$ tranzistordan iborat edi; hozirgi protsessorlarda o'n milliardlab tranzistor bor, element o'lchamlari — o'nlab nanometr. Tranzistorlar soni taxminan har ikki yilda ikki marta ortib kelgan (**Mur qonuni**). Darslikdagi «element o'lchami $\\sim10^{-9}\\ \\mathrm{m}$» — tartibni ko'rsatuvchi taxmin: haqiqiy tranzistor bir necha nanometrdan kattaroq.",
+  "ru": "**Интегральная микросхема** — схема, в которой транзисторы, диоды, резисторы и соединения между ними изготовлены вместе в одном кристалле кремния (Дж. Килби и Р. Нойс, 1958–1959). Первый микропроцессор (1971) состоял из $\\approx2300$ транзисторов; в современных процессорах десятки миллиардов транзисторов, размеры элементов — десятки нанометров. Число транзисторов примерно удваивалось каждые два года (**закон Мура**). «Размер элемента $\\sim10^{-9}\\ \\mathrm{m}$» из учебника — оценка порядка: реальный транзистор больше нескольких нанометров."
+ },
+ {
+  "t": "h2",
+  "uz": "14. Laboratoriya ishi va masala yechish namunasi",
+  "ru": "14. Лабораторная работа и пример решения задачи"
+ },
+ {
+  "t": "li",
+  "uz": "**Laboratoriya ishi: diodning volt-amper xarakteristikasi.** Jihozlar: kremniy diod, o'zgarmas tok manbai, reostat (potensiometr ulanishida), voltmetr, milliampermetr, kalit. Reostat bilan diodga beriladigan kuchlanishni $0$ dan asta-sekin oshirib, $U$ va $I$ ni yozamiz; so'ng manba qutblarini almashtirib, teskari yo'nalishda takrorlaymiz. **Namuna:** $U$ ($\\mathrm{V}$) $=0.3;\\ 0.5;\\ 0.6;\\ 0.65;\\ 0.7$ da $I$ ($\\mathrm{mA}$) $=0;\\ 0.3;\\ 3;\\ 10;\\ 28$; teskari $5\\ \\mathrm{V}$ da $I\\approx1\\ \\mathrm{\\mu A}$.",
+  "ru": "**Лабораторная работа: вольт-амперная характеристика диода.** Оборудование: кремниевый диод, источник постоянного тока, реостат (в потенциометрическом включении), вольтметр, миллиамперметр, ключ. Реостатом плавно увеличиваем напряжение на диоде от $0$, записываем $U$ и $I$; затем меняем полюса источника и повторяем в обратном направлении. **Образец:** при $U$ ($\\mathrm{V}$) $=0.3;\\ 0.5;\\ 0.6;\\ 0.65;\\ 0.7$ $I$ ($\\mathrm{mA}$) $=0;\\ 0.3;\\ 3;\\ 10;\\ 28$; при обратном $5\\ \\mathrm{V}$ $I\\approx1\\ \\mathrm{\\mu A}$."
+ },
+ {
+  "t": "li",
+  "uz": "Darslik savollariga javob: grafik to'g'ri chiziq emas, chunki tok potensial to'siq kuchlanish bilan pasaygan sari keskin (eksponensial) ortadi. Teskari yo'nalishda ham ozgina tok o'tadi — uni asosiy bo'lmagan tashuvchilar hosil qiladi. Qarshiliklar: to'g'ri $0.7\\ \\mathrm{V}$ da $R=\\frac{0.7}{0.028}=25\\ \\Omega$, teskari $R=\\frac{5}{10^{-6}}=5\\cdot10^{6}\\ \\Omega$ — $2\\cdot10^5$ marta katta. **Xavfsizlik:** diodga pasportidagi teskari kuchlanishdan katta kuchlanish bermang, to'g'ri tokni rezistor bilan cheklang.",
+  "ru": "Ответы на вопросы учебника: график не прямая, потому что ток резко (экспоненциально) растёт по мере снижения потенциального барьера напряжением. В обратном направлении тоже идёт небольшой ток — его создают неосновные носители. Сопротивления: в прямом направлении при $0.7\\ \\mathrm{V}$ $R=\\frac{0.7}{0.028}=25\\ \\Omega$, в обратном $R=\\frac{5}{10^{-6}}=5\\cdot10^{6}\\ \\Omega$ — в $2\\cdot10^5$ раз больше. **Безопасность:** не подавайте на диод обратное напряжение больше паспортного, ограничивайте прямой ток резистором."
+ },
+ {
+  "t": "li",
+  "uz": "**Masala.** Kremniy diod ($U_d=0.7\\ \\mathrm{V}$) va $1\\ \\mathrm{k\\Omega}$ rezistor $5\\ \\mathrm{V}$ manbaga ketma-ket ulangan. Diod to'g'ri va teskari ulanganda tok va rezistordagi quvvat qancha? **Yechish.** To'g'ri: $I=\\frac{5-0.7}{1000}=4.3\\ \\mathrm{mA}$, $P=I^2R=(4.3\\cdot10^{-3})^2\\cdot1000\\approx18.5\\ \\mathrm{mW}$. Teskari: $I\\approx0$, $P\\approx0$, deyarli butun $5\\ \\mathrm{V}$ diodga tushadi. **Tekshiruv:** to'g'ri ulashda $U_R+U_d=4.3+0.7=5\\ \\mathrm{V}$.",
+  "ru": "**Задача.** Кремниевый диод ($U_d=0.7\\ \\mathrm{V}$) и резистор $1\\ \\mathrm{k\\Omega}$ последовательно подключены к источнику $5\\ \\mathrm{V}$. Каковы ток и мощность на резисторе при прямом и обратном включении диода? **Решение.** Прямое: $I=\\frac{5-0.7}{1000}=4.3\\ \\mathrm{mA}$, $P=I^2R=(4.3\\cdot10^{-3})^2\\cdot1000\\approx18.5\\ \\mathrm{mW}$. Обратное: $I\\approx0$, $P\\approx0$, почти все $5\\ \\mathrm{V}$ падают на диоде. **Проверка:** при прямом включении $U_R+U_d=4.3+0.7=5\\ \\mathrm{V}$."
+ },
+ {
+  "t": "tbl",
+  "rows": [
+   {
+    "uz": "Ionlanish energiyasi",
+    "ru": "Энергия ионизации",
+    "m": "W_i=eU_i"
+   },
+   {
+    "uz": "Ionlovchi elektron tezligi",
+    "ru": "Скорость ионизующего электрона",
+    "m": "v=\\sqrt{\\frac{2eU_i}{m_e}}"
+   },
+   {
+    "uz": "Zarbli ionlanish sharti",
+    "ru": "Условие ударной ионизации",
+    "m": "eE\\lambda\\geq W_i"
+   },
+   {
+    "uz": "Teshilish kuchlanishi",
+    "ru": "Напряжение пробоя",
+    "m": "U=Ed"
+   },
+   {
+    "uz": "Vakuumli diod toki",
+    "ru": "Ток вакуумного диода",
+    "m": "I=\\frac{Ne}{t}"
+   },
+   {
+    "uz": "Yarimo'tkazgich toki",
+    "ru": "Ток в полупроводнике",
+    "m": "I=I_e+I_p"
+   },
+   {
+    "uz": "O'tkazuvchanlik",
+    "ru": "Проводимость",
+    "m": "\\frac{1}{\\rho}=e\\,(nb_n+pb_p)"
+   },
+   {
+    "uz": "Diodli zanjir",
+    "ru": "Цепь с диодом",
+    "m": "I=\\frac{U-U_d}{R}"
+   },
+   {
+    "uz": "Tranzistor toklari",
+    "ru": "Токи транзистора",
+    "m": "I_E=I_B+I_K,\\ \\ I_K=\\beta I_B"
+   }
+  ]
+ },
+ {
+  "t": "h2",
+  "uz": "15. Testlarda",
+  "ru": "15. В тестах"
+ },
+ {
+  "t": "li",
+  "uz": "Donor — V guruh (P, As, Sb): n tur, asosiy tashuvchi elektron; akseptor — III guruh (B, Al, Ga, In): p tur, asosiy tashuvchi kovak. n va p tur yarimo'tkazgichlar elektroneytral. Sof yarimo'tkazgichda $n=p$. Qizdirilganda yarimo'tkazgich qarshiligi kamayadi.",
+  "ru": "Донор — V группа (P, As, Sb): n-тип, основной носитель — электрон; акцептор — III группа (B, Al, Ga, In): p-тип, основной носитель — дырка. Полупроводники n- и p-типа электронейтральны. В чистом полупроводнике $n=p$. При нагревании сопротивление полупроводника уменьшается."
+ },
+ {
+  "t": "li",
+  "uz": "To'g'ri ulash: p — «+», n — «−»; qatlam torayadi. Teskari ulash: qatlam kengayadi, tok deyarli yo'q. Ichki maydon n dan p ga yo'nalgan. Diodli zanjirda Om qonuniga $U$ emas, $U-U_d$ kiradi; teskari ulanganda butun kuchlanish diodga tushadi.",
+  "ru": "Прямое включение: p — «+», n — «−»; слой сужается. Обратное включение: слой расширяется, тока почти нет. Внутреннее поле направлено от n к p. В цепи с диодом в закон Ома входит не $U$, а $U-U_d$; при обратном включении всё напряжение падает на диоде."
+ },
+ {
+  "t": "li",
+  "uz": "Tranzistorda $I_E=I_B+I_K$ va $I_K=\\beta I_B$, demak $I_E=(\\beta+1)I_B$. Gaz razryadi Om qonuniga bo'ysunmaydi. Ionlanish energiyasi eV da berilsa, elektron o'tishi kerak bo'lgan kuchlanish son jihatdan shunga teng (voltlarda).",
+  "ru": "В транзисторе $I_E=I_B+I_K$ и $I_K=\\beta I_B$, значит $I_E=(\\beta+1)I_B$. Газовый разряд не подчиняется закону Ома. Если энергия ионизации дана в эВ, напряжение, которое должен пройти электрон, численно равно ей (в вольтах)."
+ }
+]

@@ -1,0 +1,868 @@
+[
+ {
+  "id": "B4-L06-S01",
+  "difficulty": "easy",
+  "statement": {
+   "uz": "Q15 dagi qavariq ko'prikdan ($R=40\\ \\mathrm{m}$) $1000\\ \\mathrm{kg}$ li avtomobil $15\\ \\mathrm{m/s}$ tezlikda o'tmoqda. Tepada yo'lning tayanch reaksiyasini, shunday radiusli botiq joyning tubida esa reaksiya kuchini toping ($g=10\\ \\mathrm{m/s^2}$).",
+   "ru": "По выпуклому мосту из Q15 ($R=40\\ \\mathrm{m}$) едет автомобиль $1000\\ \\mathrm{kg}$ со скоростью $15\\ \\mathrm{m/s}$. Найдите силу реакции дороги в верхней точке, а также в нижней точке впадины того же радиуса ($g=10\\ \\mathrm{m/s^2}$).",
+   "en": "A $1000\\ \\mathrm{kg}$ car drives at $15\\ \\mathrm{m/s}$ over the crest of Q15 ($R=40\\ \\mathrm{m}$). Find the normal force at the top, and at the bottom of a dip of the same radius ($g=10\\ \\mathrm{m/s^2}$)."
+  },
+  "figure": "figures/B4-L06-S01.png",
+  "solution": {
+   "uz": [
+    "Tepada markazga intilma tezlanish pastga — reaksiya og'irlikdan kichik: $$N_t=m\\left(g-\\frac{v^2}{R}\\right)=1000\\left(10-5.625\\right)\\approx4.4\\ \\mathrm{kN}$$",
+    "Botiq tubida tezlanish yuqoriga — reaksiya og'irlikdan katta: $$N_b=m\\left(g+\\frac{v^2}{R}\\right)\\approx15.6\\ \\mathrm{kN}$$",
+    "Tepada $N_t=0$ bo'ladigan chegara — $v=\\sqrt{gR}=20\\ \\mathrm{m/s}$ (Q15 javobi). Q15 ning egizagi. Ko'prik: B1-L05, B2-L02."
+   ],
+   "ru": [
+    "Наверху центростремительное ускорение направлено вниз — реакция меньше веса: $$N_t=m\\left(g-\\frac{v^2}{R}\\right)=1000\\left(10-5.625\\right)\\approx4.4\\ \\mathrm{kN}$$",
+    "В нижней точке впадины ускорение направлено вверх — реакция больше веса: $$N_b=m\\left(g+\\frac{v^2}{R}\\right)\\approx15.6\\ \\mathrm{kN}$$",
+    "Граница $N_t=0$ наверху — $v=\\sqrt{gR}=20\\ \\mathrm{m/s}$ (ответ Q15). Близнец Q15. Мост: B1-L05, B2-L02."
+   ],
+   "en": [
+    "At the top the centripetal acceleration points down, so the normal force is less than the weight: $$N_t=m\\left(g-\\frac{v^2}{R}\\right)=1000\\left(10-5.625\\right)\\approx4.4\\ \\mathrm{kN}$$",
+    "At the bottom of a dip the acceleration points up, so the normal force exceeds the weight: $$N_b=m\\left(g+\\frac{v^2}{R}\\right)\\approx15.6\\ \\mathrm{kN}$$",
+    "The limit $N_t=0$ at the top is $v=\\sqrt{gR}=20\\ \\mathrm{m/s}$, the answer to Q15. Twin of Q15. Bridge: B1-L05, B2-L02."
+   ]
+  },
+  "rules": [
+   {
+    "uz": "Nyutonning II qonuni aylana bo'ylab: $\\sum F_n=\\frac{mv^2}{R}$",
+    "ru": "Второй закон Ньютона по окружности: $\\sum F_n=\\frac{mv^2}{R}$",
+    "en": "Newton's second law on a circle: $\\sum F_n=\\frac{mv^2}{R}$"
+   },
+   null,
+   null
+  ],
+  "basis": {
+   "uz": "Nyutonning II qonuni, markazga intilma tezlanish",
+   "ru": "Второй закон Ньютона, центростремительное ускорение",
+   "en": "Newton's second law, centripetal acceleration"
+  },
+  "answer": "N_t\\approx4.4\\ \\mathrm{kN};\\ N_b\\approx15.6\\ \\mathrm{kN}",
+  "verified_by_code": true,
+  "check": "_build/content.py::check_S01",
+  "source": "egizak: Q15"
+ },
+ {
+  "id": "B4-L06-S02",
+  "difficulty": "medium",
+  "statement": {
+   "uz": "Q17 dagi zanjir ($100\\ \\mu\\mathrm{F}$, $10\\ \\mathrm{k}\\Omega$) $12\\ \\mathrm{V}$ li manbaga ulangan. Kondensator kuchlanishi $90$ foizga yetish vaqtini, to'liq zaryadlangandagi energiyasini va rezistorda ajralgan issiqlikni toping.",
+   "ru": "Цепь из Q17 ($100\\ \\mu\\mathrm{F}$, $10\\ \\mathrm{k}\\Omega$) подключена к источнику $12\\ \\mathrm{V}$. Найдите время, за которое напряжение на конденсаторе достигает $90$ процентов, энергию полностью заряженного конденсатора и теплоту, выделившуюся в резисторе.",
+   "en": "The circuit of Q17 ($100\\ \\mu\\mathrm{F}$, $10\\ \\mathrm{k}\\Omega$) is connected to a $12\\ \\mathrm{V}$ source. Find the time for the capacitor voltage to reach $90$ percent, the energy of the fully charged capacitor and the heat dissipated in the resistor."
+  },
+  "figure": "figures/B4-L06-S02.png",
+  "solution": {
+   "uz": [
+    "$\\tau=RC=1.0\\ \\mathrm{s}$; $1-e^{-t/\\tau}=0.9$: $$t=\\tau\\ln10\\approx2.3\\ \\mathrm{s}$$",
+    "Manba $q=C\\mathcal{E}$ zaryadni $\\mathcal{E}$ kuchlanishda o'tkazadi; kondensatorda yarmi qoladi: $$A_{ist}=C\\mathcal{E}^2=14.4\\ \\mathrm{mJ},\\qquad W_C=\\frac{C\\mathcal{E}^2}{2}=7.2\\ \\mathrm{mJ}$$",
+    "Qolgan yarmi — issiqlik, $R$ ga bog'liq emas! Q17 ning egizagi: u yerda yarim kuchlanish $RC\\ln2$ edi. Ko'prik: B2-L15, B1-L32. $$Q=A_{ist}-W_C=7.2\\ \\mathrm{mJ}$$"
+   ],
+   "ru": [
+    "$\\tau=RC=1.0\\ \\mathrm{s}$; $1-e^{-t/\\tau}=0.9$: $$t=\\tau\\ln10\\approx2.3\\ \\mathrm{s}$$",
+    "Источник переносит заряд $q=C\\mathcal{E}$ при напряжении $\\mathcal{E}$; в конденсаторе остаётся половина: $$A_{ist}=C\\mathcal{E}^2=14.4\\ \\mathrm{mJ},\\qquad W_C=\\frac{C\\mathcal{E}^2}{2}=7.2\\ \\mathrm{mJ}$$",
+    "Вторая половина — теплота, и она не зависит от $R$! Близнец Q17: там половина напряжения была при $RC\\ln2$. Мост: B2-L15, B1-L32. $$Q=A_{ist}-W_C=7.2\\ \\mathrm{mJ}$$"
+   ],
+   "en": [
+    "$\\tau=RC=1.0\\ \\mathrm{s}$; $1-e^{-t/\\tau}=0.9$: $$t=\\tau\\ln10\\approx2.3\\ \\mathrm{s}$$",
+    "The source moves charge $q=C\\mathcal{E}$ through $\\mathcal{E}$; half the work stays in the capacitor: $$A_{ist}=C\\mathcal{E}^2=14.4\\ \\mathrm{mJ},\\qquad W_C=\\frac{C\\mathcal{E}^2}{2}=7.2\\ \\mathrm{mJ}$$",
+    "The other half becomes heat, independent of $R$! Twin of Q17, where half the voltage came at $RC\\ln2$. Bridge: B2-L15, B1-L32. $$Q=A_{ist}-W_C=7.2\\ \\mathrm{mJ}$$"
+   ]
+  },
+  "rules": [
+   {
+    "uz": "Kondensatorning zaryadlanishi: $U=\\mathcal{E}\\left(1-e^{-t/RC}\\right)$",
+    "ru": "Зарядка конденсатора: $U=\\mathcal{E}\\left(1-e^{-t/RC}\\right)$",
+    "en": "Charging a capacitor: $U=\\mathcal{E}\\left(1-e^{-t/RC}\\right)$"
+   },
+   {
+    "uz": "RC zanjirda energiya: $A_{ist}=C\\mathcal{E}^2,\\ W_C=\\frac{C\\mathcal{E}^2}{2}$",
+    "ru": "Энергия в RC-цепи: $A_{ist}=C\\mathcal{E}^2,\\ W_C=\\frac{C\\mathcal{E}^2}{2}$",
+    "en": "Energy in an RC circuit: $A_{ist}=C\\mathcal{E}^2,\\ W_C=\\frac{C\\mathcal{E}^2}{2}$"
+   },
+   null
+  ],
+  "basis": {
+   "uz": "RC zanjir, energiyaning saqlanishi",
+   "ru": "RC-цепь, сохранение энергии",
+   "en": "RC circuit, energy conservation"
+  },
+  "answer": "2.3\\ \\mathrm{s};\\ 7.2\\ \\mathrm{mJ};\\ 7.2\\ \\mathrm{mJ}",
+  "verified_by_code": true,
+  "check": "_build/content.py::check_S02",
+  "source": "egizak: Q17"
+ },
+ {
+  "id": "B4-L06-S03",
+  "difficulty": "medium",
+  "statement": {
+   "uz": "Q31 dagi hodisalar ($\\Delta x=5$ yorug'lik yili, $\\Delta t=3$ yil). Ular bir vaqtda sodir bo'ladigan sistemaning tezligini toping. $0.8c$ tezlikdagi sistemada vaqt oralig'i qancha va hodisalar tartibi nima bo'ladi?",
+   "ru": "События из Q31 ($\\Delta x=5$ световых лет, $\\Delta t=3$ года). Найдите скорость системы, в которой они одновременны. Каков промежуток времени в системе со скоростью $0.8c$ и каков в ней порядок событий?",
+   "en": "Take the events of Q31 ($\\Delta x=5$ light-years, $\\Delta t=3$ years). Find the speed of the frame in which they are simultaneous. What is the time separation in a frame moving at $0.8c$, and in what order do the events occur there?"
+  },
+  "figure": "figures/B4-L06-S03.png",
+  "solution": {
+   "uz": [
+    "$\\Delta t'=0$ sharti: $$v=\\frac{c^2\\Delta t}{\\Delta x}=\\frac{3}{5}c,\\qquad\\gamma=\\frac{5}{4},\\qquad\\Delta x'=\\frac{5}{4}\\left(5-\\frac{3}{5}\\cdot3\\right)=4$$",
+    "$v=0.8c$, $\\gamma=\\frac{5}{3}$: $$\\Delta t'=\\frac{5}{3}\\left(3-0.8\\cdot5\\right)=-\\frac{5}{3}$$",
+    "Manfiy ishora — tartib teskari. Fazoviy intervalda bu mumkin, chunki hodisalar sababiy bog'lanmagan. Q31 ning egizagi. Ko'prik: B3-L20."
+   ],
+   "ru": [
+    "Условие $\\Delta t'=0$: $$v=\\frac{c^2\\Delta t}{\\Delta x}=\\frac{3}{5}c,\\qquad\\gamma=\\frac{5}{4},\\qquad\\Delta x'=\\frac{5}{4}\\left(5-\\frac{3}{5}\\cdot3\\right)=4$$",
+    "$v=0.8c$, $\\gamma=\\frac{5}{3}$: $$\\Delta t'=\\frac{5}{3}\\left(3-0.8\\cdot5\\right)=-\\frac{5}{3}$$",
+    "Отрицательный знак — порядок обратный. Для пространственноподобного интервала это допустимо: события причинно не связаны. Близнец Q31. Мост: B3-L20."
+   ],
+   "en": [
+    "The condition $\\Delta t'=0$: $$v=\\frac{c^2\\Delta t}{\\Delta x}=\\frac{3}{5}c,\\qquad\\gamma=\\frac{5}{4},\\qquad\\Delta x'=\\frac{5}{4}\\left(5-\\frac{3}{5}\\cdot3\\right)=4$$",
+    "$v=0.8c$, $\\gamma=\\frac{5}{3}$: $$\\Delta t'=\\frac{5}{3}\\left(3-0.8\\cdot5\\right)=-\\frac{5}{3}$$",
+    "The negative sign means the order is reversed; for a spacelike interval this is allowed, since the events are not causally connected. Twin of Q31. Bridge: B3-L20."
+   ]
+  },
+  "rules": [
+   {
+    "uz": "Lorens almashtirishlari: $\\Delta t'=\\gamma\\left(\\Delta t-\\frac{v\\Delta x}{c^2}\\right),\\ \\Delta x'=\\gamma\\left(\\Delta x-v\\Delta t\\right)$",
+    "ru": "Преобразования Лоренца: $\\Delta t'=\\gamma\\left(\\Delta t-\\frac{v\\Delta x}{c^2}\\right),\\ \\Delta x'=\\gamma\\left(\\Delta x-v\\Delta t\\right)$",
+    "en": "Lorentz transformations: $\\Delta t'=\\gamma\\left(\\Delta t-\\frac{v\\Delta x}{c^2}\\right),\\ \\Delta x'=\\gamma\\left(\\Delta x-v\\Delta t\\right)$"
+   },
+   null,
+   null
+  ],
+  "basis": {
+   "uz": "Lorens almashtirishlari, intervalning invariantligi",
+   "ru": "Преобразования Лоренца, инвариантность интервала",
+   "en": "Lorentz transformations, invariance of the interval"
+  },
+  "answer": "0.6c;\\ -\\frac{5}{3}",
+  "verified_by_code": true,
+  "check": "_build/content.py::check_S03",
+  "source": "egizak: Q31"
+ },
+ {
+  "id": "B4-L06-S04",
+  "difficulty": "medium",
+  "statement": {
+   "uz": "Q34 dagi simlar ($20\\ \\mathrm{cm}$, $10\\ \\mathrm{A}$, qarama-qarshi toklar). Birinchi simdan tashqarida, undan $10\\ \\mathrm{cm}$ uzoqlikdagi (ikkinchisidan $30\\ \\mathrm{cm}$) nuqtada maydonni va simlar orasidagi uzunlik birligiga to'g'ri keladigan kuchni toping.",
+   "ru": "Провода из Q34 ($20\\ \\mathrm{cm}$, $10\\ \\mathrm{A}$, токи противоположны). Найдите поле в точке снаружи, в $10\\ \\mathrm{cm}$ от первого провода (в $30\\ \\mathrm{cm}$ от второго), и силу взаимодействия на единицу длины.",
+   "en": "Take the wires of Q34 ($20\\ \\mathrm{cm}$, $10\\ \\mathrm{A}$, opposite currents). Find the field at an outside point $10\\ \\mathrm{cm}$ from the first wire ($30\\ \\mathrm{cm}$ from the second) and the force per unit length between the wires."
+  },
+  "figure": "figures/B4-L06-S04.png",
+  "solution": {
+   "uz": [
+    "Tashqarida maydonlar qarama-qarshi — ayiriladi: $$B=\\frac{\\mu_0I}{2\\pi}\\left(\\frac{1}{0.10}-\\frac{1}{0.30}\\right)\\approx1.3\\cdot10^{-5}\\ \\mathrm{T}$$",
+    "Ikkinchi simning maydoni birinchi simdagi tokka ta'sir qiladi: $$\\frac{F}{l}=\\frac{\\mu_0\\cdot10\\cdot10}{2\\pi\\cdot0.20}=1.0\\cdot10^{-4}\\ \\mathrm{N/m}$$",
+    "Qarama-qarshi toklar itarishadi. O'rtada esa maydonlar qo'shilib $4.0\\cdot10^{-5}\\ \\mathrm{T}$ edi. Q34 ning egizagi. Ko'prik: B2-L16, B1-L38."
+   ],
+   "ru": [
+    "Снаружи поля направлены противоположно — вычитаются: $$B=\\frac{\\mu_0I}{2\\pi}\\left(\\frac{1}{0.10}-\\frac{1}{0.30}\\right)\\approx1.3\\cdot10^{-5}\\ \\mathrm{T}$$",
+    "Поле второго провода действует на ток первого: $$\\frac{F}{l}=\\frac{\\mu_0\\cdot10\\cdot10}{2\\pi\\cdot0.20}=1.0\\cdot10^{-4}\\ \\mathrm{N/m}$$",
+    "Противоположные токи отталкиваются. Посередине же поля складывались: $4.0\\cdot10^{-5}\\ \\mathrm{T}$. Близнец Q34. Мост: B2-L16, B1-L38."
+   ],
+   "en": [
+    "Outside, the two fields point opposite ways and subtract: $$B=\\frac{\\mu_0I}{2\\pi}\\left(\\frac{1}{0.10}-\\frac{1}{0.30}\\right)\\approx1.3\\cdot10^{-5}\\ \\mathrm{T}$$",
+    "The second wire's field acts on the first wire's current: $$\\frac{F}{l}=\\frac{\\mu_0\\cdot10\\cdot10}{2\\pi\\cdot0.20}=1.0\\cdot10^{-4}\\ \\mathrm{N/m}$$",
+    "Opposite currents repel. At the midpoint the fields added to $4.0\\cdot10^{-5}\\ \\mathrm{T}$. Twin of Q34. Bridge: B2-L16, B1-L38."
+   ]
+  },
+  "rules": [
+   {
+    "uz": "To'g'ri tok maydoni: $B=\\frac{\\mu_0I}{2\\pi r}$",
+    "ru": "Поле прямого тока: $B=\\frac{\\mu_0I}{2\\pi r}$",
+    "en": "Field of a straight current: $B=\\frac{\\mu_0I}{2\\pi r}$"
+   },
+   {
+    "uz": "Parallel toklarning ta'siri: $\\frac{F}{l}=\\frac{\\mu_0I_1I_2}{2\\pi d}$",
+    "ru": "Взаимодействие параллельных токов: $\\frac{F}{l}=\\frac{\\mu_0I_1I_2}{2\\pi d}$",
+    "en": "Force between parallel currents: $\\frac{F}{l}=\\frac{\\mu_0I_1I_2}{2\\pi d}$"
+   },
+   null
+  ],
+  "basis": {
+   "uz": "To'g'ri tok maydoni, superpozitsiya, Amper kuchi",
+   "ru": "Поле прямого тока, суперпозиция, сила Ампера",
+   "en": "Field of a straight current, superposition, Ampère force"
+  },
+  "answer": "1.3\\cdot10^{-5}\\ \\mathrm{T};\\ 1.0\\cdot10^{-4}\\ \\mathrm{N/m}",
+  "verified_by_code": true,
+  "check": "_build/content.py::check_S04",
+  "source": "egizak: Q34"
+ },
+ {
+  "id": "B4-L06-S05",
+  "difficulty": "hard",
+  "statement": {
+   "uz": "Q37 dagi jarayonda ($A$: $2\\ \\mathrm{L}$, $400\\ \\mathrm{kPa}$ $\\to$ $B$: $6\\ \\mathrm{L}$, $100\\ \\mathrm{kPa}$, to'g'ri chiziq) $0.40\\ \\mathrm{mol}$ bir atomli ideal gaz bor. Yo'l davomidagi eng yuqori haroratni va gazga berilgan issiqlik miqdorini toping.",
+   "ru": "В процессе из Q37 ($A$: $2\\ \\mathrm{L}$, $400\\ \\mathrm{kPa}$ $\\to$ $B$: $6\\ \\mathrm{L}$, $100\\ \\mathrm{kPa}$, прямая) участвует $0.40\\ \\mathrm{mol}$ одноатомного идеального газа. Найдите наибольшую температуру на пути и количество теплоты, полученное газом.",
+   "en": "In the process of Q37 ($A$: $2\\ \\mathrm{L}$, $400\\ \\mathrm{kPa}$ $\\to$ $B$: $6\\ \\mathrm{L}$, $100\\ \\mathrm{kPa}$, a straight line) the gas is $0.40\\ \\mathrm{mol}$ of a monatomic ideal gas. Find the highest temperature along the path and the heat absorbed by the gas."
+  },
+  "figure": "figures/B4-L06-S05.png",
+  "solution": {
+   "uz": [
+    "Chiziq tenglamasi ($p$ — kPa, $V$ — L) va $pV$ (J): $$p=550-75V,\\qquad pV=550V-75V^2$$",
+    "$pV$ ning maksimumi — $T$ ning maksimumi: $$V^*=\\frac{550}{150}=\\frac{11}{3}\\ \\mathrm{L},\\quad pV^*\\approx1008\\ \\mathrm{J},\\quad T_{max}=\\frac{1008}{0.40\\cdot8.31}\\approx303\\ \\mathrm{K}$$",
+    "$T_A\\approx240\\ \\mathrm{K}$, $T_B\\approx180\\ \\mathrm{K}$; ish Q37 dan $1000\\ \\mathrm{J}$: $$\\Delta U=\\frac{3}{2}\\left(600-800\\right)=-300\\ \\mathrm{J},\\qquad Q=1000-300=700\\ \\mathrm{J}$$",
+    "Harorat avval ko'tarilib, keyin tushadi — oxirgi harorat boshlang'ichdan past bo'lsa ham issiqlik olingan. Q37 ning egizagi. Ko'prik: B1-L25, B2-L29."
+   ],
+   "ru": [
+    "Уравнение прямой ($p$ — kPa, $V$ — L) и $pV$ (J): $$p=550-75V,\\qquad pV=550V-75V^2$$",
+    "Максимум $pV$ — максимум $T$: $$V^*=\\frac{550}{150}=\\frac{11}{3}\\ \\mathrm{L},\\quad pV^*\\approx1008\\ \\mathrm{J},\\quad T_{max}=\\frac{1008}{0.40\\cdot8.31}\\approx303\\ \\mathrm{K}$$",
+    "$T_A\\approx240\\ \\mathrm{K}$, $T_B\\approx180\\ \\mathrm{K}$; работа из Q37 $1000\\ \\mathrm{J}$: $$\\Delta U=\\frac{3}{2}\\left(600-800\\right)=-300\\ \\mathrm{J},\\qquad Q=1000-300=700\\ \\mathrm{J}$$",
+    "Температура сначала растёт, затем падает — теплота получена, хотя конечная температура ниже начальной. Близнец Q37. Мост: B1-L25, B2-L29."
+   ],
+   "en": [
+    "The line ($p$ in kPa, $V$ in L) and $pV$ (J): $$p=550-75V,\\qquad pV=550V-75V^2$$",
+    "The maximum of $pV$ is the maximum of $T$: $$V^*=\\frac{550}{150}=\\frac{11}{3}\\ \\mathrm{L},\\quad pV^*\\approx1008\\ \\mathrm{J},\\quad T_{max}=\\frac{1008}{0.40\\cdot8.31}\\approx303\\ \\mathrm{K}$$",
+    "$T_A\\approx240\\ \\mathrm{K}$, $T_B\\approx180\\ \\mathrm{K}$; the work from Q37 is $1000\\ \\mathrm{J}$: $$\\Delta U=\\frac{3}{2}\\left(600-800\\right)=-300\\ \\mathrm{J},\\qquad Q=1000-300=700\\ \\mathrm{J}$$",
+    "The temperature first rises, then falls; heat is absorbed even though the final temperature is lower than the initial one. Twin of Q37. Bridge: B1-L25, B2-L29."
+   ]
+  },
+  "rules": [
+   null,
+   null,
+   {
+    "uz": "Termodinamikaning birinchi qonuni: $Q=\\Delta U+A,\\ \\Delta U=\\frac{3}{2}\\Delta\\left(pV\\right)$",
+    "ru": "Первое начало термодинамики: $Q=\\Delta U+A,\\ \\Delta U=\\frac{3}{2}\\Delta\\left(pV\\right)$",
+    "en": "First law of thermodynamics: $Q=\\Delta U+A,\\ \\Delta U=\\frac{3}{2}\\Delta\\left(pV\\right)$"
+   },
+   null
+  ],
+  "basis": {
+   "uz": "Holat tenglamasi, termodinamikaning I qonuni",
+   "ru": "Уравнение состояния, первое начало термодинамики",
+   "en": "Equation of state, first law of thermodynamics"
+  },
+  "answer": "T_{max}\\approx303\\ \\mathrm{K};\\ Q=700\\ \\mathrm{J}",
+  "verified_by_code": true,
+  "check": "_build/content.py::check_S05",
+  "source": "egizak: Q37"
+ },
+ {
+  "id": "B4-L06-S06",
+  "difficulty": "easy",
+  "statement": {
+   "uz": "Q42 dagi muvozanatlashgan chizg'ich ($200\\ \\mathrm{g}$, tayanch $40\\ \\mathrm{cm}$ da, $10\\ \\mathrm{cm}$ da $67\\ \\mathrm{g}$). Tayanch reaksiyasini toping. Agar $10\\ \\mathrm{cm}$ belgisiga $100\\ \\mathrm{g}$ osilsa, tayanchni qayerga qo'yish kerak?",
+   "ru": "Уравновешенная линейка из Q42 ($200\\ \\mathrm{g}$, опора у $40\\ \\mathrm{cm}$, у $10\\ \\mathrm{cm}$ груз $67\\ \\mathrm{g}$). Найдите реакцию опоры. Куда поставить опору, если у отметки $10\\ \\mathrm{cm}$ подвесить $100\\ \\mathrm{g}$?",
+   "en": "Take the balanced stick of Q42 ($200\\ \\mathrm{g}$, pivot at $40\\ \\mathrm{cm}$, $67\\ \\mathrm{g}$ at $10\\ \\mathrm{cm}$). Find the pivot force. Where must the pivot go if $100\\ \\mathrm{g}$ hangs at the $10\\ \\mathrm{cm}$ mark?"
+  },
+  "figure": "figures/B4-L06-S06.png",
+  "solution": {
+   "uz": [
+    "Vertikal kuchlar muvozanati: $$N=\\left(0.200+0.067\\right)\\cdot10\\approx2.7\\ \\mathrm{N}$$",
+    "Tayanch $x$ da; momentlar ($100\\ \\mathrm{g}$ — $x-0.10$ elkada, chizg'ich — $0.50-x$ da): $$0.10\\left(x-0.10\\right)=0.20\\left(0.50-x\\right)\\ \\Rightarrow\\ x=\\frac{11}{30}\\ \\mathrm{m}\\approx36.7\\ \\mathrm{cm}$$",
+    "Tekshiruv: tayanch og'ir tomonga siljidi. Q42 ning egizagi. Ko'prik: B1-L13."
+   ],
+   "ru": [
+    "Равновесие вертикальных сил: $$N=\\left(0.200+0.067\\right)\\cdot10\\approx2.7\\ \\mathrm{N}$$",
+    "Опора в $x$; моменты ($100\\ \\mathrm{g}$ — плечо $x-0.10$, линейка — $0.50-x$): $$0.10\\left(x-0.10\\right)=0.20\\left(0.50-x\\right)\\ \\Rightarrow\\ x=\\frac{11}{30}\\ \\mathrm{m}\\approx36.7\\ \\mathrm{cm}$$",
+    "Проверка: опора сместилась к тяжёлой стороне. Близнец Q42. Мост: B1-L13."
+   ],
+   "en": [
+    "Balance of vertical forces: $$N=\\left(0.200+0.067\\right)\\cdot10\\approx2.7\\ \\mathrm{N}$$",
+    "Pivot at $x$; torques ($100\\ \\mathrm{g}$ with arm $x-0.10$, the stick with arm $0.50-x$): $$0.10\\left(x-0.10\\right)=0.20\\left(0.50-x\\right)\\ \\Rightarrow\\ x=\\frac{11}{30}\\ \\mathrm{m}\\approx36.7\\ \\mathrm{cm}$$",
+    "Check: the pivot moved toward the heavier side. Twin of Q42. Bridge: B1-L13."
+   ]
+  },
+  "rules": [
+   {
+    "uz": "Kuchlar muvozanati: $\\sum\\vec{F}=0$",
+    "ru": "Равновесие сил: $\\sum\\vec{F}=0$",
+    "en": "Balance of forces: $\\sum\\vec{F}=0$"
+   },
+   {
+    "uz": "Momentlar muvozanati: $\\sum M=0$",
+    "ru": "Равновесие моментов: $\\sum M=0$",
+    "en": "Balance of torques: $\\sum M=0$"
+   },
+   null
+  ],
+  "basis": {
+   "uz": "Kuchlar va momentlar muvozanati",
+   "ru": "Равновесие сил и моментов",
+   "en": "Balance of forces and torques"
+  },
+  "answer": "2.7\\ \\mathrm{N};\\ 36.7\\ \\mathrm{cm}",
+  "verified_by_code": true,
+  "check": "_build/content.py::check_S06",
+  "source": "egizak: Q42"
+ },
+ {
+  "id": "B4-L06-S07",
+  "difficulty": "medium",
+  "statement": {
+   "uz": "Q45 dagi o'ra. Ikki fermionning asosiy holat energiyasi va to'liq spini qanday? Uch va to'rt fermionning asosiy holat energiyasini $E_1$ orqali toping.",
+   "ru": "Яма из Q45. Каковы энергия основного состояния двух фермионов и их полный спин? Найдите энергию основного состояния трёх и четырёх фермионов через $E_1$.",
+   "en": "Use the well of Q45. What are the ground-state energy and total spin of two fermions? Find the ground-state energies of three and four fermions in terms of $E_1$."
+  },
+  "figure": "figures/B4-L06-S07.png",
+  "solution": {
+   "uz": [
+    "Ikkalasi $n=1$ da — fazoviy qism simmetrik, spin qismi antisimmetrik (singlet): $$E=2E_1,\\quad S=0$$",
+    "Har sathda ko'pi bilan $2$ fermion: $$N=3:\\ E=\\left(1+1+4\\right)E_1=6E_1;\\qquad N=4:\\ E=\\left(1+1+4+4\\right)E_1=10E_1$$",
+    "Triplet ($S=1$) uchun eng past $5E_1$ (Q45 javobi). Q45 ning egizagi. Ko'prik: B3-L10, B3-L04."
+   ],
+   "ru": [
+    "Оба при $n=1$ — пространственная часть симметрична, спиновая антисимметрична (синглет): $$E=2E_1,\\quad S=0$$",
+    "На каждом уровне не более $2$ фермионов: $$N=3:\\ E=\\left(1+1+4\\right)E_1=6E_1;\\qquad N=4:\\ E=\\left(1+1+4+4\\right)E_1=10E_1$$",
+    "Для триплета ($S=1$) наименьшая $5E_1$ (ответ Q45). Близнец Q45. Мост: B3-L10, B3-L04."
+   ],
+   "en": [
+    "Both in $n=1$: the spatial part is symmetric, so the spin part is antisymmetric (singlet): $$E=2E_1,\\quad S=0$$",
+    "At most $2$ fermions per level: $$N=3:\\ E=\\left(1+1+4\\right)E_1=6E_1;\\qquad N=4:\\ E=\\left(1+1+4+4\\right)E_1=10E_1$$",
+    "For the triplet ($S=1$) the lowest is $5E_1$, the answer to Q45. Twin of Q45. Bridge: B3-L10, B3-L04."
+   ]
+  },
+  "rules": [
+   {
+    "uz": "Pauli prinsipi: $\\psi(1,2)=-\\psi(2,1)$",
+    "ru": "Принцип Паули: $\\psi(1,2)=-\\psi(2,1)$",
+    "en": "Pauli principle: $\\psi(1,2)=-\\psi(2,1)$"
+   },
+   {
+    "uz": "Ko'p fermionli asosiy holat: $E=\\sum n_i^2E_1$",
+    "ru": "Основное состояние многих фермионов: $E=\\sum n_i^2E_1$",
+    "en": "Many-fermion ground state: $E=\\sum n_i^2E_1$"
+   },
+   null
+  ],
+  "basis": {
+   "uz": "Pauli prinsipi, cheksiz o'ra sathlari",
+   "ru": "Принцип Паули, уровни бесконечной ямы",
+   "en": "Pauli principle, infinite-well levels"
+  },
+  "answer": "2E_1,\\ S=0;\\ 6E_1;\\ 10E_1",
+  "verified_by_code": true,
+  "check": "_build/content.py::check_S07",
+  "source": "egizak: Q45"
+ },
+ {
+  "id": "B4-L06-S08",
+  "difficulty": "hard",
+  "statement": {
+   "uz": "Q49 dagi yerga ulangan sfera (radius $R$); endi $q$ zaryad markazdan $3R$ masofada. Sferada induksiyalangan to'liq zaryadni va zaryadga ta'sir qiluvchi kuchni toping.",
+   "ru": "Заземлённая сфера из Q49 (радиус $R$); теперь заряд $q$ на расстоянии $3R$ от центра. Найдите полный индуцированный заряд сферы и силу, действующую на заряд.",
+   "en": "Take the grounded sphere of Q49 (radius $R$); now the charge $q$ is $3R$ from the centre. Find the total induced charge on the sphere and the force on the charge."
+  },
+  "figure": "figures/B4-L06-S08.png",
+  "solution": {
+   "uz": [
+    "Tasvir zaryad va uning o'rni: $$q'=-\\frac{qR}{3R}=-\\frac{q}{3},\\qquad b=\\frac{R^2}{3R}=\\frac{R}{3}$$",
+    "Sferadan tashqarida maydon tasvirnikiga teng — Gauss teoremasiga ko'ra induksiyalangan zaryad $q'$ ga teng: $$q_{ind}=-\\frac{q}{3}$$",
+    "Masofa $3R-\\frac{R}{3}=\\frac{8R}{3}$. Q49 ning egizagi: $2R$ da kuch $\\frac{2kq^2}{9R^2}$ edi. Ko'prik: B2-L22. $$F=\\frac{kq\\cdot\\frac{q}{3}}{\\left(\\frac{8R}{3}\\right)^2}=\\frac{3kq^2}{64R^2}$$"
+   ],
+   "ru": [
+    "Заряд-изображение и его положение: $$q'=-\\frac{qR}{3R}=-\\frac{q}{3},\\qquad b=\\frac{R^2}{3R}=\\frac{R}{3}$$",
+    "Снаружи поле совпадает с полем изображения — по теореме Гаусса индуцированный заряд равен $q'$: $$q_{ind}=-\\frac{q}{3}$$",
+    "Расстояние $3R-\\frac{R}{3}=\\frac{8R}{3}$. Близнец Q49: при $2R$ сила была $\\frac{2kq^2}{9R^2}$. Мост: B2-L22. $$F=\\frac{kq\\cdot\\frac{q}{3}}{\\left(\\frac{8R}{3}\\right)^2}=\\frac{3kq^2}{64R^2}$$"
+   ],
+   "en": [
+    "The image charge and its position: $$q'=-\\frac{qR}{3R}=-\\frac{q}{3},\\qquad b=\\frac{R^2}{3R}=\\frac{R}{3}$$",
+    "Outside, the field equals that of the image, so by Gauss's law the induced charge equals $q'$: $$q_{ind}=-\\frac{q}{3}$$",
+    "The separation is $3R-\\frac{R}{3}=\\frac{8R}{3}$. Twin of Q49, where at $2R$ the force was $\\frac{2kq^2}{9R^2}$. Bridge: B2-L22. $$F=\\frac{kq\\cdot\\frac{q}{3}}{\\left(\\frac{8R}{3}\\right)^2}=\\frac{3kq^2}{64R^2}$$"
+   ]
+  },
+  "rules": [
+   {
+    "uz": "Sferadagi tasvir zaryad: $q'=-\\frac{qR}{d},\\ b=\\frac{R^2}{d}$",
+    "ru": "Заряд-изображение в сфере: $q'=-\\frac{qR}{d},\\ b=\\frac{R^2}{d}$",
+    "en": "Image charge in a sphere: $q'=-\\frac{qR}{d},\\ b=\\frac{R^2}{d}$"
+   },
+   {
+    "uz": "Induksiyalangan zaryad: $q_{ind}=q'=-\\frac{qR}{d}$",
+    "ru": "Индуцированный заряд: $q_{ind}=q'=-\\frac{qR}{d}$",
+    "en": "Induced charge: $q_{ind}=q'=-\\frac{qR}{d}$"
+   },
+   null
+  ],
+  "basis": {
+   "uz": "Tasvirlar usuli, Gauss teoremasi",
+   "ru": "Метод изображений, теорема Гаусса",
+   "en": "Method of images, Gauss's law"
+  },
+  "answer": "-\\frac{q}{3};\\ \\frac{3kq^2}{64R^2}",
+  "verified_by_code": true,
+  "check": "_build/content.py::check_S08",
+  "source": "egizak: Q49"
+ },
+ {
+  "id": "B4-L06-S09",
+  "difficulty": "hard",
+  "statement": {
+   "uz": "Q50 dagi keskin kengayish ($[0,L]\\to[0,2L]$). Zarrani yangi asosiy holatda topish ehtimolini toping. Energiyaning kutilgan qiymati qancha va u yangi $E_1'$ ning necha barobari?",
+   "ru": "Внезапное расширение из Q50 ($[0,L]\\to[0,2L]$). Найдите вероятность обнаружить частицу в новом основном состоянии. Каково среднее значение энергии и во сколько раз оно больше нового $E_1'$?",
+   "en": "Take the sudden expansion of Q50 ($[0,L]\\to[0,2L]$). Find the probability of finding the particle in the new ground state. What is the expected energy, and how many times the new $E_1'$ is it?"
+  },
+  "figure": "figures/B4-L06-S09.png",
+  "solution": {
+   "uz": [
+    "Proyeksiya, $u=\\frac{\\pi x}{L}$: $$c_1=\\frac{\\sqrt{2}}{\\pi}\\int_0^\\pi\\sin u\\sin\\frac{u}{2}\\,du=\\frac{4\\sqrt{2}}{3\\pi},\\qquad P_1=\\frac{32}{9\\pi^2}\\approx0.36$$",
+    "Keskin o'zgarishda $\\psi$ o'zgarmaydi, demak $\\langle H\\rangle$ ham (yangi devor $\\psi=0$ sohada): $$\\langle E\\rangle=E_1^{(0)}=\\frac{\\pi^2\\hbar^2}{2mL^2}=4E_1'$$",
+    "$P_1+P_2\\approx0.86$ — qolgani yuqori sathlarga. Q50 ning egizagi. Ko'prik: B3-L04, B3-L02."
+   ],
+   "ru": [
+    "Проекция, $u=\\frac{\\pi x}{L}$: $$c_1=\\frac{\\sqrt{2}}{\\pi}\\int_0^\\pi\\sin u\\sin\\frac{u}{2}\\,du=\\frac{4\\sqrt{2}}{3\\pi},\\qquad P_1=\\frac{32}{9\\pi^2}\\approx0.36$$",
+    "При внезапном изменении $\\psi$ не меняется, значит и $\\langle H\\rangle$ (новая стенка там, где $\\psi=0$): $$\\langle E\\rangle=E_1^{(0)}=\\frac{\\pi^2\\hbar^2}{2mL^2}=4E_1'$$",
+    "$P_1+P_2\\approx0.86$ — остальное на верхних уровнях. Близнец Q50. Мост: B3-L04, B3-L02."
+   ],
+   "en": [
+    "The projection, with $u=\\frac{\\pi x}{L}$: $$c_1=\\frac{\\sqrt{2}}{\\pi}\\int_0^\\pi\\sin u\\sin\\frac{u}{2}\\,du=\\frac{4\\sqrt{2}}{3\\pi},\\qquad P_1=\\frac{32}{9\\pi^2}\\approx0.36$$",
+    "In a sudden change $\\psi$ is unchanged, and so is $\\langle H\\rangle$, since the new region has $\\psi=0$: $$\\langle E\\rangle=E_1^{(0)}=\\frac{\\pi^2\\hbar^2}{2mL^2}=4E_1'$$",
+    "$P_1+P_2\\approx0.86$; the rest goes to higher levels. Twin of Q50. Bridge: B3-L04, B3-L02."
+   ]
+  },
+  "rules": [
+   {
+    "uz": "Keskin o'zgarish: $P_n=\\left|\\int\\phi_n^*\\psi\\,dx\\right|^2$",
+    "ru": "Внезапное изменение: $P_n=\\left|\\int\\phi_n^*\\psi\\,dx\\right|^2$",
+    "en": "Sudden approximation: $P_n=\\left|\\int\\phi_n^*\\psi\\,dx\\right|^2$"
+   },
+   {
+    "uz": "Energiyaning kutilgan qiymati: $\\langle E\\rangle=\\sum P_nE_n=\\langle\\psi|H|\\psi\\rangle$",
+    "ru": "Среднее значение энергии: $\\langle E\\rangle=\\sum P_nE_n=\\langle\\psi|H|\\psi\\rangle$",
+    "en": "Expected energy: $\\langle E\\rangle=\\sum P_nE_n=\\langle\\psi|H|\\psi\\rangle$"
+   },
+   null
+  ],
+  "basis": {
+   "uz": "Keskin yaqinlashish, Born qoidasi",
+   "ru": "Внезапное приближение, правило Борна",
+   "en": "Sudden approximation, Born rule"
+  },
+  "answer": "P_1\\approx0.36;\\ \\langle E\\rangle=4E_1'",
+  "verified_by_code": true,
+  "check": "_build/content.py::check_S09",
+  "source": "egizak: Q50"
+ },
+ {
+  "id": "B4-L06-S10",
+  "difficulty": "medium",
+  "statement": {
+   "uz": "Q58 dagi brusok ($2.0\\ \\mathrm{kg}$, $\\mu_s=0.70$). Qiyalik burchagi asta-sekin oshirilsa, brusok qaysi burchakda sirpana boshlaydi? Qiyalik $40^\\circ$ va sirpanish ishqalanish koeffitsiyenti $\\mu_k=0.50$ bo'lsa, tezlanish qancha ($g=10\\ \\mathrm{m/s^2}$)?",
+   "ru": "Брусок из Q58 ($2.0\\ \\mathrm{kg}$, $\\mu_s=0.70$). При каком угле наклона, если его медленно увеличивать, брусок начнёт скользить? Каково ускорение при наклоне $40^\\circ$ и коэффициенте трения скольжения $\\mu_k=0.50$ ($g=10\\ \\mathrm{m/s^2}$)?",
+   "en": "Take the block of Q58 ($2.0\\ \\mathrm{kg}$, $\\mu_s=0.70$). If the incline is slowly steepened, at what angle does the block start to slide? What is its acceleration at $40^\\circ$ with a kinetic friction coefficient $\\mu_k=0.50$ ($g=10\\ \\mathrm{m/s^2}$)?"
+  },
+  "figure": "figures/B4-L06-S10.png",
+  "solution": {
+   "uz": [
+    "Chegarada $mg\\sin\\alpha=\\mu_smg\\cos\\alpha$ — massa qisqaradi: $$\\alpha_{max}=\\arctan0.70\\approx35^\\circ$$",
+    "$40^\\circ>35^\\circ$ — brusok sirpanadi; endi ishqalanish $\\mu_kN$: $$a=10\\left(\\sin40^\\circ-0.50\\cos40^\\circ\\right)\\approx2.6\\ \\mathrm{m/s^2}$$",
+    "Q58 da $30^\\circ<35^\\circ$ edi — shuning uchun ishqalanish $\\mu N$ emas, $mg\\sin\\alpha$ edi. Q58 ning egizagi. Ko'prik: B1-L11, B1-L12."
+   ],
+   "ru": [
+    "На пороге $mg\\sin\\alpha=\\mu_smg\\cos\\alpha$ — масса сокращается: $$\\alpha_{max}=\\arctan0.70\\approx35^\\circ$$",
+    "$40^\\circ>35^\\circ$ — брусок скользит; теперь трение $\\mu_kN$: $$a=10\\left(\\sin40^\\circ-0.50\\cos40^\\circ\\right)\\approx2.6\\ \\mathrm{m/s^2}$$",
+    "В Q58 было $30^\\circ<35^\\circ$ — поэтому трение было не $\\mu N$, а $mg\\sin\\alpha$. Близнец Q58. Мост: B1-L11, B1-L12."
+   ],
+   "en": [
+    "At the threshold $mg\\sin\\alpha=\\mu_smg\\cos\\alpha$, and the mass cancels: $$\\alpha_{max}=\\arctan0.70\\approx35^\\circ$$",
+    "$40^\\circ>35^\\circ$, so the block slides; friction is now $\\mu_kN$: $$a=10\\left(\\sin40^\\circ-0.50\\cos40^\\circ\\right)\\approx2.6\\ \\mathrm{m/s^2}$$",
+    "In Q58 we had $30^\\circ<35^\\circ$, which is why friction was $mg\\sin\\alpha$ rather than $\\mu N$. Twin of Q58. Bridge: B1-L11, B1-L12."
+   ]
+  },
+  "rules": [
+   {
+    "uz": "Sirpanish chegarasi: $\\tan\\alpha_{max}=\\mu_s$",
+    "ru": "Порог соскальзывания: $\\tan\\alpha_{max}=\\mu_s$",
+    "en": "Onset of sliding: $\\tan\\alpha_{max}=\\mu_s$"
+   },
+   {
+    "uz": "Sirpanish ishqalanishi bilan harakat: $a=g\\left(\\sin\\alpha-\\mu_k\\cos\\alpha\\right)$",
+    "ru": "Движение с трением скольжения: $a=g\\left(\\sin\\alpha-\\mu_k\\cos\\alpha\\right)$",
+    "en": "Motion with kinetic friction: $a=g\\left(\\sin\\alpha-\\mu_k\\cos\\alpha\\right)$"
+   },
+   null
+  ],
+  "basis": {
+   "uz": "Tinchlikdagi va sirpanish ishqalanishi, Nyutonning II qonuni",
+   "ru": "Трение покоя и скольжения, второй закон Ньютона",
+   "en": "Static and kinetic friction, Newton's second law"
+  },
+  "answer": "35^\\circ;\\ 2.6\\ \\mathrm{m/s^2}",
+  "verified_by_code": true,
+  "check": "_build/content.py::check_S10",
+  "source": "egizak: Q58"
+ },
+ {
+  "id": "B4-L06-S11",
+  "difficulty": "medium",
+  "statement": {
+   "uz": "Q59 dagi g'alayon ($\\alpha\\delta\\left(x-\\frac{L}{2}\\right)$). Birinchi uchta sathning siljishlarini toping. Delta-funksiya $x=\\frac{L}{4}$ ga ko'chirilsa, $n=1$ va $n=2$ uchun siljishlar qanday bo'ladi?",
+   "ru": "Возмущение из Q59 ($\\alpha\\delta\\left(x-\\frac{L}{2}\\right)$). Найдите сдвиги первых трёх уровней. Каковы сдвиги для $n=1$ и $n=2$, если дельта-функцию перенести в $x=\\frac{L}{4}$?",
+   "en": "Take the perturbation of Q59 ($\\alpha\\delta\\left(x-\\frac{L}{2}\\right)$). Find the shifts of the first three levels. What are the shifts for $n=1$ and $n=2$ if the delta function is moved to $x=\\frac{L}{4}$?"
+  },
+  "figure": "figures/B4-L06-S11.png",
+  "solution": {
+   "uz": [
+    "Siljish — $x_0$ nuqtadagi ehtimollik zichligi: $$\\Delta E_n=\\frac{2\\alpha}{L}\\sin^2\\frac{n\\pi x_0}{L}$$",
+    "$x_0=\\frac{L}{2}$: toq $n$ da do'nglik, juft $n$ da tugun: $$\\Delta E_1=\\frac{2\\alpha}{L},\\quad\\Delta E_2=0,\\quad\\Delta E_3=\\frac{2\\alpha}{L}$$",
+    "$x_0=\\frac{L}{4}$ da manzara teskari: endi $n=2$ ko'proq siljiydi. Q59 ning egizagi. Ko'prik: B3-L11, B3-L04. $$\\Delta E_1=\\frac{\\alpha}{L},\\qquad\\Delta E_2=\\frac{2\\alpha}{L}$$"
+   ],
+   "ru": [
+    "Сдвиг — плотность вероятности в точке $x_0$: $$\\Delta E_n=\\frac{2\\alpha}{L}\\sin^2\\frac{n\\pi x_0}{L}$$",
+    "$x_0=\\frac{L}{2}$: при нечётных $n$ пучность, при чётных $n$ — узел: $$\\Delta E_1=\\frac{2\\alpha}{L},\\quad\\Delta E_2=0,\\quad\\Delta E_3=\\frac{2\\alpha}{L}$$",
+    "При $x_0=\\frac{L}{4}$ картина обратная: теперь сильнее сдвигается $n=2$. Близнец Q59. Мост: B3-L11, B3-L04. $$\\Delta E_1=\\frac{\\alpha}{L},\\qquad\\Delta E_2=\\frac{2\\alpha}{L}$$"
+   ],
+   "en": [
+    "The shift is the probability density at $x_0$: $$\\Delta E_n=\\frac{2\\alpha}{L}\\sin^2\\frac{n\\pi x_0}{L}$$",
+    "$x_0=\\frac{L}{2}$: an antinode for odd $n$, a node for even $n$: $$\\Delta E_1=\\frac{2\\alpha}{L},\\quad\\Delta E_2=0,\\quad\\Delta E_3=\\frac{2\\alpha}{L}$$",
+    "At $x_0=\\frac{L}{4}$ the picture flips: now $n=2$ shifts more. Twin of Q59. Bridge: B3-L11, B3-L04. $$\\Delta E_1=\\frac{\\alpha}{L},\\qquad\\Delta E_2=\\frac{2\\alpha}{L}$$"
+   ]
+  },
+  "rules": [
+   {
+    "uz": "Birinchi tartibli g'alayon: $E_n^{(1)}=\\langle n|H'|n\\rangle$",
+    "ru": "Возмущение первого порядка: $E_n^{(1)}=\\langle n|H'|n\\rangle$",
+    "en": "First-order perturbation: $E_n^{(1)}=\\langle n|H'|n\\rangle$"
+   },
+   null,
+   null
+  ],
+  "basis": {
+   "uz": "Birinchi tartibli g'alayonlar nazariyasi",
+   "ru": "Теория возмущений первого порядка",
+   "en": "First-order perturbation theory"
+  },
+  "answer": "\\frac{2\\alpha}{L},\\ 0,\\ \\frac{2\\alpha}{L};\\ \\frac{\\alpha}{L},\\ \\frac{2\\alpha}{L}",
+  "verified_by_code": true,
+  "check": "_build/content.py::check_S11",
+  "source": "egizak: Q59"
+ },
+ {
+  "id": "B4-L06-S12",
+  "difficulty": "easy",
+  "statement": {
+   "uz": "Q60 dagi $P\\propto p_0^2\\omega^4$ qonuni. Havo molekulalari ko'k ($450\\ \\mathrm{nm}$) yorug'likni qizil ($700\\ \\mathrm{nm}$) ga qaraganda necha marta kuchliroq sochadi? Dipol amplitudasi o'zgarmay, chastota ikki marta kamaysa-chi?",
+   "ru": "Закон $P\\propto p_0^2\\omega^4$ из Q60. Во сколько раз сильнее молекулы воздуха рассеивают синий ($450\\ \\mathrm{nm}$) свет, чем красный ($700\\ \\mathrm{nm}$)? А если при неизменной амплитуде диполя частота уменьшится вдвое?",
+   "en": "Use the law $P\\propto p_0^2\\omega^4$ of Q60. How many times more strongly do air molecules scatter blue ($450\\ \\mathrm{nm}$) light than red ($700\\ \\mathrm{nm}$)? And if the dipole amplitude stays the same but the frequency is halved?"
+  },
+  "figure": "figures/B4-L06-S12.png",
+  "solution": {
+   "uz": [
+    "Molekuladagi dipol amplitudasi deyarli chastotaga bog'liq emas, demak $P\\propto\\omega^4\\propto\\lambda^{-4}$: $$\\frac{P_{450}}{P_{700}}=\\left(\\frac{700}{450}\\right)^4\\approx5.9$$",
+    "Chastota ikki marta kam: $$\\frac{P'}{P}=\\left(\\frac{1}{2}\\right)^4=\\frac{1}{16}$$",
+    "Shuning uchun osmon ko'k, quyosh botishi esa qizg'ish. Q60 ning egizagi. Ko'prik: B2-L23, B2-L21."
+   ],
+   "ru": [
+    "Амплитуда диполя молекулы почти не зависит от частоты, поэтому $P\\propto\\omega^4\\propto\\lambda^{-4}$: $$\\frac{P_{450}}{P_{700}}=\\left(\\frac{700}{450}\\right)^4\\approx5.9$$",
+    "Частота вдвое меньше: $$\\frac{P'}{P}=\\left(\\frac{1}{2}\\right)^4=\\frac{1}{16}$$",
+    "Поэтому небо голубое, а закат красноватый. Близнец Q60. Мост: B2-L23, B2-L21."
+   ],
+   "en": [
+    "The molecular dipole amplitude barely depends on frequency, so $P\\propto\\omega^4\\propto\\lambda^{-4}$: $$\\frac{P_{450}}{P_{700}}=\\left(\\frac{700}{450}\\right)^4\\approx5.9$$",
+    "The frequency is halved: $$\\frac{P'}{P}=\\left(\\frac{1}{2}\\right)^4=\\frac{1}{16}$$",
+    "That is why the sky is blue and sunsets are reddish. Twin of Q60. Bridge: B2-L23, B2-L21."
+   ]
+  },
+  "rules": [
+   {
+    "uz": "Reley sochilishi: $I\\propto\\frac{1}{\\lambda^4}$",
+    "ru": "Рэлеевское рассеяние: $I\\propto\\frac{1}{\\lambda^4}$",
+    "en": "Rayleigh scattering: $I\\propto\\frac{1}{\\lambda^4}$"
+   },
+   {
+    "uz": "Dipol nurlanishi: $P\\propto p_0^2\\omega^4$",
+    "ru": "Дипольное излучение: $P\\propto p_0^2\\omega^4$",
+    "en": "Dipole radiation: $P\\propto p_0^2\\omega^4$"
+   },
+   null
+  ],
+  "basis": {
+   "uz": "Dipol nurlanishi, Reley sochilishi",
+   "ru": "Дипольное излучение, рэлеевское рассеяние",
+   "en": "Dipole radiation, Rayleigh scattering"
+  },
+  "answer": "5.9;\\ \\frac{1}{16}",
+  "verified_by_code": true,
+  "check": "_build/content.py::check_S12",
+  "source": "egizak: Q60"
+ },
+ {
+  "id": "B4-L06-S13",
+  "difficulty": "medium",
+  "statement": {
+   "uz": "Q63 dagi avtobus ($a=g$). Muvozanatda ip vertikal bilan qanday burchak hosil qiladi? Mayatnik yuqoriga $a=g$ tezlanish bilan ko'tarilayotgan liftda bo'lsa, davr $T_0$ ning necha qismi bo'ladi?",
+   "ru": "Автобус из Q63 ($a=g$). Какой угол с вертикалью образует нить в равновесии? Какую часть $T_0$ составит период, если маятник находится в лифте, поднимающемся с ускорением $a=g$ вверх?",
+   "en": "Take the bus of Q63 ($a=g$). What angle does the string make with the vertical at equilibrium? What fraction of $T_0$ is the period if the pendulum is in a lift accelerating upward at $a=g$?"
+  },
+  "figure": "figures/B4-L06-S13.png",
+  "solution": {
+   "uz": [
+    "Avtobus sistemasida inersiya kuchi $-m\\vec{a}$; ip $\\vec{g}'$ bo'ylab orqaga og'adi: $$\\tan\\varphi=\\frac{a}{g}=1\\ \\Rightarrow\\ \\varphi=45^\\circ,\\qquad T=\\left(\\sqrt{2}\\right)^{-1/2}T_0\\approx0.84T_0$$",
+    "Liftda $\\vec{a}$ va $\\vec{g}$ bir chiziqda — algebraik qo'shiladi: $$g'=g+a=2g\\ \\Rightarrow\\ T=\\frac{T_0}{\\sqrt{2}}\\approx0.71T_0$$",
+    "Q63 dagi «0.71» variant aynan shu xato — gorizontal tezlanishni skalyar qo'shish. Q63 ning egizagi. Ko'prik: B2-L02, B1-L20."
+   ],
+   "ru": [
+    "В системе автобуса сила инерции $-m\\vec{a}$; нить отклоняется назад вдоль $\\vec{g}'$: $$\\tan\\varphi=\\frac{a}{g}=1\\ \\Rightarrow\\ \\varphi=45^\\circ,\\qquad T=\\left(\\sqrt{2}\\right)^{-1/2}T_0\\approx0.84T_0$$",
+    "В лифте $\\vec{a}$ и $\\vec{g}$ на одной прямой — складываются алгебраически: $$g'=g+a=2g\\ \\Rightarrow\\ T=\\frac{T_0}{\\sqrt{2}}\\approx0.71T_0$$",
+    "Вариант «0.71» в Q63 — именно эта ошибка: горизонтальное ускорение сложили как скаляр. Близнец Q63. Мост: B2-L02, B1-L20."
+   ],
+   "en": [
+    "In the bus frame the inertial force is $-m\\vec{a}$; the string tilts backward along $\\vec{g}'$: $$\\tan\\varphi=\\frac{a}{g}=1\\ \\Rightarrow\\ \\varphi=45^\\circ,\\qquad T=\\left(\\sqrt{2}\\right)^{-1/2}T_0\\approx0.84T_0$$",
+    "In the lift $\\vec{a}$ and $\\vec{g}$ are collinear and add algebraically: $$g'=g+a=2g\\ \\Rightarrow\\ T=\\frac{T_0}{\\sqrt{2}}\\approx0.71T_0$$",
+    "The option 0.71 in Q63 is exactly this error: adding the horizontal acceleration as a scalar. Twin of Q63. Bridge: B2-L02, B1-L20."
+   ]
+  },
+  "rules": [
+   {
+    "uz": "Noinersial sistemada muvozanat: $\\tan\\varphi=\\frac{a}{g}$",
+    "ru": "Равновесие в неинерциальной системе: $\\tan\\varphi=\\frac{a}{g}$",
+    "en": "Equilibrium in an accelerating frame: $\\tan\\varphi=\\frac{a}{g}$"
+   },
+   {
+    "uz": "Tezlanuvchan sistemadagi mayatnik: $T=2\\pi\\sqrt{\\frac{L}{g'}},\\ g'=\\sqrt{g^2+a^2}$",
+    "ru": "Маятник в ускоренной системе: $T=2\\pi\\sqrt{\\frac{L}{g'}},\\ g'=\\sqrt{g^2+a^2}$",
+    "en": "Pendulum in an accelerating frame: $T=2\\pi\\sqrt{\\frac{L}{g'}},\\ g'=\\sqrt{g^2+a^2}$"
+   },
+   null
+  ],
+  "basis": {
+   "uz": "Noinersial sanoq sistemalari, matematik mayatnik",
+   "ru": "Неинерциальные системы отсчёта, математический маятник",
+   "en": "Non-inertial frames, simple pendulum"
+  },
+  "answer": "45^\\circ;\\ 0.71T_0",
+  "verified_by_code": true,
+  "check": "_build/content.py::check_S13",
+  "source": "egizak: Q63"
+ },
+ {
+  "id": "B4-L06-S14",
+  "difficulty": "medium",
+  "statement": {
+   "uz": "Q64 dagi qonuniyat. Vodorodning $2p$ holati yashash vaqti $1.6\\ \\mathrm{ns}$. $\\mathrm{He}^+$ va $\\mathrm{Li}^{2+}$ uchun yashash vaqtini hamda $\\mathrm{Li}^{2+}$ ning $2p\\to1s$ chizig'i to'lqin uzunligini toping.",
+   "ru": "Закономерность из Q64. Время жизни состояния $2p$ водорода $1.6\\ \\mathrm{ns}$. Найдите времена жизни для $\\mathrm{He}^+$ и $\\mathrm{Li}^{2+}$, а также длину волны линии $2p\\to1s$ иона $\\mathrm{Li}^{2+}$.",
+   "en": "Use the scaling of Q64. The hydrogen $2p$ lifetime is $1.6\\ \\mathrm{ns}$. Find the lifetimes for $\\mathrm{He}^+$ and $\\mathrm{Li}^{2+}$, and the wavelength of the $2p\\to1s$ line of $\\mathrm{Li}^{2+}$."
+  },
+  "figure": "figures/B4-L06-S14.png",
+  "solution": {
+   "uz": [
+    "$\\tau\\propto Z^{-4}$: $$\\tau_{He}=\\frac{1.6}{16}=0.10\\ \\mathrm{ns},\\qquad\\tau_{Li}=\\frac{1.6}{81}\\approx20\\ \\mathrm{ps}$$",
+    "Vodorodda Layman-alfa $\\approx122\\ \\mathrm{nm}$; energiya $Z^2$ marta katta: $$\\lambda_{Li}=\\frac{122}{9}\\approx13.5\\ \\mathrm{nm}$$",
+    "Bu allaqachon yumshoq rentgen sohasi. Q64 ning egizagi. Ko'prik: B3-L09, B3-L14."
+   ],
+   "ru": [
+    "$\\tau\\propto Z^{-4}$: $$\\tau_{He}=\\frac{1.6}{16}=0.10\\ \\mathrm{ns},\\qquad\\tau_{Li}=\\frac{1.6}{81}\\approx20\\ \\mathrm{ps}$$",
+    "У водорода лайман-альфа $\\approx122\\ \\mathrm{nm}$; энергия больше в $Z^2$ раз: $$\\lambda_{Li}=\\frac{122}{9}\\approx13.5\\ \\mathrm{nm}$$",
+    "Это уже мягкий рентген. Близнец Q64. Мост: B3-L09, B3-L14."
+   ],
+   "en": [
+    "$\\tau\\propto Z^{-4}$: $$\\tau_{He}=\\frac{1.6}{16}=0.10\\ \\mathrm{ns},\\qquad\\tau_{Li}=\\frac{1.6}{81}\\approx20\\ \\mathrm{ps}$$",
+    "Hydrogen's Lyman alpha is $\\approx122\\ \\mathrm{nm}$; the energy is $Z^2$ times larger: $$\\lambda_{Li}=\\frac{122}{9}\\approx13.5\\ \\mathrm{nm}$$",
+    "This is already soft X-ray. Twin of Q64. Bridge: B3-L09, B3-L14."
+   ]
+  },
+  "rules": [
+   {
+    "uz": "O'tish tezligi: $\\Gamma\\propto\\omega^3\\left|d\\right|^2\\propto Z^4$",
+    "ru": "Скорость перехода: $\\Gamma\\propto\\omega^3\\left|d\\right|^2\\propto Z^4$",
+    "en": "Transition rate: $\\Gamma\\propto\\omega^3\\left|d\\right|^2\\propto Z^4$"
+   },
+   {
+    "uz": "Vodorodsimon ion spektri: $\\lambda\\propto\\frac{1}{Z^2}$",
+    "ru": "Спектр водородоподобного иона: $\\lambda\\propto\\frac{1}{Z^2}$",
+    "en": "Hydrogen-like spectrum: $\\lambda\\propto\\frac{1}{Z^2}$"
+   },
+   null
+  ],
+  "basis": {
+   "uz": "Vodorodsimon ionlar, o'tish tezligi",
+   "ru": "Водородоподобные ионы, скорость перехода",
+   "en": "Hydrogen-like ions, transition rate"
+  },
+  "answer": "0.10\\ \\mathrm{ns};\\ 20\\ \\mathrm{ps};\\ 13.5\\ \\mathrm{nm}",
+  "verified_by_code": true,
+  "check": "_build/content.py::check_S14",
+  "source": "egizak: Q64"
+ },
+ {
+  "id": "B4-L06-S15",
+  "difficulty": "easy",
+  "statement": {
+   "uz": "Q65 dagi alfa-yemirilish ($K_\\alpha\\approx4.78\\ \\mathrm{MeV}$). Alfa-zarra va qaytish yadrosi ${}^{222}\\mathrm{Rn}$ tezliklarini toping ($m_\\alpha c^2=3727\\ \\mathrm{MeV}$). Norelyativistik formula yaroqlimi?",
+   "ru": "Альфа-распад из Q65 ($K_\\alpha\\approx4.78\\ \\mathrm{MeV}$). Найдите скорости альфа-частицы и ядра отдачи ${}^{222}\\mathrm{Rn}$ ($m_\\alpha c^2=3727\\ \\mathrm{MeV}$). Применима ли нерелятивистская формула?",
+   "en": "Take the alpha decay of Q65 ($K_\\alpha\\approx4.78\\ \\mathrm{MeV}$). Find the speeds of the alpha particle and of the recoiling ${}^{222}\\mathrm{Rn}$ ($m_\\alpha c^2=3727\\ \\mathrm{MeV}$). Is the non-relativistic formula valid?"
+  },
+  "figure": "figures/B4-L06-S15.png",
+  "solution": {
+   "uz": [
+    "$K\\ll mc^2$ — norelyativistik: $$\\frac{v_\\alpha}{c}=\\sqrt{\\frac{2\\cdot4.78}{3727}}\\approx0.051,\\qquad v_\\alpha\\approx1.5\\cdot10^7\\ \\mathrm{m/s}$$",
+    "Impulslar teng: $$v_{Rn}=v_\\alpha\\frac{4}{222}\\approx2.7\\cdot10^5\\ \\mathrm{m/s}$$",
+    "$\\beta\\approx0.05$, xato $\\beta^2$ tartibida — taxminan $0.2$ foiz. Q65 ning egizagi. Ko'prik: B3-L24, B1-L14."
+   ],
+   "ru": [
+    "$K\\ll mc^2$ — нерелятивистски: $$\\frac{v_\\alpha}{c}=\\sqrt{\\frac{2\\cdot4.78}{3727}}\\approx0.051,\\qquad v_\\alpha\\approx1.5\\cdot10^7\\ \\mathrm{m/s}$$",
+    "Импульсы равны: $$v_{Rn}=v_\\alpha\\frac{4}{222}\\approx2.7\\cdot10^5\\ \\mathrm{m/s}$$",
+    "$\\beta\\approx0.05$, ошибка порядка $\\beta^2$ — около $0.2$ процента. Близнец Q65. Мост: B3-L24, B1-L14."
+   ],
+   "en": [
+    "$K\\ll mc^2$, so non-relativistic: $$\\frac{v_\\alpha}{c}=\\sqrt{\\frac{2\\cdot4.78}{3727}}\\approx0.051,\\qquad v_\\alpha\\approx1.5\\cdot10^7\\ \\mathrm{m/s}$$",
+    "The momenta are equal: $$v_{Rn}=v_\\alpha\\frac{4}{222}\\approx2.7\\cdot10^5\\ \\mathrm{m/s}$$",
+    "$\\beta\\approx0.05$, so the error is of order $\\beta^2$, about $0.2$ percent. Twin of Q65. Bridge: B3-L24, B1-L14."
+   ]
+  },
+  "rules": [
+   {
+    "uz": "Kinetik energiyadan tezlik: $v=c\\sqrt{\\frac{2K}{mc^2}}$",
+    "ru": "Скорость из кинетической энергии: $v=c\\sqrt{\\frac{2K}{mc^2}}$",
+    "en": "Speed from kinetic energy: $v=c\\sqrt{\\frac{2K}{mc^2}}$"
+   },
+   {
+    "uz": "Portlashda impuls: $m_1v_1=m_2v_2,\\ \\frac{K_1}{K_2}=\\frac{m_2}{m_1}$",
+    "ru": "Импульс при разрыве: $m_1v_1=m_2v_2,\\ \\frac{K_1}{K_2}=\\frac{m_2}{m_1}$",
+    "en": "Momentum in an explosion: $m_1v_1=m_2v_2,\\ \\frac{K_1}{K_2}=\\frac{m_2}{m_1}$"
+   },
+   null
+  ],
+  "basis": {
+   "uz": "Impulsning saqlanishi, kinetik energiya",
+   "ru": "Сохранение импульса, кинетическая энергия",
+   "en": "Conservation of momentum, kinetic energy"
+  },
+  "answer": "1.5\\cdot10^7\\ \\mathrm{m/s};\\ 2.7\\cdot10^5\\ \\mathrm{m/s}",
+  "verified_by_code": true,
+  "check": "_build/content.py::check_S15",
+  "source": "egizak: Q65"
+ },
+ {
+  "id": "B4-L06-S16",
+  "difficulty": "hard",
+  "statement": {
+   "uz": "Q66 dagi zona $E(k)=-2A\\cos ka$, $A=1.0\\ \\mathrm{eV}$, $a=0.30\\ \\mathrm{nm}$. Zona kengligini, zona tubi va tepasidagi effektiv massani ($m_e$ birligida) va elektronning eng katta guruh tezligini toping.",
+   "ru": "Зона из Q66 $E(k)=-2A\\cos ka$, $A=1.0\\ \\mathrm{eV}$, $a=0.30\\ \\mathrm{nm}$. Найдите ширину зоны, эффективную массу у дна и у потолка зоны (в единицах $m_e$) и наибольшую групповую скорость электрона.",
+   "en": "Take the band of Q66, $E(k)=-2A\\cos ka$, with $A=1.0\\ \\mathrm{eV}$ and $a=0.30\\ \\mathrm{nm}$. Find the bandwidth, the effective mass at the bottom and top of the band (in units of $m_e$) and the electron's greatest group velocity."
+  },
+  "figure": "figures/B4-L06-S16.png",
+  "solution": {
+   "uz": [
+    "Kenglik $E\\left(\\frac{\\pi}{a}\\right)-E(0)=4A$; tubda: $$\\frac{m^*}{m_e}=\\frac{\\left(\\hbar c\\right)^2}{2m_ec^2Aa^2}=\\frac{197.3^2}{2\\cdot0.511\\cdot10^6\\cdot1.0\\cdot0.30^2}\\approx0.42$$",
+    "Tepada $\\frac{d^2E}{dk^2}=-2Aa^2$ — massa manfiy: $$m^*\\approx-0.42m_e$$",
+    "$v_g=\\frac{2Aa}{\\hbar}\\sin ka$, maksimum $ka=\\frac{\\pi}{2}$ da. Q66 ning egizagi. Ko'prik: B3-L26. $$v_{max}=\\frac{2\\cdot1.0\\ \\mathrm{eV}\\cdot0.30\\ \\mathrm{nm}}{\\hbar}\\approx9.1\\cdot10^5\\ \\mathrm{m/s}$$"
+   ],
+   "ru": [
+    "Ширина $E\\left(\\frac{\\pi}{a}\\right)-E(0)=4A$; у дна: $$\\frac{m^*}{m_e}=\\frac{\\left(\\hbar c\\right)^2}{2m_ec^2Aa^2}=\\frac{197.3^2}{2\\cdot0.511\\cdot10^6\\cdot1.0\\cdot0.30^2}\\approx0.42$$",
+    "У потолка $\\frac{d^2E}{dk^2}=-2Aa^2$ — масса отрицательна: $$m^*\\approx-0.42m_e$$",
+    "$v_g=\\frac{2Aa}{\\hbar}\\sin ka$, максимум при $ka=\\frac{\\pi}{2}$. Близнец Q66. Мост: B3-L26. $$v_{max}=\\frac{2\\cdot1.0\\ \\mathrm{eV}\\cdot0.30\\ \\mathrm{nm}}{\\hbar}\\approx9.1\\cdot10^5\\ \\mathrm{m/s}$$"
+   ],
+   "en": [
+    "The width is $E\\left(\\frac{\\pi}{a}\\right)-E(0)=4A$; at the bottom: $$\\frac{m^*}{m_e}=\\frac{\\left(\\hbar c\\right)^2}{2m_ec^2Aa^2}=\\frac{197.3^2}{2\\cdot0.511\\cdot10^6\\cdot1.0\\cdot0.30^2}\\approx0.42$$",
+    "At the top $\\frac{d^2E}{dk^2}=-2Aa^2$, so the mass is negative: $$m^*\\approx-0.42m_e$$",
+    "$v_g=\\frac{2Aa}{\\hbar}\\sin ka$, largest at $ka=\\frac{\\pi}{2}$. Twin of Q66. Bridge: B3-L26. $$v_{max}=\\frac{2\\cdot1.0\\ \\mathrm{eV}\\cdot0.30\\ \\mathrm{nm}}{\\hbar}\\approx9.1\\cdot10^5\\ \\mathrm{m/s}$$"
+   ]
+  },
+  "rules": [
+   {
+    "uz": "Effektiv massa: $\\frac{1}{m^*}=\\frac{1}{\\hbar^2}\\frac{d^2E}{dk^2}$",
+    "ru": "Эффективная масса: $\\frac{1}{m^*}=\\frac{1}{\\hbar^2}\\frac{d^2E}{dk^2}$",
+    "en": "Effective mass: $\\frac{1}{m^*}=\\frac{1}{\\hbar^2}\\frac{d^2E}{dk^2}$"
+   },
+   null,
+   {
+    "uz": "Guruh tezligi: $v_g=\\frac{1}{\\hbar}\\frac{dE}{dk}$",
+    "ru": "Групповая скорость: $v_g=\\frac{1}{\\hbar}\\frac{dE}{dk}$",
+    "en": "Group velocity: $v_g=\\frac{1}{\\hbar}\\frac{dE}{dk}$"
+   }
+  ],
+  "basis": {
+   "uz": "Zona nazariyasi, effektiv massa, guruh tezligi",
+   "ru": "Зонная теория, эффективная масса, групповая скорость",
+   "en": "Band theory, effective mass, group velocity"
+  },
+  "answer": "4.0\\ \\mathrm{eV};\\ 0.42m_e,\\ -0.42m_e;\\ 9.1\\cdot10^5\\ \\mathrm{m/s}",
+  "verified_by_code": true,
+  "check": "_build/content.py::check_S16",
+  "source": "egizak: Q66"
+ },
+ {
+  "id": "B4-L06-S17",
+  "difficulty": "medium",
+  "statement": {
+   "uz": "Q67 dagi foton gazi ($V\\to8V$, $T\\to\\frac{T}{2}$). Nurlanish energiyasi qanday o'zgaradi va uning qayerga ketadi? Hozir relikt nurlanish harorati $2.7\\ \\mathrm{K}$; koinot $1100$ marta kichik bo'lganda u qancha edi?",
+   "ru": "Фотонный газ из Q67 ($V\\to8V$, $T\\to\\frac{T}{2}$). Как изменится энергия излучения и куда она уходит? Сейчас температура реликтового излучения $2.7\\ \\mathrm{K}$; какой она была, когда Вселенная была в $1100$ раз меньше?",
+   "en": "Take the photon gas of Q67 ($V\\to8V$, $T\\to\\frac{T}{2}$). How does the radiation energy change, and where does it go? Today the cosmic background is at $2.7\\ \\mathrm{K}$; what was it when the universe was $1100$ times smaller?"
+  },
+  "figure": "figures/B4-L06-S17.png",
+  "solution": {
+   "uz": [
+    "$U\\propto VT^4$: $$\\frac{U'}{U}=8\\cdot\\left(\\frac{1}{2}\\right)^4=\\frac{1}{2}$$",
+    "Adiabatada $Q=0$ — yo'qolgan yarmi devorlarni itarishdagi ishga ketdi (bosim $\\frac{u}{3}$). Chiziqli o'lcham $a$ bo'lsa $V\\propto a^3$, demak $T\\propto\\frac{1}{a}$: $$T=2.7\\cdot1100\\approx3.0\\cdot10^3\\ \\mathrm{K}$$",
+    "Shu haroratda vodorod ionlanmay qoladi — koinot «shaffof» bo'ladi. Q67 ning egizagi. Ko'prik: B3-L18, B3-L27."
+   ],
+   "ru": [
+    "$U\\propto VT^4$: $$\\frac{U'}{U}=8\\cdot\\left(\\frac{1}{2}\\right)^4=\\frac{1}{2}$$",
+    "При адиабате $Q=0$ — потерянная половина ушла на работу против стенок (давление $\\frac{u}{3}$). Если линейный размер $a$, то $V\\propto a^3$, значит $T\\propto\\frac{1}{a}$: $$T=2.7\\cdot1100\\approx3.0\\cdot10^3\\ \\mathrm{K}$$",
+    "При такой температуре водород перестаёт быть ионизованным — Вселенная становится «прозрачной». Близнец Q67. Мост: B3-L18, B3-L27."
+   ],
+   "en": [
+    "$U\\propto VT^4$: $$\\frac{U'}{U}=8\\cdot\\left(\\frac{1}{2}\\right)^4=\\frac{1}{2}$$",
+    "With $Q=0$ the lost half went into work on the walls (pressure $\\frac{u}{3}$). With linear size $a$, $V\\propto a^3$, so $T\\propto\\frac{1}{a}$: $$T=2.7\\cdot1100\\approx3.0\\cdot10^3\\ \\mathrm{K}$$",
+    "At that temperature hydrogen stops being ionized and the universe becomes transparent. Twin of Q67. Bridge: B3-L18, B3-L27."
+   ]
+  },
+  "rules": [
+   {
+    "uz": "Nurlanish energiyasi: $U=aVT^4,\\ p=\\frac{U}{3V}$",
+    "ru": "Энергия излучения: $U=aVT^4,\\ p=\\frac{U}{3V}$",
+    "en": "Radiation energy: $U=aVT^4,\\ p=\\frac{U}{3V}$"
+   },
+   {
+    "uz": "Foton gazi: $S\\propto VT^3=\\mathrm{const}$",
+    "ru": "Фотонный газ: $S\\propto VT^3=\\mathrm{const}$",
+    "en": "Photon gas: $S\\propto VT^3=\\mathrm{const}$"
+   },
+   null
+  ],
+  "basis": {
+   "uz": "Qora jism nurlanishi termodinamikasi",
+   "ru": "Термодинамика излучения чёрного тела",
+   "en": "Thermodynamics of blackbody radiation"
+  },
+  "answer": "\\frac{U}{2};\\ 3.0\\cdot10^3\\ \\mathrm{K}",
+  "verified_by_code": true,
+  "check": "_build/content.py::check_S17",
+  "source": "egizak: Q67"
+ },
+ {
+  "id": "B4-L06-S18",
+  "difficulty": "medium",
+  "statement": {
+   "uz": "Q68 dagi Koriolis og'ishi. $60^\\circ$ kenglikda xuddi shu $100\\ \\mathrm{m}$ minoradan tushgan tosh qanchaga og'adi? Ekvatorda balandlik $400\\ \\mathrm{m}$ bo'lsa-chi?",
+   "ru": "Отклонение Кориолиса из Q68. На сколько отклонится камень, упавший с такой же башни $100\\ \\mathrm{m}$ на широте $60^\\circ$? А на экваторе с высоты $400\\ \\mathrm{m}$?",
+   "en": "Take the Coriolis deflection of Q68. How far is a stone deflected when dropped from the same $100\\ \\mathrm{m}$ tower at latitude $60^\\circ$? And at the equator from $400\\ \\mathrm{m}$?"
+  },
+  "figure": "figures/B4-L06-S18.png",
+  "solution": {
+   "uz": [
+    "Faqat $\\vec{\\omega}$ ning gorizontal tashkil etuvchisi $\\omega\\cos\\varphi$ sharqqa og'diradi: $$x_{60}=2.2\\cdot\\cos60^\\circ\\approx1.1\\ \\mathrm{cm}$$",
+    "$x\\propto t^3\\propto h^{3/2}$: $$x_{400}=2.2\\cdot4^{3/2}\\approx17\\ \\mathrm{cm}$$",
+    "Ikki karra balandlik — og'ish $2\\sqrt{2}$ marta. Q68 ning egizagi. Ko'prik: B2-L02, B1-L09."
+   ],
+   "ru": [
+    "К востоку отклоняет только горизонтальная составляющая $\\vec{\\omega}$, равная $\\omega\\cos\\varphi$: $$x_{60}=2.2\\cdot\\cos60^\\circ\\approx1.1\\ \\mathrm{cm}$$",
+    "$x\\propto t^3\\propto h^{3/2}$: $$x_{400}=2.2\\cdot4^{3/2}\\approx17\\ \\mathrm{cm}$$",
+    "Вдвое выше — отклонение в $2\\sqrt{2}$ раза больше. Близнец Q68. Мост: B2-L02, B1-L09."
+   ],
+   "en": [
+    "Only the horizontal component of $\\vec{\\omega}$, $\\omega\\cos\\varphi$, deflects eastward: $$x_{60}=2.2\\cdot\\cos60^\\circ\\approx1.1\\ \\mathrm{cm}$$",
+    "$x\\propto t^3\\propto h^{3/2}$: $$x_{400}=2.2\\cdot4^{3/2}\\approx17\\ \\mathrm{cm}$$",
+    "Twice the height gives $2\\sqrt{2}$ times the deflection. Twin of Q68. Bridge: B2-L02, B1-L09."
+   ]
+  },
+  "rules": [
+   {
+    "uz": "Koriolis og'ishi: $x=\\frac{1}{3}\\omega gt^3\\cos\\varphi$",
+    "ru": "Отклонение Кориолиса: $x=\\frac{1}{3}\\omega gt^3\\cos\\varphi$",
+    "en": "Coriolis deflection: $x=\\frac{1}{3}\\omega gt^3\\cos\\varphi$"
+   },
+   null,
+   null
+  ],
+  "basis": {
+   "uz": "Koriolis kuchi, erkin tushish",
+   "ru": "Сила Кориолиса, свободное падение",
+   "en": "Coriolis force, free fall"
+  },
+  "answer": "1.1\\ \\mathrm{cm};\\ 17\\ \\mathrm{cm}",
+  "verified_by_code": true,
+  "check": "_build/content.py::check_S18",
+  "source": "egizak: Q68"
+ }
+]

@@ -1,0 +1,485 @@
+[
+ {
+  "t": "h1",
+  "uz": "RLC zanjiri uchun Om qonuni, rezonans, quvvat koeffitsiyenti",
+  "ru": "Закон Ома для RLC-цепи, резонанс, коэффициент мощности"
+ },
+ {
+  "t": "goal",
+  "rows": [
+   {
+    "k": {
+     "uz": "RLC uchun Om qonuni",
+     "ru": "Закон Ома для RLC"
+    },
+    "v": {
+     "uz": "Z = √(R² + (XL − XC)²), I = U/Z, kuchlanishlar vektor yig'indisi",
+     "ru": "Z = √(R² + (XL − XC)²), I = U/Z, векторная сумма напряжений"
+    },
+    "a": "n11",
+    "q": [
+     "Q01",
+     "Q06"
+    ]
+   },
+   {
+    "k": {
+     "uz": "Faza siljishi",
+     "ru": "Сдвиг фаз"
+    },
+    "v": {
+     "uz": "tg φ = (XL − XC)/R, cos φ = R/Z, zanjir xarakteri",
+     "ru": "tg φ = (XL − XC)/R, cos φ = R/Z, характер цепи"
+    },
+    "a": "n16",
+    "q": [
+     "Q08",
+     "Q10"
+    ]
+   },
+   {
+    "k": {
+     "uz": "Rezonans",
+     "ru": "Резонанс"
+    },
+    "v": {
+     "uz": "ω₀ = 1/√(LC), Z = R, Imax = U/R",
+     "ru": "ω₀ = 1/√(LC), Z = R, Imax = U/R"
+    },
+    "a": "n20",
+    "q": [
+     "Q02",
+     "Q03",
+     "Q07",
+     "Q09",
+     "Q14",
+     "Q15"
+    ]
+   },
+   {
+    "k": {
+     "uz": "Kuchlanishlar rezonansi",
+     "ru": "Резонанс напряжений"
+    },
+    "v": {
+     "uz": "UL = UC = QU, Q = √(L/C)/R",
+     "ru": "UL = UC = QU, Q = √(L/C)/R"
+    },
+    "a": "n25",
+    "q": [
+     "Q12"
+    ]
+   },
+   {
+    "k": {
+     "uz": "Quvvat koeffitsiyenti",
+     "ru": "Коэффициент мощности"
+    },
+    "v": {
+     "uz": "P = UI cos φ = I²R, kompensatsiya",
+     "ru": "P = UI cos φ = I²R, компенсация"
+    },
+    "a": "n35",
+    "q": [
+     "Q04",
+     "Q05",
+     "Q11",
+     "Q13"
+    ]
+   }
+  ]
+ },
+ {
+  "t": "x"
+ },
+ {
+  "t": "h2",
+  "uz": "1. Nimani bilamiz va nima yangi",
+  "ru": "1. Что мы знаем и что нового"
+ },
+ {
+  "t": "li",
+  "uz": "K11-L08 da har bir element alohida o'rganildi: rezistorda tok va kuchlanish bir fazada, kondensatorda tok $\\frac\\pi2$ oldinda ($X_C=\\frac{1}{\\omega C}$), g'altakda kuchlanish $\\frac\\pi2$ oldinda ($X_L=\\omega L$); parallel tarmoqlarda toklar vektor qo'shiladi. K11-L07 dan konturning xususiy chastotasi $\\omega_0=\\frac{1}{\\sqrt{LC}}$ va so'nish bahosi $\\frac{\\Delta W}{W}\\approx\\frac{RT}{L}$ ma'lum.",
+  "ru": "В K11-L08 каждый элемент изучен отдельно: в резисторе ток и напряжение в одной фазе, в конденсаторе ток опережает на $\\frac\\pi2$ ($X_C=\\frac{1}{\\omega C}$), в катушке напряжение опережает на $\\frac\\pi2$ ($X_L=\\omega L$); в параллельных ветвях токи складываются векторно. Из K11-L07 известны собственная частота контура $\\omega_0=\\frac{1}{\\sqrt{LC}}$ и оценка затухания $\\frac{\\Delta W}{W}\\approx\\frac{RT}{L}$."
+ },
+ {
+  "t": "li",
+  "uz": "Yangi savollar: uchta element ketma-ket ulansa, tok qanday topiladi; nima uchun g'altakdagi voltmetr manbadagidan katta kuchlanish ko'rsatishi mumkin; rezonans nima va radio uni qanday ishlatadi; nega o'zgaruvchan tokda quvvat $UI$ ga teng emas va korxonalar nega kondensator o'rnatadi.",
+  "ru": "Новые вопросы: как найти ток, если три элемента включены последовательно; почему вольтметр на катушке может показывать больше, чем на источнике; что такое резонанс и как его использует радио; почему в цепи переменного тока мощность не равна $UI$ и зачем предприятия ставят конденсаторы."
+ },
+ {
+  "t": "h2",
+  "uz": "2. Ketma-ket RLC zanjir: kuchlanishlarni qo'shish",
+  "ru": "2. Последовательная RLC-цепь: сложение напряжений"
+ },
+ {
+  "t": "li",
+  "uz": "Zanjirda rezistor, g'altak va kondensator bitta tarmoqda — ketma-ket joylashgan [[F01]]. Hamma elementlardan **bir xil tok** $i=I_m\\cos\\omega t$ o'tadi, uni vektor diagrammada tik yo'naltiramiz. Har bir ondagi kuchlanishlar algebraik qo'shiladi: $u=u_R+u_L+u_C$. Lekin ularning fazalari har xil, shuning uchun **amplitudalar vektor qo'shiladi**: $\\vec U_R$ tok bo'ylab, $\\vec U_L$ undan $\\frac\\pi2$ oldinda, $\\vec U_C$ esa $\\frac\\pi2$ orqada — $\\vec U_L$ ga qarama-qarshi.",
+  "ru": "Резистор, катушка и конденсатор включены последовательно [[F01]]. Через все элементы идёт **один и тот же ток** $i=I_m\\cos\\omega t$, на векторной диаграмме направим его вертикально. Мгновенные напряжения складываются алгебраически: $u=u_R+u_L+u_C$. Но их фазы различны, поэтому **амплитуды складываются векторно**: $\\vec U_R$ вдоль тока, $\\vec U_L$ опережает его на $\\frac\\pi2$, $\\vec U_C$ отстаёт на $\\frac\\pi2$ — противоположно $\\vec U_L$."
+ },
+ {
+  "t": "fig",
+  "fig": "F01",
+  "src": {
+   "uz": "figures/K11-L09-F01.png",
+   "ru": "figures/K11-L09-F01-ru.png"
+  },
+  "cap": {
+   "uz": "1-rasm. Ketma-ket RLC zanjir va kuchlanishlar vektor diagrammasi",
+   "ru": "Рис. 1. Последовательная RLC-цепь и векторная диаграмма напряжений"
+  }
+ },
+ {
+  "t": "m",
+  "m": "U_m=\\sqrt{U_R^2+(U_L-U_C)^2}"
+ },
+ {
+  "t": "li",
+  "uz": "Shuning uchun voltmetrlar ko'rsatishlarining oddiy yig'indisi manba kuchlanishiga teng emas. Misol: $R=30\\ \\Omega$, $X_L=80\\ \\Omega$, $X_C=40\\ \\Omega$, effektiv tok $2\\ \\mathrm{A}$: $U_R=60\\ \\mathrm{V}$, $U_L=160\\ \\mathrm{V}$, $U_C=80\\ \\mathrm{V}$, manba esa atigi $\\sqrt{60^2+80^2}=100\\ \\mathrm{V}$. G'altakdagi kuchlanish manbanikidan katta — bu xato emas: $\\vec U_L$ va $\\vec U_C$ bir-birini qisman yo'qotadi.",
+  "ru": "Поэтому простая сумма показаний вольтметров не равна напряжению источника. Пример: $R=30\\ \\Omega$, $X_L=80\\ \\Omega$, $X_C=40\\ \\Omega$, действующий ток $2\\ \\mathrm{A}$: $U_R=60\\ \\mathrm{V}$, $U_L=160\\ \\mathrm{V}$, $U_C=80\\ \\mathrm{V}$, а источник — всего $\\sqrt{60^2+80^2}=100\\ \\mathrm{V}$. Напряжение на катушке больше, чем на источнике, — это не ошибка: $\\vec U_L$ и $\\vec U_C$ частично гасят друг друга."
+ },
+ {
+  "t": "h2",
+  "uz": "3. Om qonuni va to'la qarshilik",
+  "ru": "3. Закон Ома и полное сопротивление"
+ },
+ {
+  "t": "li",
+  "uz": "$U_R=IR$, $U_L=IX_L$, $U_C=IX_C$ ni qo'ysak, $U_m=I_m\\sqrt{R^2+(X_L-X_C)^2}$. Bu tenglikni effektiv qiymatlarga o'tkazsak, ketma-ket RLC zanjir uchun Om qonuni hosil bo'ladi:",
+  "ru": "Подставив $U_R=IR$, $U_L=IX_L$, $U_C=IX_C$, получим $U_m=I_m\\sqrt{R^2+(X_L-X_C)^2}$. Отсюда закон Ома для цепи переменного тока:"
+ },
+ {
+  "t": "m",
+  "m": "I_m=\\frac{U_m}{Z},\\qquad I_{ef}=\\frac{U_{ef}}{Z},\\qquad Z=\\sqrt{R^2+\\left(\\omega L-\\frac{1}{\\omega C}\\right)^2}"
+ },
+ {
+  "t": "li",
+  "uz": "$Z$ — **to'la qarshilik** (impedans), $X=X_L-X_C$ — zanjirning reaktiv qarshiligi. $R$, $X$ va $Z$ to'g'ri burchakli **qarshiliklar uchburchagini** tashkil etadi [[F02]]: $Z$ — gipotenuza, shuning uchun $Z\\geq R$. 2-bo'limdagi misolda $Z=\\sqrt{30^2+40^2}=50\\ \\Omega$, $100\\ \\mathrm{V}$ da $I=2\\ \\mathrm{A}$ ✓. Xususiy hollar: faqat $R$ va $L$ — $Z=\\sqrt{R^2+X_L^2}$; faqat $R$ va $C$ — $Z=\\sqrt{R^2+X_C^2}$; ideal $L$ va $C$ — $Z=|X_L-X_C|$.",
+  "ru": "$Z$ — **полное сопротивление** (импеданс), $X=X_L-X_C$ — реактивное сопротивление цепи. $R$, $X$ и $Z$ образуют прямоугольный **треугольник сопротивлений** [[F02]]: $Z$ — гипотенуза, поэтому $Z\\geq R$. В примере раздела 2 $Z=\\sqrt{30^2+40^2}=50\\ \\Omega$, при $100\\ \\mathrm{V}$ $I=2\\ \\mathrm{A}$ ✓. Частные случаи: только $R$ и $L$ — $Z=\\sqrt{R^2+X_L^2}$; только $R$ и $C$ — $Z=\\sqrt{R^2+X_C^2}$; идеальные $L$ и $C$ — $Z=|X_L-X_C|$."
+ },
+ {
+  "t": "fig",
+  "fig": "F02",
+  "src": {
+   "uz": "figures/K11-L09-F02.png",
+   "ru": "figures/K11-L09-F02-ru.png"
+  },
+  "cap": {
+   "uz": "2-rasm. Qarshiliklar uchburchagi",
+   "ru": "Рис. 2. Треугольник сопротивлений"
+  }
+ },
+ {
+  "t": "h2",
+  "uz": "4. Faza siljishi va zanjir xarakteri",
+  "ru": "4. Сдвиг фаз и характер цепи"
+ },
+ {
+  "t": "m",
+  "m": "\\mathrm{tg}\\,\\varphi=\\frac{U_L-U_C}{U_R}=\\frac{X_L-X_C}{R},\\qquad \\cos\\varphi=\\frac{R}{Z}"
+ },
+ {
+  "t": "li",
+  "uz": "$\\varphi$ — umumiy kuchlanishning tokka nisbatan faza siljishi. $X_L>X_C$ bo'lsa, $\\varphi>0$: kuchlanish tokdan oldinda, zanjir **induktiv xarakterli** (yuqori chastotalarda). $X_L<X_C$ bo'lsa, $\\varphi<0$: tok oldinda, zanjir **sig'im xarakterli** (past chastotalarda). 2-bo'limdagi misolda $\\mathrm{tg}\\,\\varphi=\\frac{40}{30}$, $\\varphi\\approx53^\\circ$, $\\cos\\varphi=0.6$ — induktiv xarakter.",
+  "ru": "$\\varphi$ — сдвиг фаз общего напряжения относительно тока. При $X_L>X_C$ $\\varphi>0$: напряжение опережает ток, цепь **индуктивного характера** (на высоких частотах). При $X_L<X_C$ $\\varphi<0$: ток опережает, цепь **ёмкостного характера** (на низких частотах). В примере раздела 2 $\\mathrm{tg}\\,\\varphi=\\frac{40}{30}$, $\\varphi\\approx53^\\circ$, $\\cos\\varphi=0.6$ — индуктивный характер."
+ },
+ {
+  "t": "li",
+  "uz": "**Real g'altak** — rezistor va ideal g'altakning ketma-ket ulanishi: simning qarshiligi $R$ va induktivlik $L$. O'zgarmas tokda faqat $R$ ishlaydi, o'zgaruvchan tokda $Z=\\sqrt{R^2+X_L^2}$. Shuning uchun bir g'altakni avval o'zgarmas, keyin o'zgaruvchan kuchlanishga ulab, uning $R$ va $L$ ini o'lchash mumkin (yechilgan masalalarga qarang).",
+  "ru": "**Реальная катушка** — последовательное соединение резистора и идеальной катушки: сопротивление провода $R$ и индуктивность $L$. При постоянном токе работает только $R$, при переменном $Z=\\sqrt{R^2+X_L^2}$. Поэтому, подключив катушку сначала к постоянному, затем к переменному напряжению, можно измерить её $R$ и $L$ (см. решённые задачи)."
+ },
+ {
+  "t": "h2",
+  "uz": "5. Rezonans",
+  "ru": "5. Резонанс"
+ },
+ {
+  "t": "li",
+  "uz": "Chastota o'zgarganda $X_L$ ortadi, $X_C$ kamayadi. Ular tenglashgan chastotada reaktiv qarshilik nolga teng, $Z$ eng kichik ($Z=R$) va tok eng katta — bu **rezonans**:",
+  "ru": "При изменении частоты $X_L$ растёт, $X_C$ убывает. На частоте, где они равны, реактивное сопротивление равно нулю, $Z$ минимально ($Z=R$) и ток максимален — это **резонанс**:"
+ },
+ {
+  "t": "m",
+  "m": "\\omega_0L=\\frac{1}{\\omega_0C}\\ \\Rightarrow\\ \\omega_0=\\frac{1}{\\sqrt{LC}},\\qquad I_{max}=\\frac{U}{R},\\qquad \\varphi=0"
+ },
+ {
+  "t": "li",
+  "uz": "Rezonans chastotasi K11-L07 dagi konturning **xususiy chastotasiga** teng: tashqi kuchlanish chastotasi konturning o'z tebranish chastotasiga to'g'ri kelganda, manba har davrda «o'z vaqtida itaradi» (arg'imchoq kabi). Rezonansda zanjir sof aktiv: tok va kuchlanish bir fazada. Misol: $L=0.5\\ \\mathrm{H}$, $C=8\\ \\mu\\mathrm{F}$ — $\\omega_0=500\\ \\mathrm{s^{-1}}$, $\\nu_0\\approx80\\ \\mathrm{Hz}$. Tok amplitudasining chastotaga bog'liqligi — **rezonans egri chizig'i** [[F03]]: $R$ qancha kichik bo'lsa, cho'qqi shuncha baland va ingichka.",
+  "ru": "Частота резонанса равна **собственной частоте** контура из K11-L07: когда частота внешнего напряжения совпадает с частотой собственных колебаний, источник каждый период «подталкивает вовремя» (как качели). При резонансе цепь чисто активная: ток и напряжение в одной фазе. Пример: $L=0.5\\ \\mathrm{H}$, $C=8\\ \\mu\\mathrm{F}$ — $\\omega_0=500\\ \\mathrm{s^{-1}}$, $\\nu_0\\approx80\\ \\mathrm{Hz}$. Зависимость амплитуды тока от частоты — **резонансная кривая** [[F03]]: чем меньше $R$, тем выше и уже пик."
+ },
+ {
+  "t": "fig",
+  "fig": "F03",
+  "src": {
+   "uz": "figures/K11-L09-F03.png",
+   "ru": "figures/K11-L09-F03-ru.png"
+  },
+  "cap": {
+   "uz": "3-rasm. Rezonans egri chiziqlari",
+   "ru": "Рис. 3. Резонансные кривые"
+  }
+ },
+ {
+  "t": "h2",
+  "uz": "6. Kuchlanishlar rezonansi va asllik",
+  "ru": "6. Резонанс напряжений и добротность"
+ },
+ {
+  "t": "li",
+  "uz": "Rezonansda $U_L=U_C=IX_L=\\frac UR\\sqrt{\\frac LC}$. Bu kuchlanishlar manba kuchlanishidan **ko'p marta katta** bo'lishi mumkin, lekin qarama-qarshi fazada bo'lib, bir-birini to'liq yo'qotadi [[F04]] — shuning uchun ketma-ket rezonans **kuchlanishlar rezonansi** deyiladi. Nisbat konturning **aslligi** deyiladi:",
+  "ru": "При резонансе $U_L=U_C=IX_L=\\frac UR\\sqrt{\\frac LC}$. Эти напряжения могут быть **во много раз больше** напряжения источника, но, будучи в противофазе, полностью компенсируют друг друга [[F04]] — поэтому последовательный резонанс называют **резонансом напряжений**. Отношение называют **добротностью** контура:"
+ },
+ {
+  "t": "m",
+  "m": "Q=\\frac{U_L}{U}=\\frac{U_C}{U}=\\frac{\\rho}{R},\\qquad \\rho=\\sqrt{\\frac LC}"
+ },
+ {
+  "t": "fig",
+  "fig": "F04",
+  "src": {
+   "uz": "figures/K11-L09-F04.png",
+   "ru": "figures/K11-L09-F04-ru.png"
+  },
+  "cap": {
+   "uz": "4-rasm. Kuchlanishlar rezonansi",
+   "ru": "Рис. 4. Резонанс напряжений"
+  }
+ },
+ {
+  "t": "li",
+  "uz": "Misol: $L=80\\ \\mathrm{mH}$, $C=2\\ \\mu\\mathrm{F}$ — $\\rho=200\\ \\Omega$; $R=8\\ \\Omega$ bo'lsa $Q=25$, va $4\\ \\mathrm{V}$ manbada g'altak va kondensatordagi kuchlanish $100\\ \\mathrm{V}$ ga yetadi. Kondensator bunday kuchlanishga mo'ljallanmagan bo'lsa, **teshiladi** — elektrotexnikada rezonansdan ehtiyot bo'linadi. Asllik so'nish bilan bog'liq: rezonansda bir davrdagi nisbiy yo'qotish $\\frac{RT}{L}=\\frac{2\\pi R}{\\omega_0L}=\\frac{2\\pi}{Q}$ (K11-L07).",
+  "ru": "Пример: $L=80\\ \\mathrm{mH}$, $C=2\\ \\mu\\mathrm{F}$ — $\\rho=200\\ \\Omega$; при $R=8\\ \\Omega$ $Q=25$, и при источнике $4\\ \\mathrm{V}$ напряжение на катушке и конденсаторе достигает $100\\ \\mathrm{V}$. Если конденсатор не рассчитан на такое напряжение, он **пробивается** — в электротехнике резонанса остерегаются. Добротность связана с затуханием: относительные потери за период при резонансе $\\frac{RT}{L}=\\frac{2\\pi R}{\\omega_0L}=\\frac{2\\pi}{Q}$ (K11-L07)."
+ },
+ {
+  "t": "h2",
+  "uz": "7. Tanlovchanlik va radioqabul",
+  "ru": "7. Избирательность и радиоприём"
+ },
+ {
+  "t": "li",
+  "uz": "Antennaga ko'plab stansiyalar signali bir vaqtda tushadi. Priyomnik kirishidagi kontur o'zgaruvchan kondensator bilan kerakli stansiya chastotasiga **sozlanadi**: shu chastotada rezonans, kuchlanish $Q$ marta katta; boshqa chastotalarda konturning qarshiligi katta va signal kuchsiz. Asllik qancha katta bo'lsa, rezonans egri chizig'i shuncha ingichka (taxminan $\\Delta\\nu\\approx\\frac{\\nu_0}{Q}$) va qo'shni stansiyalar shuncha yaxshi ajratiladi — **tanlovchanlik**.",
+  "ru": "На антенну одновременно приходят сигналы многих станций. Входной контур приёмника переменным конденсатором **настраивают** на частоту нужной станции: на этой частоте резонанс, напряжение в $Q$ раз больше; на других частотах сопротивление контура велико и сигнал слаб. Чем больше добротность, тем уже резонансная кривая (примерно $\\Delta\\nu\\approx\\frac{\\nu_0}{Q}$) и тем лучше разделяются соседние станции — **избирательность**."
+ },
+ {
+  "t": "h2",
+  "uz": "8. Toklar rezonansi",
+  "ru": "8. Резонанс токов"
+ },
+ {
+  "t": "li",
+  "uz": "G'altak va kondensator manbaga **parallel** ulansa, ularning kuchlanishi bir xil, toklari esa qarama-qarshi fazada: $\\vec I_L$ kuchlanishdan $\\frac\\pi2$ orqada, $\\vec I_C$ $\\frac\\pi2$ oldinda (K11-L08). Umumiy tok $|I_C-I_L|$. $X_L=X_C$ da ($\\omega=\\omega_0$) $I_L=I_C$ va ideal holda manbadan tok olinmaydi, tarmoqlarda esa katta tok aylanadi [[F05]]. Bu — **toklar rezonansi**; manba uchun bunday kontur juda katta qarshilik. Radiouzatgich va filtrlarda ishlatiladi.",
+  "ru": "Если катушка и конденсатор включены **параллельно** источнику, напряжение на них одинаково, а токи в противофазе: $\\vec I_L$ отстаёт от напряжения на $\\frac\\pi2$, $\\vec I_C$ опережает на $\\frac\\pi2$ (K11-L08). Общий ток $|I_C-I_L|$. При $X_L=X_C$ ($\\omega=\\omega_0$) $I_L=I_C$, и в идеальном случае ток от источника не потребляется, а в ветвях циркулирует большой ток [[F05]]. Это **резонанс токов**; для источника такой контур — очень большое сопротивление. Применяется в радиопередатчиках и фильтрах."
+ },
+ {
+  "t": "fig",
+  "fig": "F05",
+  "src": {
+   "uz": "figures/K11-L09-F05.png",
+   "ru": "figures/K11-L09-F05-ru.png"
+  },
+  "cap": {
+   "uz": "5-rasm. Toklar rezonansi",
+   "ru": "Рис. 5. Резонанс токов"
+  }
+ },
+ {
+  "t": "h2",
+  "uz": "9. O'zgaruvchan tokning quvvati",
+  "ru": "9. Мощность переменного тока"
+ },
+ {
+  "t": "li",
+  "uz": "Oniy quvvat $p=ui=U_mI_m\\cos\\omega t\\cos(\\omega t+\\varphi)$. Ikki kosinus ko'paytmasi formulasi $\\cos\\alpha\\cos\\beta=\\frac12[\\cos(\\alpha-\\beta)+\\cos(\\alpha+\\beta)]$ bilan: $p=\\frac{U_mI_m}{2}\\cos\\varphi+\\frac{U_mI_m}{2}\\cos(2\\omega t+\\varphi)$. Ikkinchi had bir davrda o'rtacha nol, demak:",
+  "ru": "Мгновенная мощность $p=ui=U_mI_m\\cos\\omega t\\cos(\\omega t+\\varphi)$. По формуле произведения косинусов $\\cos\\alpha\\cos\\beta=\\frac12[\\cos(\\alpha-\\beta)+\\cos(\\alpha+\\beta)]$: $p=\\frac{U_mI_m}{2}\\cos\\varphi+\\frac{U_mI_m}{2}\\cos(2\\omega t+\\varphi)$. Второе слагаемое за период в среднем равно нулю, значит:"
+ },
+ {
+  "t": "m",
+  "m": "P=U_{ef}I_{ef}\\cos\\varphi=I_{ef}^2R,\\qquad A=Pt"
+ },
+ {
+  "t": "li",
+  "uz": "$\\cos\\varphi$ — **quvvat koeffitsiyenti**. $\\varphi\\neq0$ da oniy quvvat davrning bir qismida manfiy [[F06]]: energiya zanjirdan manbaga qaytadi. $\\varphi=0$ (rezistor yoki rezonans) — $P=UI$; $\\varphi=\\pm\\frac\\pi2$ (ideal $L$ yoki $C$) — $P=0$. Ikkinchi ifoda $P=I^2R$ dan ko'rinadiki, energiya faqat aktiv qarshilikda issiqlikka aylanadi. $UI$ ko'paytmasi — **to'la quvvat**, birligi volt-amper ($\\mathrm{V\\cdot A}$).",
+  "ru": "$\\cos\\varphi$ — **коэффициент мощности**. При $\\varphi\\neq0$ мгновенная мощность часть периода отрицательна [[F06]]: энергия возвращается из цепи в источник. При $\\varphi=0$ (резистор или резонанс) $P=UI$; при $\\varphi=\\pm\\frac\\pi2$ (идеальные $L$ или $C$) $P=0$. Из второго выражения $P=I^2R$ видно, что энергия переходит в тепло только в активном сопротивлении. Произведение $UI$ — **полная мощность**, единица — вольт-ампер ($\\mathrm{V\\cdot A}$)."
+ },
+ {
+  "t": "fig",
+  "fig": "F06",
+  "src": {
+   "uz": "figures/K11-L09-F06.png",
+   "ru": "figures/K11-L09-F06-ru.png"
+  },
+  "cap": {
+   "uz": "6-rasm. Faza siljishida oniy quvvat",
+   "ru": "Рис. 6. Мгновенная мощность при сдвиге фаз"
+  }
+ },
+ {
+  "t": "h2",
+  "uz": "10. Quvvat koeffitsiyentini oshirish",
+  "ru": "10. Повышение коэффициента мощности"
+ },
+ {
+  "t": "li",
+  "uz": "Elektr dvigatellari induktiv xarakterli: $\\cos\\varphi$ ular uchun $0.7$–$0.9$. Bir xil foydali quvvat $P$ uchun tok $I=\\frac{P}{U\\cos\\varphi}$ — $\\cos\\varphi$ kichik bo'lsa, tok katta, liniya simlarida issiqlik yo'qotishi $I^2r$ esa $\\frac{1}{\\cos^2\\varphi}$ marta ortadi. Misol: $1.5\\ \\mathrm{kW}$ yuk $220\\ \\mathrm{V}$ da $\\cos\\varphi=1$ bo'lsa $6.8\\ \\mathrm{A}$, $\\cos\\varphi=0.6$ bo'lsa $11.4\\ \\mathrm{A}$ oladi — liniyadagi yo'qotish $2.8$ marta ko'p.",
+  "ru": "Электродвигатели имеют индуктивный характер: для них $\\cos\\varphi$ составляет $0.7$–$0.9$. При одинаковой полезной мощности $P$ ток $I=\\frac{P}{U\\cos\\varphi}$ — при малом $\\cos\\varphi$ ток велик, а тепловые потери в проводах линии $I^2r$ растут в $\\frac{1}{\\cos^2\\varphi}$ раз. Пример: нагрузка $1.5\\ \\mathrm{kW}$ при $220\\ \\mathrm{V}$ потребляет $6.8\\ \\mathrm{A}$ при $\\cos\\varphi=1$ и $11.4\\ \\mathrm{A}$ при $\\cos\\varphi=0.6$ — потери в линии в $2.8$ раза больше."
+ },
+ {
+  "t": "li",
+  "uz": "**Kompensatsiya:** dvigatelga parallel kondensator ulanadi [[F07]]. Dvigatel tokini ikki tashkil etuvchiga ajratamiz: kuchlanish bilan bir fazadagi aktiv $I\\cos\\varphi$ va $\\frac\\pi2$ orqadagi reaktiv $I\\sin\\varphi$. Kondensator toki $\\frac\\pi2$ oldinda va reaktiv tashkil etuvchini yo'qotadi: liniyadan faqat aktiv tok o'tadi. To'liq kompensatsiya sharti $\\omega CU=I\\sin\\varphi$. Shuning uchun korxonalarda kondensator batareyalari o'rnatiladi va $\\cos\\varphi<0.85$ bo'lgan qurilmalar ishlatilmaydi; dvigatellarni salt (yuksiz) ishlatish ham $\\cos\\varphi$ ni pasaytiradi.",
+  "ru": "**Компенсация:** параллельно двигателю включают конденсатор [[F07]]. Разложим ток двигателя на две составляющие: активную $I\\cos\\varphi$, в фазе с напряжением, и реактивную $I\\sin\\varphi$, отстающую на $\\frac\\pi2$. Ток конденсатора опережает на $\\frac\\pi2$ и гасит реактивную составляющую: по линии идёт только активный ток. Условие полной компенсации $\\omega CU=I\\sin\\varphi$. Поэтому на предприятиях ставят конденсаторные батареи и не допускают установок с $\\cos\\varphi<0.85$; работа двигателей вхолостую (без нагрузки) тоже снижает $\\cos\\varphi$."
+ },
+ {
+  "t": "fig",
+  "fig": "F07",
+  "src": {
+   "uz": "figures/K11-L09-F07.png",
+   "ru": "figures/K11-L09-F07-ru.png"
+  },
+  "cap": {
+   "uz": "7-rasm. Quvvat koeffitsiyentini kompensatsiyalash",
+   "ru": "Рис. 7. Компенсация коэффициента мощности"
+  }
+ },
+ {
+  "t": "h2",
+  "uz": "11. Laboratoriya ishi: rezonansni o'rganish",
+  "ru": "11. Лабораторная работа: изучение резонанса"
+ },
+ {
+  "t": "li",
+  "uz": "**Jihozlar:** tovush generatori (past kuchlanishli, $10\\ \\mathrm{V}$ gacha), temir o'zakli g'altak ($\\approx1\\ \\mathrm{H}$), kondensatorlar batareyasi, rezistor, ikkita multimetr (o'zgaruvchan kuchlanish rejimi), kalit [[F08]]. **Bajarish:** elementlar ketma-ket ulanadi, multimetrlar kondensator va g'altakka parallel ulanadi. Generator chastotasi pastdan boshlab asta-sekin oshiriladi va har qadamda $U_C$, $U_L$ yoziladi. Past chastotalarda $U_C>U_L$, yuqorida $U_L>U_C$; $U_C=U_L$ bo'lgan chastota — rezonans. U $\\nu_0=\\frac{1}{2\\pi\\sqrt{LC}}$ bilan solishtiriladi va $U_L(\\nu)$, $U_C(\\nu)$ grafiklari chiziladi.",
+  "ru": "**Оборудование:** звуковой генератор (низкого напряжения, до $10\\ \\mathrm{V}$), катушка с железным сердечником ($\\approx1\\ \\mathrm{H}$), батарея конденсаторов, резистор, два мультиметра (режим переменного напряжения), ключ [[F08]]. **Ход работы:** элементы соединяют последовательно, мультиметры подключают параллельно конденсатору и катушке. Частоту генератора постепенно повышают, начиная с низкой, и на каждом шаге записывают $U_C$, $U_L$. На низких частотах $U_C>U_L$, на высоких $U_L>U_C$; частота, при которой $U_C=U_L$, — резонанс. Её сравнивают с $\\nu_0=\\frac{1}{2\\pi\\sqrt{LC}}$ и строят графики $U_L(\\nu)$, $U_C(\\nu)$."
+ },
+ {
+  "t": "fig",
+  "fig": "F08",
+  "src": {
+   "uz": "figures/K11-L09-F08.png",
+   "ru": "figures/K11-L09-F08-ru.png"
+  },
+  "cap": {
+   "uz": "8-rasm. Laboratoriya ishi: rezonansni o'rganish",
+   "ru": "Рис. 8. Лабораторная работа: изучение резонанса"
+  }
+ },
+ {
+  "t": "li",
+  "uz": "Masalan, $L=1\\ \\mathrm{H}$, $C=1\\ \\mu\\mathrm{F}$ uchun $\\nu_0\\approx159\\ \\mathrm{Hz}$: $100\\ \\mathrm{Hz}$ da $X_C\\approx1.6\\ \\mathrm{k\\Omega}$, $X_L\\approx0.63\\ \\mathrm{k\\Omega}$ — haqiqatan $U_C>U_L$. Temir o'zakli g'altakning induktivligi tokka biroz bog'liq (K11-L06, to'yinish), shuning uchun tajriba va hisob natijasi bir necha foizga farq qilishi tabiiy. Rezonansda $U_L$ va $U_C$ generator kuchlanishidan katta bo'lishi mumkin — multimetr diapazonini oldindan katta tanlang.",
+  "ru": "Например, для $L=1\\ \\mathrm{H}$, $C=1\\ \\mu\\mathrm{F}$ $\\nu_0\\approx159\\ \\mathrm{Hz}$: при $100\\ \\mathrm{Hz}$ $X_C\\approx1.6\\ \\mathrm{k\\Omega}$, $X_L\\approx0.63\\ \\mathrm{k\\Omega}$ — действительно $U_C>U_L$. Индуктивность катушки с железным сердечником немного зависит от тока (K11-L06, насыщение), поэтому расхождение опыта и расчёта на несколько процентов естественно. При резонансе $U_L$ и $U_C$ могут превышать напряжение генератора — заранее выбирайте больший диапазон мультиметра."
+ },
+ {
+  "t": "h2",
+  "uz": "12. Texnikada va xavfsizlik",
+  "ru": "12. В технике и безопасность"
+ },
+ {
+  "t": "li",
+  "uz": "Rezonans radiopriyomnik va televizor konturlarida, chastota filtrlarida, simsiz zaryadlash va RFID (metro kartalari) da ishlatiladi: uzatgich va qabul qiluvchi g'altaklar bir chastotaga sozlangan. Elektr tarmog'ida esa kutilmagan rezonans kondensatorlar va kabellar izolyatsiyasini teshishi mumkin. Kompensatsiya kondensatorlari tarmoqdan uzilgach ham zaryadini saqlaydi — ularni faqat mutaxassis, razryadlovchi qurilma bilan ochadi.",
+  "ru": "Резонанс используют в контурах радиоприёмников и телевизоров, в частотных фильтрах, в беспроводной зарядке и RFID (карты метро): катушки передатчика и приёмника настроены на одну частоту. В электросети же неожиданный резонанс может пробить изоляцию конденсаторов и кабелей. Компенсирующие конденсаторы сохраняют заряд и после отключения от сети — их вскрывает только специалист с разрядным устройством."
+ },
+ {
+  "t": "h2",
+  "uz": "13. Taqqoslash jadvali",
+  "ru": "13. Сравнительная таблица"
+ },
+ {
+  "t": "tbl",
+  "rows": [
+   {
+    "uz": "Ketma-ket RLC, to'la qarshilik",
+    "ru": "Последовательная RLC, полное сопротивление",
+    "m": "Z=\\sqrt{R^2+(X_L-X_C)^2}"
+   },
+   {
+    "uz": "Rezonansgacha (past chastota)",
+    "ru": "До резонанса (низкая частота)",
+    "m": "X_C>X_L,\\ \\varphi<0"
+   },
+   {
+    "uz": "Rezonansda",
+    "ru": "При резонансе",
+    "m": "Z=R,\\ \\varphi=0,\\ I=I_{max}"
+   },
+   {
+    "uz": "Rezonansdan keyin (yuqori chastota)",
+    "ru": "После резонанса (высокая частота)",
+    "m": "X_L>X_C,\\ \\varphi>0"
+   },
+   {
+    "uz": "Parallel LC rezonansda (I — manba toki)",
+    "ru": "Параллельный LC при резонансе (I — ток источника)",
+    "m": "I_L=I_C,\\ I\\approx0"
+   }
+  ]
+ },
+ {
+  "t": "h2",
+  "uz": "14. Masala yechish namunasi va formulalar",
+  "ru": "14. Образец решения задачи и формулы"
+ },
+ {
+  "t": "li",
+  "uz": "**Masala.** Effektiv kuchlanishi $120\\ \\mathrm{V}$ manbaga $R=16\\ \\Omega$, $X_L=50\\ \\Omega$, $X_C=38\\ \\Omega$ ketma-ket ulangan. To'la qarshilik, tok, $\\cos\\varphi$, quvvat va g'altak hamda kondensatordagi kuchlanishlarni toping. Rezonans bo'lishi uchun sig'imni qanday o'zgartirish kerak? **Yechish.** $Z=\\sqrt{16^2+12^2}=20\\ \\Omega$, $I=6\\ \\mathrm{A}$, $\\cos\\varphi=\\frac{16}{20}=0.8$ (induktiv xarakter), $P=UI\\cos\\varphi=576\\ \\mathrm{W}$; tekshiruv: $I^2R=36\\cdot16=576\\ \\mathrm{W}$ ✓. $U_L=300\\ \\mathrm{V}$, $U_C=228\\ \\mathrm{V}$ — ikkalasi ham $120\\ \\mathrm{V}$ dan katta. Rezonans uchun $X_C=50\\ \\Omega$ kerak: $C$ ni $\\frac{38}{50}=0.76$ marta kamaytirish lozim.",
+  "ru": "**Задача.** К источнику с действующим напряжением $120\\ \\mathrm{V}$ последовательно подключены $R=16\\ \\Omega$, $X_L=50\\ \\Omega$, $X_C=38\\ \\Omega$. Найдите полное сопротивление, ток, $\\cos\\varphi$, мощность и напряжения на катушке и конденсаторе. Как изменить ёмкость, чтобы наступил резонанс? **Решение.** $Z=\\sqrt{16^2+12^2}=20\\ \\Omega$, $I=6\\ \\mathrm{A}$, $\\cos\\varphi=\\frac{16}{20}=0.8$ (индуктивный характер), $P=UI\\cos\\varphi=576\\ \\mathrm{W}$; проверка: $I^2R=36\\cdot16=576\\ \\mathrm{W}$ ✓. $U_L=300\\ \\mathrm{V}$, $U_C=228\\ \\mathrm{V}$ — оба больше $120\\ \\mathrm{V}$. Для резонанса нужно $X_C=50\\ \\Omega$: $C$ надо уменьшить до $\\frac{38}{50}=0.76$ от прежней."
+ },
+ {
+  "t": "note",
+  "uz": "Darslikdagi ayrim joylar tuzatildi. (3–25) da birinchi ifoda $\\mathrm{tg}\\,\\varphi=\\frac{U_L-U_C}{U_R}$ bo'lishi kerak ($U_m$ ga emas, $U_R$ ga bo'linadi). 19-mavzu laboratoriya ishida $L=1\\ \\mathrm{H}$ va $C=10\\ \\mu\\mathrm{F}$ uchun rezonans $\\nu_0\\approx50\\ \\mathrm{Hz}$ — $100\\ \\mathrm{Hz}$ dan boshlab chastotani oshirganda $U_C=U_L$ holatiga hech qachon yetilmaydi (u yerda allaqachon $U_L>U_C$); sig'imni $\\approx1\\ \\mu\\mathrm{F}$ olish ($\\nu_0\\approx159\\ \\mathrm{Hz}$) yoki chastotani pastroqdan boshlash kerak. 3-mashq 12-masala javobsiz: $Z\\approx189\\ \\Omega$, $I_{ef}\\approx0.67\\ \\mathrm{A}$.",
+  "ru": "Некоторые места учебника исправлены. В (3–25) первое выражение должно быть $\\mathrm{tg}\\,\\varphi=\\frac{U_L-U_C}{U_R}$ (делится на $U_R$, а не на $U_m$). В лабораторной работе темы 19 при $L=1\\ \\mathrm{H}$ и $C=10\\ \\mu\\mathrm{F}$ резонанс $\\nu_0\\approx50\\ \\mathrm{Hz}$ — при повышении частоты от $100\\ \\mathrm{Hz}$ состояние $U_C=U_L$ никогда не будет достигнуто (там уже $U_L>U_C$); нужно взять ёмкость $\\approx1\\ \\mu\\mathrm{F}$ ($\\nu_0\\approx159\\ \\mathrm{Hz}$) или начинать с меньшей частоты. Задача 12 упражнения 3 без ответа: $Z\\approx189\\ \\Omega$, $I_{ef}\\approx0.67\\ \\mathrm{A}$."
+ },
+ {
+  "t": "tbl",
+  "rows": [
+   {
+    "uz": "Om qonuni",
+    "ru": "Закон Ома",
+    "m": "I=\\frac{U}{Z},\\ \\ Z=\\sqrt{R^2+(X_L-X_C)^2}"
+   },
+   {
+    "uz": "Kuchlanishlar",
+    "ru": "Напряжения",
+    "m": "U=\\sqrt{U_R^2+(U_L-U_C)^2}"
+   },
+   {
+    "uz": "Faza siljishi",
+    "ru": "Сдвиг фаз",
+    "m": "\\mathrm{tg}\\,\\varphi=\\frac{X_L-X_C}{R},\\ \\ \\cos\\varphi=\\frac RZ"
+   },
+   {
+    "uz": "Rezonans",
+    "ru": "Резонанс",
+    "m": "\\omega_0=\\frac{1}{\\sqrt{LC}},\\ \\ I_{max}=\\frac UR"
+   },
+   {
+    "uz": "Asllik",
+    "ru": "Добротность",
+    "m": "Q=\\frac{U_L}{U}=\\frac1R\\sqrt{\\frac LC}"
+   },
+   {
+    "uz": "Quvvat",
+    "ru": "Мощность",
+    "m": "P=UI\\cos\\varphi=I^2R"
+   },
+   {
+    "uz": "Kompensatsiya",
+    "ru": "Компенсация",
+    "m": "\\omega CU=I\\sin\\varphi"
+   }
+  ]
+ },
+ {
+  "t": "h2",
+  "uz": "15. Testlarda",
+  "ru": "15. В тестах"
+ },
+ {
+  "t": "li",
+  "uz": "Voltmetrlar ko'rsatishlari oddiy qo'shilmaydi: $U=\\sqrt{U_R^2+(U_L-U_C)^2}$. $Z\\geq R$, rezonansda $Z=R$. Rezonans sharti $X_L=X_C$, chastotasi Tomson formulasi bilan; $L$ $n$ marta ortsa, rezonans saqlanishi uchun $C$ $n$ marta kamayishi kerak. Rezonansdan past chastotada zanjir sig'im, yuqorida induktiv xarakterli.",
+  "ru": "Показания вольтметров не складываются просто: $U=\\sqrt{U_R^2+(U_L-U_C)^2}$. $Z\\geq R$, при резонансе $Z=R$. Условие резонанса $X_L=X_C$, частота — по формуле Томсона; если $L$ увеличить в $n$ раз, для сохранения резонанса $C$ нужно уменьшить в $n$ раз. Ниже резонанса цепь ёмкостного, выше — индуктивного характера."
+ },
+ {
+  "t": "li",
+  "uz": "$P=UI\\cos\\varphi$, $\\cos\\varphi=\\frac RZ$; energiya faqat $R$ da ajraladi: $P=I^2R$. Rezonansda $U_L=U_C=QU$ va tok $\\frac UR$ — $R$ ikki marta ortsa, tok ikki marta kamayadi. Bir xil quvvatda $\\cos\\varphi$ kamaysa, liniyadagi yo'qotish $\\frac{1}{\\cos^2\\varphi}$ marta ortadi; kompensatsiya uchun parallel kondensator.",
+  "ru": "$P=UI\\cos\\varphi$, $\\cos\\varphi=\\frac RZ$; энергия выделяется только в $R$: $P=I^2R$. При резонансе $U_L=U_C=QU$ и ток $\\frac UR$ — при удвоении $R$ ток уменьшается вдвое. При той же мощности уменьшение $\\cos\\varphi$ увеличивает потери в линии в $\\frac{1}{\\cos^2\\varphi}$ раз; для компенсации — параллельный конденсатор."
+ }
+]

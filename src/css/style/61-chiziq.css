@@ -1,0 +1,22 @@
+/* ---- bajarilish chizig'i (app/36-chiziq.js): oyna tepasida, chapdan o'ngga to'ladi ---- */
+#pgLine {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 25; /* sarlavha va pastki tablar ustida; kattalashtirilgan rasm (50) ostida */
+  pointer-events: none;
+}
+#pgLine > i {
+  display: block;
+  width: 0;
+  height: 100%;
+  background: var(--chiziq);
+  border-radius: 0 2px 2px 0;
+  box-shadow: 0 0 6px color-mix(in srgb, var(--chiziq) 55%, transparent);
+  transition: width 0.3s ease-out;
+}
+#pgLine.full > i {
+  border-radius: 0;
+}

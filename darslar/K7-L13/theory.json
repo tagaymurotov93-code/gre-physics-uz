@@ -1,0 +1,770 @@
+[
+ {
+  "t": "h1",
+  "uz": "Yonish issiqligi, bug'lanish, qaynash, erish va qotish",
+  "ru": "Теплота сгорания, испарение, кипение, плавление и отвердевание"
+ },
+ {
+  "t": "goal",
+  "rows": [
+   {
+    "k": {
+     "uz": "Agregat o'tishlar",
+     "ru": "Переходы состояний"
+    },
+    "v": {
+     "uz": "erish, qotish, bug'lanish, kondensatsiya",
+     "ru": "плавление, отвердевание, парообразование, конденсация"
+    },
+    "a": "n3",
+    "q": [
+     "Q01",
+     "Q09"
+    ]
+   },
+   {
+    "k": {
+     "uz": "Yonish issiqligi",
+     "ru": "Теплота сгорания"
+    },
+    "v": {
+     "uz": "Q = qm, yoqilg'i va FIK",
+     "ru": "Q = qm, топливо и КПД"
+    },
+    "a": "n10",
+    "q": [
+     "Q03",
+     "Q04",
+     "Q13"
+    ]
+   },
+   {
+    "k": {
+     "uz": "Bug'lanish va qaynash",
+     "ru": "Испарение и кипение"
+    },
+    "v": {
+     "uz": "Q = rm, qaynashda t o'zgarmaydi",
+     "ru": "Q = rm, при кипении t постоянна"
+    },
+    "a": "n44",
+    "q": [
+     "Q02",
+     "Q05",
+     "Q07",
+     "Q08",
+     "Q12"
+    ]
+   },
+   {
+    "k": {
+     "uz": "Erish va qotish",
+     "ru": "Плавление и отвердевание"
+    },
+    "v": {
+     "uz": "Q = λm, erish temperaturasi",
+     "ru": "Q = λm, температура плавления"
+    },
+    "a": "n57",
+    "q": [
+     "Q06",
+     "Q10"
+    ]
+   },
+   {
+    "k": {
+     "uz": "Grafik va balans",
+     "ru": "График и баланс"
+    },
+    "v": {
+     "uz": "bosqichlar yig'indisi, muz va bug'",
+     "ru": "сумма этапов, лёд и пар"
+    },
+    "a": "n64",
+    "q": [
+     "Q11",
+     "Q14",
+     "Q15"
+    ]
+   }
+  ]
+ },
+ {
+  "t": "x"
+ },
+ {
+  "t": "h2",
+  "uz": "1. Moddaning agregat holatlari",
+  "ru": "1. Агрегатные состояния вещества"
+ },
+ {
+  "t": "p",
+  "uz": "Bitta modda uch holatda bo'lishi mumkin: **qattiq** (muz), **suyuq** (suv) va **gaz** (suv bug'i). Bu holatlar **agregat holatlar** deyiladi. Ular zarralarning joylashuvi va harakati bilan farq qiladi: qattiq jismda zarralar o'z joyi atrofida tebranadi, suyuqlikda bir-biriga yaqin turib siljiydi, gazda esa bir-biridan uzoq va erkin harakatlanadi.",
+  "ru": "Одно и то же вещество может находиться в трёх состояниях: **твёрдом** (лёд), **жидком** (вода) и **газообразном** (водяной пар). Эти состояния называют **агрегатными**. Они различаются расположением и движением частиц: в твёрдом теле частицы колеблются около своих мест, в жидкости они находятся близко друг к другу и перемещаются, а в газе — далеко друг от друга и движутся свободно."
+ },
+ {
+  "t": "p",
+  "uz": "Bir holatdan ikkinchisiga o'tish uchun modda issiqlik **oladi** yoki **beradi** [[F01]]:",
+  "ru": "Чтобы перейти из одного состояния в другое, вещество **получает** или **отдаёт** теплоту [[F01]]:"
+ },
+ {
+  "t": "li",
+  "uz": "**Erish** (qattiq → suyuq) va **bug'lanish** (suyuq → gaz) — issiqlik **yutiladi**.",
+  "ru": "**Плавление** (твёрдое → жидкое) и **парообразование** (жидкое → газ) — теплота **поглощается**."
+ },
+ {
+  "t": "li",
+  "uz": "**Qotish** (suyuq → qattiq) va **kondensatsiya** (gaz → suyuq) — issiqlik **ajraladi**.",
+  "ru": "**Отвердевание** (жидкое → твёрдое) и **конденсация** (газ → жидкое) — теплота **выделяется**."
+ },
+ {
+  "t": "li",
+  "uz": "**Sublimatsiya** — qattiq holatdan suyuqlanmasdan to'g'ridan-to'g'ri gazga o'tish (naftalin, «quruq muz»); teskari o'tish ham bo'ladi (qirov).",
+  "ru": "**Сублимация** — переход из твёрдого состояния сразу в газ, минуя жидкое (нафталин, «сухой лёд»); бывает и обратный переход (иней)."
+ },
+ {
+  "t": "fig",
+  "fig": "F01",
+  "src": {
+   "uz": "figures/K7-L13-F01.png",
+   "ru": "figures/K7-L13-F01-ru.png"
+  },
+  "cap": {
+   "uz": "1-rasm. Agregat holatlar va o'tishlar",
+   "ru": "Рис. 1. Агрегатные состояния и переходы"
+  }
+ },
+ {
+  "t": "h2",
+  "uz": "2. Yoqilg'ining solishtirma yonish issiqligi",
+  "ru": "2. Удельная теплота сгорания топлива"
+ },
+ {
+  "t": "p",
+  "uz": "O'tin, ko'mir, gaz, benzin yonganda ularning tarkibidagi uglerod va vodorod havodagi kislorod bilan birikadi va **issiqlik ajraladi**. Bir xil massali turli yoqilg'ilar turlicha issiqlik beradi: $1\\ \\mathrm{kg}$ quruq o'tin $1\\ \\mathrm{kg}$ toshko'mirdan taxminan $3$ marta, tabiiy gazdan $4$ marta kam issiqlik beradi.",
+  "ru": "Когда горят дрова, уголь, газ, бензин, входящие в них углерод и водород соединяются с кислородом воздуха и **выделяется теплота**. Разные виды топлива одинаковой массы дают разное количество теплоты: $1\\ \\mathrm{kg}$ сухих дров даёт примерно в $3$ раза меньше теплоты, чем $1\\ \\mathrm{kg}$ каменного угля, и в $4$ раза меньше, чем природный газ."
+ },
+ {
+  "t": "note",
+  "uz": "**Solishtirma yonish issiqligi** $q$ — $1\\ \\mathrm{kg}$ yoqilg'ining to'liq yonishida chiqadigan issiqlikka son jihatdan teng fizik kattalik. Birligi — $\\mathrm{J/kg}$ (amalda $\\mathrm{MJ/kg}$).",
+  "ru": "**Удельная теплота сгорания** $q$ — физическая величина, численно равная количеству теплоты, выделяющемуся при полном сгорании $1\\ \\mathrm{kg}$ топлива. Единица — $\\mathrm{J/kg}$ (на практике $\\mathrm{MJ/kg}$)."
+ },
+ {
+  "t": "m",
+  "m": "Q=qm"
+ },
+ {
+  "t": "leg",
+  "rows": [
+   {
+    "s": "Q",
+    "uz": "ajralgan issiqlik miqdori",
+    "ru": "выделившееся количество теплоты",
+    "u": "\\mathrm{J}",
+    "uu": "joul",
+    "ur": "джоуль"
+   },
+   {
+    "s": "q",
+    "uz": "solishtirma yonish issiqligi",
+    "ru": "удельная теплота сгорания",
+    "u": "\\mathrm{J/kg}",
+    "uu": "jadvaldan",
+    "ur": "из таблицы"
+   },
+   {
+    "s": "m",
+    "uz": "to'liq yongan yoqilg'i massasi",
+    "ru": "масса полностью сгоревшего топлива",
+    "u": "\\mathrm{kg}",
+    "uu": "kilogramm",
+    "ur": "килограмм"
+   }
+  ]
+ },
+ {
+  "t": "p",
+  "uz": "Ba'zi yoqilg'ilar uchun $q$ ($\\mathrm{MJ/kg}$ da, F02):",
+  "ru": "Значения $q$ для некоторых видов топлива (в $\\mathrm{MJ/kg}$, F02):"
+ },
+ {
+  "t": "tbl",
+  "rows": [
+   {
+    "uz": "Benzin",
+    "ru": "Бензин",
+    "m": "46"
+   },
+   {
+    "uz": "Kerosin",
+    "ru": "Керосин",
+    "m": "46"
+   },
+   {
+    "uz": "Tabiiy gaz",
+    "ru": "Природный газ",
+    "m": "44"
+   },
+   {
+    "uz": "Dizel yoqilg'isi",
+    "ru": "Дизельное топливо",
+    "m": "42"
+   },
+   {
+    "uz": "Toshko'mir",
+    "ru": "Каменный уголь",
+    "m": "29"
+   },
+   {
+    "uz": "Quruq o'tin",
+    "ru": "Сухие дрова",
+    "m": "10"
+   },
+   {
+    "uz": "Porox",
+    "ru": "Порох",
+    "m": "3.8"
+   }
+  ]
+ },
+ {
+  "t": "li",
+  "uz": "Toshko'mir uchun $q=29\\ \\mathrm{MJ/kg}$ degani: $1\\ \\mathrm{kg}$ toshko'mir to'liq yonganda $29\\,000\\,000\\ \\mathrm{J}$ issiqlik ajraladi. **Misol.** $0.5\\ \\mathrm{kg}$ tabiiy gaz yonganda $Q=44\\cdot0.5=22\\ \\mathrm{MJ}$.",
+  "ru": "Для каменного угля $q=29\\ \\mathrm{MJ/kg}$ означает: при полном сгорании $1\\ \\mathrm{kg}$ угля выделяется $29\\,000\\,000\\ \\mathrm{J}$ теплоты. **Пример.** При сгорании $0.5\\ \\mathrm{kg}$ природного газа $Q=44\\cdot0.5=22\\ \\mathrm{MJ}$."
+ },
+ {
+  "t": "li",
+  "uz": "Yonishda karbonat angidrid ($\\mathrm{CO_2}$) va boshqa gazlar hosil bo'ladi — havo ifloslanadi. Shuning uchun yoqilg'ini tejash va to'liq yondirish muhim.",
+  "ru": "При горении образуются углекислый газ ($\\mathrm{CO_2}$) и другие газы — воздух загрязняется. Поэтому важно экономить топливо и сжигать его полностью."
+ },
+ {
+  "t": "fig",
+  "fig": "F02",
+  "src": {
+   "uz": "figures/K7-L13-F02.png",
+   "ru": "figures/K7-L13-F02-ru.png"
+  },
+  "cap": {
+   "uz": "2-rasm. Yoqilg'ilarning solishtirma yonish issiqligi",
+   "ru": "Рис. 2. Удельная теплота сгорания топлив"
+  }
+ },
+ {
+  "t": "h2",
+  "uz": "3. Yoqilg'i bilan isitish va FIK",
+  "ru": "3. Нагревание топливом и КПД"
+ },
+ {
+  "t": "p",
+  "uz": "Yoqilg'i bergan issiqlikning hammasi ham kerakli jismga yetmaydi: bir qismi idishni, havoni isitadi, tutun bilan chiqib ketadi. Shuning uchun isitkich (plita, pech, qozon) FIK i (K7-L11, K7-L12) ishlatiladi:",
+  "ru": "Не вся теплота топлива доходит до нужного тела: часть нагревает сосуд и воздух, уходит с дымом. Поэтому используют КПД нагревателя (плиты, печи, котла) (K7-L11, K7-L12):"
+ },
+ {
+  "t": "m",
+  "m": "\\eta=\\frac{Q'}{qm}\\cdot100\\%"
+ },
+ {
+  "t": "li",
+  "uz": "$Q'$ — foydali issiqlik (masalan, suvni isitishga ketgan $cm\\Delta t$), $qm$ — yoqilg'i bergan jami issiqlik. **Misol.** FIK $40\\%$ bo'lgan plitada $0.1\\ \\mathrm{kg}$ gaz yondi: jami $4.4\\ \\mathrm{MJ}$, foydali $Q'=0.4\\cdot4.4=1.76\\ \\mathrm{MJ}$.",
+  "ru": "$Q'$ — полезная теплота (например, $cm\\Delta t$ на нагрев воды), $qm$ — вся теплота, выделенная топливом. **Пример.** На плите с КПД $40\\%$ сгорело $0.1\\ \\mathrm{kg}$ газа: всего $4.4\\ \\mathrm{MJ}$, полезно $Q'=0.4\\cdot4.4=1.76\\ \\mathrm{MJ}$."
+ },
+ {
+  "t": "h2",
+  "uz": "4. Bug'lanish",
+  "ru": "4. Испарение"
+ },
+ {
+  "t": "note",
+  "uz": "**Bug'lanish** — modda gaz holatiga o'tadigan jarayon (odatda suyuqlikdan, ba'zan qattiq jismdan). Suyuqlik sirtidan bug'lanish har qanday temperaturada bo'ladi.",
+  "ru": "**Испарение** — переход вещества из жидкого (или твёрдого) состояния в газообразное. С поверхности жидкости испарение происходит при любой температуре."
+ },
+ {
+  "t": "p",
+  "uz": "Suyuqlik sirtidan eng tez zarralar uchib chiqadi va ular o'zi bilan energiya olib ketadi. Shuning uchun **bug'lanishda suyuqlik soviydi**: terlaganda tana soviydi, ho'l kiyimda sovuq qotamiz, sopol ko'zadagi suv salqin turadi.",
+  "ru": "С поверхности жидкости вылетают самые быстрые частицы и уносят с собой энергию. Поэтому **при испарении жидкость охлаждается**: при потоотделении тело остывает, в мокрой одежде холодно, в глиняном кувшине вода остаётся прохладной."
+ },
+ {
+  "t": "p",
+  "uz": "Bug'lanish tezligi quyidagilarga bog'liq [[F03]]:",
+  "ru": "Скорость испарения зависит от [[F03]]:"
+ },
+ {
+  "t": "li",
+  "uz": "**temperaturaga** — issiq suv tezroq bug'lanadi;",
+  "ru": "**температуры** — горячая вода испаряется быстрее;"
+ },
+ {
+  "t": "li",
+  "uz": "**sirt yuzasiga** — likopchadagi suv stakandagidan tez quriydi;",
+  "ru": "**площади поверхности** — вода на блюдце высыхает быстрее, чем в стакане;"
+ },
+ {
+  "t": "li",
+  "uz": "**shamolga** — bug' olib ketilsa, bug'lanish tezlashadi (soch quritkich);",
+  "ru": "**ветра** — если пар уносится, испарение ускоряется (фен);"
+ },
+ {
+  "t": "li",
+  "uz": "**suyuqlik turiga** — spirt suvdan tez bug'lanadi.",
+  "ru": "**рода жидкости** — спирт испаряется быстрее воды."
+ },
+ {
+  "t": "fig",
+  "fig": "F03",
+  "src": {
+   "uz": "figures/K7-L13-F03.png",
+   "ru": "figures/K7-L13-F03-ru.png"
+  },
+  "cap": {
+   "uz": "3-rasm. Bug'lanish tezligiga ta'sir etuvchi omillar",
+   "ru": "Рис. 3. Факторы, влияющие на скорость испарения"
+  }
+ },
+ {
+  "t": "h2",
+  "uz": "5. Kondensatsiya",
+  "ru": "5. Конденсация"
+ },
+ {
+  "t": "note",
+  "uz": "**Kondensatsiya** — bug'ning suyuqlik holatiga o'tishi (lotincha «condensare» — «zichlashtirish»).",
+  "ru": "**Конденсация** — переход пара в жидкое состояние (лат. «condensare» — «сгущать»)."
+ },
+ {
+  "t": "li",
+  "uz": "Qishda deraza oynasi ichkaridan namlanib qoladi: xona havosidagi suv bug'i sovuq oynaga tegib, tomchilarga aylanadi. Shudring, tuman, bulut — havodagi suv bug'ining kondensatsiyasi; yomg'ir, qor, do'l, qirov ham shu bilan bog'liq.",
+  "ru": "Зимой внутренняя сторона окна «запотевает»: водяной пар из комнаты касается холодного стекла и превращается в капли. Роса, туман, облака — конденсация водяного пара в воздухе; с ней связаны также дождь, снег, град, иней."
+ },
+ {
+  "t": "li",
+  "uz": "Og'zi yopiq idishda suyuqlik miqdori o'zgarmaydi: bug'lanish va kondensatsiya bir vaqtda, bir xil tezlikda bo'ladi.",
+  "ru": "В закрытом сосуде количество жидкости не меняется: испарение и конденсация идут одновременно и с одинаковой скоростью."
+ },
+ {
+  "t": "li",
+  "uz": "Kondensatsiyada bug'lanishga sarflangan issiqlik **qaytib ajraladi**. Shuning uchun $100\\ ^\\circ\\mathrm{C}$ li bug' xuddi shunday qaynoq suvdan ancha kuchliroq kuydiradi.",
+  "ru": "При конденсации теплота, затраченная на испарение, **снова выделяется**. Поэтому пар при $100\\ ^\\circ\\mathrm{C}$ обжигает гораздо сильнее, чем кипяток той же температуры."
+ },
+ {
+  "t": "h2",
+  "uz": "6. Qaynash",
+  "ru": "6. Кипение"
+ },
+ {
+  "t": "note",
+  "uz": "**Qaynash** — suyuqlikning butun hajmida bug' pufakchalari hosil bo'lib, jadal bug'lanishi. Suyuqlik qaynay boshlagan temperatura **qaynash temperaturasi** deyiladi.",
+  "ru": "**Кипение** — интенсивное парообразование, при котором пузырьки пара образуются во всём объёме жидкости. Температуру, при которой жидкость начинает кипеть, называют **температурой кипения**."
+ },
+ {
+  "t": "li",
+  "uz": "Bug'lanish faqat sirtda va har qanday temperaturada bo'ladi; qaynash esa butun hajmda va faqat qaynash temperaturasida [[F04]].",
+  "ru": "Испарение идёт только с поверхности и при любой температуре; кипение — во всём объёме и только при температуре кипения [[F04]]."
+ },
+ {
+  "t": "li",
+  "uz": "**Qaynash davomida suyuqlik temperaturasi o'zgarmaydi**: berilayotgan issiqlik suyuqlikni bug'ga aylantirishga sarflanadi. Shuning uchun olov kuchaytirilsa, suv tezroq qaynab tugaydi, lekin issiqroq bo'lmaydi.",
+  "ru": "**Во время кипения температура жидкости не меняется**: подводимая теплота идёт на превращение жидкости в пар. Поэтому при усилении огня вода быстрее выкипает, но горячее не становится."
+ },
+ {
+  "t": "li",
+  "uz": "Qaynash temperaturasi moddaga bog'liq (normal bosimda: suv $100\\ ^\\circ\\mathrm{C}$, spirt $78\\ ^\\circ\\mathrm{C}$, simob $357\\ ^\\circ\\mathrm{C}$) va tashqi **bosimga** bog'liq: bosim kamaysa — pasayadi, ortsa — ko'tariladi. Dengiz sathidan $5\\ \\mathrm{km}$ balandlikdagi tog'da suv taxminan $82\\ ^\\circ\\mathrm{C}$ da qaynaydi, ochiq qozonda go'sht pishmaydi. Qopqog'i mahkam yopiladigan qozonda bosim ortadi va suv $100\\ ^\\circ\\mathrm{C}$ dan yuqorida qaynaydi — ovqat tez pishadi.",
+  "ru": "Температура кипения зависит от вещества (при нормальном давлении: вода $100\\ ^\\circ\\mathrm{C}$, спирт $78\\ ^\\circ\\mathrm{C}$, ртуть $357\\ ^\\circ\\mathrm{C}$) и от внешнего **давления**: при уменьшении давления она снижается, при увеличении — растёт. В горах на высоте $5\\ \\mathrm{km}$ над уровнем моря вода кипит примерно при $82\\ ^\\circ\\mathrm{C}$, и в открытом котле мясо не сварится. В плотно закрытой скороварке давление выше, вода кипит выше $100\\ ^\\circ\\mathrm{C}$ — пища готовится быстрее."
+ },
+ {
+  "t": "fig",
+  "fig": "F04",
+  "src": {
+   "uz": "figures/K7-L13-F04.png",
+   "ru": "figures/K7-L13-F04-ru.png"
+  },
+  "cap": {
+   "uz": "4-rasm. Bug'lanish, qaynash va bosim",
+   "ru": "Рис. 4. Испарение, кипение и давление"
+  }
+ },
+ {
+  "t": "h2",
+  "uz": "7. Solishtirma bug'lanish issiqligi",
+  "ru": "7. Удельная теплота парообразования"
+ },
+ {
+  "t": "note",
+  "uz": "**Solishtirma bug'lanish issiqligi** $r$ — o'zgarmas temperaturada $1\\ \\mathrm{kg}$ suyuqlikni butunlay bug'ga o'tkazishga sarflanadigan issiqlikka son jihatdan teng fizik kattalik. Birligi — $\\mathrm{J/kg}$.",
+  "ru": "**Удельная теплота парообразования** $r$ — физическая величина, численно равная количеству теплоты, необходимому для превращения $1\\ \\mathrm{kg}$ жидкости в пар при постоянной температуре. Единица — $\\mathrm{J/kg}$."
+ },
+ {
+  "t": "m",
+  "m": "Q=rm"
+ },
+ {
+  "t": "p",
+  "uz": "Bu formula qaynash temperaturasidagi suyuqlik uchun. **Kondensatsiyada** xuddi shuncha issiqlik ajraladi: $Q=rm$ (darslikda ajralishni ko'rsatish uchun $Q=-rm$ deb ham yoziladi). Qaynash temperaturasida, normal bosimda ($\\mathrm{MJ/kg}$ da):",
+  "ru": "Эта формула — для жидкости при температуре кипения. **При конденсации** выделяется столько же теплоты: $Q=rm$ (в учебнике, чтобы показать выделение, пишут и $Q=-rm$). При температуре кипения и нормальном давлении (в $\\mathrm{MJ/kg}$):"
+ },
+ {
+  "t": "tbl",
+  "rows": [
+   {
+    "uz": "Suv",
+    "ru": "Вода",
+    "m": "2.3"
+   },
+   {
+    "uz": "Rux",
+    "ru": "Цинк",
+    "m": "1.8"
+   },
+   {
+    "uz": "Qo'rg'oshin",
+    "ru": "Свинец",
+    "m": "0.86"
+   },
+   {
+    "uz": "Spirt",
+    "ru": "Спирт",
+    "m": "0.85"
+   },
+   {
+    "uz": "Simob",
+    "ru": "Ртуть",
+    "m": "0.29"
+   }
+  ]
+ },
+ {
+  "t": "li",
+  "uz": "Suv uchun $r=2.3\\cdot10^6\\ \\mathrm{J/kg}$ — bu juda katta son: $1\\ \\mathrm{kg}$ qaynoq suvni bug'ga aylantirish uchun uni $0\\ ^\\circ\\mathrm{C}$ dan $100\\ ^\\circ\\mathrm{C}$ gacha isitishdagidan ($420\\ \\mathrm{kJ}$) $5$ martadan ko'p issiqlik kerak. **Misol.** Qozondan $0.1\\ \\mathrm{kg}$ suv bug'lanib ketgan bo'lsa, unga $Q=2.3\\cdot10^6\\cdot0.1=230\\ \\mathrm{kJ}$ sarflangan.",
+  "ru": "Для воды $r=2.3\\cdot10^6\\ \\mathrm{J/kg}$ — очень большое число: чтобы превратить в пар $1\\ \\mathrm{kg}$ кипятка, нужно более чем в $5$ раз больше теплоты, чем на его нагревание от $0\\ ^\\circ\\mathrm{C}$ до $100\\ ^\\circ\\mathrm{C}$ ($420\\ \\mathrm{kJ}$). **Пример.** Если из котла выкипело $0.1\\ \\mathrm{kg}$ воды, на это ушло $Q=2.3\\cdot10^6\\cdot0.1=230\\ \\mathrm{kJ}$."
+ },
+ {
+  "t": "h2",
+  "uz": "8. Erish va qotish",
+  "ru": "8. Плавление и отвердевание"
+ },
+ {
+  "t": "note",
+  "uz": "**Erish** — qattiq jismning suyuqlikka aylanishi. **Qotish** (kristallanish) — suyuq holatdan qattiq holatga o'tishi. Kristall jism eriy boshlagan temperatura **erish temperaturasi** deyiladi.",
+  "ru": "**Плавление** — переход вещества из твёрдого состояния в жидкое. **Отвердевание** (кристаллизация) — переход из жидкого состояния в твёрдое. Температуру, при которой кристаллическое тело начинает плавиться, называют **температурой плавления**."
+ },
+ {
+  "t": "li",
+  "uz": "**Erish va qotish davomida kristall jism temperaturasi o'zgarmaydi.** Jism to'liq erib bo'lgandan keyingina suyuqlik isiy boshlaydi.",
+  "ru": "**Во время плавления и отвердевания температура кристаллического тела не меняется.** Только когда тело полностью расплавится, жидкость начинает нагреваться."
+ },
+ {
+  "t": "li",
+  "uz": "Moddaning qotish temperaturasi erish temperaturasiga teng: suv $0\\ ^\\circ\\mathrm{C}$ da muzlaydi, muz $0\\ ^\\circ\\mathrm{C}$ da eriydi.",
+  "ru": "Температура отвердевания вещества равна температуре плавления: вода замерзает при $0\\ ^\\circ\\mathrm{C}$, лёд тает при $0\\ ^\\circ\\mathrm{C}$."
+ },
+ {
+  "t": "p",
+  "uz": "Ba'zi moddalarning erish temperaturasi ($^\\circ\\mathrm{C}$ da):",
+  "ru": "Температура плавления некоторых веществ (в $^\\circ\\mathrm{C}$):"
+ },
+ {
+  "t": "tbl",
+  "rows": [
+   {
+    "uz": "Muz",
+    "ru": "Лёд",
+    "m": "0"
+   },
+   {
+    "uz": "Qalay",
+    "ru": "Олово",
+    "m": "232"
+   },
+   {
+    "uz": "Qo'rg'oshin",
+    "ru": "Свинец",
+    "m": "327"
+   },
+   {
+    "uz": "Alyuminiy",
+    "ru": "Алюминий",
+    "m": "660"
+   },
+   {
+    "uz": "Oltin",
+    "ru": "Золото",
+    "m": "1064"
+   },
+   {
+    "uz": "Mis",
+    "ru": "Медь",
+    "m": "1083"
+   },
+   {
+    "uz": "Volfram",
+    "ru": "Вольфрам",
+    "m": "3387"
+   }
+  ]
+ },
+ {
+  "t": "li",
+  "uz": "Volfram eng qiyin eriydigan metallardan biri — undan cho'g'lanma lampa tolasi yasalgan. Qalay oson eriydi — undan kavsharlashda foydalaniladi.",
+  "ru": "Вольфрам — один из самых тугоплавких металлов, из него делали нити ламп накаливания. Олово плавится легко — его используют при пайке."
+ },
+ {
+  "t": "h2",
+  "uz": "9. Solishtirma erish issiqligi",
+  "ru": "9. Удельная теплота плавления"
+ },
+ {
+  "t": "note",
+  "uz": "**Solishtirma erish issiqligi** $\\lambda$ («lyambda») — erish temperaturasidagi $1\\ \\mathrm{kg}$ kristall moddani butunlay suyuqlikka o'tkazishga sarflanadigan issiqlikka son jihatdan teng fizik kattalik. Birligi — $\\mathrm{J/kg}$.",
+  "ru": "**Удельная теплота плавления** $\\lambda$ («лямбда») — физическая величина, численно равная количеству теплоты, необходимому для полного расплавления $1\\ \\mathrm{kg}$ кристаллического вещества, взятого при температуре плавления. Единица — $\\mathrm{J/kg}$."
+ },
+ {
+  "t": "m",
+  "m": "Q=\\lambda m"
+ },
+ {
+  "t": "p",
+  "uz": "**Qotishda** xuddi shuncha issiqlik ajraladi ($Q=\\lambda m$; darslikda $Q=-\\lambda m$). Ba'zi moddalar uchun $\\lambda$ ($\\mathrm{kJ/kg}$ da, F06):",
+  "ru": "**При отвердевании** выделяется столько же теплоты ($Q=\\lambda m$; в учебнике $Q=-\\lambda m$). Значения $\\lambda$ для некоторых веществ (в $\\mathrm{kJ/kg}$, F06):"
+ },
+ {
+  "t": "tbl",
+  "rows": [
+   {
+    "uz": "Alyuminiy",
+    "ru": "Алюминий",
+    "m": "380"
+   },
+   {
+    "uz": "Muz",
+    "ru": "Лёд",
+    "m": "330"
+   },
+   {
+    "uz": "Oltin",
+    "ru": "Золото",
+    "m": "64"
+   },
+   {
+    "uz": "Qalay",
+    "ru": "Олово",
+    "m": "60"
+   },
+   {
+    "uz": "Qo'rg'oshin",
+    "ru": "Свинец",
+    "m": "25"
+   }
+  ]
+ },
+ {
+  "t": "li",
+  "uz": "Muz uchun $\\lambda=330\\ \\mathrm{kJ/kg}$ degani: $0\\ ^\\circ\\mathrm{C}$ dagi $1\\ \\mathrm{kg}$ muzni eritish uchun $330\\,000\\ \\mathrm{J}$ kerak; $0\\ ^\\circ\\mathrm{C}$ dagi $1\\ \\mathrm{kg}$ suv muzlaganda shuncha issiqlik ajraladi. **Misol.** $2.5\\ \\mathrm{kg}$ muzni eritish uchun $Q=330\\cdot2.5=825\\ \\mathrm{kJ}$.",
+  "ru": "Для льда $\\lambda=330\\ \\mathrm{kJ/kg}$ означает: чтобы расплавить $1\\ \\mathrm{kg}$ льда при $0\\ ^\\circ\\mathrm{C}$, нужно $330\\,000\\ \\mathrm{J}$; при замерзании $1\\ \\mathrm{kg}$ воды при $0\\ ^\\circ\\mathrm{C}$ столько же теплоты выделяется. **Пример.** Чтобы расплавить $2.5\\ \\mathrm{kg}$ льда, нужно $Q=330\\cdot2.5=825\\ \\mathrm{kJ}$."
+ },
+ {
+  "t": "li",
+  "uz": "Kuzda ko'l suvi muzlaganda ajralgan issiqlik havoni isitadi — shuning uchun qish birdaniga tushmaydi. Qishda yerto'laga suv solingan idish qo'yilsa, suv muzlab, issiqlik ajratadi va sabzavotlarni sovuqdan saqlaydi.",
+  "ru": "Когда осенью замерзает вода в озёрах, выделяющаяся теплота греет воздух — поэтому зима наступает не сразу. Если зимой поставить в погреб сосуд с водой, замерзая, вода выделяет теплоту и защищает овощи от мороза."
+ },
+ {
+  "t": "h2",
+  "uz": "10. Isish va agregat o'zgarish grafigi",
+  "ru": "10. График нагревания и смены агрегатного состояния"
+ },
+ {
+  "t": "p",
+  "uz": "Muzga uzluksiz issiqlik berib, temperaturani o'lchab borsak, grafik bir necha qismdan iborat bo'ladi [[F05]]:",
+  "ru": "Если непрерывно подводить ко льду теплоту и измерять температуру, график состоит из нескольких участков [[F05]]:"
+ },
+ {
+  "t": "li",
+  "uz": "**AB** — muz isiydi: $Q_1=c_{1}m(t_2-t_1)$, $c_1=2100$; **BC** — muz eriydi ($0\\ ^\\circ\\mathrm{C}$, gorizontal): $Q_2=\\lambda m$; **CD** — suv isiydi: $Q_3=c_{2}m\\Delta t$, $c_2=4200$; **DE** — suv qaynaydi ($100\\ ^\\circ\\mathrm{C}$, gorizontal): $Q_4=rm$.",
+  "ru": "**AB** — лёд нагревается: $Q_1=c_{1}m(t_2-t_1)$, $c_1=2100$; **BC** — лёд плавится ($0\\ ^\\circ\\mathrm{C}$, горизонтально): $Q_2=\\lambda m$; **CD** — вода нагревается: $Q_3=c_{2}m\\Delta t$, $c_2=4200$; **DE** — вода кипит ($100\\ ^\\circ\\mathrm{C}$, горизонтально): $Q_4=rm$."
+ },
+ {
+  "t": "li",
+  "uz": "Gorizontal qismlarda issiqlik beriladi, lekin temperatura o'zgarmaydi — u holatni o'zgartirishga sarflanadi. DE qismi BC dan ancha uzun, chunki $r$ katta. Sovish grafigi (qotish) xuddi shunday, faqat teskari yo'nalishda [[F06]].",
+  "ru": "На горизонтальных участках теплота подводится, но температура не меняется — она идёт на смену состояния. Участок DE гораздо длиннее BC, так как $r$ велико. График охлаждения (отвердевания) такой же, только в обратную сторону [[F06]]."
+ },
+ {
+  "t": "li",
+  "uz": "**Misol.** $-10\\ ^\\circ\\mathrm{C}$ dagi $1\\ \\mathrm{kg}$ muzdan $20\\ ^\\circ\\mathrm{C}$ li suv olish uchun: $Q=2100\\cdot10+330\\,000+4200\\cdot20=435\\ \\mathrm{kJ}$ — eng katta qismi erishga ketadi.",
+  "ru": "**Пример.** Чтобы из $1\\ \\mathrm{kg}$ льда при $-10\\ ^\\circ\\mathrm{C}$ получить воду при $20\\ ^\\circ\\mathrm{C}$: $Q=2100\\cdot10+330\\,000+4200\\cdot20=435\\ \\mathrm{kJ}$ — большая часть идёт на плавление."
+ },
+ {
+  "t": "fig",
+  "fig": "F05",
+  "src": {
+   "uz": "figures/K7-L13-F05.png",
+   "ru": "figures/K7-L13-F05-ru.png"
+  },
+  "cap": {
+   "uz": "5-rasm. Muzni isitish va bug'ga aylantirish grafigi",
+   "ru": "Рис. 5. График нагревания льда и превращения в пар"
+  }
+ },
+ {
+  "t": "fig",
+  "fig": "F06",
+  "src": {
+   "uz": "figures/K7-L13-F06.png",
+   "ru": "figures/K7-L13-F06-ru.png"
+  },
+  "cap": {
+   "uz": "6-rasm. Erish va qotish grafiklari",
+   "ru": "Рис. 6. Графики плавления и отвердевания"
+  }
+ },
+ {
+  "t": "h2",
+  "uz": "11. Agregat o'zgarishli issiqlik balansi",
+  "ru": "11. Тепловой баланс со сменой агрегатного состояния"
+ },
+ {
+  "t": "p",
+  "uz": "Issiqlik balansi (K7-L12) agregat holat o'zgarganda ham bajariladi: issiq jism bergan issiqlik sovuq jismning isishi **va** erishi (yoki bug'ning kondensatsiyasi va sovishi) ga ketadi [[F07]]:",
+  "ru": "Тепловой баланс (K7-L12) выполняется и при смене агрегатного состояния: теплота, отданная горячим телом, идёт на нагревание **и** плавление холодного (или выделяется при конденсации и остывании пара) [[F07]]:"
+ },
+ {
+  "t": "m",
+  "m": "Q_{1}=Q_{2}+Q_{3}+\\dots"
+ },
+ {
+  "t": "li",
+  "uz": "**Muz suvda.** $0\\ ^\\circ\\mathrm{C}$ dagi muz iliq suvga solindi. Muz to'liq erib, aralashma $0\\ ^\\circ\\mathrm{C}$ da qolishi uchun suv bergan issiqlik muzni eritishga yetishi kerak: $c_2m_1(t_1-0)=\\lambda m_2$. **Misol.** $44\\ ^\\circ\\mathrm{C}$ li $3\\ \\mathrm{kg}$ suv ko'pi bilan $m_2=\\frac{4200\\cdot3\\cdot44}{330\\,000}=1.68\\ \\mathrm{kg}$ muzni erita oladi.",
+  "ru": "**Лёд в воде.** Лёд при $0\\ ^\\circ\\mathrm{C}$ бросили в тёплую воду. Чтобы лёд полностью растаял и смесь осталась при $0\\ ^\\circ\\mathrm{C}$, теплоты воды должно хватить на плавление: $c_2m_1(t_1-0)=\\lambda m_2$. **Пример.** $3\\ \\mathrm{kg}$ воды при $44\\ ^\\circ\\mathrm{C}$ могут расплавить не более $m_2=\\frac{4200\\cdot3\\cdot44}{330\\,000}=1.68\\ \\mathrm{kg}$ льда."
+ },
+ {
+  "t": "li",
+  "uz": "Agar muz ko'proq bo'lsa, uning bir qismigina eriydi va aralashma $0\\ ^\\circ\\mathrm{C}$ da qoladi. Agar suv issiqligi ortib qolsa, erigan muzdan hosil bo'lgan suv ham isiydi — u holda tenglamaga $c_2m_2(t-0)$ qo'shiladi.",
+  "ru": "Если льда больше, растает лишь его часть, и смесь останется при $0\\ ^\\circ\\mathrm{C}$. Если теплоты воды хватает с избытком, вода из растаявшего льда тоже нагревается — тогда в уравнение добавляется $c_2m_2(t-0)$."
+ },
+ {
+  "t": "li",
+  "uz": "**Bug' suvda.** $100\\ ^\\circ\\mathrm{C}$ li bug' sovuq suvga yuborilsa, avval kondensatsiyalanadi ($rm$ ajraladi), keyin hosil bo'lgan suv soviydi ($cm(100-t)$). Shuning uchun oz miqdordagi bug' ko'p suvni isita oladi.",
+  "ru": "**Пар в воде.** Если пар при $100\\ ^\\circ\\mathrm{C}$ впускают в холодную воду, он сначала конденсируется (выделяется $rm$), затем образовавшаяся вода остывает ($cm(100-t)$). Поэтому небольшое количество пара может нагреть много воды."
+ },
+ {
+  "t": "fig",
+  "fig": "F07",
+  "src": {
+   "uz": "figures/K7-L13-F07.png",
+   "ru": "figures/K7-L13-F07-ru.png"
+  },
+  "cap": {
+   "uz": "7-rasm. Muz va bug' bilan issiqlik balansi",
+   "ru": "Рис. 7. Тепловой баланс со льдом и паром"
+  }
+ },
+ {
+  "t": "h2",
+  "uz": "12. Kuzatish va amaliy ish",
+  "ru": "12. Наблюдения и практическая работа"
+ },
+ {
+  "t": "p",
+  "uz": "**1-tajriba (bug'lanish tezligi).** Teng miqdordagi suvni ikki likopchaga quyib, birini iliq, ikkinchisini salqin joyda qoldiring. Shisha yoki qog'oz ustiga pipetka bilan suvdan va spirtdan bittadan tomizing. Qaysi namlik oldin yo'qolishini kuzating va sababini tushuntiring.",
+  "ru": "**Опыт 1 (скорость испарения).** Налейте по ложке воды в два одинаковых блюдца: одно поставьте в тёплое место, другое — в прохладное. Капните на бумагу рядом каплю воды и каплю спирта. Понаблюдайте, что высохнет быстрее, и объясните почему."
+ },
+ {
+  "t": "p",
+  "uz": "**2-tajriba (muzning erish grafigi).** Stakanga maydalangan muz soling, termometr qo'ying va stakanni iliq suvli idishga joylashtiring. Har minutda temperaturani yozib boring, muz erib bo'lgach yana $5$–$6$ minut o'lchang. $t$ — vaqt grafigini chizing: muz erib bo'lguncha temperatura $0\\ ^\\circ\\mathrm{C}$ da turishini ko'rasiz [[F08]].",
+  "ru": "**Опыт 2 (график плавления льда).** Положите в стакан колотый лёд, вставьте термометр и поставьте стакан в сосуд с тёплой водой. Каждую минуту записывайте температуру, после таяния льда измеряйте ещё $5$–$6$ минут. Постройте график зависимости $t$ от времени: пока лёд тает, температура держится на $0\\ ^\\circ\\mathrm{C}$ [[F08]]."
+ },
+ {
+  "t": "p",
+  "uz": "Xavfsizlik: spirtni olovdan uzoqda saqlang; qaynoq suv va bug' bilan ehtiyot bo'ling.",
+  "ru": "Безопасность: держите спирт вдали от огня; осторожно с кипятком и паром."
+ },
+ {
+  "t": "fig",
+  "fig": "F08",
+  "src": {
+   "uz": "figures/K7-L13-F08.png",
+   "ru": "figures/K7-L13-F08-ru.png"
+  },
+  "cap": {
+   "uz": "8-rasm. Muzning erish grafigini olish",
+   "ru": "Рис. 8. Получение графика плавления льда"
+  }
+ },
+ {
+  "t": "h2",
+  "uz": "13. Masala yechish tartibi",
+  "ru": "13. Порядок решения задач"
+ },
+ {
+  "t": "li",
+  "uz": "1) Jarayonni bosqichlarga ajrating: isish (sovish) — $cm\\Delta t$; erish (qotish) — $\\lambda m$; bug'lanish (kondensatsiya) — $rm$; yonish — $qm$. 2) Grafik yoki chizmada har bosqichni belgilang. 3) Har bir bosqich uchun $Q$ ni alohida hisoblang va qo'shing. 4) Balans masalasida: bergan $=$ olgan (yoki FIK). 5) Tekshiring: birliklar ($\\mathrm{kJ/kg}$, $\\mathrm{MJ/kg}$ → $\\mathrm{J/kg}$), gramm → kg; muz uchun $c=2100$, suv uchun $c=4200$.",
+  "ru": "1) Разбейте процесс на этапы: нагревание (охлаждение) — $cm\\Delta t$; плавление (отвердевание) — $\\lambda m$; парообразование (конденсация) — $rm$; сгорание — $qm$. 2) Отметьте этапы на графике или рисунке. 3) Для каждого этапа вычислите $Q$ отдельно и сложите. 4) В задаче на баланс: отданное $=$ полученное (или КПД). 5) Проверьте: единицы ($\\mathrm{kJ/kg}$, $\\mathrm{MJ/kg}$ → $\\mathrm{J/kg}$), граммы → kg; для льда $c=2100$, для воды $c=4200$."
+ },
+ {
+  "t": "h2",
+  "uz": "14. Asosiy formulalar",
+  "ru": "14. Основные формулы"
+ },
+ {
+  "t": "tbl",
+  "rows": [
+   {
+    "uz": "Yonish",
+    "ru": "Сгорание",
+    "m": "Q=qm"
+   },
+   {
+    "uz": "Bug'lanish, kondensatsiya",
+    "ru": "Парообразование, конденсация",
+    "m": "Q=rm"
+   },
+   {
+    "uz": "Erish, qotish",
+    "ru": "Плавление, отвердевание",
+    "m": "Q=\\lambda m"
+   },
+   {
+    "uz": "Isish, sovish",
+    "ru": "Нагревание, охлаждение",
+    "m": "Q=cm\\Delta t"
+   },
+   {
+    "uz": "Bir necha bosqich",
+    "ru": "Несколько этапов",
+    "m": "Q=Q_1+Q_2+Q_3+\\dots"
+   },
+   {
+    "uz": "Isitkich FIK i",
+    "ru": "КПД нагревателя",
+    "m": "\\eta=\\frac{Q'}{qm}\\cdot100\\%"
+   },
+   {
+    "uz": "Suv uchun",
+    "ru": "Для воды",
+    "m": "r=2.3\\cdot10^6\\ \\mathrm{J/kg}"
+   },
+   {
+    "uz": "Muz uchun",
+    "ru": "Для льда",
+    "m": "\\lambda=3.3\\cdot10^5\\ \\mathrm{J/kg}"
+   }
+  ]
+ },
+ {
+  "t": "h2",
+  "uz": "15. Testlarda bu mavzu",
+  "ru": "15. Эта тема в тестах"
+ },
+ {
+  "t": "li",
+  "uz": "**Tushuncha savollari:** o'tishlar nomi va issiqlik yutiladimi yoki ajraladimi; bug'lanish nimalarga bog'liq, nega sovitadi; bug'lanish va qaynash farqi; qaynash va erishda temperatura o'zgarmasligi; qaynash temperaturasining bosimga bog'liqligi; grafik qismlarini o'qish; bug' nega kuchli kuydiradi.",
+  "ru": "**Вопросы на понятия:** названия переходов и поглощается или выделяется теплота; от чего зависит испарение и почему оно охлаждает; отличие испарения от кипения; постоянство температуры при кипении и плавлении; зависимость температуры кипения от давления; чтение участков графика; почему пар сильно обжигает."
+ },
+ {
+  "t": "li",
+  "uz": "**Hisob savollari:** $Q=qm$, $Q=rm$, $Q=\\lambda m$ va ulardan massa; muzni isitib, eritib, suvni isitish (bosqichlar yig'indisi); yoqilg'i va FIK; muz yoki bug' bilan issiqlik balansi; jadvaldan modda yoki yoqilg'ini aniqlash.",
+  "ru": "**Расчётные вопросы:** $Q=qm$, $Q=rm$, $Q=\\lambda m$ и масса из них; нагревание и плавление льда и нагревание воды (сумма этапов); топливо и КПД; тепловой баланс со льдом или паром; определение вещества или топлива по таблице."
+ },
+ {
+  "t": "li",
+  "uz": "**Tekshiruv ro'yxati:** 1) $\\mathrm{MJ/kg}$ va $\\mathrm{kJ/kg}$ joulga o'tkazildimi? 2) har bir bosqich hisobga olindimi? 3) erish/qaynash temperaturasigacha isitish unutilmadimi? 4) muz va suv uchun $c$ to'g'ri olindimi? 5) javob mantiqiymi (bug'lanish issiqligi isitishdagidan katta)?",
+  "ru": "**Список проверки:** 1) переведены ли $\\mathrm{MJ/kg}$ и $\\mathrm{kJ/kg}$ в джоули? 2) учтены ли все этапы? 3) не забыто ли нагревание до температуры плавления/кипения? 4) верно ли взята $c$ для льда и воды? 5) разумен ли ответ (теплота парообразования больше теплоты нагревания)?"
+ }
+]
