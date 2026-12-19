@@ -13,6 +13,7 @@ let fsSwipes = false; // vertikal surish (Mini App'ni yopish) shu rejim uchun o'
 const FS_T = {
   on: { uz: "To'la ekran", ru: "Полный экран", en: "Full screen" },
   off: { uz: "Oddiy rejim", ru: "Обычный режим", en: "Normal view" },
+  size: { uz: "Matn o'lchami", ru: "Размер текста", en: "Text size" },
   hint: {
     uz: "Oddiy rejimga qaytish — pastdagi ⤡ tugmasi",
     ru: "Вернуться в обычный режим — кнопка ⤡ внизу",
@@ -44,6 +45,57 @@ function fsButtons() {
   b.title = t(FS_T[k]);
   b.setAttribute("aria-label", t(FS_T[k]));
   b.setAttribute("aria-pressed", String(full));
+  aaButtons();
+}
+
+/* «Aa» — matn o'lchami dars ichida (oddiy va to'la ekranda): ⛶ ustidagi suzuvchi tugma, bosilganda yonida
+ * A− · A · A+ · A++ paneli. Profil'dagi tanlov bilan bitta qiymat (gre:fs, applyFs); o'qilayotgan joy siljimaydi. */
+const AA_L = ["A−", "A", "A+", "A++"];
+function aaButtons() {
+  let a = $("#fsAa");
+  if (!a) {
+    document.body.insertAdjacentHTML(
+      "beforeend",
+      `<button class="fs-fab fs-aa" id="fsAa" type="button" aria-haspopup="true" aria-expanded="false" hidden>Aa</button>` +
+        `<div class="fs-size" id="fsSize" role="group" hidden>${AA_L.map((l, i) => `<button type="button" data-fs="${i}">${l}</button>`).join("")}</div>`
+    );
+    a = $("#fsAa");
+    a.addEventListener("click", (e) => {
+      e.stopPropagation();
+      aaOpen($("#fsSize").hidden);
+    });
+    $("#fsSize").addEventListener("click", (e) => {
+      e.stopPropagation();
+      const x = e.target.closest("button[data-fs]");
+      if (x) aaSet(+x.dataset.fs);
+    });
+    document.addEventListener("click", () => aaOpen(false));
+  }
+  a.hidden = state.view !== "lesson";
+  a.title = t(FS_T.size);
+  a.setAttribute("aria-label", t(FS_T.size));
+  $("#fsSize").setAttribute("aria-label", t(FS_T.size));
+  if (a.hidden) aaOpen(false);
+}
+function aaOpen(on) {
+  const p = $("#fsSize"),
+    a = $("#fsAa");
+  if (!p || !a) return;
+  on = !!on && !a.hidden;
+  if (on) {
+    const k = store.get("fs", 1);
+    p.querySelectorAll("button").forEach((x) => x.classList.toggle("on", +x.dataset.fs === k));
+  }
+  p.hidden = !on;
+  a.setAttribute("aria-expanded", String(on));
+}
+function aaSet(i) {
+  const an = fsAnchor();
+  const k = applyFs(i);
+  store.set("fs", k);
+  $("#fsSize").querySelectorAll("button").forEach((x) => x.classList.toggle("on", +x.dataset.fs === k));
+  fsRestore(an);
+  haptic();
 }
 
 // Telegram to'liq ekranida tepadagi bo'sh joy: xavfsiz hudud + Telegram tugmalari; ular 0 bo'lsa — zaxira (Android 10)
@@ -63,11 +115,21 @@ function fsToast(msg) {
   setTimeout(() => el.remove(), 3200);
 }
 
-// ekrandagi birinchi ko'rinib turgan blok va uning ekran tepasidan masofasi (o'qilayotgan joyni saqlash uchun)
+// o'qilayotgan joy: ekran tepasiga yaqin turgan eng kichik blok (paragraf, ro'yxat qatori, sarlavha, rasm) va
+// uning ekran tepasidan masofasi. Katta kartochka yaramaydi: matn o'lchami (zoom) o'zgarganda uning tepasi joyida
+// qoladi, ichidagi matn esa suriladi.
+const FS_BLOCK = "p, li, h1, h2, h3, h4, figure, tr, .katex-display, [data-a]";
 function fsAnchor() {
-  for (const el of view.querySelectorAll("[data-a], .card, li, p, figure")) {
+  const top = $(".top"),
+    y0 = Math.max(0, (top && top.offsetHeight && getComputedStyle(top).display !== "none" ? top.getBoundingClientRect().bottom : 0)) + 24;
+  for (const y of [y0, y0 + 60, y0 + 140]) {
+    let el = document.elementFromPoint(Math.round(innerWidth / 2), y);
+    el = el && el.closest(FS_BLOCK);
+    if (el && view.contains(el)) return { el, top: el.getBoundingClientRect().top };
+  }
+  for (const el of view.querySelectorAll(FS_BLOCK)) {
     const r = el.getBoundingClientRect();
-    if (r.height && r.bottom > 0) return { el, top: r.top };
+    if (r.height && r.bottom > y0) return { el, top: r.top };
   }
   return null;
 }
@@ -130,5 +192,8 @@ function fsInitTg() {
 }
 
 document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape" && full && !zvClose) setFull(false);
+  if (e.key !== "Escape" || zvClose) return;
+  const p = $("#fsSize");
+  if (p && !p.hidden) return aaOpen(false);
+  if (full) setFull(false);
 });
