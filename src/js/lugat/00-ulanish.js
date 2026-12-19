@@ -9,6 +9,21 @@ const esc = G.esc;
 
 const T = {
   title: { uz: "Kurs lug'ati", ru: "Словарь курса", en: "Course glossary" },
+  sTitle: { uz: "Qidiruv", ru: "Поиск", en: "Search" },
+  sEntry: {
+    uz: "Darslar, bo'limlar, tushunchalar va atamalar",
+    ru: "Уроки, разделы, понятия и термины",
+    en: "Lessons, sections, concepts and terms",
+  },
+  sPh: {
+    uz: "Dars, mavzu yoki atama (uz / ru / en)…",
+    ru: "Урок, тема или термин (uz / ru / en)…",
+    en: "Lesson, topic or term (uz / ru / en)…",
+  },
+  gL: { uz: "Darslar", ru: "Уроки", en: "Lessons" },
+  gS: { uz: "Nazariya bo'limlari", ru: "Разделы теории", en: "Theory sections" },
+  gT: { uz: "Atamalar", ru: "Термины", en: "Terms" },
+  concept: { uz: "maqsad", ru: "цель", en: "goal" },
   entry: {
     uz: (n) => `${n} ta atama · o'zbek, rus, ingliz tillarida`,
     ru: (n) => `${n} терминов · на узбекском, русском и английском`,

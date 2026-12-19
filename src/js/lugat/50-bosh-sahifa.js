@@ -1,4 +1,4 @@
-/* Bosh sahifadagi «Kurs lug'ati» tugmasi. */
+/* Bosh sahifadagi «Qidiruv» tugmasi (darslar, bo'limlar, tushunchalar va kurs lug'ati). */
 
 G.on("view", async (st) => {
   if (st.view !== "home") return;
@@ -11,7 +11,7 @@ G.on("view", async (st) => {
   } catch {}
   if (G.state.view !== "home" || $("#lgEntry", v)) return;
   const html = `<button class="card lg-entry" id="lgEntry" type="button"><span class="lg-ic" aria-hidden="true">🔎</span>
-      <span class="lg-tx"><b>${esc(t(T.title))}</b>${n ? `<span class="muted">${esc(tf(T.entry, n))}</span>` : ""}</span><span class="chev">›</span></button>`;
+      <span class="lg-tx"><b>${esc(t(T.sTitle))}</b><span class="muted">${esc(t(T.sEntry))}${n ? ` · ${esc(tf(T.total, n))}` : ""}</span></span><span class="chev">›</span></button>`;
   const mods = $(".mods", v);
   if (mods) mods.insertAdjacentHTML("beforebegin", html);
   else v.insertAdjacentHTML("beforeend", html);

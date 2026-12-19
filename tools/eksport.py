@@ -122,6 +122,13 @@ def main():
         print(f"✓ darslar/lugat.json: {n} ta atama")
     except Exception as e:
         print("! lugat.json yangilanmadi:", e)
+    # darslar bo'yicha qidiruv indeksi (darslar/qidiruv.json) — Mini App «Qidiruv» sahifasi uchun
+    try:
+        import qidiruv_yig
+        n, r, _ = qidiruv_yig.build(APP)
+        print(f"✓ darslar/qidiruv.json: {n} dars, {r} yozuv")
+    except Exception as e:
+        print("! qidiruv.json yangilanmadi:", e)
     stamp_version()
 
 

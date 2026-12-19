@@ -58,6 +58,32 @@ const T = {
   },
   mistGo: { uz: (n) => `Qayta ishlash (${n})`, ru: (n) => `Прорешать (${n})`, en: (n) => `Practice (${n})` },
   mistNone: { uz: "Hozircha xato yo'q 👍", ru: "Ошибок пока нет 👍", en: "No mistakes yet 👍" },
+  favT: { uz: "Saqlanganlar", ru: "Сохранённое", en: "Saved" },
+  favNone: {
+    uz: "Bo'lim, masala yoki test savoli yonidagi ☆ belgisini bossangiz, shu yerda saqlanadi.",
+    ru: "Нажмите ☆ рядом с разделом, задачей или вопросом теста — он сохранится здесь.",
+    en: "Tap ☆ next to a section, problem or quiz question to save it here.",
+  },
+  favOn: { uz: "Saqlash", ru: "Сохранить", en: "Save" },
+  favOff: { uz: "Saqlanganlardan olib tashlash", ru: "Убрать из сохранённого", en: "Remove from saved" },
+  favDel: { uz: "O'chirish", ru: "Удалить", en: "Remove" },
+  favMore: { uz: "Hammasini ko'rsatish", ru: "Показать все", en: "Show all" },
+  remT: { uz: "🔔 Xatolar daftari eslatmasi", ru: "🔔 Напоминание о тетради ошибок", en: "🔔 Mistake notebook reminder" },
+  remTxt: {
+    uz: "Haftada bir marta kechqurun bot eslatadi — faqat tuzatilmagan xatolar bo'lsa. Xabardagi tugma bilan ham o'chirsa bo'ladi.",
+    ru: "Раз в неделю вечером бот напомнит — только если есть неисправленные ошибки. Отключить можно и кнопкой в сообщении.",
+    en: "Once a week in the evening the bot reminds you — only if there are unfixed mistakes. You can also turn it off from the message.",
+  },
+  remNoWrite: {
+    uz: "Eslatma uchun botga xabar yuborishga ruxsat kerak.",
+    ru: "Для напоминаний нужно разрешить боту писать вам.",
+    en: "Reminders need permission for the bot to message you.",
+  },
+  remErr: {
+    uz: "Saqlab bo'lmadi — internetni tekshirib, qayta urinib ko'ring.",
+    ru: "Не удалось сохранить — проверьте интернет и попробуйте снова.",
+    en: "Could not save — check your connection and try again.",
+  },
   mistItem: {
     uz: (i, n) => `Xato ${i} / ${n}`,
     ru: (i, n) => `Ошибка ${i} / ${n}`,
@@ -126,6 +152,12 @@ const T = {
     uz: "Progress shu qurilmada saqlanadi.",
     ru: "Прогресс хранится на этом устройстве.",
     en: "Progress is stored on this device.",
+  },
+  fs: { uz: "Matn o'lchami", ru: "Размер текста", en: "Text size" },
+  fsTxt: {
+    uz: "Darslar, masalalar va testlardagi matn. Shu qurilmada saqlanadi.",
+    ru: "Текст уроков, задач и тестов. Сохраняется на этом устройстве.",
+    en: "Text of lessons, problems and quizzes. Saved on this device.",
   },
   vib: { uz: "Vibratsiya", ru: "Вибрация", en: "Vibration" },
   vibTxt: {

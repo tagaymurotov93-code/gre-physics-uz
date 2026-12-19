@@ -84,11 +84,23 @@ G.addView(
             ? `<button class="btn wide pg-go" id="pgMist">${esc(tf(T.mistGo, mist.length))}</button>`
             : `<div class="pg-none">${esc(anyQuiz ? t(T.mistNone) : "—")}</div>`
         }</section>
+      ${favCard()}
       <section class="card"><h2>${esc(t(T.inprog))}</h2>${progHtml}</section>
       ${weakHtml}
       <section class="card"><h2>${esc(t(T.modules))}</h2>${mods}</section>
       <section class="card"><h2>${esc(t(T.activity))}</h2>${heat()}</section>
       ${G.isAdmin ? `<p><button class="btn wide" id="pgAdmin">${esc(t(T.admin))}</button></p>` : ""}
+      <section class="card"><b>${esc(t(T.fs))}</b><div class="muted">${esc(t(T.fsTxt))}</div>
+        <div class="pg-fs" role="group" aria-label="${esc(t(T.fs))}">${["A−", "A", "A+", "A++"]
+          .map((l, i) => `<button data-fs="${i}" class="${i === G.store.get("fs", 1) ? "on" : ""}">${l}</button>`)
+          .join("")}</div></section>
+      ${
+        Sync.enabled() && Sync.remind() !== null
+          ? `<label class="card pg-set"><span><b>${esc(t(T.remT))}</b><span class="muted">${esc(t(T.remTxt))}</span>
+        <span class="pg-remmsg" id="pgRemMsg" hidden></span></span>
+        <input type="checkbox" role="switch" id="pgRem" ${Sync.remind() ? "checked" : ""}></label>`
+          : ""
+      }
       ${
         w && w.initData
           ? `<label class="card pg-set"><span><b>${esc(t(T.vib))}</b><span class="muted">${esc(t(T.vibTxt))}</span></span>
@@ -104,6 +116,53 @@ G.addView(
         <button class="btn ghost wide pg-reset" id="pgForget">${esc(t(T.privDel))}</button></section>`
           : ""
       }`;
+    favBind(v);
+    const rm = $("#pgRem");
+    if (rm)
+      rm.addEventListener("change", async () => {
+        const want = rm.checked,
+          msg = $("#pgRemMsg");
+        const show = (k) => {
+          msg.textContent = k ? t(T[k]) : "";
+          msg.hidden = !k;
+        };
+        rm.disabled = true;
+        show(null);
+        try {
+          // yoqishdan oldin: bot o'quvchiga yoza olishi kerak (Telegram ruxsati)
+          if (want && user && !user.allows_write_to_pm && w.requestWriteAccess) {
+            const ok = await new Promise((res) => {
+              try {
+                w.requestWriteAccess((x) => res(!!x));
+              } catch {
+                res(false);
+              }
+            });
+            if (!ok) {
+              rm.checked = false;
+              show("remNoWrite");
+              return;
+            }
+          }
+          const j = await Sync.remindSet(want);
+          rm.checked = !!(j && j.on);
+          if (want && j && j.on && j.reach === 0) show("remNoWrite");
+          G.haptic();
+        } catch {
+          rm.checked = !want;
+          show("remErr");
+        } finally {
+          rm.disabled = false;
+        }
+      });
+    v.querySelectorAll(".pg-fs button").forEach((b) =>
+      b.addEventListener("click", () => {
+        const k = G.applyFs(+b.dataset.fs);
+        G.store.set("fs", k);
+        v.querySelectorAll(".pg-fs button").forEach((x) => x.classList.toggle("on", +x.dataset.fs === k));
+        G.haptic();
+      }),
+    );
     const vb = $("#pgVib");
     if (vb)
       vb.addEventListener("change", () => {
@@ -213,7 +272,7 @@ G.addView(
         }, 4000);
         return;
       }
-      doc = empty();
+      doc = { ...empty(), f: doc.f, fu: doc.fu }; // «Saqlanganlar» progress emas — qoladi
       dirty.clear();
       metaDirty = false;
       flushLocal();

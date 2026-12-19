@@ -17,6 +17,8 @@ Object.assign(window.GRE, {
   haptic,
   view,
   VER,
+  FS,
+  applyFs, // matn o'lchami: G.applyFs(0…3)
   RVER, // rasmlar versiyasi (index.html: <meta name="rasm-v">)
   sid,
   steps,

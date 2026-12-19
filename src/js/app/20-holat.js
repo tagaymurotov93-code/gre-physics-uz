@@ -19,6 +19,14 @@ const store = {
 };
 
 let userLang = store.get("lang", "uz");
+// matn o'lchami (Profil → «Matn o'lchami»): kartochkalar CSS zoom bilan kattalashadi — style.css: --fs
+const FS = [0.9, 1, 1.12, 1.25];
+function applyFs(i = store.get("fs", 1)) {
+  const k = FS[i] ? i : 1;
+  document.documentElement.style.setProperty("--fs", String(FS[k]));
+  return k;
+}
+applyFs();
 let lang = userLang;
 // faqat o'zbekcha modul (M9, B1U darslari, sinov testlari): tanlangan tildan qat'i nazar o'zbekcha ko'rsatiladi
 const isMono = (s) =>

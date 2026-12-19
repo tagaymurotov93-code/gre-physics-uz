@@ -35,4 +35,9 @@ function mergeDoc(o) {
   });
   doc.d = [...new Set([...(doc.d || []), ...(o.d || [])])].sort().slice(-400);
   if (o.last && (!doc.last || (o.last.u || 0) > (doc.last.u || 0))) doc.last = o.last;
+  // «Saqlanganlar»: butun ro'yxat — qaysi qurilmada keyinroq o'zgargan bo'lsa, o'sha
+  if (Array.isArray(o.f) && (o.fu || 0) > (doc.fu || 0)) {
+    doc.f = o.f;
+    doc.fu = o.fu;
+  }
 }

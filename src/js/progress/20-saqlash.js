@@ -6,6 +6,7 @@ let doc = G.store.get(KEY, null);
 if (!doc || doc.v !== 1 || typeof doc.L !== "object") doc = empty();
 const dirty = new Set();
 let metaDirty = false;
+let favDirty = false; // «Saqlanganlar» (doc.f) serverga yuborilmagan o'zgarishi bor (62-saqlanganlar.js)
 const now = () => Date.now();
 const day = (ms = now()) => {
   const d = new Date(ms);

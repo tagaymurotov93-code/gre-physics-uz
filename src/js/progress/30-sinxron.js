@@ -3,6 +3,7 @@
 //   GET  /api/progress            -> { doc }       (sarlavha X-Init-Data — Telegram initData, izoh tizimidagidek)
 //   POST /api/progress            <- { L: {id: entry}, last, d }   (faqat o'zgargan darslar)
 //   POST /api/progress/reset
+//   POST /api/men/eslatma          <- { on, lang }  (xatolar daftari haftalik eslatmasi; holati GET /api/progress da remind)
 const Sync = (() => {
   const API = String(window.PROGRESS_API || "").replace(/\/+$/, "");
   const initData = () => {
@@ -58,7 +59,9 @@ const Sync = (() => {
         G.isAdmin = true;
         G.emit("admin");
       }
+      if (j && "remind" in j) remind = j.remind ? 1 : 0;
       if (j && j.doc) {
+        if ((doc.fu || 0) > (j.doc.fu || 0)) favDirty = true; // qurilmadagi ro'yxat yangiroq — serverga
         mergeDoc(j.doc);
         flushLocal();
         redraw();
@@ -72,7 +75,7 @@ const Sync = (() => {
     }
   }
   async function push(keepalive) {
-    if (!on() || busy || !pulled || (!dirty.size && !metaDirty && secs < 15)) return;
+    if (!on() || busy || !pulled || (!dirty.size && !metaDirty && !favDirty && secs < 15)) return;
     const ids = [...dirty];
     dirty.clear();
     const meta = metaDirty;
@@ -90,6 +93,12 @@ const Sync = (() => {
         };
       });
     const body = { L, m, last: doc.last, d: doc.d.slice(-120), u: doc.u, s };
+    const fav = favDirty;
+    if (fav) {
+      body.f = doc.f || [];
+      body.fu = doc.fu || 0;
+      favDirty = false;
+    }
     busy = true;
     lastPush = Date.now();
     try {
@@ -99,6 +108,7 @@ const Sync = (() => {
     } catch {
       ids.forEach((id) => dirty.add(id));
       metaDirty = metaDirty || meta;
+      favDirty = favDirty || fav;
     } finally {
       busy = false;
     }
@@ -138,5 +148,22 @@ const Sync = (() => {
     flushLocal();
     push(true);
   });
-  return { pull, push, schedule, reset, forget, on, enabled: () => !!API && !!initData() };
+  // xatolar daftari eslatmasi: null — hali noma'lum (server javob bermagan), 0/1 — o'chiq/yoqiq
+  let remind = null;
+  async function remindSet(v) {
+    const j = await req("/api/men/eslatma", { on: v ? 1 : 0, lang: L() });
+    remind = j && j.on ? 1 : 0;
+    return j;
+  }
+  return {
+    pull,
+    push,
+    schedule,
+    reset,
+    forget,
+    on,
+    enabled: () => !!API && !!initData(),
+    remind: () => remind,
+    remindSet,
+  };
 })();

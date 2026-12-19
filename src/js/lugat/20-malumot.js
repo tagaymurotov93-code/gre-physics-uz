@@ -1,8 +1,9 @@
-/* Kurs lug'ati ma'lumoti: lugat.json + hali kirmagan darslar. */
+/* Kurs lug'ati ma'lumoti: lugat.json + hali kirmagan darslar; qidiruv indeksi (qidiruv.json, tools/qidiruv_yig.py). */
 
 let DATA = null;
 const norm = (s) =>
   String(s || "")
+    .replace(/\u00ad/g, "")
     .toLowerCase()
     .replace(/[‘’ʻʼ`´]/g, "'")
     .replace(/ё/g, "е")
@@ -48,4 +49,21 @@ async function load() {
   const titles = Object.fromEntries(idx.map((x) => [x.id, x]));
   DATA = { terms, titles };
   return DATA;
+}
+
+// darslar va nazariya bo'limlari: index.json (nomlar) + qidiruv.json (sarlavhalar, «Dars maqsadi» tushunchalari)
+let SDATA = null;
+async function loadSearch() {
+  if (SDATA) return SDATA;
+  const idx = await G.getJSON("darslar/index.json");
+  let q = { s: [] };
+  try {
+    q = await G.getJSON("darslar/qidiruv.json");
+  } catch {
+    /* indeks yo'q — faqat dars nomlari va atamalar */
+  }
+  const lessons = idx.map((x) => ({ id: x.id, x, h: norm([x.id, x.title.uz, x.title.ru, x.title.en].join(" | ")) }));
+  const secs = q.s.map(([id, a, k, uz, ru, en]) => ({ id, a, k, uz, ru, en, h: norm([uz, ru, en].join(" | ")) }));
+  SDATA = { lessons, secs };
+  return SDATA;
 }

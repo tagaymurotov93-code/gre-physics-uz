@@ -1,0 +1,26 @@
+# Har push'da Mini App tekshiruvi (tools/tekshir.py): JSON, rasm havolalari, index.html, JS sintaksisi, hajm,
+# siqilmagan rasmlar. Xato bo'lsa — GitHub hisobingiz emailiga xabar keladi; natija: Actions → oxirgi ishga tushirish → Summary.
+# Eslatma: sayt (GitHub Pages) bu tekshiruvdan qat'i nazar nashr qilinadi — tekshiruv faqat ogohlantiradi.
+name: Tekshiruv
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  tekshir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Mini App tekshiruvi
+        run: python tools/tekshir.py --github

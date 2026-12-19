@@ -1,4 +1,4 @@
-/* AVTOMATIK YIG'ILGAN FAYL — bu yerda tahrirlamang. Manba: src/js/progress/ · yig'ish: miniapp/yig.bat · nazorat: 306d90b73f62 */
+/* AVTOMATIK YIG'ILGAN FAYL — bu yerda tahrirlamang. Manba: src/js/progress/ · yig'ish: miniapp/yig.bat · nazorat: c0b8053ebfd8 */
 /* GRE Physics Uz — shaxsiy progress va statistika (Mini App profili).
  *
  * Saqlash: localStorage["gre:pg"] (tezkor kesh, internetsiz ham ishlaydi) +
@@ -96,6 +96,32 @@ const T = {
   },
   mistGo: { uz: (n) => `Qayta ishlash (${n})`, ru: (n) => `Прорешать (${n})`, en: (n) => `Practice (${n})` },
   mistNone: { uz: "Hozircha xato yo'q 👍", ru: "Ошибок пока нет 👍", en: "No mistakes yet 👍" },
+  favT: { uz: "Saqlanganlar", ru: "Сохранённое", en: "Saved" },
+  favNone: {
+    uz: "Bo'lim, masala yoki test savoli yonidagi ☆ belgisini bossangiz, shu yerda saqlanadi.",
+    ru: "Нажмите ☆ рядом с разделом, задачей или вопросом теста — он сохранится здесь.",
+    en: "Tap ☆ next to a section, problem or quiz question to save it here.",
+  },
+  favOn: { uz: "Saqlash", ru: "Сохранить", en: "Save" },
+  favOff: { uz: "Saqlanganlardan olib tashlash", ru: "Убрать из сохранённого", en: "Remove from saved" },
+  favDel: { uz: "O'chirish", ru: "Удалить", en: "Remove" },
+  favMore: { uz: "Hammasini ko'rsatish", ru: "Показать все", en: "Show all" },
+  remT: { uz: "🔔 Xatolar daftari eslatmasi", ru: "🔔 Напоминание о тетради ошибок", en: "🔔 Mistake notebook reminder" },
+  remTxt: {
+    uz: "Haftada bir marta kechqurun bot eslatadi — faqat tuzatilmagan xatolar bo'lsa. Xabardagi tugma bilan ham o'chirsa bo'ladi.",
+    ru: "Раз в неделю вечером бот напомнит — только если есть неисправленные ошибки. Отключить можно и кнопкой в сообщении.",
+    en: "Once a week in the evening the bot reminds you — only if there are unfixed mistakes. You can also turn it off from the message.",
+  },
+  remNoWrite: {
+    uz: "Eslatma uchun botga xabar yuborishga ruxsat kerak.",
+    ru: "Для напоминаний нужно разрешить боту писать вам.",
+    en: "Reminders need permission for the bot to message you.",
+  },
+  remErr: {
+    uz: "Saqlab bo'lmadi — internetni tekshirib, qayta urinib ko'ring.",
+    ru: "Не удалось сохранить — проверьте интернет и попробуйте снова.",
+    en: "Could not save — check your connection and try again.",
+  },
   mistItem: {
     uz: (i, n) => `Xato ${i} / ${n}`,
     ru: (i, n) => `Ошибка ${i} / ${n}`,
@@ -165,6 +191,12 @@ const T = {
     ru: "Прогресс хранится на этом устройстве.",
     en: "Progress is stored on this device.",
   },
+  fs: { uz: "Matn o'lchami", ru: "Размер текста", en: "Text size" },
+  fsTxt: {
+    uz: "Darslar, masalalar va testlardagi matn. Shu qurilmada saqlanadi.",
+    ru: "Текст уроков, задач и тестов. Сохраняется на этом устройстве.",
+    en: "Text of lessons, problems and quizzes. Saved on this device.",
+  },
   vib: { uz: "Vibratsiya", ru: "Вибрация", en: "Vibration" },
   vibTxt: {
     uz: "Testda javob berganda telefon yengil titraydi.",
@@ -216,6 +248,7 @@ let doc = G.store.get(KEY, null);
 if (!doc || doc.v !== 1 || typeof doc.L !== "object") doc = empty();
 const dirty = new Set();
 let metaDirty = false;
+let favDirty = false; // «Saqlanganlar» (doc.f) serverga yuborilmagan o'zgarishi bor (62-saqlanganlar.js)
 const now = () => Date.now();
 const day = (ms = now()) => {
   const d = new Date(ms);
@@ -276,6 +309,7 @@ const pop = (x) => {
 //   GET  /api/progress            -> { doc }       (sarlavha X-Init-Data — Telegram initData, izoh tizimidagidek)
 //   POST /api/progress            <- { L: {id: entry}, last, d }   (faqat o'zgargan darslar)
 //   POST /api/progress/reset
+//   POST /api/men/eslatma          <- { on, lang }  (xatolar daftari haftalik eslatmasi; holati GET /api/progress da remind)
 const Sync = (() => {
   const API = String(window.PROGRESS_API || "").replace(/\/+$/, "");
   const initData = () => {
@@ -331,7 +365,9 @@ const Sync = (() => {
         G.isAdmin = true;
         G.emit("admin");
       }
+      if (j && "remind" in j) remind = j.remind ? 1 : 0;
       if (j && j.doc) {
+        if ((doc.fu || 0) > (j.doc.fu || 0)) favDirty = true; // qurilmadagi ro'yxat yangiroq — serverga
         mergeDoc(j.doc);
         flushLocal();
         redraw();
@@ -345,7 +381,7 @@ const Sync = (() => {
     }
   }
   async function push(keepalive) {
-    if (!on() || busy || !pulled || (!dirty.size && !metaDirty && secs < 15)) return;
+    if (!on() || busy || !pulled || (!dirty.size && !metaDirty && !favDirty && secs < 15)) return;
     const ids = [...dirty];
     dirty.clear();
     const meta = metaDirty;
@@ -363,6 +399,12 @@ const Sync = (() => {
         };
       });
     const body = { L, m, last: doc.last, d: doc.d.slice(-120), u: doc.u, s };
+    const fav = favDirty;
+    if (fav) {
+      body.f = doc.f || [];
+      body.fu = doc.fu || 0;
+      favDirty = false;
+    }
     busy = true;
     lastPush = Date.now();
     try {
@@ -372,6 +414,7 @@ const Sync = (() => {
     } catch {
       ids.forEach((id) => dirty.add(id));
       metaDirty = metaDirty || meta;
+      favDirty = favDirty || fav;
     } finally {
       busy = false;
     }
@@ -411,7 +454,24 @@ const Sync = (() => {
     flushLocal();
     push(true);
   });
-  return { pull, push, schedule, reset, forget, on, enabled: () => !!API && !!initData() };
+  // xatolar daftari eslatmasi: null — hali noma'lum (server javob bermagan), 0/1 — o'chiq/yoqiq
+  let remind = null;
+  async function remindSet(v) {
+    const j = await req("/api/men/eslatma", { on: v ? 1 : 0, lang: L() });
+    remind = j && j.on ? 1 : 0;
+    return j;
+  }
+  return {
+    pull,
+    push,
+    schedule,
+    reset,
+    forget,
+    on,
+    enabled: () => !!API && !!initData(),
+    remind: () => remind,
+    remindSet,
+  };
 })();
 
 /* ===== src/js/progress/35-birlashtirish.js ===== */
@@ -452,6 +512,11 @@ function mergeDoc(o) {
   });
   doc.d = [...new Set([...(doc.d || []), ...(o.d || [])])].sort().slice(-400);
   if (o.last && (!doc.last || (o.last.u || 0) > (doc.last.u || 0))) doc.last = o.last;
+  // «Saqlanganlar»: butun ro'yxat — qaysi qurilmada keyinroq o'zgargan bo'lsa, o'sha
+  if (Array.isArray(o.f) && (o.fu || 0) > (doc.fu || 0)) {
+    doc.f = o.f;
+    doc.fu = o.fu;
+  }
 }
 
 /* ===== src/js/progress/40-hisoblash.js ===== */
@@ -883,6 +948,135 @@ async function decorateLesson() {
   }
 }
 
+/* ===== src/js/progress/62-saqlanganlar.js ===== */
+/* ⭐ Saqlanganlar: nazariya bo'limi, yechilgan masala, test savoli yoki mustaqil masalani saqlash.
+ * Har elementning yonida ☆ tugmasi; Profil → «Saqlanganlar» ro'yxati, bosilsa aynan o'sha joy ochiladi (G.go + joy).
+ * doc.f = [[dars, bo'lim, joy, vaqt, yorliq], ...] (eng yangisi boshida, ≤ 300); doc.fu — ro'yxat oxirgi o'zgargan vaqt.
+ * Server bilan butun ro'yxat sinxronlanadi: qaysi qurilmada keyinroq o'zgargan bo'lsa, o'sha olinadi (35-birlashtirish.js). */
+
+const FAV_MAX = 300;
+const FAV_SEL = {
+  nazariya: "article.md [data-a]", // faqat sarlavhalar (favHost): EN da h2, UZ/RU da div.bi > h2 + h2.tr
+  masalalar: "section.card[data-a]",
+  test: "section.card[data-a]",
+  mustaqil: "ol.hw > li[data-a]",
+};
+const FAV_ICON = { nazariya: "📘", masalalar: "🧩", test: "❓", mustaqil: "✍️" };
+const favList = () => (Array.isArray(doc.f) ? doc.f : (doc.f = []));
+const favFind = (id, tab, joy) => favList().findIndex((x) => x[0] === id && x[1] === tab && x[2] === joy);
+
+// ro'yxatda ko'rinadigan qisqa yorliq: element matnining boshi (formulalar ko'rinadigan shaklda)
+function favLabel(el) {
+  const c = el.cloneNode(true);
+  c.querySelectorAll(".fv-btn, .katex-mathml, .row, img, .sol, button, [lang='en'], .tr").forEach((x) => x.remove());
+  const s = (c.textContent || "").replace(/\s+/g, " ").trim();
+  return s.length > 90 ? s.slice(0, 88).trim() + "…" : s;
+}
+
+function favMark(b, on) {
+  b.textContent = on ? "★" : "☆";
+  b.classList.toggle("on", on);
+  b.setAttribute("aria-pressed", on ? "true" : "false");
+  b.title = t(on ? T.favOff : T.favOn);
+}
+
+function favToggle(id, tab, joy, el, b) {
+  const L = favList(),
+    k = favFind(id, tab, joy);
+  if (k >= 0) L.splice(k, 1);
+  else {
+    L.unshift([id, tab, joy, now(), favLabel(el)]);
+    if (L.length > FAV_MAX) L.length = FAV_MAX;
+  }
+  doc.fu = now();
+  favDirty = true;
+  save();
+  favMark(b, k < 0);
+  G.haptic();
+}
+
+// dars sahifasida ☆ tugmalari (har chizishda: sahifa, test savoli almashganda)
+function favPaint() {
+  const { view: vw, id, tab } = G.state;
+  if (vw !== "lesson" || !FAV_SEL[tab]) return;
+  G.view.querySelectorAll(FAV_SEL[tab]).forEach((el) => {
+    const joy = el.dataset.a;
+    if (!/^[A-Za-z0-9]{1,16}$/.test(joy || "")) return;
+    // tugma qayerga: sarlavhada — birinchi h2 matni oxiriga; kartochka va ro'yxatda — elementning o'ziga
+    let slot = el;
+    if (tab === "nazariya") {
+      slot = el.tagName === "H2" ? el : el.classList.contains("bi") && el.querySelector(":scope > h2");
+      if (!slot) return;
+    }
+    let b = slot.querySelector(":scope > .fv-btn");
+    if (!b) {
+      el.classList.add("fv-host");
+      slot.insertAdjacentHTML("beforeend", `<button class="fv-btn" type="button"></button>`);
+      b = slot.lastElementChild;
+      b.addEventListener("click", (ev) => {
+        ev.stopPropagation(); // izoh tizimining joy tanlashiga xalaqit bermasin
+        favToggle(id, tab, joy, el, b);
+      });
+    }
+    favMark(b, favFind(id, tab, joy) >= 0);
+  });
+}
+G.on("view", favPaint);
+G.on("render", favPaint);
+
+// Profil: «Saqlanganlar» kartasi
+let favAll = false; // «Ko'proq ko'rsatish» bosilgan
+function favCard() {
+  const L = favList();
+  const tabName = (k) => t((G.T.tabs || {})[k] || {}) || k;
+  const row = (x, i) => {
+    const [id, tab, joy, , label] = x;
+    const L1 = info(id);
+    return `<div class="fv-row"><button class="fv-go" data-i="${i}"><span class="fv-ic">${FAV_ICON[tab] || "⭐"}</span>
+      <span class="fv-tx"><span class="fv-lb">${esc(label || joy)}</span>
+      <span class="muted">${id} · ${esc(tabName(tab))}${L1 ? ` · ${esc(t(L1.title))}` : ""}</span></span></button>
+      <button class="fv-del" data-i="${i}" aria-label="${esc(t(T.favDel))}">✕</button></div>`;
+  };
+  const n = favAll ? L.length : Math.min(L.length, 20);
+  return `<section class="card fv-card" id="pgFav"><h2>⭐ ${esc(t(T.favT))}${L.length ? ` <span class="muted">${L.length}</span>` : ""}</h2>
+    ${
+      L.length
+        ? `<div class="fv-list">${L.slice(0, n).map(row).join("")}</div>${
+            L.length > n ? `<button class="btn ghost wide" id="fvMore">${esc(t(T.favMore))} (${L.length - n})</button>` : ""
+          }`
+        : `<div class="muted">${esc(t(T.favNone))}</div>`
+    }</section>`;
+}
+function favBind(root) {
+  const box = $("#pgFav", root);
+  if (!box) return;
+  const redraw = () => {
+    const tmp = document.createElement("div");
+    tmp.innerHTML = favCard();
+    box.replaceWith(tmp.firstElementChild);
+    favBind(root);
+  };
+  box.addEventListener("click", (e) => {
+    if (e.target.closest("#fvMore")) {
+      favAll = true;
+      return redraw();
+    }
+    const b = e.target.closest(".fv-go, .fv-del");
+    const x = b && favList()[+b.dataset.i];
+    if (!x) return;
+    if (b.classList.contains("fv-del")) {
+      favList().splice(+b.dataset.i, 1);
+      doc.fu = now();
+      favDirty = true;
+      save();
+      G.haptic();
+      return redraw();
+    }
+    const [id, tab, joy] = x;
+    G.go({ view: "lesson", id, tab, joy, mod: (info(id) || {}).module });
+  });
+}
+
 /* ===== src/js/progress/65-hodisalar.js ===== */
 /* app.js hodisalari (view, solution, peek, answer, quizload) va eski test javoblarini ko'chirish. */
 
@@ -1108,11 +1302,23 @@ G.addView(
             ? `<button class="btn wide pg-go" id="pgMist">${esc(tf(T.mistGo, mist.length))}</button>`
             : `<div class="pg-none">${esc(anyQuiz ? t(T.mistNone) : "—")}</div>`
         }</section>
+      ${favCard()}
       <section class="card"><h2>${esc(t(T.inprog))}</h2>${progHtml}</section>
       ${weakHtml}
       <section class="card"><h2>${esc(t(T.modules))}</h2>${mods}</section>
       <section class="card"><h2>${esc(t(T.activity))}</h2>${heat()}</section>
       ${G.isAdmin ? `<p><button class="btn wide" id="pgAdmin">${esc(t(T.admin))}</button></p>` : ""}
+      <section class="card"><b>${esc(t(T.fs))}</b><div class="muted">${esc(t(T.fsTxt))}</div>
+        <div class="pg-fs" role="group" aria-label="${esc(t(T.fs))}">${["A−", "A", "A+", "A++"]
+          .map((l, i) => `<button data-fs="${i}" class="${i === G.store.get("fs", 1) ? "on" : ""}">${l}</button>`)
+          .join("")}</div></section>
+      ${
+        Sync.enabled() && Sync.remind() !== null
+          ? `<label class="card pg-set"><span><b>${esc(t(T.remT))}</b><span class="muted">${esc(t(T.remTxt))}</span>
+        <span class="pg-remmsg" id="pgRemMsg" hidden></span></span>
+        <input type="checkbox" role="switch" id="pgRem" ${Sync.remind() ? "checked" : ""}></label>`
+          : ""
+      }
       ${
         w && w.initData
           ? `<label class="card pg-set"><span><b>${esc(t(T.vib))}</b><span class="muted">${esc(t(T.vibTxt))}</span></span>
@@ -1128,6 +1334,53 @@ G.addView(
         <button class="btn ghost wide pg-reset" id="pgForget">${esc(t(T.privDel))}</button></section>`
           : ""
       }`;
+    favBind(v);
+    const rm = $("#pgRem");
+    if (rm)
+      rm.addEventListener("change", async () => {
+        const want = rm.checked,
+          msg = $("#pgRemMsg");
+        const show = (k) => {
+          msg.textContent = k ? t(T[k]) : "";
+          msg.hidden = !k;
+        };
+        rm.disabled = true;
+        show(null);
+        try {
+          // yoqishdan oldin: bot o'quvchiga yoza olishi kerak (Telegram ruxsati)
+          if (want && user && !user.allows_write_to_pm && w.requestWriteAccess) {
+            const ok = await new Promise((res) => {
+              try {
+                w.requestWriteAccess((x) => res(!!x));
+              } catch {
+                res(false);
+              }
+            });
+            if (!ok) {
+              rm.checked = false;
+              show("remNoWrite");
+              return;
+            }
+          }
+          const j = await Sync.remindSet(want);
+          rm.checked = !!(j && j.on);
+          if (want && j && j.on && j.reach === 0) show("remNoWrite");
+          G.haptic();
+        } catch {
+          rm.checked = !want;
+          show("remErr");
+        } finally {
+          rm.disabled = false;
+        }
+      });
+    v.querySelectorAll(".pg-fs button").forEach((b) =>
+      b.addEventListener("click", () => {
+        const k = G.applyFs(+b.dataset.fs);
+        G.store.set("fs", k);
+        v.querySelectorAll(".pg-fs button").forEach((x) => x.classList.toggle("on", +x.dataset.fs === k));
+        G.haptic();
+      }),
+    );
     const vb = $("#pgVib");
     if (vb)
       vb.addEventListener("change", () => {
@@ -1237,7 +1490,7 @@ G.addView(
         }, 4000);
         return;
       }
-      doc = empty();
+      doc = { ...empty(), f: doc.f, fu: doc.fu }; // «Saqlanganlar» progress emas — qoladi
       dirty.clear();
       metaDirty = false;
       flushLocal();

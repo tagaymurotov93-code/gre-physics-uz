@@ -1,4 +1,4 @@
-/* AVTOMATIK YIG'ILGAN FAYL — bu yerda tahrirlamang. Manba: src/css/style/ · yig'ish: miniapp/yig.bat · nazorat: 89d3ab426b0c */
+/* AVTOMATIK YIG'ILGAN FAYL — bu yerda tahrirlamang. Manba: src/css/style/ · yig'ish: miniapp/yig.bat · nazorat: 13895fb2ed4f */
 
 /* ===== src/css/style/00-asos.css ===== */
 /* GRE Physics Uz — Mini App. Telegram mavzusi (theme) ranglaridan foydalanadi, bo'lmasa — kanal uslubi. */
@@ -168,6 +168,34 @@ main {
 .code {
   font-weight: 700;
   color: var(--primary);
+}
+
+/* ===== src/css/style/13-matn-olchami.css ===== */
+/* ---- matn o'lchami (Profil → «Matn o'lchami», app/20-holat.js: --fs) ----
+ * Faqat sahifadagi tashqi kartochkalar kattalashadi (ichma-ich kartochka ikki marta kattalashmaydi).
+ * Sarlavha, pastki tablar, oynalar va rasm ko'rish oynasi o'zgarmaydi; rasmlar kartochka kengligida qoladi. */
+#view .card:not(.card .card) {
+  zoom: var(--fs, 1);
+}
+.pg-fs {
+  display: flex;
+  gap: 6px;
+  margin-top: 10px;
+}
+.pg-fs button {
+  flex: 1;
+  border: 1px solid var(--line);
+  background: var(--bg2);
+  border-radius: 10px;
+  padding: 8px 0;
+  font-weight: 700;
+  color: var(--text);
+  cursor: pointer;
+}
+.pg-fs button.on {
+  background: var(--btn);
+  color: var(--btn-text);
+  border-color: var(--btn);
 }
 
 /* ===== src/css/style/14-ikki-tilli.css ===== */
@@ -2246,6 +2274,41 @@ body.iz-lock {
   margin-top: 10px;
 }
 
+/* ---- qidiruv natijalari: darslar va nazariya bo'limlari (lugat/60-lugat-sahifasi.js) ---- */
+.sr-h {
+  margin: 0 0 6px;
+  font-size: 15px;
+}
+.sr-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  text-align: left;
+  border: 0;
+  border-top: 1px solid var(--line);
+  background: none;
+  padding: 10px 0;
+  cursor: pointer;
+  color: var(--text);
+}
+.sr-grp .sr-h + .sr-row {
+  border-top: 0;
+}
+.sr-row .chip {
+  flex: none;
+}
+.sr-t {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.sr-t small {
+  font-size: 12px;
+}
+
 /* ===== src/css/style/67-profil-izohlar.css ===== */
 /* profil: izohlar bo'limi va ikonkadagi belgi */
 .pg-hbtn {
@@ -2274,6 +2337,88 @@ body.iz-lock {
   font-weight: 700;
   color: var(--bad);
   margin: 2px 0 6px;
+}
+
+/* ===== src/css/style/68-saqlanganlar.css ===== */
+/* ---- ⭐ Saqlanganlar (progress/62-saqlanganlar.js) ---- */
+.fv-btn {
+  border: 0;
+  background: none;
+  padding: 2px 6px;
+  font-size: 20px;
+  line-height: 1;
+  color: var(--hint);
+  cursor: pointer;
+  vertical-align: middle;
+}
+.fv-btn.on {
+  color: #f2b300;
+}
+.card.fv-host {
+  position: relative;
+}
+.card.fv-host > .fv-btn {
+  position: absolute;
+  top: 8px;
+  right: 6px;
+}
+.card.fv-host > :first-child {
+  margin-right: 30px;
+}
+li.fv-host > .fv-btn {
+  float: right;
+  margin: -2px -6px 0 4px;
+}
+h2 > .fv-btn {
+  font-size: 18px;
+  padding: 0 4px;
+}
+.fv-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  border-top: 1px solid var(--line);
+}
+.fv-list .fv-row:first-child {
+  border-top: 0;
+}
+.fv-go {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  text-align: left;
+  border: 0;
+  background: none;
+  padding: 10px 0;
+  color: var(--text);
+  cursor: pointer;
+}
+.fv-ic {
+  flex: none;
+}
+.fv-tx {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.fv-tx .muted {
+  font-size: 12px;
+}
+.fv-del {
+  flex: none;
+  border: 0;
+  background: none;
+  color: var(--hint);
+  font-size: 16px;
+  padding: 8px;
+  cursor: pointer;
+}
+.pg-remmsg {
+  color: var(--bad);
+  font-size: 13px;
 }
 
 /* ===== src/css/style/70-dars-navigatsiya.css ===== */

@@ -1,4 +1,4 @@
-/* AVTOMATIK YIG'ILGAN FAYL — bu yerda tahrirlamang. Manba: src/js/app/ · yig'ish: miniapp/yig.bat · nazorat: 2d90ee7ab9b6 */
+/* AVTOMATIK YIG'ILGAN FAYL — bu yerda tahrirlamang. Manba: src/js/app/ · yig'ish: miniapp/yig.bat · nazorat: 1d2bb283a9f0 */
 /* GRE Physics Uz — Telegram Mini App.
  * Ma'lumotlar: moduller.json (modullar, "GRE haqida"), darslar/index.json,
  *              darslar/<ID>/{theory, solved, quiz, homework, glossary}.json
@@ -158,6 +158,14 @@ const store = {
 };
 
 let userLang = store.get("lang", "uz");
+// matn o'lchami (Profil → «Matn o'lchami»): kartochkalar CSS zoom bilan kattalashadi — style.css: --fs
+const FS = [0.9, 1, 1.12, 1.25];
+function applyFs(i = store.get("fs", 1)) {
+  const k = FS[i] ? i : 1;
+  document.documentElement.style.setProperty("--fs", String(FS[k]));
+  return k;
+}
+applyFs();
 let lang = userLang;
 // faqat o'zbekcha modul (M9, B1U darslari, sinov testlari): tanlangan tildan qat'i nazar o'zbekcha ko'rsatiladi
 const isMono = (s) =>
@@ -208,6 +216,7 @@ function parseStart(sp) {
   if (p[0] === "admin") return { view: "admin" };
   if (p[0] === "sinf") return { view: "module", mod: "M10", sub: p[1] || null }; // «Sinflar bo'yicha»: sinf__9
   if (p[0] === "haqida") return { view: "guide" }; // "Mini App haqida"
+  if (p[0] === "xatolar") return { view: "xatolar" }; // xatolar daftari (bot eslatmasidagi tugma)
   if (p[0] === "testlar") return p[1] ? { view: "ptest", tid: p[1].toUpperCase() } : { view: "tests" }; // GRE Practice Tests (testlar.js)
   return { view: "lesson", id: p[0].toUpperCase().replace(/_/g, "-"), tab: p[1] || "nazariya", joy: p[2] || null };
 }
@@ -216,6 +225,7 @@ if (qs.get("izoh")) state.izoh = qs.get("izoh");
 if (qs.get("sahifa") === "admin") state.view = "admin";
 if (qs.get("sinf")) Object.assign(state, { view: "module", mod: "M10", sub: qs.get("sinf") });
 if (qs.get("sahifa") === "haqida") state.view = "guide";
+if (qs.get("sahifa") === "xatolar") state.view = "xatolar";
 if (qs.get("sahifa") === "testlar") state.view = "tests";
 if (qs.get("sinov")) Object.assign(state, { view: "sinov", sid: qs.get("sinov").toUpperCase() });
 if (qs.get("test")) Object.assign(state, { view: "ptest", tid: qs.get("test").toUpperCase() });
@@ -2267,6 +2277,8 @@ Object.assign(window.GRE, {
   haptic,
   view,
   VER,
+  FS,
+  applyFs, // matn o'lchami: G.applyFs(0…3)
   RVER, // rasmlar versiyasi (index.html: <meta name="rasm-v">)
   sid,
   steps,
