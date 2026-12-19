@@ -1,4 +1,4 @@
-/* AVTOMATIK YIG'ILGAN FAYL — bu yerda tahrirlamang. Manba: src/css/style/ · yig'ish: miniapp/yig.bat · nazorat: 13895fb2ed4f */
+/* AVTOMATIK YIG'ILGAN FAYL — bu yerda tahrirlamang. Manba: src/css/style/ · yig'ish: miniapp/yig.bat · nazorat: 271f39fe2f8c */
 
 /* ===== src/css/style/00-asos.css ===== */
 /* GRE Physics Uz — Mini App. Telegram mavzusi (theme) ranglaridan foydalanadi, bo'lmasa — kanal uslubi. */
@@ -229,6 +229,75 @@ h2 + .tr,
 p.bi,
 .card > .bi {
   margin: 0 0 12px;
+}
+
+/* ===== src/css/style/16-toliq-ekran.css ===== */
+/* ---- «To'la ekran» — darsni o'qish rejimi (app/32-toliq-ekran.js, html.full) ---- */
+html.full .top,
+html.full #tabs,
+html.full .brand {
+  display: none !important;
+}
+html.full {
+  /* Telegram to'liq ekranida: tizim chizig'i + Telegram tugmalari; --fs-top — ular 0 kelganda zaxira */
+  --fs-top-all: calc(var(--tg-safe-area-inset-top, 0px) + var(--tg-content-safe-area-inset-top, 0px) + var(--fs-top, 0px));
+}
+html.full body {
+  padding-bottom: calc(28px + env(safe-area-inset-bottom) + var(--tg-safe-area-inset-bottom, 0px));
+}
+html.full main {
+  padding-top: calc(10px + var(--fs-top-all));
+}
+html.full .exbar {
+  top: var(--fs-top-all);
+}
+html.full #pgLine {
+  top: var(--fs-top-all);
+}
+/* ⛶ / ⤡ — bitta suzuvchi tugma: oddiy rejimda pastki tablar ustida, to'la ekranda ekran burchagida */
+.fs-fab {
+  position: fixed;
+  right: 12px;
+  bottom: calc(80px + env(safe-area-inset-bottom));
+  z-index: 24;
+  width: 42px;
+  height: 42px;
+  border: 0;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: color-mix(in srgb, var(--text) 72%, transparent);
+  color: var(--bg);
+  opacity: 0.55;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+  transition: opacity 0.2s, bottom 0.2s;
+  -webkit-tap-highlight-color: transparent;
+}
+.fs-fab[hidden] {
+  display: none;
+}
+.fs-fab:hover,
+.fs-fab:focus-visible,
+.fs-fab:active {
+  opacity: 0.95;
+}
+html.full .fs-fab {
+  bottom: calc(16px + env(safe-area-inset-bottom) + var(--tg-safe-area-inset-bottom, 0px));
+}
+.fs-toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(76px + env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  z-index: 40;
+  max-width: 88vw;
+  background: #263238;
+  color: #fff;
+  padding: 10px 16px;
+  border-radius: 12px;
+  font-size: 14px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
 }
 
 /* ===== src/css/style/20-bosh-sahifa.css ===== */

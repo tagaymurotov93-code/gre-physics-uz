@@ -9,6 +9,7 @@ function initTelegram() {
     tg.ready();
     tg.expand();
     tg.BackButton.onClick(() => goBack());
+    fsInitTg(); // «To'la ekran»: Telegram to'liq ekrani hodisalari (32-toliq-ekran.js)
     const sp = parseStart(tg.initDataUnsafe && tg.initDataUnsafe.start_param); // ?startapp=B0-L01
     if (sp && sp.izoh) {
       // bot xabaridagi "javobni ochish" — profil sahifasi ochiladi, ustida o'sha izoh (izoh.js)

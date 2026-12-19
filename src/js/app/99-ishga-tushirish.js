@@ -19,6 +19,8 @@ Object.assign(window.GRE, {
   VER,
   FS,
   applyFs, // matn o'lchami: G.applyFs(0…3)
+  setFull, // «To'la ekran»: G.setFull(true | false)
+  isFull: () => full,
   RVER, // testlar va sinov rasmlari versiyasi (index.html: <meta name="rasm-v">)
   rv: rvOf, // dars rasmlari versiyasi: G.rv("B0-L01")
   sid,

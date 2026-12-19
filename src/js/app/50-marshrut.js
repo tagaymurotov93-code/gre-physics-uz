@@ -9,6 +9,7 @@ function go(s) {
 
 function goBack() {
   if (zvClose) return zvClose(); // kattalashtirilgan rasm ochiq — avval uni yopish
+  if (full) return setFull(false); // «To'la ekran» — avval oddiy rejimga
   if (state.view === "lesson") go({ view: "module", mod: state.mod || "M1", sub: sinfOf(state.id) });
   else if (state.view === "module" && state.sub) go({ view: "module", sub: null }); // sinf -> «Sinflar bo'yicha»
   else if (state.viaGuide && ["module", "about", "tests"].includes(state.view))
@@ -87,6 +88,7 @@ const extViews = {};
 async function render() {
   renderNo++;
   netFail = false;
+  fsSync(); // «To'la ekran»: darsdan chiqilsa — oddiy rejim (32-toliq-ekran.js)
   lineReset(); // bajarilish chizig'i (36-chiziq.js)
   const live = fresh();
   const mono = isMono(state);

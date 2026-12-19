@@ -41,6 +41,7 @@ CSS da keyingi fayl oldingisidan ustun — tartibni o'zgartirmang.
 | Ranglar | `src/css/style/00-asos.css` |
 | Taymerli testlar (GRE Practice Tests, sinov testlari, dars ichidagi imtihon): taymer, o'tish, javob, yakunlash, yechimlar | umumiy dvigatel `src/js/app/83-taymerli-test.js` (`G.timedTest`); sahifalar va matnlar — `testlar/60-test.js`, `sinov/60-test.js`, `app/84-imtihon.js` |
 | Matn o'lchami (A− … A++) | `app/20-holat.js` (`applyFs`, `--fs`), `css/style/13-matn-olchami.css`, Profil — `progress/80-profil.js` |
+| «To'la ekran» (darsni o'qish rejimi) | `app/32-toliq-ekran.js` (`setFull`, `fsSync`, `fsInitTg`), `css/style/16-toliq-ekran.css` (`html.full`); ulanish — `30-telegram.js`, `50-marshrut.js` (goBack, render) |
 | ⭐ Saqlanganlar | `progress/62-saqlanganlar.js` (`doc.f`, `doc.fu`); server — `izoh-server/src/62-saqlangan-eslatma.js` (`fav` jadvali) |
 | 🔔 Xatolar daftari eslatmasi | server `62-saqlangan-eslatma.js` (`remind`, `remindPump` — cron, `rm:off` tugmasi); Profil tugmasi — `80-profil.js` |
 | Qidiruv (darslar, bo'limlar, tushunchalar, atamalar) | `lugat/` (sahifa `lugat`); indeks `darslar/qidiruv.json` — `tools/qidiruv_yig.py` (eksport va nashr yangilaydi) |
