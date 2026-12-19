@@ -49,7 +49,7 @@ def split_theory(md):
 
 
 def stamp_version():
-    """index.html dagi ?v= belgisini yangilaydi — Telegram keshi yangi app.js/style.css ni yuklashi uchun."""
+    """(2026-12-19 dan ishlatilmaydi) index.html dagi ?v= — endi faqat yig.py, kod o'zgarganda."""
     import re, time
     p = os.path.join(APP, "index.html")
     h = open(p, encoding="utf-8").read()
@@ -129,7 +129,10 @@ def main():
         print(f"✓ darslar/qidiruv.json: {n} dars, {r} yozuv")
     except Exception as e:
         print("! qidiruv.json yangilanmadi:", e)
-    stamp_version()
+    # dars rasm versiyasi (index.json → rv): faqat shu dars (va B1U nusxasi) — boshqa darslar rasmlari qayta yuklanmaydi.
+    # index.html dagi kod versiyasiga (?v=) tegilmaydi: u faqat kod o'zgarganda (yig.py) yangilanadi.
+    import rasm_versiya
+    rasm_versiya.yangila(APP, [lid])
 
 
 if __name__ == "__main__":

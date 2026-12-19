@@ -34,7 +34,7 @@ async function theory(id) {
   const live = fresh();
   const B = await getJSON(`${base(id)}theory.json`);
   if (!live()) return;
-  view.innerHTML = `<article class="card md">${blocks(B, base(id))}</article>`;
+  view.innerHTML = `<article class="card md">${blocks(B, base(id), rvOf(id))}</article>`;
   zoomable(view);
   goalBadges(id, B); // «Dars maqsadi» jadvalida test natijasi (69-maqsad-natija.js)
 }
@@ -44,5 +44,5 @@ async function formulas(id) {
   const live = fresh();
   const B = await getJSON(`${base(id)}formulalar.json`);
   if (!live()) return;
-  view.innerHTML = `<article class="card md">${blocks(B, base(id))}</article>`;
+  view.innerHTML = `<article class="card md">${blocks(B, base(id), rvOf(id))}</article>`;
 }

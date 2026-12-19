@@ -28,7 +28,7 @@ async function solved(id) {
     return `<section class="card" data-a="${a}">
         <div class="row"><span class="code">${a}</span><span class="chip ${s.difficulty}">${esc(t(T.diff[s.difficulty]))}</span></div>
         ${A(bi(s.statement, "p"), a + "s")}
-        ${s.figure ? `<img class="fig" data-a="${a}f" src="${base(id)}${s.figure}?v=${RVER}" alt="${s.id}">` : ""}
+        ${s.figure ? `<img class="fig" data-a="${a}f" src="${base(id)}${s.figure}?v=${rvOf(id)}" alt="${s.id}">` : ""}
         <button class="btn ghost wide" data-i="${i}">${esc(t(T.show))}</button>
         <div class="sol" id="sol${i}" hidden>
           ${steps(s.solution, "ol", s.rules, a)}

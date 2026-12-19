@@ -1,7 +1,7 @@
 /* Kontent bloklari (nazariya va «GRE haqida»): h2, p, li, formula, rasm, dars maqsadi, jadval, belgilar, havolalar.
  * Yangi blok turi shu yerga qo'shiladi (data-a ankeri bilan — izoh tizimi uchun). */
 
-function blocks(list, figBase) {
+function blocks(list, figBase, rv = RVER) {
   let html = "",
     inList = false;
   const closeList = () => {
@@ -25,7 +25,7 @@ function blocks(list, figBase) {
       html += `<li data-a="${a}">${bi(b, "div")}</li>`;
     } else if (b.t === "m") html += `<div class="fm" data-a="${a}">${tex(b.m, true)}</div>`;
     else if (b.t === "fig")
-      html += `<figure id="fig-${b.fig}" data-a="${a}" data-fig="${b.fig}"><img src="${figBase}${b.src[lang] || b.src.uz}?v=${RVER}" alt="${esc(t(b.cap || {}) || b.fig)}">
+      html += `<figure id="fig-${b.fig}" data-a="${a}" data-fig="${b.fig}"><img src="${figBase}${b.src[lang] || b.src.uz}?v=${rv}" alt="${esc(t(b.cap || {}) || b.fig)}">
           ${b.cap ? `<figcaption>${bi(b.cap, "span")}</figcaption>` : ""}</figure>`;
     else if (b.t === "goal")
       html += `<table class="goal" data-a="${a}"><caption>🎯 ${esc(t(T.goal))}${

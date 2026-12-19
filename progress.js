@@ -1,4 +1,4 @@
-/* AVTOMATIK YIG'ILGAN FAYL — bu yerda tahrirlamang. Manba: src/js/progress/ · yig'ish: miniapp/yig.bat · nazorat: c0b8053ebfd8 */
+/* AVTOMATIK YIG'ILGAN FAYL — bu yerda tahrirlamang. Manba: src/js/progress/ · yig'ish: miniapp/yig.bat · nazorat: 1f24b7339ac9 */
 /* GRE Physics Uz — shaxsiy progress va statistika (Mini App profili).
  *
  * Saqlash: localStorage["gre:pg"] (tezkor kesh, internetsiz ham ishlaydi) +
@@ -1547,7 +1547,7 @@ G.addView(
       v.innerHTML = `<div class="muted">${esc(tf(T.mistItem, R.k + 1, R.list.length))} · <span class="code">${esc(it.id)} ${esc(a)}</span></div>
         <div class="progress"><i style="width:${pct(R.k / R.list.length)}%"></i></div>
         <section class="card">${G.bi(qObj, "p")}
-          ${q.figure ? `<img class="fig" src="${G.base(it.id)}${q.figure}?v=${G.RVER}" alt="${esc(q.id)}">` : ""}
+          ${q.figure ? `<img class="fig" src="${G.base(it.id)}${q.figure}?v=${G.rv(it.id)}" alt="${esc(q.id)}">` : ""}
           <div class="opts">${q.options
             .map((o, k) => {
               const cls = done ? (k === q.correct ? "ok" : k === chosen ? "bad" : "") : "";

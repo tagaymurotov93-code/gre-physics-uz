@@ -37,7 +37,7 @@ G.addView(
       v.innerHTML = `<div class="muted">${esc(tf(T.mistItem, R.k + 1, R.list.length))} · <span class="code">${esc(it.id)} ${esc(a)}</span></div>
         <div class="progress"><i style="width:${pct(R.k / R.list.length)}%"></i></div>
         <section class="card">${G.bi(qObj, "p")}
-          ${q.figure ? `<img class="fig" src="${G.base(it.id)}${q.figure}?v=${G.RVER}" alt="${esc(q.id)}">` : ""}
+          ${q.figure ? `<img class="fig" src="${G.base(it.id)}${q.figure}?v=${G.rv(it.id)}" alt="${esc(q.id)}">` : ""}
           <div class="opts">${q.options
             .map((o, k) => {
               const cls = done ? (k === q.correct ? "ok" : k === chosen ? "bad" : "") : "";

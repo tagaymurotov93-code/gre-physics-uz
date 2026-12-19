@@ -15,8 +15,8 @@ Qoidalar:
     shaffoflik farqi ≤ 2. O'lchov (2026-12-19, 10 707 rasm): hajm ×0.344, o'rtacha xato 0.033; 19 ta spektr/gradient rasm asl qoldi.
   * Yozilgan fayl qayta o'qib solishtiriladi; mos kelmasa asl baytlar qaytariladi.
   * miniapp/X va gre-physics-uz/X da bir xil asl fayl bo'lsa, natija bir marta hisoblanib ikkalasiga yoziladi.
-  * Biror rasm o'zgarsa, shu ildizdagi index.html dagi <meta name="rasm-v"> yangilanadi — Mini App rasm havolalaridagi
-    ?v= shu qiymat (kod versiyasi emas), shuning uchun kod yangilanganda o'quvchilar rasmlarni qayta yuklamaydi.
+  * Rasm versiyasi: darslar rasmlari — har dars o'zining rv si bilan (rasm_versiya.py, index.json); GRE va sinov testlari
+    rasmlari o'zgarsa — index.html dagi <meta name="rasm-v"> yangilanadi. Kod versiyasi rasmlarga ta'sir qilmaydi.
   * Formula kartochkalari (*-FC*.png) va dars manbalari (00-…, 01-… papkalar) ga tegilmaydi: Telegram postlari va PDF
     asl rasmlar bilan ishlaydi.
 Kerak: pip install imagequant pillow numpy   (imagequant bo'lmasa — hech narsa o'zgartirilmaydi, ogohlantirish chiqadi)
@@ -168,7 +168,7 @@ def siq_fayllar(paths, jobs=None, limit=None, quiet=False):
     t0 = time.time()  # vaqt chegarasi fayllarni ko'zdan kechirishni ham o'z ichiga oladi
     groups = collect(paths)
     todo = [ps for ps in groups.values() if not all(has_mark(p) for p in ps)]
-    st = {"256": 0, "asl": 0, "bor": 0, "xato": 0, "old": 0, "new": 0, "qoldi": 0}
+    st = {"256": 0, "asl": 0, "bor": 0, "xato": 0, "old": 0, "new": 0, "qoldi": 0, "files": []}
     changed_roots = set()
     jobs = jobs or os.cpu_count() or 2
     with ProcessPoolExecutor(jobs) as ex:
@@ -197,7 +197,10 @@ def siq_fayllar(paths, jobs=None, limit=None, quiet=False):
                     if state in ("256", "asl"):
                         st["old"] += a
                         st["new"] += b
-                        changed_roots.update(r for r in ROOTS if p.startswith(r + os.sep))
+                        st["files"].append(p)
+                        # darslar rasmlari — dars versiyasi (rasm_versiya.py); umumiy rasm-v faqat testlar va sinov uchun
+                        if os.sep + "darslar" + os.sep not in p:
+                            changed_roots.update(r for r in ROOTS if p.startswith(r + os.sep))
                     if state == "xato" or (state == "asl" and not quiet):
                         print(f"  {state}: {p} — {note}")
     for r in changed_roots:

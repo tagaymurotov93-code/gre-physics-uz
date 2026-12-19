@@ -1,4 +1,4 @@
-/* AVTOMATIK YIG'ILGAN FAYL — bu yerda tahrirlamang. Manba: src/js/app/ · yig'ish: miniapp/yig.bat · nazorat: 1d2bb283a9f0 */
+/* AVTOMATIK YIG'ILGAN FAYL — bu yerda tahrirlamang. Manba: src/js/app/ · yig'ish: miniapp/yig.bat · nazorat: 2a1f91599478 */
 /* GRE Physics Uz — Telegram Mini App.
  * Ma'lumotlar: moduller.json (modullar, "GRE haqida"), darslar/index.json,
  *              darslar/<ID>/{theory, solved, quiz, homework, glossary}.json
@@ -469,7 +469,10 @@ async function getJSON(path) {
   if (!cache[path]) {
     const p = fetch(path, { cache: "no-cache" }).then((r) => {
       if (!r.ok) throw Object.assign(new Error(path), { status: r.status });
-      return r.json();
+      return r.json().then((j) => {
+        if (path === "darslar/index.json" && Array.isArray(j)) j.forEach((x) => x.rv && (RV[x.id] = x.rv));
+        return j;
+      });
     });
     cache[path] = p;
     p.catch((e) => {
@@ -486,6 +489,10 @@ const VER = (document.querySelector('script[src^="app.js"]')?.src.match(/v=(\d+)
 // rasmlar versiyasi kod versiyasidan alohida: index.html dagi <meta name="rasm-v"> faqat rasmlar o'zgarganda yangilanadi
 // (tools/rasm_siq.py, eksport.py) — kod yangilanganda o'quvchilar rasmlarni qayta yuklamaydi
 const RVER = document.querySelector('meta[name="rasm-v"]')?.content || VER;
+// dars rasmlari: har dars o'z versiyasi bilan (darslar/index.json → rv, tools/rasm_versiya.py) — yangi dars qo'shilganda
+// boshqa darslar rasmlari qayta yuklanmaydi. index.json har dars sahifasidan oldin yuklanadi (getJSON quyida to'ldiradi).
+const RV = {};
+const rvOf = (id) => RV[id] || RVER;
 
 function zoomable(root) {
   root.querySelectorAll("img").forEach((img) => {
@@ -1193,7 +1200,7 @@ async function about() {
 /* Kontent bloklari (nazariya va «GRE haqida»): h2, p, li, formula, rasm, dars maqsadi, jadval, belgilar, havolalar.
  * Yangi blok turi shu yerga qo'shiladi (data-a ankeri bilan — izoh tizimi uchun). */
 
-function blocks(list, figBase) {
+function blocks(list, figBase, rv = RVER) {
   let html = "",
     inList = false;
   const closeList = () => {
@@ -1217,7 +1224,7 @@ function blocks(list, figBase) {
       html += `<li data-a="${a}">${bi(b, "div")}</li>`;
     } else if (b.t === "m") html += `<div class="fm" data-a="${a}">${tex(b.m, true)}</div>`;
     else if (b.t === "fig")
-      html += `<figure id="fig-${b.fig}" data-a="${a}" data-fig="${b.fig}"><img src="${figBase}${b.src[lang] || b.src.uz}?v=${RVER}" alt="${esc(t(b.cap || {}) || b.fig)}">
+      html += `<figure id="fig-${b.fig}" data-a="${a}" data-fig="${b.fig}"><img src="${figBase}${b.src[lang] || b.src.uz}?v=${rv}" alt="${esc(t(b.cap || {}) || b.fig)}">
           ${b.cap ? `<figcaption>${bi(b.cap, "span")}</figcaption>` : ""}</figure>`;
     else if (b.t === "goal")
       html += `<table class="goal" data-a="${a}"><caption>🎯 ${esc(t(T.goal))}${
@@ -1407,7 +1414,7 @@ async function theory(id) {
   const live = fresh();
   const B = await getJSON(`${base(id)}theory.json`);
   if (!live()) return;
-  view.innerHTML = `<article class="card md">${blocks(B, base(id))}</article>`;
+  view.innerHTML = `<article class="card md">${blocks(B, base(id), rvOf(id))}</article>`;
   zoomable(view);
   goalBadges(id, B); // «Dars maqsadi» jadvalida test natijasi (69-maqsad-natija.js)
 }
@@ -1417,7 +1424,7 @@ async function formulas(id) {
   const live = fresh();
   const B = await getJSON(`${base(id)}formulalar.json`);
   if (!live()) return;
-  view.innerHTML = `<article class="card md">${blocks(B, base(id))}</article>`;
+  view.innerHTML = `<article class="card md">${blocks(B, base(id), rvOf(id))}</article>`;
 }
 
 /* ===== src/js/app/72-lugat.js ===== */
@@ -1483,7 +1490,7 @@ async function solved(id) {
     return `<section class="card" data-a="${a}">
         <div class="row"><span class="code">${a}</span><span class="chip ${s.difficulty}">${esc(t(T.diff[s.difficulty]))}</span></div>
         ${A(bi(s.statement, "p"), a + "s")}
-        ${s.figure ? `<img class="fig" data-a="${a}f" src="${base(id)}${s.figure}?v=${RVER}" alt="${s.id}">` : ""}
+        ${s.figure ? `<img class="fig" data-a="${a}f" src="${base(id)}${s.figure}?v=${rvOf(id)}" alt="${s.id}">` : ""}
         <button class="btn ghost wide" data-i="${i}">${esc(t(T.show))}</button>
         <div class="sol" id="sol${i}" hidden>
           ${steps(s.solution, "ol", s.rules, a)}
@@ -1549,7 +1556,7 @@ async function quiz(id) {
     view.innerHTML = `${isExam ? `<p><button class="btn ghost wide" id="toExam">⏱ ${esc(t(XT.backExam))}</button></p>` : ""}<div class="muted">${esc(t(T.question))} ${st.i + 1} / ${Q.length}${q.difficulty ? ` <span class="chip ${q.difficulty}">${esc(t(T.diff[q.difficulty]))}</span>` : ""}</div>
         <div class="progress"><i style="width:${pct}%"></i></div>
         <section class="card" data-a="${a}">${A(bi(qObj(q), "p"), a + "s")}
-          ${q.figure ? `<img class="fig" data-a="${a}f" src="${base(id)}${q.figure}?v=${RVER}" alt="${q.id}">` : ""}
+          ${q.figure ? `<img class="fig" data-a="${a}f" src="${base(id)}${q.figure}?v=${rvOf(id)}" alt="${q.id}">` : ""}
           <div class="opts">${q.options
             .map((o, k) => {
               const cls = done ? (k === q.correct ? "ok" : k === chosen ? "bad" : "") : "";
@@ -2059,7 +2066,7 @@ function exam(id, Q) {
           <button class="btn" id="exFin">${tt("finish")}</button></div>
         <section class="card" data-a="${a}"><div class="muted">${esc(t(T.question))} ${k + 1} / ${Q.length}${ex.f[q.id] ? " · 🚩" : ""}</div>
           ${A(bi({ uz: q.question_uz, ru: q.question_ru, en: q.question_en }, "p"), a + "s")}
-          ${q.figure ? `<img class="fig" data-a="${a}f" src="${base(id)}${q.figure}?v=${RVER}" alt="${q.id}">` : ""}
+          ${q.figure ? `<img class="fig" data-a="${a}f" src="${base(id)}${q.figure}?v=${rvOf(id)}" alt="${q.id}">` : ""}
           <div class="opts">${q.options.map((o, j) => `<button class="opt ${ch === j ? "sel" : ""}" data-k="${j}"><span class="l">${LETTERS[j]}</span><span class="ot">${bi(biLoc(o.replace(/^\([A-E]\)\s*/, "")), "span")}</span></button>`).join("")}</div>
           <div class="exnav"><button class="btn ghost" id="exPrev" ${k === 0 ? "disabled" : ""}>${tt("prev")}</button>
             <button class="btn ghost" id="exFlag">🚩 ${ex.f[q.id] ? tt("unflag") : tt("flag")}</button>
@@ -2139,7 +2146,7 @@ function exam(id, Q) {
     return `<p><button class="btn ghost wide" id="exRes">‹ ${tt("toRes")}</button></p>
         <section class="card" data-a="${a}"><div class="muted">${esc(t(T.question))} ${k + 1} / ${Q.length} · ${esc(t(TOPN[q.topic] || {}))}</div>
           ${A(bi({ uz: q.question_uz, ru: q.question_ru, en: q.question_en }, "p"), a + "s")}
-          ${q.figure ? `<img class="fig" data-a="${a}f" src="${base(id)}${q.figure}?v=${RVER}" alt="${q.id}">` : ""}
+          ${q.figure ? `<img class="fig" data-a="${a}f" src="${base(id)}${q.figure}?v=${rvOf(id)}" alt="${q.id}">` : ""}
           <div class="opts">${q.options.map((o, j) => `<button class="opt ${j === q.correct ? "ok" : j === ch ? "bad" : ""}" data-k="${j}" disabled><span class="l">${LETTERS[j]}</span><span class="ot">${bi(biLoc(o.replace(/^\([A-E]\)\s*/, "")), "span")}</span></button>`).join("")}</div>
           <div class="sol"><div class="verdict ${ch === q.correct ? "ok" : "bad"}">${ch === undefined ? `${tt("yours")} — · ${esc(t(T.rightIs))} ${LETTERS[q.correct]}` : ch === q.correct ? esc(t(T.correct)) : `${tt("yours")} ${LETTERS[ch]} · ${esc(t(T.rightIs))} ${LETTERS[q.correct]}`}</div>
             ${steps(q.full_solution, "ul", q.rules, a)}
@@ -2189,7 +2196,7 @@ async function homework(id) {
   const H = await getJSON(`${base(id)}homework.json`);
   if (!live()) return;
   view.innerHTML = `<section class="card"><div class="muted" style="margin-bottom:6px">${esc(t(T.hwnote))}</div>
-      <ol class="hw">${H.map((h) => `<li data-a="${sid(h.id)}">${bi(h.statement, "div")}${h.figure ? `<img class="fig" data-a="${sid(h.id)}f" src="${base(id)}${h.figure}?v=${RVER}" alt="${h.id}">` : ""} <span class="chip ${h.difficulty}">${esc(t(T.diff[h.difficulty]))}</span></li>`).join("")}</ol></section>`;
+      <ol class="hw">${H.map((h) => `<li data-a="${sid(h.id)}">${bi(h.statement, "div")}${h.figure ? `<img class="fig" data-a="${sid(h.id)}f" src="${base(id)}${h.figure}?v=${rvOf(id)}" alt="${h.id}">` : ""} <span class="chip ${h.difficulty}">${esc(t(T.diff[h.difficulty]))}</span></li>`).join("")}</ol></section>`;
   zoomable(view);
   await lessonNav(id);
 }
@@ -2279,7 +2286,8 @@ Object.assign(window.GRE, {
   VER,
   FS,
   applyFs, // matn o'lchami: G.applyFs(0…3)
-  RVER, // rasmlar versiyasi (index.html: <meta name="rasm-v">)
+  RVER, // testlar va sinov rasmlari versiyasi (index.html: <meta name="rasm-v">)
+  rv: rvOf, // dars rasmlari versiyasi: G.rv("B0-L01")
   sid,
   steps,
   biLoc,

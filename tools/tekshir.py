@@ -62,6 +62,9 @@ def check(root, gh=False, fast=False):
     # 1–2. darslar
     idx = load(os.path.join(D, "index.json"), R, root) or []
     ids = [x.get("id") for x in idx]
+    norv = [x.get("id") for x in idx if not x.get("rv")]
+    if norv:
+        R.w(f"darslar/index.json: {len(norv)} darsda rasm versiyasi (rv) yo'q ({', '.join(norv[:5])}) — python tools/rasm_versiya.py")
     load(os.path.join(root, "moduller.json"), R, root)
     dirs = {d for d in os.listdir(D) if os.path.isdir(os.path.join(D, d))} if os.path.isdir(D) else set()
     for d in sorted(dirs - set(ids)):

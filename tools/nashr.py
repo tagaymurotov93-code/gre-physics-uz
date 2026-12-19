@@ -3,7 +3,8 @@
 
 Qadamlar:
   1. Kod: src/ → app.js, style.css, … (yig.py) va gre-physics-uz/ ga ko'chirish.
-  2. Rasmlar: yangi PNG lar 256 rangga siqiladi (rasm_siq.py; imagequant bo'lmasa — o'tkazib yuboriladi).
+  2. Rasmlar: yangi PNG lar 256 rangga siqiladi (rasm_siq.py; imagequant bo'lmasa — o'tkazib yuboriladi);
+     o'zgargan darslarning rasm versiyasi (index.json → rv) yangilanadi — boshqa darslar rasmlari qayta yuklanmaydi.
   3. Umumiy lug'at (lugat.json) va qidiruv indeksi (qidiruv.json) yangilanadi.
   4. miniapp/ tekshiriladi (tekshir.py). Xato bo'lsa — to'xtaydi, gre-physics-uz ga hech narsa ko'chirilmaydi.
   5. Ma'lumot ko'chiriladi: darslar/, testlar/, sinov/, moduller.json, tools/*.py — faqat o'zgargan va yangi fayllar.
@@ -86,6 +87,11 @@ def main():
     st = rasm_siq.siq_fayllar([os.path.join(APP, d) for d in DATA if os.path.isdir(os.path.join(APP, d))], quiet=True)
     if st:
         print(f"  siqildi: {st['256']}, asl qoldi: {st['asl']}, xato: {st['xato']}")
+        import rasm_versiya
+
+        ids = {re.split(r"[\\/]", os.path.relpath(p, os.path.join(APP, "darslar")))[0] for p in st["files"] if os.sep + "darslar" + os.sep in p}
+        if ids:
+            print(f"  rasm versiyasi yangilandi: {rasm_versiya.yangila(APP, sorted(ids))} ta dars")
 
     step(3, "Lug'at va qidiruv indeksi")
     import lugat_yig
