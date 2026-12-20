@@ -132,10 +132,17 @@ const T = {
     ru: "Нажмите ещё раз — ваши данные на сервере и прогресс будут удалены",
     en: "Tap again — your data on the server and your progress will be erased",
   },
+  privDoneT: { uz: "✅ Ma'lumotlaringiz o'chirildi", ru: "✅ Ваши данные удалены", en: "✅ Your data has been deleted" },
   privDone: {
-    uz: "Ma'lumotlaringiz o'chirildi. Ilovadan foydalanishda davom etsangiz, yangi ma'lumotlar yana saqlanadi.",
-    ru: "Ваши данные удалены. Если продолжите пользоваться приложением, новые данные снова будут сохраняться.",
-    en: "Your data has been deleted. If you keep using the app, new data will be stored again.",
+    uz: "Serverdan va shu qurilmadan progress, faol kunlar va profil o'chirildi. Ilova yopilguncha serverga hech narsa yuborilmaydi. Keyingi safar ochganingizda progress yana Telegram hisobingizga saqlana boshlaydi.",
+    ru: "Прогресс, дни активности и профиль удалены с сервера и с этого устройства. Пока приложение открыто, на сервер ничего не отправляется. При следующем открытии прогресс снова начнёт сохраняться в вашем аккаунте Telegram.",
+    en: "Your progress, active days and profile were deleted from the server and this device. Nothing is sent to the server until you close the app. Next time you open it, progress will be saved to your Telegram account again.",
+  },
+  privOk: { uz: "Tushunarli", ru: "Понятно", en: "Got it" },
+  paused: {
+    uz: "Ma'lumotlar o'chirildi — ilova yopilguncha progress faqat shu qurilmada saqlanadi.",
+    ru: "Данные удалены — пока приложение открыто, прогресс хранится только на этом устройстве.",
+    en: "Data deleted — until you close the app, progress is stored on this device only.",
   },
   privErr: {
     uz: "O'chirib bo'lmadi — internetni tekshirib, qayta urinib ko'ring.",

@@ -1,4 +1,4 @@
-/* AVTOMATIK YIG'ILGAN FAYL — bu yerda tahrirlamang. Manba: src/js/progress/ · yig'ish: miniapp/yig.bat · nazorat: 1f24b7339ac9 */
+/* AVTOMATIK YIG'ILGAN FAYL — bu yerda tahrirlamang. Manba: src/js/progress/ · yig'ish: miniapp/yig.bat · nazorat: 4c0678a66e86 */
 /* GRE Physics Uz — shaxsiy progress va statistika (Mini App profili).
  *
  * Saqlash: localStorage["gre:pg"] (tezkor kesh, internetsiz ham ishlaydi) +
@@ -170,10 +170,17 @@ const T = {
     ru: "Нажмите ещё раз — ваши данные на сервере и прогресс будут удалены",
     en: "Tap again — your data on the server and your progress will be erased",
   },
+  privDoneT: { uz: "✅ Ma'lumotlaringiz o'chirildi", ru: "✅ Ваши данные удалены", en: "✅ Your data has been deleted" },
   privDone: {
-    uz: "Ma'lumotlaringiz o'chirildi. Ilovadan foydalanishda davom etsangiz, yangi ma'lumotlar yana saqlanadi.",
-    ru: "Ваши данные удалены. Если продолжите пользоваться приложением, новые данные снова будут сохраняться.",
-    en: "Your data has been deleted. If you keep using the app, new data will be stored again.",
+    uz: "Serverdan va shu qurilmadan progress, faol kunlar va profil o'chirildi. Ilova yopilguncha serverga hech narsa yuborilmaydi. Keyingi safar ochganingizda progress yana Telegram hisobingizga saqlana boshlaydi.",
+    ru: "Прогресс, дни активности и профиль удалены с сервера и с этого устройства. Пока приложение открыто, на сервер ничего не отправляется. При следующем открытии прогресс снова начнёт сохраняться в вашем аккаунте Telegram.",
+    en: "Your progress, active days and profile were deleted from the server and this device. Nothing is sent to the server until you close the app. Next time you open it, progress will be saved to your Telegram account again.",
+  },
+  privOk: { uz: "Tushunarli", ru: "Понятно", en: "Got it" },
+  paused: {
+    uz: "Ma'lumotlar o'chirildi — ilova yopilguncha progress faqat shu qurilmada saqlanadi.",
+    ru: "Данные удалены — пока приложение открыто, прогресс хранится только на этом устройстве.",
+    en: "Data deleted — until you close the app, progress is stored on this device only.",
   },
   privErr: {
     uz: "O'chirib bo'lmadi — internetni tekshirib, qayta urinib ko'ring.",
@@ -310,6 +317,7 @@ const pop = (x) => {
 //   POST /api/progress            <- { L: {id: entry}, last, d }   (faqat o'zgargan darslar)
 //   POST /api/progress/reset
 //   POST /api/men/eslatma          <- { on, lang }  (xatolar daftari haftalik eslatmasi; holati GET /api/progress da remind)
+let goneNote = false; // «Ma'lumotlarimni o'chirish» muvaffaqiyatli — bosh sahifada bir marta xabar (80-profil.js, 50-bosh-sahifa.js)
 const Sync = (() => {
   const API = String(window.PROGRESS_API || "").replace(/\/+$/, "");
   const initData = () => {
@@ -319,7 +327,10 @@ const Sync = (() => {
   let off = false,
     timer = null,
     busy = false,
-    pulled = false;
+    pulled = false,
+    // «Ma'lumotlarimni o'chirish» bosildi: shu seans oxirigacha serverga hech narsa yuborilmaydi (aks holda ilova yopilganda
+    // pagehide/visibilitychange push'i users qatorini ism-username bilan qayta yaratardi). Ilova qayta ochilganda — odatdagidek.
+    gone = false;
   // faol o'qish vaqti: sahifa ko'rinib turgan va oxirgi 2 daqiqada teginish/aylantirish bo'lgan har 15 s hisoblanadi
   const SK = "pgsec";
   let secs = Number(G.store.get(SK, 0)) || 0,
@@ -335,12 +346,12 @@ const Sync = (() => {
     ),
   );
   setInterval(() => {
-    if (document.visibilityState !== "visible" || Date.now() - lastAct > 120000) return;
+    if (gone || document.visibilityState !== "visible" || Date.now() - lastAct > 120000) return;
     secs += 15;
     G.store.set(SK, secs);
     if (secs >= 60 && Date.now() - lastPush > 180000) push(); // uzoq o'qishda ham 3 daqiqada bir yuboriladi
   }, 15000);
-  const on = () => !!API && !off && !!initData();
+  const on = () => !!API && !off && !gone && !!initData();
   async function req(path, body, keepalive, raw) {
     const r = await fetch(API + path, {
       method: body ? "POST" : "GET",
@@ -434,13 +445,18 @@ const Sync = (() => {
   // serverdagi barcha shaxsiy ma'lumotni o'chirish; true — o'chirildi (yoki server ulanmagan, o'chiradigan narsa yo'q)
   async function forget() {
     if (!API || !initData()) return true;
+    gone = true; // avval to'xtatamiz — o'chirish paytida yangi push ketmasin
+    clearTimeout(timer);
+    for (let i = 0; busy && i < 50; i++) await new Promise((r) => setTimeout(r, 100)); // yo'ldagi push serverga yetib olsin
     try {
       const r = await req("/api/men/ochirish", {}, false, true);
-      if (!r.ok) return false;
+      if (!r.ok) throw new Error("http " + r.status);
       secs = 0;
       G.store.set(SK, 0);
+      remind = null; // eslatma yozuvi ham o'chdi — Profil'da tugma ko'rinmaydi
       return true;
     } catch {
+      gone = false;
       return false;
     }
   }
@@ -469,6 +485,7 @@ const Sync = (() => {
     forget,
     on,
     enabled: () => !!API && !!initData(),
+    gone: () => gone,
     remind: () => remind,
     remindSet,
   };
@@ -751,6 +768,19 @@ async function decorateHome() {
   const hero = $(".hero", v);
   if (fresh && hero) hero.insertAdjacentHTML("afterend", html);
   else v.insertAdjacentHTML("afterbegin", html);
+  if (goneNote) {
+    goneNote = false;
+    $("#pgCard", v).insertAdjacentHTML(
+      "beforebegin",
+      `<section class="card pg-gone" id="pgGone" role="status"><b>${esc(t(T.privDoneT))}</b>
+        <div class="muted">${esc(t(T.privDone))}</div>
+        <button class="btn ghost wide" id="pgGoneOk">${esc(t(T.privOk))}</button></section>`,
+    );
+    $("#pgGoneOk", v).addEventListener("click", () => {
+      const g = $("#pgGone");
+      if (g) g.remove();
+    });
+  }
   const gd = $("#pgCard [data-guide]", v);
   if (gd) gd.addEventListener("click", () => G.go({ view: "guide" }));
   const go = $("#pgCard [data-go]", v);
@@ -1325,10 +1355,12 @@ G.addView(
         <input type="checkbox" role="switch" id="pgVib" ${G.store.get("haptic", true) ? "checked" : ""}></label>`
           : ""
       }
-      <div class="muted pg-note">${esc(t(Sync.enabled() ? T.synced : T.local))}</div>
+      <div class="muted pg-note">${esc(t(Sync.gone() ? T.paused : Sync.enabled() ? T.synced : T.local))}</div>
       <p><button class="btn ghost wide pg-reset" id="pgReset">${esc(t(T.reset))}</button></p>
       ${
-        Sync.enabled()
+        Sync.gone()
+          ? `<section class="card pg-priv"><h2>${esc(t(T.privDoneT))}</h2><div class="muted">${esc(t(T.privDone))}</div></section>`
+          : Sync.enabled()
           ? `<section class="card pg-priv"><h2>🔒 ${esc(t(T.privT))}</h2><div class="muted">${esc(t(T.privTxt))}</div>
         <div class="pg-privmsg" id="pgPrivMsg" hidden></div>
         <button class="btn ghost wide pg-reset" id="pgForget">${esc(t(T.privDel))}</button></section>`
@@ -1421,14 +1453,12 @@ G.addView(
               .filter((k) => /^gre:B\d+[A-Z]?-L\d+:quiz$/.test(k) || k === "gre:ln") // gre:ln — bajarilish chizig'i
               .forEach((k) => localStorage.removeItem(k));
           } catch {}
+          review = null;
+          goneNote = true; // bosh sahifada bir marta «o'chirildi» kartasi
           G.haptic("warning");
-          await G.render();
-          const m2 = $("#pgPrivMsg");
-          if (m2) {
-            m2.hidden = false;
-            m2.textContent = t(T.privDone);
-            m2.scrollIntoView({ block: "center" });
-          }
+          // ekspert taklifi: o'chirilgandan keyin profilda qolib, tugmani yana bosishga undamaslik — bosh sahifaga, toza holatda.
+          // location.reload() emas: qayta yuklash GET /api/progress bilan users qatorini darhol qayta yaratardi.
+          G.go({ view: "home" });
         } else {
           btn.disabled = false;
           armedF = false;

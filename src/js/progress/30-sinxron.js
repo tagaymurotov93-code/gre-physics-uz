@@ -4,6 +4,7 @@
 //   POST /api/progress            <- { L: {id: entry}, last, d }   (faqat o'zgargan darslar)
 //   POST /api/progress/reset
 //   POST /api/men/eslatma          <- { on, lang }  (xatolar daftari haftalik eslatmasi; holati GET /api/progress da remind)
+let goneNote = false; // «Ma'lumotlarimni o'chirish» muvaffaqiyatli — bosh sahifada bir marta xabar (80-profil.js, 50-bosh-sahifa.js)
 const Sync = (() => {
   const API = String(window.PROGRESS_API || "").replace(/\/+$/, "");
   const initData = () => {
@@ -13,7 +14,10 @@ const Sync = (() => {
   let off = false,
     timer = null,
     busy = false,
-    pulled = false;
+    pulled = false,
+    // «Ma'lumotlarimni o'chirish» bosildi: shu seans oxirigacha serverga hech narsa yuborilmaydi (aks holda ilova yopilganda
+    // pagehide/visibilitychange push'i users qatorini ism-username bilan qayta yaratardi). Ilova qayta ochilganda — odatdagidek.
+    gone = false;
   // faol o'qish vaqti: sahifa ko'rinib turgan va oxirgi 2 daqiqada teginish/aylantirish bo'lgan har 15 s hisoblanadi
   const SK = "pgsec";
   let secs = Number(G.store.get(SK, 0)) || 0,
@@ -29,12 +33,12 @@ const Sync = (() => {
     ),
   );
   setInterval(() => {
-    if (document.visibilityState !== "visible" || Date.now() - lastAct > 120000) return;
+    if (gone || document.visibilityState !== "visible" || Date.now() - lastAct > 120000) return;
     secs += 15;
     G.store.set(SK, secs);
     if (secs >= 60 && Date.now() - lastPush > 180000) push(); // uzoq o'qishda ham 3 daqiqada bir yuboriladi
   }, 15000);
-  const on = () => !!API && !off && !!initData();
+  const on = () => !!API && !off && !gone && !!initData();
   async function req(path, body, keepalive, raw) {
     const r = await fetch(API + path, {
       method: body ? "POST" : "GET",
@@ -128,13 +132,18 @@ const Sync = (() => {
   // serverdagi barcha shaxsiy ma'lumotni o'chirish; true — o'chirildi (yoki server ulanmagan, o'chiradigan narsa yo'q)
   async function forget() {
     if (!API || !initData()) return true;
+    gone = true; // avval to'xtatamiz — o'chirish paytida yangi push ketmasin
+    clearTimeout(timer);
+    for (let i = 0; busy && i < 50; i++) await new Promise((r) => setTimeout(r, 100)); // yo'ldagi push serverga yetib olsin
     try {
       const r = await req("/api/men/ochirish", {}, false, true);
-      if (!r.ok) return false;
+      if (!r.ok) throw new Error("http " + r.status);
       secs = 0;
       G.store.set(SK, 0);
+      remind = null; // eslatma yozuvi ham o'chdi — Profil'da tugma ko'rinmaydi
       return true;
     } catch {
+      gone = false;
       return false;
     }
   }
@@ -163,6 +172,7 @@ const Sync = (() => {
     forget,
     on,
     enabled: () => !!API && !!initData(),
+    gone: () => gone,
     remind: () => remind,
     remindSet,
   };

@@ -51,6 +51,19 @@ async function decorateHome() {
   const hero = $(".hero", v);
   if (fresh && hero) hero.insertAdjacentHTML("afterend", html);
   else v.insertAdjacentHTML("afterbegin", html);
+  if (goneNote) {
+    goneNote = false;
+    $("#pgCard", v).insertAdjacentHTML(
+      "beforebegin",
+      `<section class="card pg-gone" id="pgGone" role="status"><b>${esc(t(T.privDoneT))}</b>
+        <div class="muted">${esc(t(T.privDone))}</div>
+        <button class="btn ghost wide" id="pgGoneOk">${esc(t(T.privOk))}</button></section>`,
+    );
+    $("#pgGoneOk", v).addEventListener("click", () => {
+      const g = $("#pgGone");
+      if (g) g.remove();
+    });
+  }
   const gd = $("#pgCard [data-guide]", v);
   if (gd) gd.addEventListener("click", () => G.go({ view: "guide" }));
   const go = $("#pgCard [data-go]", v);

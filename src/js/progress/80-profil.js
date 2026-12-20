@@ -107,10 +107,12 @@ G.addView(
         <input type="checkbox" role="switch" id="pgVib" ${G.store.get("haptic", true) ? "checked" : ""}></label>`
           : ""
       }
-      <div class="muted pg-note">${esc(t(Sync.enabled() ? T.synced : T.local))}</div>
+      <div class="muted pg-note">${esc(t(Sync.gone() ? T.paused : Sync.enabled() ? T.synced : T.local))}</div>
       <p><button class="btn ghost wide pg-reset" id="pgReset">${esc(t(T.reset))}</button></p>
       ${
-        Sync.enabled()
+        Sync.gone()
+          ? `<section class="card pg-priv"><h2>${esc(t(T.privDoneT))}</h2><div class="muted">${esc(t(T.privDone))}</div></section>`
+          : Sync.enabled()
           ? `<section class="card pg-priv"><h2>🔒 ${esc(t(T.privT))}</h2><div class="muted">${esc(t(T.privTxt))}</div>
         <div class="pg-privmsg" id="pgPrivMsg" hidden></div>
         <button class="btn ghost wide pg-reset" id="pgForget">${esc(t(T.privDel))}</button></section>`
@@ -203,14 +205,12 @@ G.addView(
               .filter((k) => /^gre:B\d+[A-Z]?-L\d+:quiz$/.test(k) || k === "gre:ln") // gre:ln — bajarilish chizig'i
               .forEach((k) => localStorage.removeItem(k));
           } catch {}
+          review = null;
+          goneNote = true; // bosh sahifada bir marta «o'chirildi» kartasi
           G.haptic("warning");
-          await G.render();
-          const m2 = $("#pgPrivMsg");
-          if (m2) {
-            m2.hidden = false;
-            m2.textContent = t(T.privDone);
-            m2.scrollIntoView({ block: "center" });
-          }
+          // ekspert taklifi: o'chirilgandan keyin profilda qolib, tugmani yana bosishga undamaslik — bosh sahifaga, toza holatda.
+          // location.reload() emas: qayta yuklash GET /api/progress bilan users qatorini darhol qayta yaratardi.
+          G.go({ view: "home" });
         } else {
           btn.disabled = false;
           armedF = false;
