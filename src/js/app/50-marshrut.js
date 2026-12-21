@@ -55,8 +55,14 @@ function paintLang() {
 
 function header(kicker, title) {
   $("#kicker").textContent = kicker;
-  $("#title").textContent = title;
+  const h = $("#title");
+  h.textContent = title;
+  h.classList.remove("open");
 }
+// darsda uzun sarlavha 3 qatorgacha qisqartiriladi (style/95-dizayn-v2.css); bosilsa to'liq ochiladi / yopiladi
+$("#title").addEventListener("click", (e) => {
+  if (state.view === "lesson") e.currentTarget.classList.toggle("open");
+});
 
 function fail() {
   view.innerHTML = `<div class="card err">${esc(t(T.loadErr))}</div>`;

@@ -379,3 +379,19 @@ html.dark .leg {
 .stmt {
   font-weight: 700;
 }
+
+/* darsda uzun sarlavha (2026-12-21): tor ekranda 5–7 qatorga cho'zilib, ekranning uchdan birini egallardi.
+   Endi 3 qatorgacha, qolgani «…»; sarlavhani bosish to'liq nomni ochadi / yopadi (app/50-marshrut.js header) */
+html[data-view="lesson"] .top h1 {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  overflow: hidden;
+  overflow-wrap: break-word;
+  cursor: pointer;
+}
+html[data-view="lesson"] .top h1.open {
+  -webkit-line-clamp: unset;
+  line-clamp: none;
+}

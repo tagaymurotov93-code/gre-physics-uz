@@ -35,10 +35,16 @@ const T = {
     ru: "Не удалось отправить. Проверьте интернет и попробуйте снова.",
     en: "Couldn't send. Check your connection and try again.",
   },
+  // server cheklovi (izoh-server 30-auth.js): o'quvchiga son aytilmaydi, faqat qancha kutish kerakligi
   rate: {
-    uz: "Juda ko'p izoh yozildi. Birozdan keyin urinib ko'ring.",
-    ru: "Слишком много комментариев. Попробуйте чуть позже.",
-    en: "Too many comments. Try again a bit later.",
+    uz: "Izohni birozdan keyin yuboring.",
+    ru: "Отправьте комментарий немного позже.",
+    en: "Please send your comment a little later.",
+  },
+  rateIn: {
+    uz: (d) => `Izohni ${d} keyin yuboring.`,
+    ru: (d) => `Отправьте комментарий через ${d}.`,
+    en: (d) => `Please send your comment in ${d}.`,
   },
   banned: {
     uz: "Izoh yozish imkoniyati cheklangan.",

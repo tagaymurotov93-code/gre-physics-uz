@@ -1,4 +1,4 @@
-/* AVTOMATIK YIG'ILGAN FAYL — bu yerda tahrirlamang. Manba: src/css/style/ · yig'ish: miniapp/yig.bat · nazorat: 36928a3b3b24 */
+/* AVTOMATIK YIG'ILGAN FAYL — bu yerda tahrirlamang. Manba: src/css/style/ · yig'ish: miniapp/yig.bat · nazorat: 66326dc35b71 */
 
 /* ===== src/css/style/00-asos.css ===== */
 /* GRE Physics Uz — Mini App. Dizayn v2 (2026-12-21): ilovaning o'z palitrasi — yorug' (A «Ravshan») va to'q (B).
@@ -3364,6 +3364,21 @@ h1 .gd-tag {
   font-size: 10px;
 }
 
+/* yo'riqnoma ro'yxatlari (tugmalar, imkoniyatlar): nom ustida, tavsif ostida — tor ekranda ham o'qiladi */
+.gd-dl.stack > div {
+  display: block;
+}
+.gd-dl.stack dt {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 2px;
+  color: var(--link);
+}
+.gd-dl.stack dt .gd-ic {
+  margin: 0;
+}
+
 /* ===== src/css/style/90-profil-vibratsiya.css ===== */
 /* profil: vibratsiya sozlamasi */
 .pg-set {
@@ -3799,4 +3814,20 @@ html.dark .leg {
 /* test: fikrlar ro'yxati («1) … 2) …») */
 .stmt {
   font-weight: 700;
+}
+
+/* darsda uzun sarlavha (2026-12-21): tor ekranda 5–7 qatorga cho'zilib, ekranning uchdan birini egallardi.
+   Endi 3 qatorgacha, qolgani «…»; sarlavhani bosish to'liq nomni ochadi / yopadi (app/50-marshrut.js header) */
+html[data-view="lesson"] .top h1 {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  overflow: hidden;
+  overflow-wrap: break-word;
+  cursor: pointer;
+}
+html[data-view="lesson"] .top h1.open {
+  -webkit-line-clamp: unset;
+  line-clamp: none;
 }

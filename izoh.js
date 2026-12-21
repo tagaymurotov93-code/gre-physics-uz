@@ -1,4 +1,4 @@
-/* AVTOMATIK YIG'ILGAN FAYL — bu yerda tahrirlamang. Manba: src/js/izoh/ · yig'ish: miniapp/yig.bat · nazorat: 4052f8a6f1e0 */
+/* AVTOMATIK YIG'ILGAN FAYL — bu yerda tahrirlamang. Manba: src/js/izoh/ · yig'ish: miniapp/yig.bat · nazorat: 1432f864ce49 */
 /* GRE Physics Uz — izoh (fikr) tizimi.
  * O'quvchi dars ichidagi istalgan blokka (paragraf, formula, rasm, masala qadami, test varianti, lug'at atamasi)
  * savol / xato / taklif yozadi -> server (Cloudflare Worker, izoh-config.js dagi IZOH_API) -> admin guruh (@GREPhysicsUz_bot).
@@ -62,10 +62,16 @@ const T = {
     ru: "Не удалось отправить. Проверьте интернет и попробуйте снова.",
     en: "Couldn't send. Check your connection and try again.",
   },
+  // server cheklovi (izoh-server 30-auth.js): o'quvchiga son aytilmaydi, faqat qancha kutish kerakligi
   rate: {
-    uz: "Juda ko'p izoh yozildi. Birozdan keyin urinib ko'ring.",
-    ru: "Слишком много комментариев. Попробуйте чуть позже.",
-    en: "Too many comments. Try again a bit later.",
+    uz: "Izohni birozdan keyin yuboring.",
+    ru: "Отправьте комментарий немного позже.",
+    en: "Please send your comment a little later.",
+  },
+  rateIn: {
+    uz: (d) => `Izohni ${d} keyin yuboring.`,
+    ru: (d) => `Отправьте комментарий через ${d}.`,
+    en: (d) => `Please send your comment in ${d}.`,
   },
   banned: {
     uz: "Izoh yozish imkoniyati cheklangan.",
@@ -204,10 +210,11 @@ function toast(msg, kind = "") {
 }
 
 class ApiErr extends Error {
-  constructor(code, status) {
+  constructor(code, status, wait) {
     super(code);
     this.code = code;
     this.status = status;
+    this.wait = wait; // 429: keyingi xabargacha qolgan soniyalar
   }
 }
 
@@ -223,12 +230,43 @@ async function api(path, body) {
     throw new ApiErr("network", 0);
   }
   const j = await r.json().catch(() => ({}));
-  if (!r.ok) throw new ApiErr(j.error || "server", r.status);
+  if (!r.ok) throw new ApiErr(j.error || "server", r.status, Number(j.wait) || 0);
   return j;
 }
 
+// kutish vaqti so'z bilan: «9 soat 12 daqiqadan» / «через 9 часов 12 минут» / «in 9 hours 12 minutes»
+const ruN = (n, one, few, many) => {
+  const a = n % 10,
+    b = n % 100;
+  return a === 1 && b !== 11 ? one : a >= 2 && a <= 4 && (b < 12 || b > 14) ? few : many;
+};
+function waitText(sec) {
+  const m = Math.max(1, Math.ceil(sec / 60)),
+    hh = Math.floor(m / 60),
+    mm = m % 60;
+  const lang = L();
+  if (lang === "ru") {
+    const p = [];
+    if (hh) p.push(`${hh} ${ruN(hh, "час", "часа", "часов")}`);
+    if (mm) p.push(`${mm} ${ruN(mm, "минуту", "минуты", "минут")}`);
+    return p.join(" ");
+  }
+  if (lang === "en") {
+    const p = [];
+    if (hh) p.push(`${hh} ${hh === 1 ? "hour" : "hours"}`);
+    if (mm) p.push(`${mm} ${mm === 1 ? "minute" : "minutes"}`);
+    return p.join(" ");
+  }
+  return hh ? `${hh} soat${mm ? ` ${mm} daqiqadan` : "dan"}` : `${mm} daqiqadan`;
+}
+const rateMsg = (e) => {
+  if (!e.wait) return t(T.rate);
+  const f = T.rateIn[L()] || T.rateIn.uz;
+  return f(waitText(e.wait));
+};
+
 const errText = (e) =>
-  t(e.code === "rate" ? T.rate : e.code === "banned" ? T.banned : e.code === "auth" ? T.auth : T.err);
+  e.code === "rate" ? rateMsg(e) : t(e.code === "banned" ? T.banned : e.code === "auth" ? T.auth : T.err);
 
 /* ===== src/js/izoh/30-joy.js ===== */
 /* Izoh «manzili»: blok matni (plain), joy tavsifi (describe), target. */

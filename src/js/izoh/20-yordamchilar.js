@@ -49,10 +49,11 @@ function toast(msg, kind = "") {
 }
 
 class ApiErr extends Error {
-  constructor(code, status) {
+  constructor(code, status, wait) {
     super(code);
     this.code = code;
     this.status = status;
+    this.wait = wait; // 429: keyingi xabargacha qolgan soniyalar
   }
 }
 
@@ -68,9 +69,40 @@ async function api(path, body) {
     throw new ApiErr("network", 0);
   }
   const j = await r.json().catch(() => ({}));
-  if (!r.ok) throw new ApiErr(j.error || "server", r.status);
+  if (!r.ok) throw new ApiErr(j.error || "server", r.status, Number(j.wait) || 0);
   return j;
 }
 
+// kutish vaqti so'z bilan: «9 soat 12 daqiqadan» / «через 9 часов 12 минут» / «in 9 hours 12 minutes»
+const ruN = (n, one, few, many) => {
+  const a = n % 10,
+    b = n % 100;
+  return a === 1 && b !== 11 ? one : a >= 2 && a <= 4 && (b < 12 || b > 14) ? few : many;
+};
+function waitText(sec) {
+  const m = Math.max(1, Math.ceil(sec / 60)),
+    hh = Math.floor(m / 60),
+    mm = m % 60;
+  const lang = L();
+  if (lang === "ru") {
+    const p = [];
+    if (hh) p.push(`${hh} ${ruN(hh, "час", "часа", "часов")}`);
+    if (mm) p.push(`${mm} ${ruN(mm, "минуту", "минуты", "минут")}`);
+    return p.join(" ");
+  }
+  if (lang === "en") {
+    const p = [];
+    if (hh) p.push(`${hh} ${hh === 1 ? "hour" : "hours"}`);
+    if (mm) p.push(`${mm} ${mm === 1 ? "minute" : "minutes"}`);
+    return p.join(" ");
+  }
+  return hh ? `${hh} soat${mm ? ` ${mm} daqiqadan` : "dan"}` : `${mm} daqiqadan`;
+}
+const rateMsg = (e) => {
+  if (!e.wait) return t(T.rate);
+  const f = T.rateIn[L()] || T.rateIn.uz;
+  return f(waitText(e.wait));
+};
+
 const errText = (e) =>
-  t(e.code === "rate" ? T.rate : e.code === "banned" ? T.banned : e.code === "auth" ? T.auth : T.err);
+  e.code === "rate" ? rateMsg(e) : t(e.code === "banned" ? T.banned : e.code === "auth" ? T.auth : T.err);
