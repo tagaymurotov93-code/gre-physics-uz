@@ -10,7 +10,7 @@ G.on("view", async (st) => {
     n = b.t.length;
   } catch {}
   if (G.state.view !== "home" || $("#lgEntry", v)) return;
-  const html = `<button class="card lg-entry" id="lgEntry" type="button"><span class="lg-ic" aria-hidden="true">🔎</span>
+  const html = `<button class="card lg-entry" id="lgEntry" type="button"><span class="lg-ic" aria-hidden="true">${window.GRE.icon ? window.GRE.icon("search") : "🔎"}</span>
       <span class="lg-tx"><b>${esc(t(T.sTitle))}</b><span class="muted">${esc(t(T.sEntry))}${n ? ` · ${esc(tf(T.total, n))}` : ""}</span></span><span class="chev">›</span></button>`;
   const mods = $(".mods", v);
   if (mods) mods.insertAdjacentHTML("beforebegin", html);

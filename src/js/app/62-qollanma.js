@@ -37,7 +37,7 @@ async function guideView() {
           })
           .join("")}</tbody></table></section>
       <section class="card gd"><h2>${esc(t(g.diffT))}</h2>${dl(g.diff, (r) => esc(r.k))}</section>
-      <section class="card gd"><h2>${esc(t(g.lessonT))}</h2>${dl(g.lesson, (r) => `${T.tabs[r.k].i} ${esc(t(T.tabs[r.k]))}`, "wide")}<p class="muted">${esc(t(g.lessonN))}</p></section>
+      <section class="card gd"><h2>${esc(t(g.lessonT))}</h2>${dl(g.lesson, (r) => `<span class="gd-ic">${ic(r.k, 18)}</span>${esc(t(T.tabs[r.k]))}`, "wide")}<p class="muted">${esc(t(g.lessonN))}</p></section>
       <section class="card gd"><h2>${esc(t(g.langT))}</h2>${dl(g.lang, (r) => esc(r.k))}<p class="muted">${esc(t(g.langN))}</p></section>`;
   view
     .querySelectorAll("[data-n]")

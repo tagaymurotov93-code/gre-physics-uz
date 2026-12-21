@@ -1,7 +1,7 @@
 /* «To'la ekran» — darsni o'qish rejimi. Yashiriladi: sarlavha (mavzu, profil, tillar), pastki tablar, pastki yozuv;
  * ekranda faqat dars matni, surib o'qiladi. Telegram 8.0+ da Telegram'ning o'z yuqori chizig'i ham yo'qoladi
  * (WebApp.requestFullscreen); qo'llamasa yoki rad etsa — faqat ilovaning o'qish rejimi (tugma baribir ishlaydi).
- *   Kirish: dars sahifasida o'ng pastki burchakdagi ⛶ tugmasi (#fsBtn, tablar ustida).
+ *   Kirish: sarlavhadagi «Aa» (#hdAa) → panelda «To'la ekran» (dizayn v2; avval — o'ng pastdagi ⛶ suzuvchi tugma).
  *   Chiqish: o'sha tugma (endi ⤡, ekran burchagida), Telegram «orqaga» tugmasi, Esc, darsdan chiqish (modul, bosh sahifa…).
  *   Darslar va bo'limlar orasida o'tganda rejim saqlanadi; ilova qayta ochilganda — oddiy rejim.
  *   Rejim almashganda o'qilayotgan joy ekranda siljimaydi.
@@ -14,6 +14,8 @@ const FS_T = {
   on: { uz: "To'la ekran", ru: "Полный экран", en: "Full screen" },
   off: { uz: "Oddiy rejim", ru: "Обычный режим", en: "Normal view" },
   size: { uz: "Matn o'lchami", ru: "Размер текста", en: "Text size" },
+  tools: { uz: "O'qish sozlamalari", ru: "Настройки чтения", en: "Reading settings" },
+  tr: { uz: "Inglizcha tarjima", ru: "Английский перевод", en: "English translation" },
   hint: {
     uz: "Oddiy rejimga qaytish — pastdagi ⤡ tugmasi",
     ru: "Вернуться в обычный режим — кнопка ⤡ внизу",
@@ -36,7 +38,7 @@ function fsButtons() {
     b = $("#fsBtn");
     b.addEventListener("click", () => setFull(!full));
   }
-  b.hidden = state.view !== "lesson";
+  b.hidden = state.view !== "lesson" || !full; // dizayn v2: oddiy rejimda kirish — sarlavhadagi «Aa» panelida
   const k = full ? "off" : "on";
   if (b.dataset.k !== k) {
     b.dataset.k = k;
@@ -57,43 +59,91 @@ function aaButtons() {
     document.body.insertAdjacentHTML(
       "beforeend",
       `<button class="fs-fab fs-aa" id="fsAa" type="button" aria-haspopup="true" aria-expanded="false" hidden>Aa</button>` +
-        `<div class="fs-size" id="fsSize" role="group" hidden>${AA_L.map((l, i) => `<button type="button" data-fs="${i}">${l}</button>`).join("")}</div>`
+        `<div class="fs-size" id="fsSize" role="group" hidden><div class="fs-row">${AA_L.map((l, i) => `<button type="button" data-fs="${i}">${l}</button>`).join("")}</div>` +
+        `<button type="button" class="fs-opt" id="fsTr" aria-pressed="false">${ic("globe", 18)}<span></span><i class="fs-sw" aria-hidden="true"></i></button>` +
+        `<button type="button" class="fs-opt" id="fsGo">${ic("full", 18)}<span></span></button></div>`
     );
+    // dizayn v2: oddiy rejimda «Aa» sarlavhada (suzuvchi tugmalar dars matni va test variantlari ustiga chiqmaydi)
+    const langs = $(".top .langs");
+    if (langs)
+      langs.insertAdjacentHTML(
+        "beforebegin",
+        `<button class="hd-tool" id="hdAa" type="button" aria-haspopup="true" aria-expanded="false" hidden>Aa</button>`,
+      );
     a = $("#fsAa");
-    a.addEventListener("click", (e) => {
-      e.stopPropagation();
-      aaOpen($("#fsSize").hidden);
-    });
+    [a, $("#hdAa")].forEach((x) =>
+      x && x.addEventListener("click", (e) => {
+        e.stopPropagation();
+        aaOpen($("#fsSize").hidden);
+      }),
+    );
     $("#fsSize").addEventListener("click", (e) => {
       e.stopPropagation();
       const x = e.target.closest("button[data-fs]");
       if (x) aaSet(+x.dataset.fs);
+      else if (e.target.closest("#fsTr")) {
+        const an = fsAnchor();
+        const on = applyTr(!store.get("tr", false));
+        store.set("tr", on);
+        aaPaint();
+        fsRestore(an);
+        haptic();
+      } else if (e.target.closest("#fsGo")) {
+        aaOpen(false);
+        setFull(!full);
+      }
     });
     document.addEventListener("click", () => aaOpen(false));
   }
-  a.hidden = state.view !== "lesson";
+  const ls = state.view === "lesson";
+  a.hidden = !ls || !full;
+  const h = $("#hdAa");
+  if (h) {
+    h.hidden = !ls || full;
+    h.title = t(FS_T.tools);
+    h.setAttribute("aria-label", t(FS_T.tools));
+  }
   a.title = t(FS_T.size);
   a.setAttribute("aria-label", t(FS_T.size));
-  $("#fsSize").setAttribute("aria-label", t(FS_T.size));
-  if (a.hidden) aaOpen(false);
+  $("#fsSize").setAttribute("aria-label", t(FS_T.tools));
+  if (!ls) aaOpen(false);
+}
+// panel yozuvlari va holati (til almashganda ham)
+function aaPaint() {
+  const p = $("#fsSize");
+  if (!p) return;
+  const k = store.get("fs", 1);
+  p.querySelectorAll("button[data-fs]").forEach((x) => x.classList.toggle("on", +x.dataset.fs === k));
+  const tr = $("#fsTr");
+  tr.hidden = lang === "en" || isMono(state) || isSinf(state); // tarjima faqat uz/ru rejimida bor
+  tr.setAttribute("aria-pressed", String(!!store.get("tr", false)));
+  $("span", tr).textContent = t(FS_T.tr);
+  const go = $("#fsGo");
+  go.hidden = full; // to'la ekrandan chiqish — ⤡ tugmasi
+  $("span", go).textContent = t(FS_T.on);
 }
 function aaOpen(on) {
   const p = $("#fsSize"),
     a = $("#fsAa");
   if (!p || !a) return;
-  on = !!on && !a.hidden;
+  const h = $("#hdAa");
+  const src = full ? a : h;
+  on = !!on && !!src && !src.hidden;
   if (on) {
-    const k = store.get("fs", 1);
-    p.querySelectorAll("button").forEach((x) => x.classList.toggle("on", +x.dataset.fs === k));
+    aaPaint();
+    // oddiy rejimda — sarlavha ostida o'ngda; to'la ekranda — «Aa» suzuvchi tugmasi yonida (CSS)
+    p.classList.toggle("at-top", !full);
+    p.style.top = full ? "" : `${Math.round($(".top").getBoundingClientRect().bottom + 6)}px`;
   }
   p.hidden = !on;
-  a.setAttribute("aria-expanded", String(on));
+  a.setAttribute("aria-expanded", String(on && full));
+  if (h) h.setAttribute("aria-expanded", String(on && !full));
 }
 function aaSet(i) {
   const an = fsAnchor();
   const k = applyFs(i);
   store.set("fs", k);
-  $("#fsSize").querySelectorAll("button").forEach((x) => x.classList.toggle("on", +x.dataset.fs === k));
+  $("#fsSize").querySelectorAll("button[data-fs]").forEach((x) => x.classList.toggle("on", +x.dataset.fs === k));
   fsRestore(an);
   haptic();
 }

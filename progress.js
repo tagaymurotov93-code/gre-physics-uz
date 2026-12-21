@@ -1,4 +1,4 @@
-/* AVTOMATIK YIG'ILGAN FAYL — bu yerda tahrirlamang. Manba: src/js/progress/ · yig'ish: miniapp/yig.bat · nazorat: 4c0678a66e86 */
+/* AVTOMATIK YIG'ILGAN FAYL — bu yerda tahrirlamang. Manba: src/js/progress/ · yig'ish: miniapp/yig.bat · nazorat: 16975ba4e65d */
 /* GRE Physics Uz — shaxsiy progress va statistika (Mini App profili).
  *
  * Saqlash: localStorage["gre:pg"] (tezkor kesh, internetsiz ham ishlaydi) +
@@ -199,6 +199,23 @@ const T = {
     en: "Progress is stored on this device.",
   },
   fs: { uz: "Matn o'lchami", ru: "Размер текста", en: "Text size" },
+  theme: { uz: "Ko'rinish", ru: "Оформление", en: "Appearance" },
+  themeTxt: {
+    uz: "Avtomatik — Telegram mavzusiga qarab. Shu qurilmada saqlanadi.",
+    ru: "Авто — по теме Telegram. Сохраняется на этом устройстве.",
+    en: "Auto follows your Telegram theme. Saved on this device.",
+  },
+  th: {
+    auto: { uz: "Avtomatik", ru: "Авто", en: "Auto" },
+    light: { uz: "Yorug'", ru: "Светлая", en: "Light" },
+    dark: { uz: "To'q", ru: "Тёмная", en: "Dark" },
+  },
+  trT: { uz: "Inglizcha tarjima", ru: "Английский перевод", en: "English translation" },
+  trTxt: {
+    uz: "Dars matni ostida ko'k inglizcha tarjima. Atamalar qavs ichida baribir ko'rinadi.",
+    ru: "Синий английский перевод под текстом урока. Термины в скобках видны всегда.",
+    en: "Blue English translation under the lesson text.",
+  },
   fsTxt: {
     uz: "Darslar, masalalar va testlardagi matn. Shu qurilmada saqlanadi.",
     ru: "Текст уроков, задач и тестов. Сохраняется на этом устройстве.",
@@ -734,7 +751,7 @@ async function decorateHome() {
       ? `<section class="card pg-card" id="pgCard">
         <div class="pg-h"><span>${esc(t(T.status))}</span></div>
         <div class="muted">${esc(t(T.startGTxt))}</div>
-        <button class="btn wide pg-go" data-guide="1">🧭 ${esc(t(T.startG))}</button>
+        <button class="btn wide pg-go" data-guide="1">${G.icon ? G.icon("compass", 18) : "🧭"} ${esc(t(T.startG))}</button>
         ${I ? `<button class="pg-link pg-first" data-go="1">${esc(t(T.orFirst))}: ${esc(id)} · ${esc(t(I.title))} ›</button>` : ""}
       </section>`
       : `<section class="card pg-card" id="pgCard">
@@ -1342,6 +1359,16 @@ G.addView(
         <div class="pg-fs" role="group" aria-label="${esc(t(T.fs))}">${["A−", "A", "A+", "A++"]
           .map((l, i) => `<button data-fs="${i}" class="${i === G.store.get("fs", 1) ? "on" : ""}">${l}</button>`)
           .join("")}</div></section>
+      <section class="card"><b>${esc(t(T.theme))}</b><div class="muted">${esc(t(T.themeTxt))}</div>
+        <div class="pg-fs pg-th" role="group" aria-label="${esc(t(T.theme))}">${["auto", "light", "dark"]
+          .map((k) => `<button data-th="${k}" class="${k === G.store.get("theme", "auto") ? "on" : ""}">${esc(t(T.th[k]))}</button>`)
+          .join("")}</div></section>
+      ${
+        L() !== "en"
+          ? `<label class="card pg-set"><span><b>${esc(t(T.trT))}</b><span class="muted">${esc(t(T.trTxt))}</span></span>
+        <input type="checkbox" role="switch" id="pgTr" ${G.store.get("tr", false) ? "checked" : ""}></label>`
+          : ""
+      }
       ${
         Sync.enabled() && Sync.remind() !== null
           ? `<label class="card pg-set"><span><b>${esc(t(T.remT))}</b><span class="muted">${esc(t(T.remTxt))}</span>
@@ -1405,14 +1432,28 @@ G.addView(
           rm.disabled = false;
         }
       });
-    v.querySelectorAll(".pg-fs button").forEach((b) =>
+    v.querySelectorAll(".pg-fs:not(.pg-th) button").forEach((b) =>
       b.addEventListener("click", () => {
         const k = G.applyFs(+b.dataset.fs);
         G.store.set("fs", k);
-        v.querySelectorAll(".pg-fs button").forEach((x) => x.classList.toggle("on", +x.dataset.fs === k));
+        v.querySelectorAll(".pg-fs:not(.pg-th) button").forEach((x) => x.classList.toggle("on", +x.dataset.fs === k));
         G.haptic();
       }),
     );
+    v.querySelectorAll(".pg-th button").forEach((b) =>
+      b.addEventListener("click", () => {
+        const k = G.applyTheme(b.dataset.th);
+        G.store.set("theme", k);
+        v.querySelectorAll(".pg-th button").forEach((x) => x.classList.toggle("on", x.dataset.th === k));
+        G.haptic();
+      }),
+    );
+    const trb = $("#pgTr");
+    if (trb)
+      trb.addEventListener("change", () => {
+        G.store.set("tr", G.applyTr(trb.checked));
+        G.haptic();
+      });
     const vb = $("#pgVib");
     if (vb)
       vb.addEventListener("change", () => {

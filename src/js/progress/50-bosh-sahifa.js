@@ -17,7 +17,7 @@ async function decorateHome() {
       ? `<section class="card pg-card" id="pgCard">
         <div class="pg-h"><span>${esc(t(T.status))}</span></div>
         <div class="muted">${esc(t(T.startGTxt))}</div>
-        <button class="btn wide pg-go" data-guide="1">🧭 ${esc(t(T.startG))}</button>
+        <button class="btn wide pg-go" data-guide="1">${G.icon ? G.icon("compass", 18) : "🧭"} ${esc(t(T.startG))}</button>
         ${I ? `<button class="pg-link pg-first" data-go="1">${esc(t(T.orFirst))}: ${esc(id)} · ${esc(t(I.title))} ›</button>` : ""}
       </section>`
       : `<section class="card pg-card" id="pgCard">

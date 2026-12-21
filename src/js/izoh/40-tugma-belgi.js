@@ -6,7 +6,7 @@ function navButton() {
   if (!nav || nav.hidden || G.state.view !== "lesson" || $("#izBtn", nav)) return;
   nav.insertAdjacentHTML(
     "beforeend",
-    `<button id="izBtn" class="iz-nav" aria-label="${esc(t(T.fikr))}"><span class="i">💬</span>${esc(t(T.fikr))}<b class="iz-badge" ${unread ? "" : "hidden"}>${unread}</b></button>`,
+    `<button id="izBtn" class="iz-nav" aria-label="${esc(t(T.fikr))}"><span class="i">${G.icon ? G.icon("fikr") : "💬"}</span>${esc(t(T.fikr))}<b class="iz-badge" ${unread ? "" : "hidden"}>${unread}</b></button>`,
   );
   $("#izBtn").addEventListener("click", onFikr);
 }

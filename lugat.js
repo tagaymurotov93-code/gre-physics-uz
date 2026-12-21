@@ -1,4 +1,4 @@
-/* AVTOMATIK YIG'ILGAN FAYL — bu yerda tahrirlamang. Manba: src/js/lugat/ · yig'ish: miniapp/yig.bat · nazorat: aa9622a698ad */
+/* AVTOMATIK YIG'ILGAN FAYL — bu yerda tahrirlamang. Manba: src/js/lugat/ · yig'ish: miniapp/yig.bat · nazorat: 1ed746cb9e51 */
 /* GRE Physics Uz — kurs bo'yicha umumiy lug'at va qidiruv.
  * Ma'lumot: darslar/lugat.json (tools/lugat_yig.py yig'adi; eksport.py har eksportda yangilaydi).
  * lugat.json da hali yo'q yangi darslar bo'lsa — ularning glossary.json i ish vaqtida qo'shiladi.
@@ -140,7 +140,7 @@ G.on("view", async (st) => {
     n = b.t.length;
   } catch {}
   if (G.state.view !== "home" || $("#lgEntry", v)) return;
-  const html = `<button class="card lg-entry" id="lgEntry" type="button"><span class="lg-ic" aria-hidden="true">🔎</span>
+  const html = `<button class="card lg-entry" id="lgEntry" type="button"><span class="lg-ic" aria-hidden="true">${window.GRE.icon ? window.GRE.icon("search") : "🔎"}</span>
       <span class="lg-tx"><b>${esc(t(T.sTitle))}</b><span class="muted">${esc(t(T.sEntry))}${n ? ` · ${esc(tf(T.total, n))}` : ""}</span></span><span class="chev">›</span></button>`;
   const mods = $(".mods", v);
   if (mods) mods.insertAdjacentHTML("beforebegin", html);

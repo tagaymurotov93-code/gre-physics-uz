@@ -94,6 +94,16 @@ G.addView(
         <div class="pg-fs" role="group" aria-label="${esc(t(T.fs))}">${["A−", "A", "A+", "A++"]
           .map((l, i) => `<button data-fs="${i}" class="${i === G.store.get("fs", 1) ? "on" : ""}">${l}</button>`)
           .join("")}</div></section>
+      <section class="card"><b>${esc(t(T.theme))}</b><div class="muted">${esc(t(T.themeTxt))}</div>
+        <div class="pg-fs pg-th" role="group" aria-label="${esc(t(T.theme))}">${["auto", "light", "dark"]
+          .map((k) => `<button data-th="${k}" class="${k === G.store.get("theme", "auto") ? "on" : ""}">${esc(t(T.th[k]))}</button>`)
+          .join("")}</div></section>
+      ${
+        L() !== "en"
+          ? `<label class="card pg-set"><span><b>${esc(t(T.trT))}</b><span class="muted">${esc(t(T.trTxt))}</span></span>
+        <input type="checkbox" role="switch" id="pgTr" ${G.store.get("tr", false) ? "checked" : ""}></label>`
+          : ""
+      }
       ${
         Sync.enabled() && Sync.remind() !== null
           ? `<label class="card pg-set"><span><b>${esc(t(T.remT))}</b><span class="muted">${esc(t(T.remTxt))}</span>
@@ -157,14 +167,28 @@ G.addView(
           rm.disabled = false;
         }
       });
-    v.querySelectorAll(".pg-fs button").forEach((b) =>
+    v.querySelectorAll(".pg-fs:not(.pg-th) button").forEach((b) =>
       b.addEventListener("click", () => {
         const k = G.applyFs(+b.dataset.fs);
         G.store.set("fs", k);
-        v.querySelectorAll(".pg-fs button").forEach((x) => x.classList.toggle("on", +x.dataset.fs === k));
+        v.querySelectorAll(".pg-fs:not(.pg-th) button").forEach((x) => x.classList.toggle("on", +x.dataset.fs === k));
         G.haptic();
       }),
     );
+    v.querySelectorAll(".pg-th button").forEach((b) =>
+      b.addEventListener("click", () => {
+        const k = G.applyTheme(b.dataset.th);
+        G.store.set("theme", k);
+        v.querySelectorAll(".pg-th button").forEach((x) => x.classList.toggle("on", x.dataset.th === k));
+        G.haptic();
+      }),
+    );
+    const trb = $("#pgTr");
+    if (trb)
+      trb.addEventListener("change", () => {
+        G.store.set("tr", G.applyTr(trb.checked));
+        G.haptic();
+      });
     const vb = $("#pgVib");
     if (vb)
       vb.addEventListener("change", () => {

@@ -19,6 +19,9 @@ Object.assign(window.GRE, {
   VER,
   FS,
   applyFs, // matn o'lchami: G.applyFs(0…3)
+  applyTheme, // mavzu: G.applyTheme("auto" | "light" | "dark") (22-dizayn.js)
+  applyTr, // inglizcha tarjima: G.applyTr(true | false)
+  icon: ic, // chiziqli ikonka: G.icon("fikr")
   setFull, // «To'la ekran»: G.setFull(true | false)
   isFull: () => full,
   RVER, // testlar va sinov rasmlari versiyasi (index.html: <meta name="rasm-v">)

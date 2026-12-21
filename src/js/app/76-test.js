@@ -1,5 +1,12 @@
 /* Dars: test bo'limi — bittadan savol, darhol tekshirish, natija. */
 
+// «… to'g'ri? 1) … 2) …» — fikrlar alohida qatordan (dizayn v2). Faqat tinish belgisidan keyingi «N) » —
+// formulalar ichidagi qavslarga tegmaydi; fikr belgisi kamida ikkita bo'lsa ishlaydi.
+const stmtBreaks = (html) =>
+  (html.match(/[.?!:;]\s+[1-9]\)\s/g) || []).length >= 2
+    ? html.replace(/([.?!:;])\s+([1-9]\)\s)/g, '$1<br><span class="stmt">$2</span>')
+    : html;
+
 // ---- test: bittadan savol, darhol tekshirish, natija
 async function quiz(id) {
   const live = fresh();
@@ -43,7 +50,7 @@ async function quiz(id) {
       : "";
     view.innerHTML = `${isExam ? `<p><button class="btn ghost wide" id="toExam">⏱ ${esc(t(XT.backExam))}</button></p>` : ""}<div class="muted">${esc(t(T.question))} ${st.i + 1} / ${Q.length}${q.difficulty ? ` <span class="chip ${q.difficulty}">${esc(t(T.diff[q.difficulty]))}</span>` : ""}</div>
         <div class="progress"><i style="width:${pct}%"></i></div>
-        <section class="card" data-a="${a}">${A(bi(qObj(q), "p"), a + "s")}
+        <section class="card" data-a="${a}">${A(stmtBreaks(bi(qObj(q), "p")), a + "s")}
           ${q.figure ? `<img class="fig" data-a="${a}f" src="${base(id)}${q.figure}?v=${rvOf(id)}" alt="${q.id}">` : ""}
           <div class="opts">${q.options
             .map((o, k) => {
@@ -81,6 +88,15 @@ async function quiz(id) {
         window.GRE.emit("answer", id, st.i, +b.dataset.k, +b.dataset.k === q.correct, Q.length);
         haptic(+b.dataset.k === q.correct ? "success" : "error");
         paint();
+        // dizayn v2: natija va yechim boshi darhol ko'rinsin (pastki tablar ostida qolmasin)
+        const vd = $(".sol .verdict");
+        if (vd) {
+          const r = vd.getBoundingClientRect();
+          if (r.bottom > innerHeight - 96) {
+            const still = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+            window.scrollBy({ top: r.top - innerHeight * 0.3, behavior: still ? "auto" : "smooth" });
+          }
+        }
       }),
     );
     const nx = $("#nx");

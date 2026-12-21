@@ -1,4 +1,4 @@
-/* AVTOMATIK YIG'ILGAN FAYL — bu yerda tahrirlamang. Manba: src/js/app/ · yig'ish: miniapp/yig.bat · nazorat: 309222de513a */
+/* AVTOMATIK YIG'ILGAN FAYL — bu yerda tahrirlamang. Manba: src/js/app/ · yig'ish: miniapp/yig.bat · nazorat: e452f8f9e34f */
 /* GRE Physics Uz — Telegram Mini App.
  * Ma'lumotlar: moduller.json (modullar, "GRE haqida"), darslar/index.json,
  *              darslar/<ID>/{theory, solved, quiz, homework, glossary}.json
@@ -200,6 +200,64 @@ window.GRE = {
 const A = (html, a) => html.replace(/^(\s*<[a-zA-Z0-9]+)/, `$1 data-a="${a}"`);
 const sid = (id) => String(id).split("-").pop(); // "B1-L11-S05" -> "S05"
 
+/* ===== src/js/app/22-dizayn.js ===== */
+/* Dizayn v2 (2026-12-21): chiziqli SVG ikonkalar, yorug'/to'q mavzu, inglizcha tarjimani ko'rsatish/yashirish.
+ *   Mavzu: localStorage gre:theme = "auto" | "light" | "dark" (Profil). "auto" — Telegram colorScheme, Telegram'dan
+ *   tashqarida — tizim sozlamasi. Ranglar Telegram mavzusidan emas, ilovaning o'z palitrasidan (style/00-asos.css):
+ *   har qanday Telegram mavzusida bir xil ko'rinish. Telegram'ning yuqori chizig'i va foni ham shu rangga bo'yaladi.
+ *   Tarjima: localStorage gre:tr (standart false) — false bo'lsa html.tr-off, uz/ru rejimidagi ko'k inglizcha
+ *   tarjima (.bi > .tr) yashiriladi. Matndagi qavs ichidagi atamalar joyida qoladi. */
+
+const ICON_P = {
+  nazariya: '<path d="M3 5h6a3 3 0 0 1 3 3v12a2.5 2.5 0 0 0-2.5-2.5H3z"/><path d="M21 5h-6a3 3 0 0 0-3 3v12a2.5 2.5 0 0 1 2.5-2.5H21z"/>',
+  lugat: '<path d="M4 5h8M8 3v2M5.5 5c1 4 3.4 6.4 6.5 8M10.5 5c-1 4-3.4 6.4-6.5 8"/><path d="m12.5 21 4.2-9.5 4.3 9.5M14 17.5h5.4"/>',
+  formula: '<path d="M18 7V4H6l6 8-6 8h12v-3"/>',
+  masalalar: '<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2.8h6V4M9 12.5l2 2 4-4.5"/>',
+  test: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/>',
+  mustaqil: '<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',
+  fikr: '<path d="M4 5h16v11H9l-5 4z"/>',
+  compass: '<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/>',
+  full: '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',
+  search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>',
+  globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/>',
+};
+// ic("test") — 24×24 chiziqli ikonka (rang — matn rangi); s — o'lcham, px
+function ic(k, s = 22) {
+  return `<svg class="ic" viewBox="0 0 24 24" width="${s}" height="${s}" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICON_P[k] || ""}</svg>`;
+}
+
+const THEME_BG = { light: ["#FFFFFF", "#F4F6F9"], dark: ["#0E1628", "#0B1120"] }; // [sarlavha, fon] — 00-asos.css bilan bir xil
+const themeMQ = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+function applyTheme(pref) {
+  pref = ["auto", "light", "dark"].includes(pref) ? pref : store.get("theme", "auto");
+  const w = window.Telegram && window.Telegram.WebApp;
+  const sys = w && w.colorScheme ? w.colorScheme === "dark" : !!(themeMQ && themeMQ.matches);
+  const dark = pref === "dark" || (pref === "auto" && sys);
+  const h = document.documentElement;
+  h.classList.toggle("dark", dark);
+  h.style.colorScheme = dark ? "dark" : "light";
+  const [top, bg] = THEME_BG[dark ? "dark" : "light"];
+  try {
+    if (w && w.initData && w.isVersionAtLeast && w.isVersionAtLeast("6.9")) {
+      w.setHeaderColor(top);
+      w.setBackgroundColor(bg);
+      if (w.isVersionAtLeast("7.10") && w.setBottomBarColor) w.setBottomBarColor(top);
+    }
+  } catch {
+    /* eski Telegram — faqat ilova ichidagi ranglar */
+  }
+  return pref;
+}
+applyTheme();
+if (themeMQ && themeMQ.addEventListener) themeMQ.addEventListener("change", () => applyTheme());
+
+function applyTr(on) {
+  on = typeof on === "boolean" ? on : !!store.get("tr", false);
+  document.documentElement.classList.toggle("tr-off", !on);
+  return on;
+}
+applyTr();
+
 /* ===== src/js/app/25-havolalar.js ===== */
 /* Boshlang'ich sahifa: URL parametrlari va Telegram startapp havolalari. */
 
@@ -243,6 +301,8 @@ function initTelegram() {
     tg.expand();
     tg.BackButton.onClick(() => goBack());
     fsInitTg(); // «To'la ekran»: Telegram to'liq ekrani hodisalari (32-toliq-ekran.js)
+    applyTheme(); // Telegram colorScheme endi ma'lum (22-dizayn.js)
+    if (typeof tg.onEvent === "function") tg.onEvent("themeChanged", () => applyTheme());
     const sp = parseStart(tg.initDataUnsafe && tg.initDataUnsafe.start_param); // ?startapp=B0-L01
     if (sp && sp.izoh) {
       // bot xabaridagi "javobni ochish" — profil sahifasi ochiladi, ustida o'sha izoh (izoh.js)
@@ -272,7 +332,7 @@ const haptic = () => {
 /* «To'la ekran» — darsni o'qish rejimi. Yashiriladi: sarlavha (mavzu, profil, tillar), pastki tablar, pastki yozuv;
  * ekranda faqat dars matni, surib o'qiladi. Telegram 8.0+ da Telegram'ning o'z yuqori chizig'i ham yo'qoladi
  * (WebApp.requestFullscreen); qo'llamasa yoki rad etsa — faqat ilovaning o'qish rejimi (tugma baribir ishlaydi).
- *   Kirish: dars sahifasida o'ng pastki burchakdagi ⛶ tugmasi (#fsBtn, tablar ustida).
+ *   Kirish: sarlavhadagi «Aa» (#hdAa) → panelda «To'la ekran» (dizayn v2; avval — o'ng pastdagi ⛶ suzuvchi tugma).
  *   Chiqish: o'sha tugma (endi ⤡, ekran burchagida), Telegram «orqaga» tugmasi, Esc, darsdan chiqish (modul, bosh sahifa…).
  *   Darslar va bo'limlar orasida o'tganda rejim saqlanadi; ilova qayta ochilganda — oddiy rejim.
  *   Rejim almashganda o'qilayotgan joy ekranda siljimaydi.
@@ -285,6 +345,8 @@ const FS_T = {
   on: { uz: "To'la ekran", ru: "Полный экран", en: "Full screen" },
   off: { uz: "Oddiy rejim", ru: "Обычный режим", en: "Normal view" },
   size: { uz: "Matn o'lchami", ru: "Размер текста", en: "Text size" },
+  tools: { uz: "O'qish sozlamalari", ru: "Настройки чтения", en: "Reading settings" },
+  tr: { uz: "Inglizcha tarjima", ru: "Английский перевод", en: "English translation" },
   hint: {
     uz: "Oddiy rejimga qaytish — pastdagi ⤡ tugmasi",
     ru: "Вернуться в обычный режим — кнопка ⤡ внизу",
@@ -307,7 +369,7 @@ function fsButtons() {
     b = $("#fsBtn");
     b.addEventListener("click", () => setFull(!full));
   }
-  b.hidden = state.view !== "lesson";
+  b.hidden = state.view !== "lesson" || !full; // dizayn v2: oddiy rejimda kirish — sarlavhadagi «Aa» panelida
   const k = full ? "off" : "on";
   if (b.dataset.k !== k) {
     b.dataset.k = k;
@@ -328,43 +390,91 @@ function aaButtons() {
     document.body.insertAdjacentHTML(
       "beforeend",
       `<button class="fs-fab fs-aa" id="fsAa" type="button" aria-haspopup="true" aria-expanded="false" hidden>Aa</button>` +
-        `<div class="fs-size" id="fsSize" role="group" hidden>${AA_L.map((l, i) => `<button type="button" data-fs="${i}">${l}</button>`).join("")}</div>`
+        `<div class="fs-size" id="fsSize" role="group" hidden><div class="fs-row">${AA_L.map((l, i) => `<button type="button" data-fs="${i}">${l}</button>`).join("")}</div>` +
+        `<button type="button" class="fs-opt" id="fsTr" aria-pressed="false">${ic("globe", 18)}<span></span><i class="fs-sw" aria-hidden="true"></i></button>` +
+        `<button type="button" class="fs-opt" id="fsGo">${ic("full", 18)}<span></span></button></div>`
     );
+    // dizayn v2: oddiy rejimda «Aa» sarlavhada (suzuvchi tugmalar dars matni va test variantlari ustiga chiqmaydi)
+    const langs = $(".top .langs");
+    if (langs)
+      langs.insertAdjacentHTML(
+        "beforebegin",
+        `<button class="hd-tool" id="hdAa" type="button" aria-haspopup="true" aria-expanded="false" hidden>Aa</button>`,
+      );
     a = $("#fsAa");
-    a.addEventListener("click", (e) => {
-      e.stopPropagation();
-      aaOpen($("#fsSize").hidden);
-    });
+    [a, $("#hdAa")].forEach((x) =>
+      x && x.addEventListener("click", (e) => {
+        e.stopPropagation();
+        aaOpen($("#fsSize").hidden);
+      }),
+    );
     $("#fsSize").addEventListener("click", (e) => {
       e.stopPropagation();
       const x = e.target.closest("button[data-fs]");
       if (x) aaSet(+x.dataset.fs);
+      else if (e.target.closest("#fsTr")) {
+        const an = fsAnchor();
+        const on = applyTr(!store.get("tr", false));
+        store.set("tr", on);
+        aaPaint();
+        fsRestore(an);
+        haptic();
+      } else if (e.target.closest("#fsGo")) {
+        aaOpen(false);
+        setFull(!full);
+      }
     });
     document.addEventListener("click", () => aaOpen(false));
   }
-  a.hidden = state.view !== "lesson";
+  const ls = state.view === "lesson";
+  a.hidden = !ls || !full;
+  const h = $("#hdAa");
+  if (h) {
+    h.hidden = !ls || full;
+    h.title = t(FS_T.tools);
+    h.setAttribute("aria-label", t(FS_T.tools));
+  }
   a.title = t(FS_T.size);
   a.setAttribute("aria-label", t(FS_T.size));
-  $("#fsSize").setAttribute("aria-label", t(FS_T.size));
-  if (a.hidden) aaOpen(false);
+  $("#fsSize").setAttribute("aria-label", t(FS_T.tools));
+  if (!ls) aaOpen(false);
+}
+// panel yozuvlari va holati (til almashganda ham)
+function aaPaint() {
+  const p = $("#fsSize");
+  if (!p) return;
+  const k = store.get("fs", 1);
+  p.querySelectorAll("button[data-fs]").forEach((x) => x.classList.toggle("on", +x.dataset.fs === k));
+  const tr = $("#fsTr");
+  tr.hidden = lang === "en" || isMono(state) || isSinf(state); // tarjima faqat uz/ru rejimida bor
+  tr.setAttribute("aria-pressed", String(!!store.get("tr", false)));
+  $("span", tr).textContent = t(FS_T.tr);
+  const go = $("#fsGo");
+  go.hidden = full; // to'la ekrandan chiqish — ⤡ tugmasi
+  $("span", go).textContent = t(FS_T.on);
 }
 function aaOpen(on) {
   const p = $("#fsSize"),
     a = $("#fsAa");
   if (!p || !a) return;
-  on = !!on && !a.hidden;
+  const h = $("#hdAa");
+  const src = full ? a : h;
+  on = !!on && !!src && !src.hidden;
   if (on) {
-    const k = store.get("fs", 1);
-    p.querySelectorAll("button").forEach((x) => x.classList.toggle("on", +x.dataset.fs === k));
+    aaPaint();
+    // oddiy rejimda — sarlavha ostida o'ngda; to'la ekranda — «Aa» suzuvchi tugmasi yonida (CSS)
+    p.classList.toggle("at-top", !full);
+    p.style.top = full ? "" : `${Math.round($(".top").getBoundingClientRect().bottom + 6)}px`;
   }
   p.hidden = !on;
-  a.setAttribute("aria-expanded", String(on));
+  a.setAttribute("aria-expanded", String(on && full));
+  if (h) h.setAttribute("aria-expanded", String(on && !full));
 }
 function aaSet(i) {
   const an = fsAnchor();
   const k = applyFs(i);
   store.set("fs", k);
-  $("#fsSize").querySelectorAll("button").forEach((x) => x.classList.toggle("on", +x.dataset.fs === k));
+  $("#fsSize").querySelectorAll("button[data-fs]").forEach((x) => x.classList.toggle("on", +x.dataset.fs === k));
   fsRestore(an);
   haptic();
 }
@@ -1048,14 +1158,27 @@ function syncBack() {
 }
 
 $("#back").addEventListener("click", goBack);
+// darsda tillar ixcham: faqat tanlangan til ko'rinadi, bosilsa — uchalasi ochiladi (sarlavha nomi uchun joy)
 document.querySelectorAll(".langs button").forEach((b) =>
-  b.addEventListener("click", () => {
+  b.addEventListener("click", (e) => {
+    const box = b.parentElement;
+    if (document.documentElement.dataset.view === "lesson" && !box.classList.contains("open")) {
+      e.stopPropagation();
+      box.classList.add("open");
+      return;
+    }
+    box.classList.remove("open");
+    if (b.dataset.lang === lang && b.dataset.lang === userLang) return;
     userLang = lang = b.dataset.lang;
     store.set("lang", lang);
     paintLang();
     render();
   }),
 );
+document.addEventListener("click", () => {
+  const box = $(".langs.open");
+  if (box) box.classList.remove("open");
+});
 function paintLang() {
   document.documentElement.lang = lang;
   document.querySelectorAll(".langs button").forEach((b) => b.classList.toggle("on", b.dataset.lang === lang));
@@ -1109,6 +1232,7 @@ const extViews = {};
 async function render() {
   renderNo++;
   netFail = false;
+  document.documentElement.dataset.view = state.view; // dizayn v2: darsda ixcham sarlavha (style/95-dizayn-v2.css)
   fsSync(); // «To'la ekran»: darsdan chiqilsa — oddiy rejim (32-toliq-ekran.js)
   lineReset(); // bajarilish chizig'i (36-chiziq.js)
   const live = fresh();
@@ -1193,7 +1317,7 @@ async function home() {
   view.innerHTML =
     `<div class="hero">${bi(M.hero.title, "div", "ht")}${bi(M.hero.sub, "div", "hs")}</div><div class="mods">` +
     (M.guide
-      ? `<button class="card gd-entry" id="gdEntry" type="button"><span class="mnum" aria-hidden="true">🧭</span>
+      ? `<button class="card gd-entry" id="gdEntry" type="button"><span class="mnum" aria-hidden="true">${ic("compass")}</span>
           <span class="gd-tx"><span class="mk">${esc(t(M.guide.kicker))}</span><b>${esc(t(M.guide.title))} <span class="gd-tag">(${esc(t(M.guide.tag))})</span></b><span class="muted">${esc(t(M.guide.sub))}</span></span><span class="chev">›</span></button>`
       : "") +
     M.modules
@@ -1201,7 +1325,7 @@ async function home() {
         if (m.tests) {
           const ready = tix ? tix.tests.filter((x) => x.ready).length : 0;
           return `<button class="card mod" data-id="${m.id}" lang="en">
-            <div class="mtop"><div class="mnum">${m.icon}</div><div class="mk">Module ${m.n}</div></div>
+            <div class="mtop"><div class="mnum" aria-hidden="true">${String(m.n).padStart(2, "0")}</div><div class="mk">Module ${m.n}</div></div>
             <div class="mbody"><div class="mt">${esc(m.title.en)}</div><div class="mmeta"><span class="chip ${ready ? "ok" : ""}">${ready} ready</span>
             <span class="muted">${m.planned} tests planned</span></div></div></button>`;
         }
@@ -1211,7 +1335,7 @@ async function home() {
           : `<div class="mmeta"><span class="chip ${ready ? "ok" : ""}">${ready} ${esc(t(T.ready))}</span>
             <span class="muted">${m.planned} ${esc(t(T.lessons))} ${esc(t(T.planned))}</span></div>`;
         return `<button class="card mod" data-id="${m.id}">
-            <div class="mtop"><div class="mnum">${m.icon}</div><div class="mk">${m.n}-${esc(t(T.module))}</div></div>
+            <div class="mtop"><div class="mnum" aria-hidden="true">${String(m.n).padStart(2, "0")}</div><div class="mk">${m.n}-${esc(t(T.module))}</div></div>
             <div class="mbody">${bi(m.title, "div", "mt")}${meta}</div></button>`;
       })
       .join("") +
@@ -1262,7 +1386,7 @@ async function guideView() {
           })
           .join("")}</tbody></table></section>
       <section class="card gd"><h2>${esc(t(g.diffT))}</h2>${dl(g.diff, (r) => esc(r.k))}</section>
-      <section class="card gd"><h2>${esc(t(g.lessonT))}</h2>${dl(g.lesson, (r) => `${T.tabs[r.k].i} ${esc(t(T.tabs[r.k]))}`, "wide")}<p class="muted">${esc(t(g.lessonN))}</p></section>
+      <section class="card gd"><h2>${esc(t(g.lessonT))}</h2>${dl(g.lesson, (r) => `<span class="gd-ic">${ic(r.k, 18)}</span>${esc(t(T.tabs[r.k]))}`, "wide")}<p class="muted">${esc(t(g.lessonN))}</p></section>
       <section class="card gd"><h2>${esc(t(g.langT))}</h2>${dl(g.lang, (r) => esc(r.k))}<p class="muted">${esc(t(g.langN))}</p></section>`;
   view
     .querySelectorAll("[data-n]")
@@ -1601,7 +1725,7 @@ async function lesson(id, tab) {
   const tb = (k) => T.tabs[k === "lugat" && m && m.mono ? "formula" : k];
   nav.innerHTML = TAB_ORDER.map(
     (k) =>
-      `<button data-t="${k}" class="${k === tab ? "on" : ""}"><span class="i">${tb(k).i}</span>${esc(t(tb(k)))}</button>`,
+      `<button data-t="${k}" class="${k === tab ? "on" : ""}"><span class="i">${ic(k === "lugat" && m && m.mono ? "formula" : k)}</span>${esc(t(tb(k)))}</button>`,
   ).join("");
   nav.querySelectorAll("button").forEach((b) => b.addEventListener("click", () => go({ tab: b.dataset.t })));
   view.innerHTML = `<div class="card muted">…</div>`;
@@ -1716,6 +1840,13 @@ async function solved(id) {
 /* ===== src/js/app/76-test.js ===== */
 /* Dars: test bo'limi — bittadan savol, darhol tekshirish, natija. */
 
+// «… to'g'ri? 1) … 2) …» — fikrlar alohida qatordan (dizayn v2). Faqat tinish belgisidan keyingi «N) » —
+// formulalar ichidagi qavslarga tegmaydi; fikr belgisi kamida ikkita bo'lsa ishlaydi.
+const stmtBreaks = (html) =>
+  (html.match(/[.?!:;]\s+[1-9]\)\s/g) || []).length >= 2
+    ? html.replace(/([.?!:;])\s+([1-9]\)\s)/g, '$1<br><span class="stmt">$2</span>')
+    : html;
+
 // ---- test: bittadan savol, darhol tekshirish, natija
 async function quiz(id) {
   const live = fresh();
@@ -1759,7 +1890,7 @@ async function quiz(id) {
       : "";
     view.innerHTML = `${isExam ? `<p><button class="btn ghost wide" id="toExam">⏱ ${esc(t(XT.backExam))}</button></p>` : ""}<div class="muted">${esc(t(T.question))} ${st.i + 1} / ${Q.length}${q.difficulty ? ` <span class="chip ${q.difficulty}">${esc(t(T.diff[q.difficulty]))}</span>` : ""}</div>
         <div class="progress"><i style="width:${pct}%"></i></div>
-        <section class="card" data-a="${a}">${A(bi(qObj(q), "p"), a + "s")}
+        <section class="card" data-a="${a}">${A(stmtBreaks(bi(qObj(q), "p")), a + "s")}
           ${q.figure ? `<img class="fig" data-a="${a}f" src="${base(id)}${q.figure}?v=${rvOf(id)}" alt="${q.id}">` : ""}
           <div class="opts">${q.options
             .map((o, k) => {
@@ -1797,6 +1928,15 @@ async function quiz(id) {
         window.GRE.emit("answer", id, st.i, +b.dataset.k, +b.dataset.k === q.correct, Q.length);
         haptic(+b.dataset.k === q.correct ? "success" : "error");
         paint();
+        // dizayn v2: natija va yechim boshi darhol ko'rinsin (pastki tablar ostida qolmasin)
+        const vd = $(".sol .verdict");
+        if (vd) {
+          const r = vd.getBoundingClientRect();
+          if (r.bottom > innerHeight - 96) {
+            const still = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+            window.scrollBy({ top: r.top - innerHeight * 0.3, behavior: still ? "auto" : "smooth" });
+          }
+        }
       }),
     );
     const nx = $("#nx");
@@ -2490,6 +2630,9 @@ Object.assign(window.GRE, {
   VER,
   FS,
   applyFs, // matn o'lchami: G.applyFs(0…3)
+  applyTheme, // mavzu: G.applyTheme("auto" | "light" | "dark") (22-dizayn.js)
+  applyTr, // inglizcha tarjima: G.applyTr(true | false)
+  icon: ic, // chiziqli ikonka: G.icon("fikr")
   setFull, // «To'la ekran»: G.setFull(true | false)
   isFull: () => full,
   RVER, // testlar va sinov rasmlari versiyasi (index.html: <meta name="rasm-v">)

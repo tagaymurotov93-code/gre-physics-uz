@@ -27,14 +27,27 @@ function syncBack() {
 }
 
 $("#back").addEventListener("click", goBack);
+// darsda tillar ixcham: faqat tanlangan til ko'rinadi, bosilsa — uchalasi ochiladi (sarlavha nomi uchun joy)
 document.querySelectorAll(".langs button").forEach((b) =>
-  b.addEventListener("click", () => {
+  b.addEventListener("click", (e) => {
+    const box = b.parentElement;
+    if (document.documentElement.dataset.view === "lesson" && !box.classList.contains("open")) {
+      e.stopPropagation();
+      box.classList.add("open");
+      return;
+    }
+    box.classList.remove("open");
+    if (b.dataset.lang === lang && b.dataset.lang === userLang) return;
     userLang = lang = b.dataset.lang;
     store.set("lang", lang);
     paintLang();
     render();
   }),
 );
+document.addEventListener("click", () => {
+  const box = $(".langs.open");
+  if (box) box.classList.remove("open");
+});
 function paintLang() {
   document.documentElement.lang = lang;
   document.querySelectorAll(".langs button").forEach((b) => b.classList.toggle("on", b.dataset.lang === lang));
@@ -88,6 +101,7 @@ const extViews = {};
 async function render() {
   renderNo++;
   netFail = false;
+  document.documentElement.dataset.view = state.view; // dizayn v2: darsda ixcham sarlavha (style/95-dizayn-v2.css)
   fsSync(); // «To'la ekran»: darsdan chiqilsa — oddiy rejim (32-toliq-ekran.js)
   lineReset(); // bajarilish chizig'i (36-chiziq.js)
   const live = fresh();

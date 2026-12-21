@@ -17,7 +17,7 @@ async function lesson(id, tab) {
   const tb = (k) => T.tabs[k === "lugat" && m && m.mono ? "formula" : k];
   nav.innerHTML = TAB_ORDER.map(
     (k) =>
-      `<button data-t="${k}" class="${k === tab ? "on" : ""}"><span class="i">${tb(k).i}</span>${esc(t(tb(k)))}</button>`,
+      `<button data-t="${k}" class="${k === tab ? "on" : ""}"><span class="i">${ic(k === "lugat" && m && m.mono ? "formula" : k)}</span>${esc(t(tb(k)))}</button>`,
   ).join("");
   nav.querySelectorAll("button").forEach((b) => b.addEventListener("click", () => go({ tab: b.dataset.t })));
   view.innerHTML = `<div class="card muted">…</div>`;

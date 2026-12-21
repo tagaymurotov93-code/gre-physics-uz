@@ -161,6 +161,23 @@ const T = {
     en: "Progress is stored on this device.",
   },
   fs: { uz: "Matn o'lchami", ru: "Размер текста", en: "Text size" },
+  theme: { uz: "Ko'rinish", ru: "Оформление", en: "Appearance" },
+  themeTxt: {
+    uz: "Avtomatik — Telegram mavzusiga qarab. Shu qurilmada saqlanadi.",
+    ru: "Авто — по теме Telegram. Сохраняется на этом устройстве.",
+    en: "Auto follows your Telegram theme. Saved on this device.",
+  },
+  th: {
+    auto: { uz: "Avtomatik", ru: "Авто", en: "Auto" },
+    light: { uz: "Yorug'", ru: "Светлая", en: "Light" },
+    dark: { uz: "To'q", ru: "Тёмная", en: "Dark" },
+  },
+  trT: { uz: "Inglizcha tarjima", ru: "Английский перевод", en: "English translation" },
+  trTxt: {
+    uz: "Dars matni ostida ko'k inglizcha tarjima. Atamalar qavs ichida baribir ko'rinadi.",
+    ru: "Синий английский перевод под текстом урока. Термины в скобках видны всегда.",
+    en: "Blue English translation under the lesson text.",
+  },
   fsTxt: {
     uz: "Darslar, masalalar va testlardagi matn. Shu qurilmada saqlanadi.",
     ru: "Текст уроков, задач и тестов. Сохраняется на этом устройстве.",

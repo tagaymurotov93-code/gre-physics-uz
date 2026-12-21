@@ -1,4 +1,4 @@
-/* AVTOMATIK YIG'ILGAN FAYL — bu yerda tahrirlamang. Manba: src/js/izoh/ · yig'ish: miniapp/yig.bat · nazorat: 7da17eb46b5f */
+/* AVTOMATIK YIG'ILGAN FAYL — bu yerda tahrirlamang. Manba: src/js/izoh/ · yig'ish: miniapp/yig.bat · nazorat: 4052f8a6f1e0 */
 /* GRE Physics Uz — izoh (fikr) tizimi.
  * O'quvchi dars ichidagi istalgan blokka (paragraf, formula, rasm, masala qadami, test varianti, lug'at atamasi)
  * savol / xato / taklif yozadi -> server (Cloudflare Worker, izoh-config.js dagi IZOH_API) -> admin guruh (@GREPhysicsUz_bot).
@@ -341,7 +341,7 @@ function navButton() {
   if (!nav || nav.hidden || G.state.view !== "lesson" || $("#izBtn", nav)) return;
   nav.insertAdjacentHTML(
     "beforeend",
-    `<button id="izBtn" class="iz-nav" aria-label="${esc(t(T.fikr))}"><span class="i">💬</span>${esc(t(T.fikr))}<b class="iz-badge" ${unread ? "" : "hidden"}>${unread}</b></button>`,
+    `<button id="izBtn" class="iz-nav" aria-label="${esc(t(T.fikr))}"><span class="i">${G.icon ? G.icon("fikr") : "💬"}</span>${esc(t(T.fikr))}<b class="iz-badge" ${unread ? "" : "hidden"}>${unread}</b></button>`,
   );
   $("#izBtn").addEventListener("click", onFikr);
 }
