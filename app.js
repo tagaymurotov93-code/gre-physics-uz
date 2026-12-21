@@ -1,4 +1,4 @@
-/* AVTOMATIK YIG'ILGAN FAYL — bu yerda tahrirlamang. Manba: src/js/app/ · yig'ish: miniapp/yig.bat · nazorat: e452f8f9e34f */
+/* AVTOMATIK YIG'ILGAN FAYL — bu yerda tahrirlamang. Manba: src/js/app/ · yig'ish: miniapp/yig.bat · nazorat: ad6858dd73d0 */
 /* GRE Physics Uz — Telegram Mini App.
  * Ma'lumotlar: moduller.json (modullar, "GRE haqida"), darslar/index.json,
  *              darslar/<ID>/{theory, solved, quiz, homework, glossary}.json
@@ -345,7 +345,7 @@ const FS_T = {
   on: { uz: "To'la ekran", ru: "Полный экран", en: "Full screen" },
   off: { uz: "Oddiy rejim", ru: "Обычный режим", en: "Normal view" },
   size: { uz: "Matn o'lchami", ru: "Размер текста", en: "Text size" },
-  tools: { uz: "O'qish sozlamalari", ru: "Настройки чтения", en: "Reading settings" },
+  tools: { uz: "Inglizcha tarjima va matn o'lchami", ru: "Английский перевод и размер текста", en: "Text size" },
   tr: { uz: "Inglizcha tarjima", ru: "Английский перевод", en: "English translation" },
   hint: {
     uz: "Oddiy rejimga qaytish — pastdagi ⤡ tugmasi",
@@ -399,7 +399,7 @@ function aaButtons() {
     if (langs)
       langs.insertAdjacentHTML(
         "beforebegin",
-        `<button class="hd-tool" id="hdAa" type="button" aria-haspopup="true" aria-expanded="false" hidden>Aa</button>`,
+        `<button class="hd-tool" id="hdAa" type="button" aria-haspopup="true" aria-expanded="false" hidden></button>`,
       );
     a = $("#fsAa");
     [a, $("#hdAa")].forEach((x) =>
@@ -430,6 +430,7 @@ function aaButtons() {
   a.hidden = !ls || !full;
   const h = $("#hdAa");
   if (h) {
+    hdPaint();
     h.hidden = !ls || full;
     h.title = t(FS_T.tools);
     h.setAttribute("aria-label", t(FS_T.tools));
@@ -439,8 +440,22 @@ function aaButtons() {
   $("#fsSize").setAttribute("aria-label", t(FS_T.tools));
   if (!ls) aaOpen(false);
 }
+// sarlavhadagi tugma yozuvi: «EN-UZ A+» (RU rejimida «EN-RU A+») — tarjima va matn o'lchami bitta joyda.
+// Tarjima yoqilgan bo'lsa «EN-UZ» qismi to'ldirilgan. Tarjima yo'q joyda (EN rejimi, faqat o'zbekcha modullar) — «A+».
+function hdPaint() {
+  const h = $("#hdAa");
+  if (!h) return;
+  const pair = lang !== "en" && !isMono(state) && !isSinf(state);
+  const on = !!store.get("tr", false);
+  const k = `${pair ? lang : ""}|${on}`;
+  if (h.dataset.k === k) return;
+  h.dataset.k = k;
+  h.innerHTML =
+    (pair ? `<span class="hd-pair${on ? " on" : ""}">EN-${lang.toUpperCase()}</span>` : "") + `<span class="hd-sz">A+</span>`;
+}
 // panel yozuvlari va holati (til almashganda ham)
 function aaPaint() {
+  hdPaint();
   const p = $("#fsSize");
   if (!p) return;
   const k = store.get("fs", 1);
