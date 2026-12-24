@@ -1,4 +1,4 @@
-/* AVTOMATIK YIG'ILGAN FAYL — bu yerda tahrirlamang. Manba: src/js/app/ · yig'ish: miniapp/yig.bat · nazorat: e15c866f2b8c */
+/* AVTOMATIK YIG'ILGAN FAYL — bu yerda tahrirlamang. Manba: src/js/app/ · yig'ish: miniapp/yig.bat · nazorat: bad2a8bd80e5 */
 /* GRE Physics Uz — Telegram Mini App.
  * Ma'lumotlar: moduller.json (modullar, "GRE haqida"), darslar/index.json,
  *              darslar/<ID>/{theory, solved, quiz, homework, glossary}.json
@@ -1796,14 +1796,15 @@ async function glossary(id) {
   const paint = (q) => {
     const rows = g
       .map((x, i) => ({ ...x, i }))
-      .filter((x) => !q || [x.en, x[lang], x[alt]].join(" ").toLowerCase().includes(q));
+      .filter((x) => !q || [x.en, x[lang], x[alt], x.def ? t(x.def) : ""].join(" ").toLowerCase().includes(q));
     box.innerHTML =
       rows
         .map(
           (x) => `<div class="term" data-a="g${x.i}">
           <div class="tm">${esc(x[lang] || x.en)}</div>
           ${lang !== "en" || sinf ? `<div class="tr" lang="${alt}">${esc(x[alt] || "")}</div>` : ""}
-          ${x.formula ? `<div class="f">${tex(x.formula, false)}</div>` : ""}</div>`,
+          ${x.formula ? `<div class="f">${tex(x.formula, false)}</div>` : ""}
+          ${x.def ? `<div class="df">${esc(t(x.def))}</div>` : ""}</div>`,
         )
         .join("") || `<div class="muted">—</div>`;
   };
@@ -1812,6 +1813,136 @@ async function glossary(id) {
     paint(e.target.value.trim().toLowerCase());
     window.GRE.emit("render", state);
   });
+}
+
+/* ===== src/js/app/73-javob-tekshirish.js ===== */
+/* Dars: masalaga javob kiritish va tekshirish (6-sinf darslaridan boshlab).
+ * Masalada `ans` bo'lsa ishlaydi: [{l: "V"|"", v: son, tol: ruxsat etilgan xato, u: "\\mathrm{cm^3}"}, …]
+ * yoki raqamlar to'plami: [{set: [1, 3]}] («qaysilari …? 1) … 2) …» savollari uchun).
+ * Javob to'g'ri bo'lsa ham, xato bo'lsa ham batafsil yechim ochiladi; xato bo'lsa — avval to'g'ri javob.
+ * Saqlash: gre:<DARS>:ans = { S01: { x: ["2,5"], ok: true } } — faqat qurilmada. */
+
+const AT = {
+  your: { uz: "Javobingiz", ru: "Ваш ответ", en: "Your answer" },
+  check: { uz: "Tekshirish", ru: "Проверить", en: "Check" },
+  again: { uz: "Qayta ishlash", ru: "Решить заново", en: "Try again" },
+  empty: { uz: "Avval javobni son bilan kiriting.", ru: "Сначала введите ответ числом.", en: "Enter a number first." },
+  right: { uz: "To'g'ri! Nima uchun shunday:", ru: "Верно! Почему это так:", en: "Correct! Here is why:" },
+  bad: { uz: "Noto'g'ri. To'g'ri javob:", ru: "Неверно. Правильный ответ:", en: "Wrong. Correct answer:" },
+  expl: { uz: "Batafsil izoh", ru: "Подробное объяснение", en: "Explanation" },
+  dunno: { uz: "Bilmadim — izohni ko'rsatish", ru: "Не знаю — показать объяснение", en: "Show the explanation" },
+  seen: { uz: "To'g'ri javob:", ru: "Правильный ответ:", en: "Correct answer:" },
+  why: { uz: "Nima uchun bu javob to'g'ri?", ru: "Почему этот ответ верный?", en: "Why is this answer correct?" },
+  stepsT: { uz: "Yechim qadamlari", ru: "Шаги решения", en: "Solution steps" },
+  yourOpt: { uz: "Siz tanlagan variant:", ru: "Ваш вариант:", en: "Your choice:" },
+  num: { uz: "raqam(lar)", ru: "номер(а)", en: "number(s)" },
+  tip: {
+    uz: "Masalani daftarda ishlang, javobni kiriting va tekshiring. Javobdan keyin batafsil izoh ochiladi.",
+    ru: "Решите задачу в тетради, введите ответ и проверьте. После ответа откроется подробное объяснение.",
+    en: "Solve the problem, enter your answer and check it. The explanation opens after you answer.",
+  },
+  score: { uz: "To'g'ri javoblar", ru: "Верных ответов", en: "Correct answers" },
+};
+
+// "2,5" "2.5" "1 200" "3/4" "−5" -> son; tushunarsiz bo'lsa NaN
+function parseNum(s) {
+  const x = String(s).trim().replace(/[\s\u00a0]/g, "").replace(/[−–]/g, "-").replace(",", ".");
+  const f = /^(-?\d+(?:\.\d+)?)\/(\d+(?:\.\d+)?)$/.exec(x);
+  if (f) return +f[2] ? +f[1] / +f[2] : NaN;
+  return /^-?(\d+\.?\d*|\.\d+)$/.test(x) ? +x : NaN;
+}
+const parseSet = (s) => [...new Set(String(s).match(/\d/g) || [])].map(Number).sort((a, b) => a - b);
+const ansFilled = (f, s) => (f.set ? parseSet(s).length > 0 : !Number.isNaN(parseNum(s)));
+const ansOk = (f, s) =>
+  f.set ? parseSet(s).join() === [...f.set].sort((a, b) => a - b).join() : Math.abs(parseNum(s) - f.v) <= (f.tol || 0) + 1e-9 * Math.max(1, Math.abs(f.v));
+
+const ansHtml = (p, a) => `<div class="ansbox" data-ans="${a}">
+  <div class="ansf">${p.ans
+    .map(
+      (f, i) =>
+        `<label class="ansr">${f.l ? `<span>${tex(f.l + "=", false)}</span>` : ""}<input type="text" inputmode="${f.set ? "numeric" : "decimal"}" autocomplete="off" maxlength="16" data-f="${i}" aria-label="${esc(t(AT.your))}" placeholder="${esc(f.set ? t(AT.num) : t(AT.your))}">${f.u ? `<span>${tex(locIn(f.u, lang), false)}</span>` : ""}</label>`,
+    )
+    .join("")}</div>
+  <div class="ansmsg" role="status" hidden></div>
+  <button class="btn wide" data-go>${esc(t(AT.check))}</button>
+  <button class="btn ghost wide" data-dunno>${esc(t(AT.dunno))}</button>
+  <div class="ansout" hidden></div>
+  <button class="btn ghost wide" data-again hidden>${esc(t(AT.again))}</button></div>`;
+
+// bitta masala formasini ulaydi; onShow(ok) — yechim ochilganda (ok: true / false / null — javobsiz ko'rildi)
+function ansWire(root, id, p, onShow) {
+  const a = sid(p.id),
+    key = `${id}:ans`,
+    box = $(`[data-ans="${a}"]`, root);
+  if (!box) return;
+  const inp = [...box.querySelectorAll("input")],
+    go = $("[data-go]", box),
+    dn = $("[data-dunno]", box),
+    ag = $("[data-again]", box),
+    msg = $(".ansmsg", box),
+    out = $(".ansout", box);
+  const show = (ok) => {
+    inp.forEach((el, i) => {
+      el.disabled = true;
+      el.classList.toggle("ok", ok !== null && ansOk(p.ans[i], el.value));
+      el.classList.toggle("bad", ok !== null && !ansOk(p.ans[i], el.value));
+    });
+    msg.hidden = true;
+    go.hidden = dn.hidden = true;
+    ag.hidden = out.hidden = false;
+    const right = `<span class="anstrue">${tex(locIn(p.answer, lang), false)}</span>`;
+    out.innerHTML = `<div class="sol"><div class="verdict ${ok === false ? "bad" : "ok"}">${
+      ok ? esc(t(AT.right)) : `${esc(t(ok === null ? AT.seen : AT.bad))} ${right}`
+    }</div>
+      ${ok ? "" : `<div class="muted">${esc(t(AT.expl))}:</div>`}
+      ${steps(p.solution, "ol", p.rules, a)}
+      <div class="answer"><b>${esc(t(T.answer))}:</b> ${right}
+        <div class="basis"><b>${esc(t(T.basis))}:</b> ${bi(p.basis, "span")}</div></div></div>`;
+  };
+  const save = (v) => {
+    const st = store.get(key, {});
+    if (v) st[a] = v;
+    else delete st[a];
+    store.set(key, st);
+  };
+  go.addEventListener("click", () => {
+    const miss = inp.findIndex((el, i) => !ansFilled(p.ans[i], el.value));
+    if (miss >= 0) {
+      msg.textContent = t(AT.empty);
+      msg.hidden = false;
+      inp[miss].focus();
+      return;
+    }
+    const ok = inp.every((el, i) => ansOk(p.ans[i], el.value));
+    save({ x: inp.map((el) => el.value.trim()), ok });
+    haptic(ok ? "success" : "error");
+    show(ok);
+    onShow(ok);
+  });
+  inp.forEach((el) => el.addEventListener("keydown", (e) => e.key === "Enter" && go.click()));
+  dn.addEventListener("click", () => {
+    save({ x: [], ok: null });
+    show(null);
+    onShow(null);
+  });
+  ag.addEventListener("click", () => {
+    save(null);
+    inp.forEach((el) => {
+      el.disabled = false;
+      el.value = "";
+      el.classList.remove("ok", "bad");
+    });
+    out.innerHTML = "";
+    out.hidden = ag.hidden = true;
+    go.hidden = dn.hidden = false;
+    onShow(undefined);
+    inp[0].focus();
+  });
+  const old = store.get(key, {})[a];
+  if (old) {
+    inp.forEach((el, i) => (el.value = (old.x || [])[i] || ""));
+    show(old.ok);
+  }
 }
 
 /* ===== src/js/app/74-masalalar.js ===== */
@@ -1840,20 +1971,25 @@ async function solved(id) {
   const live = fresh();
   const S = await getJSON(`${base(id)}solved.json`);
   if (!live()) return;
-  view.innerHTML = S.map((s, i) => {
+  const tip = S.some((s) => s.ans) ? `<div class="muted anstip">${esc(t(AT.tip))}</div>` : "";
+  view.innerHTML = tip + S.map((s, i) => {
     const a = sid(s.id);
     return `<section class="card" data-a="${a}">
         <div class="row"><span class="code">${a}</span><span class="chip ${s.difficulty}">${esc(t(T.diff[s.difficulty]))}</span></div>
         ${A(bi(s.statement, "p"), a + "s")}
         ${s.figure ? `<img class="fig" data-a="${a}f" src="${base(id)}${s.figure}?v=${rvOf(id)}" alt="${s.id}">` : ""}
-        <button class="btn ghost wide" data-i="${i}">${esc(t(T.show))}</button>
+        ${s.ans ? `${ansHtml(s, a)}</section>` : `<button class="btn ghost wide" data-i="${i}">${esc(t(T.show))}</button>
         <div class="sol" id="sol${i}" hidden>
           ${steps(s.solution, "ol", s.rules, a)}
           <div class="answer" data-a="${a}a"><b>${esc(t(T.answer))}:</b> ${tex(locIn(s.answer, lang), false)}
             <div class="basis"><b>${esc(t(T.basis))}:</b> ${bi(s.basis, "span")}</div></div>
-        </div></section>`;
+        </div></section>`}`;
   }).join("");
   zoomable(view);
+  // javob kiritiladigan masalalar (6-sinf): 73-javob-tekshirish.js
+  S.forEach((s, i) => {
+    if (s.ans) ansWire(view, id, s, (ok) => ok !== undefined && window.GRE.emit("solution", id, i, S.length));
+  });
   view.querySelectorAll("button[data-i]").forEach((b) =>
     b.addEventListener("click", () => {
       const box = $(`#sol${b.dataset.i}`);
@@ -1873,6 +2009,18 @@ const stmtBreaks = (html) =>
   (html.match(/[.?!:;]\s+[1-9]\)\s/g) || []).length >= 2
     ? html.replace(/([.?!:;])\s+([1-9]\)\s)/g, '$1<br><span class="stmt">$2</span>')
     : html;
+
+// 6-sinf: javobdan keyin — to'g'ri javob matni; xato bo'lsa, tanlangan variant nega noto'g'riligi ham
+function quizWhy(q, chosen) {
+  const opt = (k) => bi(biLoc(q.options[k].replace(/^\([A-E]\)\s*/, "")), "span");
+  const L = LETTERS[chosen];
+  const bad = chosen !== q.correct;
+  return `<div class="qwhy ${bad ? "bad" : "ok"}">
+      <div><b>${esc(t(T.rightIs))} ${LETTERS[q.correct]}</b> — ${opt(q.correct)}</div>
+      ${bad && q.distractors && q.distractors[L] ? `<div><b>${esc(t(AT.yourOpt))} ${L}</b> — ${bi({ uz: q.distractors[L], ru: (q.distractors_ru || {})[L] }, "span")}</div>` : ""}
+      ${q.why ? `<div class="qw"><b>${esc(t(AT.why))}</b> ${bi(q.why, "span")}</div>` : ""}</div>
+      <div class="muted qsteps">${esc(t(AT.stepsT))}:</div>`;
+}
 
 // ---- test: bittadan savol, darhol tekshirish, natija
 async function quiz(id) {
@@ -1931,7 +2079,7 @@ async function quiz(id) {
             ${
               chosen === undefined
                 ? `<div class="verdict ok">${esc(t(T.rightIs))} ${LETTERS[q.correct]}</div>`
-                : `<div class="verdict ${chosen === q.correct ? "ok" : "bad"}">${chosen === q.correct ? esc(t(T.correct)) : `${esc(t(T.wrong))} ${LETTERS[q.correct]}`}</div>`
+                : `<div class="verdict ${chosen === q.correct ? "ok" : "bad"}">${chosen === q.correct ? esc(t(T.correct)) : `${esc(t(T.wrong))} ${LETTERS[q.correct]}`}</div>${/^K6-/.test(id) ? quizWhy(q, chosen) : ""}`
             }
             ${steps(q.full_solution, "ul", q.rules, a)}
             ${dist ? `<div class="distr"><b>${esc(t(T.distr))}:</b><ul>${dist}</ul></div>` : ""}
@@ -2566,9 +2714,22 @@ async function homework(id) {
   const live = fresh();
   const H = await getJSON(`${base(id)}homework.json`);
   if (!live()) return;
-  view.innerHTML = `<section class="card"><div class="muted" style="margin-bottom:6px">${esc(t(T.hwnote))}</div>
-      <ol class="hw">${H.map((h) => `<li data-a="${sid(h.id)}">${bi(h.statement, "div")}${h.figure ? `<img class="fig" data-a="${sid(h.id)}f" src="${base(id)}${h.figure}?v=${rvOf(id)}" alt="${h.id}">` : ""} <span class="chip ${h.difficulty}">${esc(t(T.diff[h.difficulty]))}</span></li>`).join("")}</ol></section>`;
+  const own = H.some((h) => h.ans); // javob kiritiladigan mustaqil ish (6-sinf): 73-javob-tekshirish.js
+  view.innerHTML = `<section class="card"><div class="muted" style="margin-bottom:6px">${esc(t(own ? AT.tip : T.hwnote))}</div>
+      ${own ? `<div class="hwscore" id="hwScore"></div>` : ""}
+      <ol class="hw">${H.map((h) => `<li data-a="${sid(h.id)}">${bi(h.statement, "div")}${h.figure ? `<img class="fig" data-a="${sid(h.id)}f" src="${base(id)}${h.figure}?v=${rvOf(id)}" alt="${h.id}">` : ""} <span class="chip ${h.difficulty}">${esc(t(T.diff[h.difficulty]))}</span>${h.ans ? ansHtml(h, sid(h.id)) : ""}</li>`).join("")}</ol></section>`;
   zoomable(view);
+  if (own) {
+    const score = () => {
+      const st = store.get(`${id}:ans`, {});
+      const n = H.filter((h) => st[sid(h.id)]).length,
+        ok = H.filter((h) => (st[sid(h.id)] || {}).ok).length;
+      $("#hwScore").textContent = `${t(AT.score)}: ${ok} / ${H.length}`;
+      lineSet(n, H.length);
+    };
+    H.forEach((h) => h.ans && ansWire(view, id, h, score));
+    score();
+  }
   await lessonNav(id);
 }
 

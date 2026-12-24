@@ -31,6 +31,8 @@ def build(app=APP):
             e = by[k]
             if not e["f"] and g.get("formula"):
                 e["f"] = g["formula"]
+            if g.get("def") and "def" not in e:       # ta'rif (6-sinf darslari): {"uz": .., "ru": ..}
+                e["def"] = g["def"]
             e["d"].append([L["id"], i])
     out = {"v": 1, "darslar": [L["id"] for L in idx], "t": terms}
     json.dump(out, open(os.path.join(D, "lugat.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))

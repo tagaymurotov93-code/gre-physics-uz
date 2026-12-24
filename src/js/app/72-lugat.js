@@ -11,14 +11,15 @@ async function glossary(id) {
   const paint = (q) => {
     const rows = g
       .map((x, i) => ({ ...x, i }))
-      .filter((x) => !q || [x.en, x[lang], x[alt]].join(" ").toLowerCase().includes(q));
+      .filter((x) => !q || [x.en, x[lang], x[alt], x.def ? t(x.def) : ""].join(" ").toLowerCase().includes(q));
     box.innerHTML =
       rows
         .map(
           (x) => `<div class="term" data-a="g${x.i}">
           <div class="tm">${esc(x[lang] || x.en)}</div>
           ${lang !== "en" || sinf ? `<div class="tr" lang="${alt}">${esc(x[alt] || "")}</div>` : ""}
-          ${x.formula ? `<div class="f">${tex(x.formula, false)}</div>` : ""}</div>`,
+          ${x.formula ? `<div class="f">${tex(x.formula, false)}</div>` : ""}
+          ${x.def ? `<div class="df">${esc(t(x.def))}</div>` : ""}</div>`,
         )
         .join("") || `<div class="muted">—</div>`;
   };

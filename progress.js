@@ -1,4 +1,4 @@
-/* AVTOMATIK YIG'ILGAN FAYL — bu yerda tahrirlamang. Manba: src/js/progress/ · yig'ish: miniapp/yig.bat · nazorat: 16975ba4e65d */
+/* AVTOMATIK YIG'ILGAN FAYL — bu yerda tahrirlamang. Manba: src/js/progress/ · yig'ish: miniapp/yig.bat · nazorat: 0daf362d506f */
 /* GRE Physics Uz — shaxsiy progress va statistika (Mini App profili).
  *
  * Saqlash: localStorage["gre:pg"] (tezkor kesh, internetsiz ham ishlaydi) +
@@ -1491,7 +1491,7 @@ G.addView(
           flushLocal();
           try {
             Object.keys(localStorage)
-              .filter((k) => /^gre:B\d+[A-Z]?-L\d+:quiz$/.test(k) || k === "gre:ln") // gre:ln — bajarilish chizig'i
+              .filter((k) => /^gre:(B\d+[A-Z]?|K\d+A?)-L\d+:(quiz|ans)$/.test(k) || k === "gre:ln") // gre:ln — bajarilish chizig'i
               .forEach((k) => localStorage.removeItem(k));
           } catch {}
           review = null;
@@ -1567,7 +1567,7 @@ G.addView(
       flushLocal();
       try {
         Object.keys(localStorage)
-          .filter((k) => /^gre:B\d+[A-Z]?-L\d+:quiz$/.test(k) || k === "gre:ln") // gre:ln — bajarilish chizig'i
+          .filter((k) => /^gre:(B\d+[A-Z]?|K\d+A?)-L\d+:(quiz|ans)$/.test(k) || k === "gre:ln") // gre:ln — bajarilish chizig'i
           .forEach((k) => localStorage.removeItem(k));
       } catch {}
       await Sync.reset();

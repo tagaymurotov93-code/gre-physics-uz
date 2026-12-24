@@ -7,6 +7,18 @@ const stmtBreaks = (html) =>
     ? html.replace(/([.?!:;])\s+([1-9]\)\s)/g, '$1<br><span class="stmt">$2</span>')
     : html;
 
+// 6-sinf: javobdan keyin — to'g'ri javob matni; xato bo'lsa, tanlangan variant nega noto'g'riligi ham
+function quizWhy(q, chosen) {
+  const opt = (k) => bi(biLoc(q.options[k].replace(/^\([A-E]\)\s*/, "")), "span");
+  const L = LETTERS[chosen];
+  const bad = chosen !== q.correct;
+  return `<div class="qwhy ${bad ? "bad" : "ok"}">
+      <div><b>${esc(t(T.rightIs))} ${LETTERS[q.correct]}</b> — ${opt(q.correct)}</div>
+      ${bad && q.distractors && q.distractors[L] ? `<div><b>${esc(t(AT.yourOpt))} ${L}</b> — ${bi({ uz: q.distractors[L], ru: (q.distractors_ru || {})[L] }, "span")}</div>` : ""}
+      ${q.why ? `<div class="qw"><b>${esc(t(AT.why))}</b> ${bi(q.why, "span")}</div>` : ""}</div>
+      <div class="muted qsteps">${esc(t(AT.stepsT))}:</div>`;
+}
+
 // ---- test: bittadan savol, darhol tekshirish, natija
 async function quiz(id) {
   const live = fresh();
@@ -64,7 +76,7 @@ async function quiz(id) {
             ${
               chosen === undefined
                 ? `<div class="verdict ok">${esc(t(T.rightIs))} ${LETTERS[q.correct]}</div>`
-                : `<div class="verdict ${chosen === q.correct ? "ok" : "bad"}">${chosen === q.correct ? esc(t(T.correct)) : `${esc(t(T.wrong))} ${LETTERS[q.correct]}`}</div>`
+                : `<div class="verdict ${chosen === q.correct ? "ok" : "bad"}">${chosen === q.correct ? esc(t(T.correct)) : `${esc(t(T.wrong))} ${LETTERS[q.correct]}`}</div>${/^K6-/.test(id) ? quizWhy(q, chosen) : ""}`
             }
             ${steps(q.full_solution, "ul", q.rules, a)}
             ${dist ? `<div class="distr"><b>${esc(t(T.distr))}:</b><ul>${dist}</ul></div>` : ""}

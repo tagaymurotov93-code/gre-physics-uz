@@ -1,4 +1,4 @@
-/* AVTOMATIK YIG'ILGAN FAYL — bu yerda tahrirlamang. Manba: src/js/lugat/ · yig'ish: miniapp/yig.bat · nazorat: 1ed746cb9e51 */
+/* AVTOMATIK YIG'ILGAN FAYL — bu yerda tahrirlamang. Manba: src/js/lugat/ · yig'ish: miniapp/yig.bat · nazorat: 5aa22dcb4b90 */
 /* GRE Physics Uz — kurs bo'yicha umumiy lug'at va qidiruv.
  * Ma'lumot: darslar/lugat.json (tools/lugat_yig.py yig'adi; eksport.py har eksportda yangilaydi).
  * lugat.json da hali yo'q yangi darslar bo'lsa — ularning glossary.json i ish vaqtida qo'shiladi.
@@ -98,6 +98,7 @@ async function load() {
         by.set(k, x);
         terms.push(x);
       }
+      if (e.def && !x.def) x.def = e.def;
       x.d.push([id, i]);
     }),
   );
@@ -188,6 +189,7 @@ G.addView(
         ${lang !== "en" && x.en !== main ? `<div class="tr" lang="en">${esc(x.en)}</div>` : ""}
         ${lang === "uz" && x.ru ? `<div class="lg-ru">${esc(x.ru)}</div>` : ""}
         ${x.f ? `<div class="f">${G.tex(x.f, false)}</div>` : ""}
+        ${x.def ? `<div class="df">${G.esc(x.def[G.lang()] || x.def.uz)}</div>` : ""}
         <div class="lg-ds">${chips}</div></div>`;
     };
     const paintMore = () => {

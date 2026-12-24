@@ -23,20 +23,25 @@ async function solved(id) {
   const live = fresh();
   const S = await getJSON(`${base(id)}solved.json`);
   if (!live()) return;
-  view.innerHTML = S.map((s, i) => {
+  const tip = S.some((s) => s.ans) ? `<div class="muted anstip">${esc(t(AT.tip))}</div>` : "";
+  view.innerHTML = tip + S.map((s, i) => {
     const a = sid(s.id);
     return `<section class="card" data-a="${a}">
         <div class="row"><span class="code">${a}</span><span class="chip ${s.difficulty}">${esc(t(T.diff[s.difficulty]))}</span></div>
         ${A(bi(s.statement, "p"), a + "s")}
         ${s.figure ? `<img class="fig" data-a="${a}f" src="${base(id)}${s.figure}?v=${rvOf(id)}" alt="${s.id}">` : ""}
-        <button class="btn ghost wide" data-i="${i}">${esc(t(T.show))}</button>
+        ${s.ans ? `${ansHtml(s, a)}</section>` : `<button class="btn ghost wide" data-i="${i}">${esc(t(T.show))}</button>
         <div class="sol" id="sol${i}" hidden>
           ${steps(s.solution, "ol", s.rules, a)}
           <div class="answer" data-a="${a}a"><b>${esc(t(T.answer))}:</b> ${tex(locIn(s.answer, lang), false)}
             <div class="basis"><b>${esc(t(T.basis))}:</b> ${bi(s.basis, "span")}</div></div>
-        </div></section>`;
+        </div></section>`}`;
   }).join("");
   zoomable(view);
+  // javob kiritiladigan masalalar (6-sinf): 73-javob-tekshirish.js
+  S.forEach((s, i) => {
+    if (s.ans) ansWire(view, id, s, (ok) => ok !== undefined && window.GRE.emit("solution", id, i, S.length));
+  });
   view.querySelectorAll("button[data-i]").forEach((b) =>
     b.addEventListener("click", () => {
       const box = $(`#sol${b.dataset.i}`);

@@ -37,6 +37,7 @@ G.addView(
         ${lang !== "en" && x.en !== main ? `<div class="tr" lang="en">${esc(x.en)}</div>` : ""}
         ${lang === "uz" && x.ru ? `<div class="lg-ru">${esc(x.ru)}</div>` : ""}
         ${x.f ? `<div class="f">${G.tex(x.f, false)}</div>` : ""}
+        ${x.def ? `<div class="df">${G.esc(x.def[G.lang()] || x.def.uz)}</div>` : ""}
         <div class="lg-ds">${chips}</div></div>`;
     };
     const paintMore = () => {

@@ -1,0 +1,93 @@
+# -*- coding: utf-8 -*-
+"""«Sinflar bo'yicha» (M10) rejasini darslar/index.json dan qayta yasaydi: 6, 7, 8, 9, 10, 11-sinf qism modullari.
+
+Ishlatish (Hujjatlar_GRE_Physics papkasida):  python miniapp\\tools\\m10_reja.py
+eksport.py har bir K… darsidan keyin buni o'zi chaqiradi — qo'lda ishga tushirish shart emas.
+
+moduller.json dagi M10 `plan`:
+  {"head", "sub": "7", "desc"}  — qism modul (sinf) boshi
+  {"head"}                      — qism modul ichidagi bo'lim (11-sinf: «Fizika», «Astronomiya»)
+  {"id", "title"}               — dars; nomi index.json dagi haqiqiy nom
+Ikkala nusxa (miniapp/ va gre-physics-uz/) yoziladi; `planned` = tayyor darslar soni.
+"""
+import json, os, re, sys
+
+APP = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # miniapp/
+BASE = os.path.dirname(APP)
+REPO = os.path.join(BASE, "gre-physics-uz")
+
+DESC = {
+    "6": ("O'lchash va kuzatish, molekulalar va diffuziya, massa va zichlik, harakat, kuch, bosim, oddiy mexanizmlar, issiqlik, elektr, yorug'lik va tovush hodisalari — boshlang'ich kurs; har bir masalada javobni kiritib tekshirish mumkin.",
+          "Измерения и наблюдения, молекулы и диффузия, масса и плотность, движение, сила, давление, простые механизмы, тепловые, электрические, световые и звуковые явления — начальный курс; в каждой задаче можно ввести и проверить ответ."),
+    "7": ("Fizik kattaliklar va o'lchash, harakat va tezlik, massa va zichlik, kuch, bosim va Arximed kuchi, ish, energiya va quvvat, issiqlik hodisalari, elektr zaryad va tok, yorug'lik.",
+          "Физические величины и измерения, движение и скорость, масса и плотность, сила, давление и сила Архимеда, работа, энергия и мощность, тепловые явления, электрический заряд и ток, свет."),
+    "8": ("Elektr zaryad va maydon, Kulon qonuni, o'zgarmas tok va Om qonuni, iste'molchilarni ulash, kondensatorlar, tok ishi va quvvati, turli muhitlarda tok, magnit maydon, elektromagnitlar va dvigatel.",
+          "Электрический заряд и поле, закон Кулона, постоянный ток и закон Ома, соединение потребителей, конденсаторы, работа и мощность тока, ток в различных средах, магнитное поле, электромагниты и двигатель."),
+    "9": ("Molekulyar-kinetik nazariya, ideal gaz va izojarayonlar, termodinamika qonunlari va issiqlik dvigatellari, suyuqlik va qattiq jismlar, agregat holatlar, geometrik optika va optik asboblar.",
+          "Молекулярно-кинетическая теория, идеальный газ и изопроцессы, законы термодинамики и тепловые двигатели, жидкости и твёрдые тела, агрегатные состояния, геометрическая оптика и оптические приборы."),
+    "10": ("Dinamika: kuchlar, tortishish, vazn, qiya tekislik, muvozanat; tebranish va to'lqinlar, tovush, Bernulli qonuni; elektrostatika, to'liq zanjir uchun Om qonuni, turli muhitlarda tok, magnit maydon va elektromagnit induksiya.",
+           "Динамика: силы, тяготение, вес, наклонная плоскость, равновесие; колебания и волны, звук, закон Бернулли; электростатика, закон Ома для полной цепи, ток в различных средах, магнитное поле и электромагнитная индукция."),
+    "11": ("Magnit maydon va elektromagnit induksiya, tebranish konturi va o'zgaruvchan tok, elektromagnit to'lqinlar, to'lqin optikasi, nisbiylik nazariyasi, kvant fizikasi, atom va yadro fizikasi; astronomiya.",
+           "Магнитное поле и электромагнитная индукция, колебательный контур и переменный ток, электромагнитные волны, волновая оптика, теория относительности, квантовая физика, атомная и ядерная физика; астрономия."),
+}
+PARTS = {"": ("Fizika", "Физика"), "A": ("Astronomiya", "Астрономия")}  # 11-sinf ichidagi bo'limlar
+
+
+def parse(lid):
+    m = re.match(r"K(\d+)(A?)-L(\d+)$", lid)
+    return (int(m.group(1)), m.group(2), int(m.group(3))) if m else None
+
+
+def build_plan(idx):
+    K = {L["id"]: L for L in idx if L.get("module") == "M10" and parse(L["id"])}
+    ids = sorted(K, key=parse)
+    plan = []
+    for g in sorted({parse(i)[0] for i in ids}):
+        s = str(g)
+        head = {"head": {"uz": f"{s}-sinf", "ru": f"{s} класс"}, "sub": s}
+        if s in DESC:
+            head["desc"] = {"uz": DESC[s][0], "ru": DESC[s][1]}
+        plan.append(head)
+        mine = [i for i in ids if parse(i)[0] == g]
+        parts = sorted({parse(i)[1] for i in mine})
+        part = None
+        for i in mine:
+            p = parse(i)[1]
+            if len(parts) > 1 and p != part:
+                part = p
+                plan.append({"head": {"uz": PARTS[p][0], "ru": PARTS[p][1]}})
+            plan.append({"id": i, "title": {"uz": K[i]["title"]["uz"], "ru": K[i]["title"].get("ru", K[i]["title"]["uz"])}})
+    return plan, len(ids)
+
+
+def main():
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")
+    idx = json.load(open(os.path.join(APP, "darslar", "index.json"), encoding="utf-8"))
+    plan, n = build_plan(idx)
+    text = None
+    for folder in (APP, REPO):
+        p = os.path.join(folder, "moduller.json")
+        if not os.path.exists(p):
+            continue
+        d = json.load(open(p, encoding="utf-8"))
+        m = next(x for x in d["modules"] if x["id"] == "M10")
+        m["plan"], m["planned"] = plan, max(n, m.get("planned", 0))
+        new = json.dumps(d, ensure_ascii=False, indent=1)
+        if text is None:
+            text = new
+        elif new != text:
+            print("! moduller.json ikki papkada boshqa qismlarda ham farq qiladi — tekshiring:", p)
+        if open(p, encoding="utf-8").read() != new:
+            open(p, "w", encoding="utf-8", newline="\n").write(new)
+    cnt = {}
+    for x in plan:
+        if "sub" in x:
+            cur = x["sub"]
+        elif "id" in x:
+            cnt[cur] = cnt.get(cur, 0) + 1
+    print("✓ M10 rejasi:", ", ".join(f"{k}-sinf {v}" for k, v in cnt.items()), f"— jami {n} dars")
+
+
+if __name__ == "__main__":
+    main()

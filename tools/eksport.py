@@ -5,6 +5,7 @@ Ishlatish (Hujjatlar_GRE_Physics papkasida):
     python miniapp\\tools\\eksport.py B0-L01
 
 Nima qiladi: <dars papkasi>/theory.json, glossary.json, solved.json, quiz.json, homework.json va
+(K6 darslarida mustaqil ishning `ans`, `answer`, `solution` maydonlari ham ko'chiriladi — javob kiritilgandan keyin ochiladi)
 figures/*.png (har bir til versiyasi bilan) ni miniapp/darslar/<ID>/ ga ko'chiradi va
 miniapp/darslar/index.json ro'yxatini yangilaydi. Javoblar yashirin (homework answer_hidden)
 va manba kodlari Mini App'ga KIRITILMAYDI.
@@ -67,7 +68,7 @@ def main():
     lid = a.dars.upper()
     dst = os.path.join(APP, "darslar", lid)
     shutil.rmtree(dst, ignore_errors=True)
-    os.makedirs(os.path.join(dst, "figures"))
+    os.makedirs(os.path.join(dst, "figures"), exist_ok=True)   # o'chirish ruxsati bo'lmasa ham ishlaydi
 
     front, _ = split_theory(open(os.path.join(src, "theory.md"), encoding="utf-8").read())
     shutil.copy(os.path.join(src, "theory.json"), os.path.join(dst, "theory.json"))   # uch tilli bloklar

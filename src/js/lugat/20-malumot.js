@@ -39,6 +39,7 @@ async function load() {
         by.set(k, x);
         terms.push(x);
       }
+      if (e.def && !x.def) x.def = e.def;
       x.d.push([id, i]);
     }),
   );
