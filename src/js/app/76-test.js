@@ -7,7 +7,7 @@ const stmtBreaks = (html) =>
     ? html.replace(/([.?!:;])\s+([1-9]\)\s)/g, '$1<br><span class="stmt">$2</span>')
     : html;
 
-// 6-sinf: javobdan keyin — to'g'ri javob matni; xato bo'lsa, tanlangan variant nega noto'g'riligi ham
+// `why` izohi bor darslar (6-sinf, 7-sinf…): javobdan keyin — to'g'ri javob matni; xato bo'lsa, tanlangan variant nega noto'g'riligi ham
 function quizWhy(q, chosen) {
   const opt = (k) => bi(biLoc(q.options[k].replace(/^\([A-E]\)\s*/, "")), "span");
   const L = LETTERS[chosen];
@@ -76,7 +76,7 @@ async function quiz(id) {
             ${
               chosen === undefined
                 ? `<div class="verdict ok">${esc(t(T.rightIs))} ${LETTERS[q.correct]}</div>`
-                : `<div class="verdict ${chosen === q.correct ? "ok" : "bad"}">${chosen === q.correct ? esc(t(T.correct)) : `${esc(t(T.wrong))} ${LETTERS[q.correct]}`}</div>${/^K6-/.test(id) ? quizWhy(q, chosen) : ""}`
+                : `<div class="verdict ${chosen === q.correct ? "ok" : "bad"}">${chosen === q.correct ? esc(t(T.correct)) : `${esc(t(T.wrong))} ${LETTERS[q.correct]}`}</div>${q.why ? quizWhy(q, chosen) : ""}`
             }
             ${steps(q.full_solution, "ul", q.rules, a)}
             ${dist ? `<div class="distr"><b>${esc(t(T.distr))}:</b><ul>${dist}</ul></div>` : ""}

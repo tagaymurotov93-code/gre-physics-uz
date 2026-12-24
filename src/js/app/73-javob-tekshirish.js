@@ -1,7 +1,8 @@
-/* Dars: masalaga javob kiritish va tekshirish (6-sinf darslaridan boshlab).
+/* Dars: masalaga javob kiritish va tekshirish (6- va 7-sinf darslari).
  * Masalada `ans` bo'lsa ishlaydi: [{l: "V"|"", v: son, tol: ruxsat etilgan xato, u: "\\mathrm{cm^3}"}, …]
  * yoki raqamlar to'plami: [{set: [1, 3]}] («qaysilari …? 1) … 2) …» savollari uchun).
  * Javob to'g'ri bo'lsa ham, xato bo'lsa ham batafsil yechim ochiladi; xato bo'lsa — avval to'g'ri javob.
+ * `figure_sol` — javobni ochib qo'yadigan chizma: faqat yechim bilan birga ko'rsatiladi.
  * Saqlash: gre:<DARS>:ans = { S01: { x: ["2,5"], ok: true } } — faqat qurilmada. */
 
 const AT = {
@@ -23,12 +24,25 @@ const AT = {
     ru: "Решите задачу в тетради, введите ответ и проверьте. После ответа откроется подробное объяснение.",
     en: "Solve the problem, enter your answer and check it. The explanation opens after you answer.",
   },
+  sci: {
+    uz: "Kichik sonni 0,00002 yoki 2*10^-5 ko'rinishida yozing.",
+    ru: "Малое число пишите как 0,00002 или 2*10^-5.",
+    en: "Write a small number as 0.00002 or 2*10^-5.",
+  },
   score: { uz: "To'g'ri javoblar", ru: "Верных ответов", en: "Correct answers" },
 };
 
-// "2,5" "2.5" "1 200" "3/4" "−5" -> son; tushunarsiz bo'lsa NaN
+// "2,5" "2.5" "1 200" "3/4" "−5" "4*10^-5" "4·10⁻⁵" -> son; tushunarsiz bo'lsa NaN
 function parseNum(s) {
-  const x = String(s).trim().replace(/[\s\u00a0]/g, "").replace(/[−–]/g, "-").replace(",", ".");
+  const x = String(s)
+    .trim()
+    .replace(/[\s\u00a0]/g, "")
+    .replace(/[⁻⁰¹²³⁴-⁹]+/g, (m) => "^" + [...m].map((c) => "-0123456789"["⁻⁰¹²³⁴⁵⁶⁷⁸⁹".indexOf(c)]).join(""))
+    .replace(/[−–]/g, "-")
+    .replace(",", ".")
+    .replace(/^10\^\(?(-?\d+)\)?$/, "1e$1")
+    .replace(/[*·×xх]10\^?\(?(-?\d+)\)?$/i, "e$1");
+  if (/^-?\d+(\.\d+)?e-?\d+$/i.test(x)) return +x;
   const f = /^(-?\d+(?:\.\d+)?)\/(\d+(?:\.\d+)?)$/.exec(x);
   if (f) return +f[2] ? +f[1] / +f[2] : NaN;
   return /^-?(\d+\.?\d*|\.\d+)$/.test(x) ? +x : NaN;
@@ -38,13 +52,15 @@ const ansFilled = (f, s) => (f.set ? parseSet(s).length > 0 : !Number.isNaN(pars
 const ansOk = (f, s) =>
   f.set ? parseSet(s).join() === [...f.set].sort((a, b) => a - b).join() : Math.abs(parseNum(s) - f.v) <= (f.tol || 0) + 1e-9 * Math.max(1, Math.abs(f.v));
 
+// juda kichik yoki juda katta son — standart ko'rinishda kiritish mumkin (telefonda to'liq klaviatura ochiladi)
+const ansSci = (f) => !f.set && f.v !== 0 && Math.abs(f.v) < 1e-3;
 const ansHtml = (p, a) => `<div class="ansbox" data-ans="${a}">
   <div class="ansf">${p.ans
     .map(
       (f, i) =>
-        `<label class="ansr">${f.l ? `<span>${tex(f.l + "=", false)}</span>` : ""}<input type="text" inputmode="${f.set ? "numeric" : "decimal"}" autocomplete="off" maxlength="16" data-f="${i}" aria-label="${esc(t(AT.your))}" placeholder="${esc(f.set ? t(AT.num) : t(AT.your))}">${f.u ? `<span>${tex(locIn(f.u, lang), false)}</span>` : ""}</label>`,
+        `<label class="ansr">${f.l ? `<span>${tex(f.l + "=", false)}</span>` : ""}<input type="text" inputmode="${ansSci(f) ? "text" : f.set ? "numeric" : "decimal"}" autocomplete="off" maxlength="16" data-f="${i}" aria-label="${esc(t(AT.your))}" placeholder="${esc(f.set ? t(AT.num) : t(AT.your))}">${f.u ? `<span>${tex(locIn(f.u, lang), false)}</span>` : ""}</label>`,
     )
-    .join("")}</div>
+    .join("")}</div>${p.ans.some(ansSci) ? `<div class="muted anssci">${esc(t(AT.sci))}</div>` : ""}
   <div class="ansmsg" role="status" hidden></div>
   <button class="btn wide" data-go>${esc(t(AT.check))}</button>
   <button class="btn ghost wide" data-dunno>${esc(t(AT.dunno))}</button>
@@ -77,6 +93,7 @@ function ansWire(root, id, p, onShow) {
       ok ? esc(t(AT.right)) : `${esc(t(ok === null ? AT.seen : AT.bad))} ${right}`
     }</div>
       ${ok ? "" : `<div class="muted">${esc(t(AT.expl))}:</div>`}
+      ${p.figure_sol ? `<img class="fig" src="${base(id)}${p.figure_sol}?v=${rvOf(id)}" alt="${p.id}">` : ""}
       ${steps(p.solution, "ol", p.rules, a)}
       <div class="answer"><b>${esc(t(T.answer))}:</b> ${right}
         <div class="basis"><b>${esc(t(T.basis))}:</b> ${bi(p.basis, "span")}</div></div></div>`;
