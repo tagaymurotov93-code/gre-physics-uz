@@ -7,6 +7,7 @@ eksport.py har bir K… darsidan keyin buni o'zi chaqiradi — qo'lda ishga tush
 moduller.json dagi M10 `plan`:
   {"head", "sub": "7", "desc"}  — qism modul (sinf) boshi
   {"head"}                      — qism modul ichidagi bo'lim (11-sinf: «Fizika», «Astronomiya»)
+  {"sinov", "ready", "title", "sub"} — bob nazorat testi (NAZORAT)
   {"id", "title"}               — dars; nomi index.json dagi haqiqiy nom
 Ikkala nusxa (miniapp/ va gre-physics-uz/) yoziladi; `planned` = tayyor darslar soni.
 """
@@ -31,6 +32,19 @@ DESC = {
            "Магнитное поле и электромагнитная индукция, колебательный контур и переменный ток, электромагнитные волны, волновая оптика, теория относительности, квантовая физика, атомная и ядерная физика; астрономия."),
 }
 PARTS = {"": ("Fizika", "Физика"), "A": ("Astronomiya", "Астрономия")}  # 11-sinf ichidagi bo'limlar
+
+# Bob nazorat testlari: bobning oxirgi darsidan keyin turadi; nomi, savol va vaqti sinov/<ID>/test.json dan olinadi
+NAZORAT = {"K6-L03": "K6-N1", "K6-L11": "K6-N2", "K6-L13": "K6-N3", "K6-L15": "K6-N4", "K6-L17": "K6-N5", "K6-L20": "K6-N6", "K6-L22": "K6-N7"}
+
+
+def nazorat(lid):
+    p = os.path.join(APP, "sinov", NAZORAT.get(lid, "-"), "test.json")
+    if not os.path.exists(p):
+        return []
+    T = json.load(open(p, encoding="utf-8"))
+    n, mins = len(T["questions"]), T["minutes"]
+    return [{"sinov": T["id"], "ready": True, "title": {"uz": "Nazorat testi. " + T["title"]["uz"], "ru": "Контрольный тест. " + T["title"]["ru"]},
+             "sub": {"uz": f"{n} savol · {mins} daqiqa · baho va batafsil izohlar", "ru": f"{n} вопросов · {mins} минут · оценка и подробные объяснения".replace("24 вопросов", "24 вопроса")}}]
 
 
 def parse(lid):
@@ -57,6 +71,7 @@ def build_plan(idx):
                 part = p
                 plan.append({"head": {"uz": PARTS[p][0], "ru": PARTS[p][1]}})
             plan.append({"id": i, "title": {"uz": K[i]["title"]["uz"], "ru": K[i]["title"].get("ru", K[i]["title"]["uz"])}})
+            plan += nazorat(i)
     return plan, len(ids)
 
 
@@ -82,7 +97,7 @@ def main():
             open(p, "w", encoding="utf-8", newline="\n").write(new)
     cnt = {}
     for x in plan:
-        if "sub" in x:
+        if "head" in x and "sub" in x:
             cur = x["sub"]
         elif "id" in x:
             cnt[cur] = cnt.get(cur, 0) + 1

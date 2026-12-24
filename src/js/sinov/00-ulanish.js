@@ -5,8 +5,11 @@ if (!G) return;
 const $ = (s, r = document) => r.querySelector(s);
 const esc = G.esc,
   LET = "ABCD";
-const R = (s) => G.rich(s, "uz");
-const LEVEL = { medium: "o'rta", hard: "qiyin" };
+// K6-N1… — sinf nazorat testi (uz/ru), S01… — M9 sinov testi (faqat uz)
+const isK = (id) => /^K\d/.test(id);
+const lng = () => (G.lang() === "ru" ? "ru" : "uz");
+const X = (o) => (o && typeof o === "object" ? (o[lng()] ?? o.uz) : o); // satr yoki {uz, ru}
+const R = (s) => G.rich(X(s), lng());
 let run = null; // joriy test (G.timedTest, app.js)
 const stop = () => {
   if (run) run.stop();

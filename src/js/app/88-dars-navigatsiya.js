@@ -24,9 +24,9 @@ async function lessonNav(id) {
   const live = fresh();
   const seq = await lessonSeq(id);
   const M = await getJSON("moduller.json");
-  const pl = (M.modules.find((m) => m.mono) || {}).plan || [];
+  const pl = (M.modules.find((m) => (m.plan || []).some((p) => p.id === id)) || {}).plan || [];
   const snv = pl[pl.findIndex((p) => p.id === id) + 1];
-  const test = pl.some((p) => p.id === id) && snv && snv.sinov && snv.ready ? snv : null; // har 5 darsdan keyin
+  const test = pl.some((p) => p.id === id) && snv && snv.sinov && snv.ready ? snv : null; // M9: har 5 darsdan keyin; M10 (6-sinf): bob oxirida
   const i = seq.findIndex((L) => L.id === id);
   if (i < 0) return;
   const cur = seq[i],

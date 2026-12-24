@@ -1,8 +1,10 @@
-/* AVTOMATIK YIG'ILGAN FAYL — bu yerda tahrirlamang. Manba: src/js/sinov/ · yig'ish: miniapp/yig.bat · nazorat: 225efd30e4b0 */
+/* AVTOMATIK YIG'ILGAN FAYL — bu yerda tahrirlamang. Manba: src/js/sinov/ · yig'ish: miniapp/yig.bat · nazorat: 6405df50ffb8 */
 /* Sinov testlari — «Maktab fizikasi — o'zbek tilida» moduli (M9): har 5 darsdan keyin bitta, faqat o'zbekcha.
  * Sahifa: GRE.addView("sinov") — state.sid = "S01" … "S10"  (?sinov=S01, startapp=sinov__S01)
  * Ma'lumot: sinov/<ID>/test.json, sinov/<ID>/figures/*.png (manba: 01u-sinov-testlar/, yig'uvchi: build.py)
  * Holat (localStorage): gre:sinov:<ID> = {t0, a, f, i, fin, tf, timeUp}; gre:sinov:<ID>:hist = [urinishlar]
+ * Sinf nazorat testlari (M10): sid = "K6-N1" … "K6-N7" — har bobdan keyin bitta, uz/ru, taxminiy baho va «nega to'g'ri» izohi bilan
+ *   (manba: 01k-sinflar-boyicha/_nazorat/; ro'yxat: tools/m10_reja.py NAZORAT)
  * Ko'rinish sinflari testlar.css dagi pt-* bilan umumiy.
  */
 (() => {
@@ -16,8 +18,11 @@ if (!G) return;
 const $ = (s, r = document) => r.querySelector(s);
 const esc = G.esc,
   LET = "ABCD";
-const R = (s) => G.rich(s, "uz");
-const LEVEL = { medium: "o'rta", hard: "qiyin" };
+// K6-N1… — sinf nazorat testi (uz/ru), S01… — M9 sinov testi (faqat uz)
+const isK = (id) => /^K\d/.test(id);
+const lng = () => (G.lang() === "ru" ? "ru" : "uz");
+const X = (o) => (o && typeof o === "object" ? (o[lng()] ?? o.uz) : o); // satr yoki {uz, ru}
+const R = (s) => G.rich(X(s), lng());
 let run = null; // joriy test (G.timedTest, app.js)
 const stop = () => {
   if (run) run.stop();
@@ -38,6 +43,154 @@ const date = (d) => {
 
 const pct = (x) => (x[1] ? Math.round((100 * x[0]) / x[1]) : 0);
 
+/* ===== src/js/sinov/20-matnlar.js ===== */
+/* Test sahifalari matnlari (uz / ru). M9 sinov testlari — faqat uz; 6-sinf nazorat testlari (K6-N1…) — ikkala til. */
+
+const TX = {
+  uz: {
+    LEVEL: { easy: "oson", medium: "o'rta", hard: "qiyin" },
+    err: "Testni yuklab bo'lmadi. Internetni tekshirib, qayta oching.",
+    fig: "chizmasi",
+    q: "savol",
+    min: "daqiqa",
+    opts: "variant",
+    mix: (a, b, lv) => `Testda <b>${a}</b> ta nazariy savol va <b>${b}</b> ta masala bor (${lv}). Darslar:`,
+    lv3: "oson, o'rta va qiyin",
+    lv2: "o'rta va qiyin",
+    rules: [
+      "Savollar orasida erkin o'tish, javobni o'zgartirish va 🚩 belgilash mumkin.",
+      "Vaqt boshlangach to'xtamaydi; tugaganda test o'zi yakunlanadi.",
+      "Noto'g'ri javob uchun ball ayirilmaydi — savolni javobsiz qoldirmang.",
+      "Natija va to'liq yechimlar test yakunlangandan keyin ochiladi.",
+    ],
+    grades: "Taxminiy baho: 86% va undan yuqori — «5», 71–85% — «4», 55–70% — «3».",
+    start: "▶ Testni boshlash",
+    tries: "Oldingi urinishlar",
+    th: ["Sana", "Natija", "Foiz", "Vaqt"],
+    m: "daq.",
+    ans: "javob",
+    fin: "Yakunlash",
+    nth: (k, n) => `<b>${k}</b>-savol / ${n}`,
+    nthL: (k) => `<b>${k}</b>-savol`,
+    flagged: "🚩 Belgilangan",
+    prev: "‹ Oldingi",
+    next: "Keyingi ›",
+    last: "Yakunlash ›",
+    consts: "📋 Doimiylar",
+    leg: ["Javob berilgan", "Javobsiz", "Belgilangan"],
+    askH: "Test yakunlansinmi?",
+    askP: (n, a, b) => `${n} savoldan <b>${a}</b> tasiga javob berdingiz.${b ? ` <b>${b}</b> tasi javobsiz.` : ""}`,
+    askT: (x) => `Qolgan vaqt: ${x}. Yakunlagach javoblarni o'zgartirib bo'lmaydi.`,
+    back: ["Javobsiz savolga o'tish", "Testga qaytish"],
+    timeUp: "⏱ Vaqt tugadi — test avtomatik yakunlandi.",
+    res: "Natijangiz",
+    three: ["to'g'ri", "noto'g'ri", "javobsiz"],
+    okAns: "To'g'ri javoblar",
+    grade: "Taxminiy baho",
+    kinds: (a, b) => `📘 Nazariya: <b>${a}</b> · 🧩 Masalalar: <b>${b}</b>`,
+    verdict: [
+      "A'lo natija! Keyingi darslarga o'tishingiz mumkin.",
+      "Yaxshi natija. Xato savollarning yechimini ko'rib chiqing.",
+      "Yomon emas, lekin quyidagi past natijali mavzularni takrorlang.",
+      "Mavzularni qayta o'qib, testni yana bir bor yeching.",
+    ],
+    yours: "Javoblaringiz",
+    yoursP: "Savolni bossangiz, to'g'ri javob va to'liq yechim ochiladi.",
+    leg2: ["To'g'ri", "Noto'g'ri", "Javobsiz"],
+    sol: "📖 Yechimlarni ko'rish",
+    wrong: (n) => `Faqat xato va javobsizlar (${n})`,
+    byT: "Mavzular bo'yicha",
+    byP: "Mavzuni bossangiz, dars ochiladi.",
+    again: "↺ Testni qayta yechish",
+    list: "‹ Darslar ro'yxati",
+    againH: "Testni qayta yechasizmi?",
+    againP: "Hozirgi javoblar o'chiriladi, natija esa urinishlar ro'yxatida qoladi.",
+    cancel: "Bekor qilish",
+    againB: "Qayta yechish",
+    vNil: (l) => `Javobsiz · to'g'ri javob: ${l}`,
+    vOk: "✓ To'g'ri",
+    vBad: (a, b) => `✗ Sizning javobingiz: ${a} · to'g'ri javob: ${b}`,
+    toRes: "‹ Natijalar",
+    resB: "Natijalar ›",
+    theory: "nazariya",
+    why: "Nima uchun bu javob to'g'ri?",
+    steps: "Yechim",
+    calc: "Hisoblash",
+    distr: "Noto'g'ri variantlar tahlili",
+  },
+  ru: {
+    LEVEL: { easy: "лёгкий", medium: "средний", hard: "сложный" },
+    err: "Не удалось загрузить тест. Проверьте интернет и откройте снова.",
+    fig: "рисунок",
+    q: "вопросов",
+    min: "минут",
+    opts: "варианта",
+    mix: (a, b, lv) => `В тесте теоретических вопросов — <b>${a}</b>, задач — <b>${b}</b> (${lv}). Уроки:`,
+    lv3: "лёгкие, средние и сложные",
+    lv2: "средние и сложные",
+    rules: [
+      "Можно свободно переходить между вопросами, менять ответ и ставить отметку 🚩.",
+      "Время идёт без остановки; когда оно закончится, тест завершится сам.",
+      "За неверный ответ баллы не снимаются — не оставляйте вопросы без ответа.",
+      "Результат и полные решения откроются после завершения теста.",
+    ],
+    grades: "Примерная оценка: 86% и выше — «5», 71–85% — «4», 55–70% — «3».",
+    start: "▶ Начать тест",
+    tries: "Прошлые попытки",
+    th: ["Дата", "Результат", "Процент", "Время"],
+    m: "мин",
+    ans: "ответов",
+    fin: "Завершить",
+    nth: (k, n) => `Вопрос <b>${k}</b> / ${n}`,
+    nthL: (k) => `Вопрос <b>${k}</b>`,
+    flagged: "🚩 Отмечен",
+    prev: "‹ Назад",
+    next: "Далее ›",
+    last: "Завершить ›",
+    consts: "📋 Постоянные",
+    leg: ["Есть ответ", "Без ответа", "Отмечен"],
+    askH: "Завершить тест?",
+    askP: (n, a, b) => `Отвечено на <b>${a}</b> из ${n} вопросов.${b ? ` Без ответа: <b>${b}</b>.` : ""}`,
+    askT: (x) => `Осталось времени: ${x}. После завершения изменить ответы нельзя.`,
+    back: ["К вопросу без ответа", "Вернуться к тесту"],
+    timeUp: "⏱ Время вышло — тест завершён автоматически.",
+    res: "Ваш результат",
+    three: ["верно", "неверно", "без ответа"],
+    okAns: "Верные ответы",
+    grade: "Примерная оценка",
+    kinds: (a, b) => `📘 Теория: <b>${a}</b> · 🧩 Задачи: <b>${b}</b>`,
+    verdict: [
+      "Отличный результат! Можно переходить к следующим урокам.",
+      "Хороший результат. Разберите решения вопросов с ошибками.",
+      "Неплохо, но повторите темы с низким результатом ниже.",
+      "Перечитайте темы и решите тест ещё раз.",
+    ],
+    yours: "Ваши ответы",
+    yoursP: "Нажмите на вопрос — откроются верный ответ и полное решение.",
+    leg2: ["Верно", "Неверно", "Без ответа"],
+    sol: "📖 Смотреть решения",
+    wrong: (n) => `Только ошибки и пропуски (${n})`,
+    byT: "По темам",
+    byP: "Нажмите на тему — откроется урок.",
+    again: "↺ Решить тест заново",
+    list: "‹ Список уроков",
+    againH: "Решить тест заново?",
+    againP: "Текущие ответы будут удалены, а результат останется в списке попыток.",
+    cancel: "Отмена",
+    againB: "Решить заново",
+    vNil: (l) => `Без ответа · верный ответ: ${l}`,
+    vOk: "✓ Верно",
+    vBad: (a, b) => `✗ Ваш ответ: ${a} · верный ответ: ${b}`,
+    toRes: "‹ Результаты",
+    resB: "Результаты ›",
+    theory: "теория",
+    why: "Почему этот ответ верный?",
+    steps: "Решение",
+    calc: "Вычисление",
+    distr: "Разбор неверных вариантов",
+  },
+};
+
 /* ===== src/js/sinov/30-oyna.js ===== */
 /* Tasdiqlash oynasi — app.js bilan umumiy (83-taymerli-test.js). */
 
@@ -51,42 +204,45 @@ const modal = G.modal;
 async function view() {
   stop();
   const id = (G.state.sid || "S01").toUpperCase();
-  G.header("MAKTAB FIZIKASI · SINOV", `${parseInt(id.slice(1), 10) || ""}-sinov testi`);
+  const K = isK(id),
+    W = TX[lng()],
+    sinf = (/^K(\d+)/.exec(id) || [])[1],
+    no = parseInt(id.split(/[SN]/).pop(), 10) || "";
+  if (K) G.header(X({ uz: `${sinf}-SINF · NAZORAT TESTI`, ru: `${sinf} КЛАСС · КОНТРОЛЬНЫЙ ТЕСТ` }), X({ uz: `${no}-nazorat testi`, ru: `Контрольный тест ${no}` }));
+  else G.header("MAKTAB FIZIKASI · SINOV", `${no}-sinov testi`);
+  const home = K ? { view: "module", mod: "M10", sub: sinf } : { view: "module", mod: "M9" };
   let T, idx;
   try {
     [T, idx] = await Promise.all([G.getJSON(`sinov/${id}/test.json`), G.getJSON("darslar/index.json")]);
   } catch {
-    G.view.innerHTML = `<div class="card err">Testni yuklab bo'lmadi. Internetni tekshirib, qayta oching.</div>`;
+    G.view.innerHTML = `<div class="card err">${W.err}</div>`;
     return;
   }
   if (G.state.view !== "sinov" || (G.state.sid || "S01").toUpperCase() !== id) return;
   const Q = T.questions,
     N = Q.length;
-  const name = (l) => ((idx.find((x) => x.id === l) || {}).title || {}).uz || l;
+  const name = (l) => X((idx.find((x) => x.id === l) || {}).title) || l;
   const fig = (q) =>
-    q.figure ? `<img class="fig" src="sinov/${id}/${q.figure}?v=${G.RVER}" alt="${q.id} chizmasi">` : "";
+    q.figure ? `<img class="fig" src="sinov/${id}/${q.figure}?v=${G.RVER}" alt="${q.id} ${W.fig}">` : "";
 
   // ---- boshlash
   const startHtml = () => {
     const hist = G.store.get(hkey(id), []);
-    return `<section class="card pt-start"><h2>${esc(T.title)}</h2>
-        <div class="pt-meta"><span><b>${N}</b> savol</span><span><b>${T.minutes}</b> daqiqa</span><span><b>4</b> variant</span></div>
-        <p>Testda <b>${Q.filter((q) => q.kind === "nazariya").length}</b> ta nazariy savol va <b>${Q.filter((q) => q.kind !== "nazariya").length}</b> ta masala bor (o'rta va qiyin). Darslar:</p>
+    return `<section class="card pt-start"><h2>${esc(X(T.title))}</h2>
+        <div class="pt-meta"><span><b>${N}</b> ${W.q}</span><span><b>${T.minutes}</b> ${W.min}</span><span><b>4</b> ${W.opts}</span></div>
+        <p>${W.mix(Q.filter((q) => q.kind === "nazariya").length, Q.filter((q) => q.kind !== "nazariya").length, Q.some((q) => q.level === "easy") ? W.lv3 : W.lv2)}</p>
         <ul class="pt-ul">${T.lessons.map((l) => `<li>${esc(name(l))}</li>`).join("")}</ul>
-        <ul class="pt-ul"><li>Savollar orasida erkin o'tish, javobni o'zgartirish va 🚩 belgilash mumkin.</li>
-          <li>Vaqt boshlangach to'xtamaydi; tugaganda test o'zi yakunlanadi.</li>
-          <li>Noto'g'ri javob uchun ball ayirilmaydi — savolni javobsiz qoldirmang.</li>
-          <li>Natija va to'liq yechimlar test yakunlangandan keyin ochiladi.</li></ul>
+        <ul class="pt-ul">${W.rules.map((y) => `<li>${y}</li>`).join("")}${K ? `<li>${W.grades}</li>` : ""}</ul>
         ${T.note ? `<p class="muted">${R(T.note)}</p>` : ""}
-        <button class="btn wide pt-big" id="snStart">▶ Testni boshlash</button></section>
+        <button class="btn wide pt-big" id="snStart">${W.start}</button></section>
         ${
           hist.length
-            ? `<section class="card"><h3 style="margin-top:0">Oldingi urinishlar</h3><table class="pt-hist"><tr><th>Sana</th><th>Natija</th><th>Foiz</th><th>Vaqt</th></tr>${hist
+            ? `<section class="card"><h3 style="margin-top:0">${W.tries}</h3><table class="pt-hist"><tr>${W.th.map((y) => `<th>${y}</th>`).join("")}</tr>${hist
                 .slice()
                 .reverse()
                 .map(
                   (h) =>
-                    `<tr><td>${date(h.d)}</td><td>${h.ok}/${h.n}</td><td>${pct([h.ok, h.n])}%</td><td>${h.used} daq.</td></tr>`,
+                    `<tr><td>${date(h.d)}</td><td>${h.ok}/${h.n}</td><td>${pct([h.ok, h.n])}%</td><td>${h.used} ${W.m}</td></tr>`,
                 )
                 .join("")}</table></section>`
             : ""
@@ -98,23 +254,22 @@ async function view() {
   // ---- savollar
   const examHtml = (x, k, q, ch) => {
     const s = x.s;
-    return `<div class="pt-bar"><span class="pt-tm" id="snTm">${fmt(x.left())}</span><span class="pt-cnt"><b>${x.nAns()}</b>/${N} javob</span>
-          <button class="btn pt-sm" id="snFin">Yakunlash</button></div>
-        <section class="card pt-q"><div class="pt-qh"><span><b>${k + 1}</b>-savol / ${N}</span>${s.f[q.id] ? `<span class="pt-flag">🚩 Belgilangan</span>` : ""}</div>
+    return `<div class="pt-bar"><span class="pt-tm" id="snTm">${fmt(x.left())}</span><span class="pt-cnt"><b>${x.nAns()}</b>/${N} ${W.ans}</span>
+          <button class="btn pt-sm" id="snFin">${W.fin}</button></div>
+        <section class="card pt-q"><div class="pt-qh"><span>${W.nth(k + 1, N)}</span>${s.f[q.id] ? `<span class="pt-flag">${W.flagged}</span>` : ""}</div>
           <div class="pt-stem">${R(q.stem)}</div>${fig(q)}
           <div class="opts">${q.options.map((o, j) => `<button class="opt ${ch === j ? "sel" : ""}" data-k="${j}"><span class="l">${LET[j]}</span><span class="ot">${R(o)}</span></button>`).join("")}</div>
-          <div class="pt-nav"><button class="btn ghost" id="snPrev" ${k ? "" : "disabled"}>‹ Oldingi</button>
+          <div class="pt-nav"><button class="btn ghost" id="snPrev" ${k ? "" : "disabled"}>${W.prev}</button>
             <button class="btn ghost ${s.f[q.id] ? "on" : ""}" id="snFlag">🚩</button>
-            <button class="btn" id="snNext">${k === N - 1 ? "Yakunlash ›" : "Keyingi ›"}</button></div></section>
-        ${T.note ? `<details class="card sn-note"><summary>📋 Doimiylar</summary><p>${R(T.note)}</p></details>` : ""}
-        <section class="card"><div class="pt-legend"><span><i class="a"></i>Javob berilgan</span><span><i></i>Javobsiz</span><span><i class="f"></i>Belgilangan</span></div>
+            <button class="btn" id="snNext">${k === N - 1 ? W.last : W.next}</button></div></section>
+        ${T.note ? `<details class="card sn-note"><summary>${W.consts}</summary><p>${R(T.note)}</p></details>` : ""}
+        <section class="card"><div class="pt-legend"><span><i class="a"></i>${W.leg[0]}</span><span><i></i>${W.leg[1]}</span><span><i class="f"></i>${W.leg[2]}</span></div>
           <div class="pt-grid">${Q.map((y, j) => `<button data-j="${j}" class="${s.a[y.id] !== undefined ? "a" : ""} ${s.f[y.id] ? "f" : ""} ${j === k ? "cur" : ""}">${j + 1}</button>`).join("")}</div></section>`;
   };
   const ask = (x, blank) => ({
-    html: `<h3>Test yakunlansinmi?</h3><p>${N} savoldan <b>${x.nAns()}</b> tasiga javob berdingiz.${blank ? ` <b>${blank}</b> tasi javobsiz.` : ""}</p>
-        <p class="muted">Qolgan vaqt: ${fmt(x.left())}. Yakunlagach javoblarni o'zgartirib bo'lmaydi.</p>`,
-    back: ["Javobsiz savolga o'tish", "Testga qaytish"],
-    finish: "Yakunlash",
+    html: `<h3>${W.askH}</h3><p>${W.askP(N, x.nAns(), blank)}</p><p class="muted">${W.askT(fmt(x.left()))}</p>`,
+    back: W.back,
+    finish: W.fin,
   });
   const record = (x) => {
     const s = x.s;
@@ -153,28 +308,24 @@ async function view() {
     };
     const bad = N - ok - nil,
       p = pct([ok, N]);
-    const verdict =
-      p >= 85
-        ? "A'lo natija! Keyingi darslarga o'tishingiz mumkin."
-        : p >= 70
-          ? "Yaxshi natija. Xato savollarning yechimini ko'rib chiqing."
-          : p >= 50
-            ? "Yomon emas, lekin quyidagi past natijali mavzularni takrorlang."
-            : "Mavzularni qayta o'qib, testni yana bir bor yeching.";
-    return `${s.timeUp ? `<div class="card pt-warn">⏱ Vaqt tugadi — test avtomatik yakunlandi.</div>` : ""}
-        <section class="card pt-score"><div class="muted">Natijangiz</div><div class="pt-raw">${ok}<small>/${N}</small></div>
-          <div class="pt-three"><span class="ok"><b>${ok}</b>to'g'ri</span><span class="bad"><b>${bad}</b>noto'g'ri</span><span><b>${nil}</b>javobsiz</span></div>
-          <div class="pt-scale"><span>To'g'ri javoblar</span><b>${p}%</b></div>
-          <p class="muted">📘 Nazariya: <b>${kind(true)}</b> · 🧩 Masalalar: <b>${kind(false)}</b></p><p>${verdict}</p></section>
-        <section class="card"><h2>Javoblaringiz</h2><div class="muted">Savolni bossangiz, to'g'ri javob va to'liq yechim ochiladi.</div>
-          <div class="pt-legend"><span><i class="ok"></i>To'g'ri</span><span><i class="bad"></i>Noto'g'ri</span><span><i class="nil"></i>Javobsiz</span></div>
+    const lim = K ? [86, 71, 55] : [85, 70, 50],
+      lv = lim.findIndex((y) => p >= y),
+      verdict = W.verdict[lv < 0 ? 3 : lv],
+      grade = lv < 0 ? 2 : 5 - lv; // taxminiy baho — faqat sinf nazorat testlarida
+    return `${s.timeUp ? `<div class="card pt-warn">${W.timeUp}</div>` : ""}
+        <section class="card pt-score"><div class="muted">${W.res}</div><div class="pt-raw">${ok}<small>/${N}</small></div>
+          <div class="pt-three"><span class="ok"><b>${ok}</b>${W.three[0]}</span><span class="bad"><b>${bad}</b>${W.three[1]}</span><span><b>${nil}</b>${W.three[2]}</span></div>
+          <div class="pt-scale"><span>${W.okAns}</span><b>${p}%</b></div>${K ? `<div class="pt-scale sn-grade"><span>${W.grade}</span><b>${grade}</b></div>` : ""}
+          <p class="muted">${W.kinds(kind(true), kind(false))}</p><p>${verdict}</p></section>
+        <section class="card"><h2>${W.yours}</h2><div class="muted">${W.yoursP}</div>
+          <div class="pt-legend"><span><i class="ok"></i>${W.leg2[0]}</span><span><i class="bad"></i>${W.leg2[1]}</span><span><i class="nil"></i>${W.leg2[2]}</span></div>
           <div class="pt-ans">${Q.map((q, j) => {
             const c = s.a[q.id];
             return `<button data-j="${j}" class="${c === undefined ? "nil" : c === q.correct ? "ok" : "bad"}"><span>${j + 1}</span><b>${c === undefined ? "–" : LET[c]}</b></button>`;
           }).join("")}</div>
-          <button class="btn wide pt-big" id="snSol">📖 Yechimlarni ko'rish</button>
-          ${ok < N ? `<button class="btn ghost wide" id="snBad">Faqat xato va javobsizlar (${N - ok})</button>` : ""}</section>
-        <section class="card"><h2>Mavzular bo'yicha</h2><div class="muted">Mavzuni bossangiz, dars ochiladi.</div>
+          <button class="btn wide pt-big" id="snSol">${W.sol}</button>
+          ${ok < N ? `<button class="btn ghost wide" id="snBad">${W.wrong(N - ok)}</button>` : ""}</section>
+        <section class="card"><h2>${W.byT}</h2><div class="muted">${W.byP}</div>
           ${T.lessons
             .map(
               (
@@ -183,22 +334,22 @@ async function view() {
             <div class="pt-track"><i class="${pct(per[l]) >= 60 ? "g" : "o"}" style="width:${pct(per[l])}%"></i></div></div></button>`,
             )
             .join("")}</section>
-        <section class="card"><button class="btn ghost wide" id="snAgain">↺ Testni qayta yechish</button>
-          <button class="btn ghost wide" id="snMod" style="margin-top:8px">‹ Darslar ro'yxati</button></section>`;
+        <section class="card"><button class="btn ghost wide" id="snAgain">${W.again}</button>
+          <button class="btn ghost wide" id="snMod" style="margin-top:8px">${W.list}</button></section>`;
   };
   const onResults = (x) => {
     G.view
       .querySelectorAll(".sn-les")
       .forEach((b) =>
         b.addEventListener("click", () =>
-          G.go({ view: "lesson", id: b.dataset.l, tab: "nazariya", mod: "M9", joy: null }),
+          G.go({ view: "lesson", id: b.dataset.l, tab: "nazariya", mod: home.mod, joy: null }),
         ),
       );
-    $("#snMod").addEventListener("click", () => G.go({ view: "module", mod: "M9" }));
+    $("#snMod").addEventListener("click", () => G.go(home));
     $("#snAgain").addEventListener("click", () =>
       modal(
-        `<h3>Testni qayta yechasizmi?</h3><p>Hozirgi javoblar o'chiriladi, natija esa urinishlar ro'yxatida qoladi.</p>`,
-        [{ label: "Bekor qilish", ghost: true }, { label: "Qayta yechish", on: () => x.reset(null) }],
+        `<h3>${W.againH}</h3><p>${W.againP}</p>`,
+        [{ label: W.cancel, ghost: true }, { label: W.againB, on: () => x.reset(null) }],
       ),
     );
   };
@@ -207,22 +358,23 @@ async function view() {
   const solutionHtml = (x, k, q, ch, { L, pos, prev, next }) => {
     const v =
       ch === undefined
-        ? `<div class="verdict bad">Javobsiz · to'g'ri javob: ${LET[q.correct]}</div>`
+        ? `<div class="verdict bad">${W.vNil(LET[q.correct])}</div>`
         : ch === q.correct
-          ? `<div class="verdict ok">✓ To'g'ri</div>`
-          : `<div class="verdict bad">✗ Sizning javobingiz: ${LET[ch]} · to'g'ri javob: ${LET[q.correct]}</div>`;
-    return `<div class="pt-bar"><button class="btn ghost pt-sm" id="snRes">‹ Natijalar</button><span class="pt-cnt">${pos + 1} / ${L.length}</span></div>
-        <section class="card pt-q"><div class="pt-qh"><span><b>${k + 1}</b>-savol · ${esc(name(q.lesson))}</span><span class="chip ${q.level}">${q.kind === "nazariya" ? "nazariya · " : ""}${LEVEL[q.level]}</span></div>
+          ? `<div class="verdict ok">${W.vOk}</div>`
+          : `<div class="verdict bad">${W.vBad(LET[ch], LET[q.correct])}</div>`;
+    return `<div class="pt-bar"><button class="btn ghost pt-sm" id="snRes">${W.toRes}</button><span class="pt-cnt">${pos + 1} / ${L.length}</span></div>
+        <section class="card pt-q"><div class="pt-qh"><span>${W.nthL(k + 1)} · ${esc(name(q.lesson))}</span><span class="chip ${q.level}">${q.kind === "nazariya" ? W.theory + " · " : ""}${W.LEVEL[q.level]}</span></div>
           <div class="pt-stem">${R(q.stem)}</div>${fig(q)}
           <div class="opts">${q.options.map((o, j) => `<button class="opt ${j === q.correct ? "ok" : j === ch ? "bad" : ""}" disabled><span class="l">${LET[j]}</span><span class="ot">${R(o)}</span></button>`).join("")}</div>
-          ${v}<h3>Yechim</h3><ol class="pt-steps">${q.steps.map((y) => `<li>${R(y)}</li>`).join("")}</ol>
-          <div class="rule">${R(q.rule)}</div>
-          <div class="distr"><b>Noto'g'ri variantlar tahlili</b><ul>${Object.keys(q.why)
+          ${v}${q.nega ? `<div class="sn-nega"><h3>${W.why}</h3><p><b>${LET[q.correct]}</b> — ${R(q.nega)}</p></div>` : ""}
+          ${q.steps.length ? `<h3>${q.nega ? W.calc : W.steps}</h3><ol class="pt-steps">${q.steps.map((y) => `<li>${R(y)}</li>`).join("")}</ol>` : ""}
+          ${q.rule ? `<div class="rule">${R(q.rule)}</div>` : ""}
+          <div class="distr"><b>${W.distr}</b><ul>${Object.keys(q.why)
             .sort()
             .map((y) => `<li><b>(${y})</b> ${R(q.why[y])}</li>`)
             .join("")}</ul></div>
-          <div class="pt-nav"><button class="btn ghost" id="rvPrev" ${prev === undefined ? "disabled" : ""}>‹ Oldingi</button>
-            <button class="btn" id="rvNext">${next === undefined ? "Natijalar ›" : "Keyingi ›"}</button></div></section>`;
+          <div class="pt-nav"><button class="btn ghost" id="rvPrev" ${prev === undefined ? "disabled" : ""}>${W.prev}</button>
+            <button class="btn" id="rvNext">${next === undefined ? W.resB : W.next}</button></div></section>`;
   };
 
   run = G.timedTest({
@@ -274,6 +426,9 @@ G.on("view", (st) => {
 /* ===== src/js/sinov/99-ishga-tushirish.js ===== */
 /* Sahifani ro'yxatga olish. */
 
-G.addView("sinov", view, () => ({ view: "module", mod: "M9" }));
+G.addView("sinov", view, () => {
+  const k = /^K(\d+)/.exec((G.state.sid || "").toUpperCase());
+  return k ? { view: "module", mod: "M10", sub: k[1] } : { view: "module", mod: "M9" };
+});
 if (G.state.view === "sinov" || G.state.view === "module") G.render();
 })();

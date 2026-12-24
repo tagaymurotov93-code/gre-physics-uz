@@ -1,4 +1,4 @@
-/* AVTOMATIK YIG'ILGAN FAYL — bu yerda tahrirlamang. Manba: src/js/app/ · yig'ish: miniapp/yig.bat · nazorat: bad2a8bd80e5 */
+/* AVTOMATIK YIG'ILGAN FAYL — bu yerda tahrirlamang. Manba: src/js/app/ · yig'ish: miniapp/yig.bat · nazorat: 8502a681a995 */
 /* GRE Physics Uz — Telegram Mini App.
  * Ma'lumotlar: moduller.json (modullar, "GRE haqida"), darslar/index.json,
  *              darslar/<ID>/{theory, solved, quiz, homework, glossary}.json
@@ -169,9 +169,13 @@ applyFs();
 let lang = userLang;
 // faqat o'zbekcha modul (M9, B1U darslari, sinov testlari): tanlangan tildan qat'i nazar o'zbekcha ko'rsatiladi
 const isMono = (s) =>
-  (s.view === "module" && s.mod === "M9") || (s.view === "lesson" && /^B1U-/.test(s.id || "")) || s.view === "sinov";
+  (s.view === "module" && s.mod === "M9") || (s.view === "lesson" && /^B1U-/.test(s.id || "")) ||
+  (s.view === "sinov" && !/^K\d/i.test(s.sid || ""));
 // «Sinflar bo'yicha» moduli (M10, K… darslari): faqat o'zbekcha va ruscha (EN tugmasi yashiriladi)
-const isSinf = (s) => (s.view === "module" && s.mod === "M10") || (s.view === "lesson" && /^K\d/.test(s.id || ""));
+const isSinf = (s) =>
+  (s.view === "module" && s.mod === "M10") ||
+  (s.view === "lesson" && /^K\d/.test(s.id || "")) ||
+  (s.view === "sinov" && /^K\d/i.test(s.sid || "")); // sinf nazorat testlari (K6-N1…)
 // K… dars kodidan qism modul (sinf): "K11A-L03" -> "11"; boshqa darslar -> null
 const sinfOf = (id) => (/^K(\d+)/.exec(id || "") || [])[1] || null;
 const cache = {};
@@ -1445,8 +1449,8 @@ function lessonRows(plan, byId, mono) {
       }
       if (p.sinov)
         return `<${p.ready ? "button" : "div"} class="lrow ${p.ready ? "sinov" : "off"}" data-sid="${p.sinov}">
-          <div class="lnum sn-num">✍</div><div class="lbody"><div class="lhead"><span class="code">SINOV</span><span class="chip ${p.ready ? "ok" : ""}">${esc(t(p.ready ? T.ready : T.later))}</span></div>
-          ${bi(p.title, "div", "lt")}${p.sub ? `<div class="stats"><span>${esc(p.sub)}</span></div>` : ""}</div>${p.ready ? '<div class="chev">›</div>' : ""}</${p.ready ? "button" : "div"}>`;
+          <div class="lnum sn-num">✍</div><div class="lbody"><div class="lhead"><span class="code">${/^K/.test(p.sinov) ? esc(t({ uz: "NAZORAT", ru: "КОНТРОЛЬ" })) : "SINOV"}</span><span class="chip ${p.ready ? "ok" : ""}">${esc(t(p.ready ? T.ready : T.later))}</span></div>
+          ${bi(p.title, "div", "lt")}${p.sub ? `<div class="stats"><span>${esc(typeof p.sub === "string" ? p.sub : t(p.sub))}</span></div>` : ""}</div>${p.ready ? '<div class="chev">›</div>' : ""}</${p.ready ? "button" : "div"}>`;
       const i = no++;
       const L = byId[p.id];
       const stats = L
@@ -2760,9 +2764,9 @@ async function lessonNav(id) {
   const live = fresh();
   const seq = await lessonSeq(id);
   const M = await getJSON("moduller.json");
-  const pl = (M.modules.find((m) => m.mono) || {}).plan || [];
+  const pl = (M.modules.find((m) => (m.plan || []).some((p) => p.id === id)) || {}).plan || [];
   const snv = pl[pl.findIndex((p) => p.id === id) + 1];
-  const test = pl.some((p) => p.id === id) && snv && snv.sinov && snv.ready ? snv : null; // har 5 darsdan keyin
+  const test = pl.some((p) => p.id === id) && snv && snv.sinov && snv.ready ? snv : null; // M9: har 5 darsdan keyin; M10 (6-sinf): bob oxirida
   const i = seq.findIndex((L) => L.id === id);
   if (i < 0) return;
   const cur = seq[i],

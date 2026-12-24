@@ -22,8 +22,8 @@ function lessonRows(plan, byId, mono) {
       }
       if (p.sinov)
         return `<${p.ready ? "button" : "div"} class="lrow ${p.ready ? "sinov" : "off"}" data-sid="${p.sinov}">
-          <div class="lnum sn-num">✍</div><div class="lbody"><div class="lhead"><span class="code">SINOV</span><span class="chip ${p.ready ? "ok" : ""}">${esc(t(p.ready ? T.ready : T.later))}</span></div>
-          ${bi(p.title, "div", "lt")}${p.sub ? `<div class="stats"><span>${esc(p.sub)}</span></div>` : ""}</div>${p.ready ? '<div class="chev">›</div>' : ""}</${p.ready ? "button" : "div"}>`;
+          <div class="lnum sn-num">✍</div><div class="lbody"><div class="lhead"><span class="code">${/^K/.test(p.sinov) ? esc(t({ uz: "NAZORAT", ru: "КОНТРОЛЬ" })) : "SINOV"}</span><span class="chip ${p.ready ? "ok" : ""}">${esc(t(p.ready ? T.ready : T.later))}</span></div>
+          ${bi(p.title, "div", "lt")}${p.sub ? `<div class="stats"><span>${esc(typeof p.sub === "string" ? p.sub : t(p.sub))}</span></div>` : ""}</div>${p.ready ? '<div class="chev">›</div>' : ""}</${p.ready ? "button" : "div"}>`;
       const i = no++;
       const L = byId[p.id];
       const stats = L
