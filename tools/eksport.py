@@ -98,7 +98,7 @@ def main():
     sinf = lid.startswith("K")                    # «Sinflar bo'yicha» (M10): K7-L01 … K11A-L14, faqat uz/ru
     entry = {"id": lid, "module": "M10" if sinf else MODULES.get(stg, "M" + str(int(lid[1]) + 1)),
              "stage": STAGES["K"] if sinf else STAGES.get(stg, STAGES.get(lid[:2], "")),
-             "title": {k: front.get(f"title_{k}", lid) for k in (("uz", "ru") if sinf else ("uz", "ru", "en"))},
+             "title": {k: front.get(f"title_{k}", lid) for k in (("uz", "ru") if sinf and "title_en" not in front else ("uz", "ru", "en"))},
              "counts": {"solved": len(solved), "quiz": len(quiz), "homework": len(hw), "glossary": len(gloss)}}
     idx = [e for e in idx if e["id"] != lid] + [entry]
     idx.sort(key=lambda e: e["id"])

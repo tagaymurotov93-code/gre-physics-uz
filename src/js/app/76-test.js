@@ -14,7 +14,7 @@ function quizWhy(q, chosen) {
   const bad = chosen !== q.correct;
   return `<div class="qwhy ${bad ? "bad" : "ok"}">
       <div><b>${esc(t(T.rightIs))} ${LETTERS[q.correct]}</b> — ${opt(q.correct)}</div>
-      ${bad && q.distractors && q.distractors[L] ? `<div><b>${esc(t(AT.yourOpt))} ${L}</b> — ${bi({ uz: q.distractors[L], ru: (q.distractors_ru || {})[L] }, "span")}</div>` : ""}
+      ${bad && q.distractors && q.distractors[L] ? `<div><b>${esc(t(AT.yourOpt))} ${L}</b> — ${bi({ uz: q.distractors[L], ru: (q.distractors_ru || {})[L], en: (q.distractors_en || {})[L] }, "span")}</div>` : ""}
       ${q.why ? `<div class="qw"><b>${esc(t(AT.why))}</b> ${bi(q.why, "span")}</div>` : ""}</div>
       <div class="muted qsteps">${esc(t(AT.stepsT))}:</div>`;
 }

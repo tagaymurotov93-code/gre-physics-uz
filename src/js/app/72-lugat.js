@@ -4,8 +4,9 @@ async function glossary(id) {
   const live = fresh();
   const g = await getJSON(`${base(id)}glossary.json`);
   if (!live()) return;
-  const sinf = /^K\d/.test(id); // «Sinflar bo'yicha»: tarjima — ikkinchi til (uz ↔ ru), inglizcha emas
-  const alt = sinf ? (lang === "ru" ? "uz" : "ru") : "en";
+  const sinf = /^K\d/.test(id); // «Sinflar bo'yicha»: tarjima — ikkinchi til (uz ↔ ru; EN rejimida — uz)
+  const alt = sinf ? (lang === "uz" ? "ru" : "uz") : "en";
+  const nom = (s) => (sinf ? String(s).replace(/ \(\d+th grade\)$/, "") : s); // ichki kalit belgisi ko'rsatilmaydi
   view.innerHTML = `<input class="search" type="search" placeholder="${esc(t(T.search))}"><div class="card" id="gl"></div>`;
   const box = $("#gl");
   const paint = (q) => {
@@ -16,7 +17,7 @@ async function glossary(id) {
       rows
         .map(
           (x) => `<div class="term" data-a="g${x.i}">
-          <div class="tm">${esc(x[lang] || x.en)}</div>
+          <div class="tm">${esc(nom(x[lang] || x.en))}</div>
           ${lang !== "en" || sinf ? `<div class="tr" lang="${alt}">${esc(x[alt] || "")}</div>` : ""}
           ${x.formula ? `<div class="f">${tex(x.formula, false)}</div>` : ""}
           ${x.def ? `<div class="df">${esc(t(x.def))}</div>` : ""}</div>`,

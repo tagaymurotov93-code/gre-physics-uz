@@ -32,7 +32,8 @@ let lang = userLang;
 const isMono = (s) =>
   (s.view === "module" && s.mod === "M9") || (s.view === "lesson" && /^B1U-/.test(s.id || "")) ||
   (s.view === "sinov" && !/^K\d/i.test(s.sid || ""));
-// «Sinflar bo'yicha» moduli (M10, K… darslari): faqat o'zbekcha va ruscha (EN tugmasi yashiriladi)
+// «Sinflar bo'yicha» moduli (M10, K… darslari): o'zbekcha va ruscha; inglizcha — faqat tarjimasi tayyor darslarda
+// (index.json da title.en bor — sinfEn, 50-marshrut.js), boshqa joyda EN tugmasi yashiriladi
 const isSinf = (s) =>
   (s.view === "module" && s.mod === "M10") ||
   (s.view === "lesson" && /^K\d/.test(s.id || "")) ||

@@ -104,6 +104,12 @@ function loadAdmin() {
 
 // qo'shimcha modullar o'z sahifasini qo'shishi mumkin: GRE.addView("profil", async () => {...}) (progress.js)
 const extViews = {};
+// sinf darsining inglizchasi tayyormi: eksport.py index.json ga title.en ni faqat tarjima qilingan darsga yozadi
+async function sinfEn() {
+  if (state.view !== "lesson") return false;
+  const idx = await getJSON("darslar/index.json").catch(() => []);
+  return idx.some((x) => x.id === state.id && x.title && x.title.en);
+}
 async function render() {
   renderNo++;
   netFail = false;
@@ -112,7 +118,8 @@ async function render() {
   lineReset(); // bajarilish chizig'i (36-chiziq.js)
   const live = fresh();
   const mono = isMono(state);
-  const sinf = !mono && isSinf(state);
+  const sinf = !mono && isSinf(state) && !(await sinfEn());
+  if (!live()) return;
   lang = mono ? "uz" : sinf && userLang === "en" ? "uz" : userLang;
   document.documentElement.lang = lang;
   $(".langs").style.visibility = mono ? "hidden" : "";

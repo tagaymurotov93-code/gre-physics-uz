@@ -1,4 +1,4 @@
-/* AVTOMATIK YIG'ILGAN FAYL — bu yerda tahrirlamang. Manba: src/js/app/ · yig'ish: miniapp/yig.bat · nazorat: f734b65e522e */
+/* AVTOMATIK YIG'ILGAN FAYL — bu yerda tahrirlamang. Manba: src/js/app/ · yig'ish: miniapp/yig.bat · nazorat: 6510431d8689 */
 /* GRE Physics Uz — Telegram Mini App.
  * Ma'lumotlar: moduller.json (modullar, "GRE haqida"), darslar/index.json,
  *              darslar/<ID>/{theory, solved, quiz, homework, glossary}.json
@@ -171,7 +171,8 @@ let lang = userLang;
 const isMono = (s) =>
   (s.view === "module" && s.mod === "M9") || (s.view === "lesson" && /^B1U-/.test(s.id || "")) ||
   (s.view === "sinov" && !/^K\d/i.test(s.sid || ""));
-// «Sinflar bo'yicha» moduli (M10, K… darslari): faqat o'zbekcha va ruscha (EN tugmasi yashiriladi)
+// «Sinflar bo'yicha» moduli (M10, K… darslari): o'zbekcha va ruscha; inglizcha — faqat tarjimasi tayyor darslarda
+// (index.json da title.en bor — sinfEn, 50-marshrut.js), boshqa joyda EN tugmasi yashiriladi
 const isSinf = (s) =>
   (s.view === "module" && s.mod === "M10") ||
   (s.view === "lesson" && /^K\d/.test(s.id || "")) ||
@@ -1254,6 +1255,12 @@ function loadAdmin() {
 
 // qo'shimcha modullar o'z sahifasini qo'shishi mumkin: GRE.addView("profil", async () => {...}) (progress.js)
 const extViews = {};
+// sinf darsining inglizchasi tayyormi: eksport.py index.json ga title.en ni faqat tarjima qilingan darsga yozadi
+async function sinfEn() {
+  if (state.view !== "lesson") return false;
+  const idx = await getJSON("darslar/index.json").catch(() => []);
+  return idx.some((x) => x.id === state.id && x.title && x.title.en);
+}
 async function render() {
   renderNo++;
   netFail = false;
@@ -1262,7 +1269,8 @@ async function render() {
   lineReset(); // bajarilish chizig'i (36-chiziq.js)
   const live = fresh();
   const mono = isMono(state);
-  const sinf = !mono && isSinf(state);
+  const sinf = !mono && isSinf(state) && !(await sinfEn());
+  if (!live()) return;
   lang = mono ? "uz" : sinf && userLang === "en" ? "uz" : userLang;
   document.documentElement.lang = lang;
   $(".langs").style.visibility = mono ? "hidden" : "";
@@ -1793,8 +1801,9 @@ async function glossary(id) {
   const live = fresh();
   const g = await getJSON(`${base(id)}glossary.json`);
   if (!live()) return;
-  const sinf = /^K\d/.test(id); // «Sinflar bo'yicha»: tarjima — ikkinchi til (uz ↔ ru), inglizcha emas
-  const alt = sinf ? (lang === "ru" ? "uz" : "ru") : "en";
+  const sinf = /^K\d/.test(id); // «Sinflar bo'yicha»: tarjima — ikkinchi til (uz ↔ ru; EN rejimida — uz)
+  const alt = sinf ? (lang === "uz" ? "ru" : "uz") : "en";
+  const nom = (s) => (sinf ? String(s).replace(/ \(\d+th grade\)$/, "") : s); // ichki kalit belgisi ko'rsatilmaydi
   view.innerHTML = `<input class="search" type="search" placeholder="${esc(t(T.search))}"><div class="card" id="gl"></div>`;
   const box = $("#gl");
   const paint = (q) => {
@@ -1805,7 +1814,7 @@ async function glossary(id) {
       rows
         .map(
           (x) => `<div class="term" data-a="g${x.i}">
-          <div class="tm">${esc(x[lang] || x.en)}</div>
+          <div class="tm">${esc(nom(x[lang] || x.en))}</div>
           ${lang !== "en" || sinf ? `<div class="tr" lang="${alt}">${esc(x[alt] || "")}</div>` : ""}
           ${x.formula ? `<div class="f">${tex(x.formula, false)}</div>` : ""}
           ${x.def ? `<div class="df">${esc(t(x.def))}</div>` : ""}</div>`,
@@ -2040,7 +2049,7 @@ function quizWhy(q, chosen) {
   const bad = chosen !== q.correct;
   return `<div class="qwhy ${bad ? "bad" : "ok"}">
       <div><b>${esc(t(T.rightIs))} ${LETTERS[q.correct]}</b> — ${opt(q.correct)}</div>
-      ${bad && q.distractors && q.distractors[L] ? `<div><b>${esc(t(AT.yourOpt))} ${L}</b> — ${bi({ uz: q.distractors[L], ru: (q.distractors_ru || {})[L] }, "span")}</div>` : ""}
+      ${bad && q.distractors && q.distractors[L] ? `<div><b>${esc(t(AT.yourOpt))} ${L}</b> — ${bi({ uz: q.distractors[L], ru: (q.distractors_ru || {})[L], en: (q.distractors_en || {})[L] }, "span")}</div>` : ""}
       ${q.why ? `<div class="qw"><b>${esc(t(AT.why))}</b> ${bi(q.why, "span")}</div>` : ""}</div>
       <div class="muted qsteps">${esc(t(AT.stepsT))}:</div>`;
 }
