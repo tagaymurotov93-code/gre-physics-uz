@@ -1,4 +1,4 @@
-/* AVTOMATIK YIG'ILGAN FAYL — bu yerda tahrirlamang. Manba: src/js/app/ · yig'ish: miniapp/yig.bat · nazorat: ca13b2e356b3 */
+/* AVTOMATIK YIG'ILGAN FAYL — bu yerda tahrirlamang. Manba: src/js/app/ · yig'ish: miniapp/yig.bat · nazorat: f734b65e522e */
 /* GRE Physics Uz — Telegram Mini App.
  * Ma'lumotlar: moduller.json (modullar, "GRE haqida"), darslar/index.json,
  *              darslar/<ID>/{theory, solved, quiz, homework, glossary}.json
@@ -1847,9 +1847,9 @@ const AT = {
     en: "Solve the problem, enter your answer and check it. The explanation opens after you answer.",
   },
   sci: {
-    uz: "Kichik sonni 0,00002 yoki 2*10^-5 ko'rinishida yozing.",
-    ru: "Малое число пишите как 0,00002 или 2*10^-5.",
-    en: "Write a small number as 0.00002 or 2*10^-5.",
+    uz: "Juda kichik yoki katta sonni 2*10^-5, 3*10^9 ko'rinishida yozing.",
+    ru: "Очень малое или большое число пишите так: 2*10^-5, 3*10^9.",
+    en: "Write a very small or large number as 2*10^-5, 3*10^9.",
   },
   score: { uz: "To'g'ri javoblar", ru: "Верных ответов", en: "Correct answers" },
 };
@@ -1864,7 +1864,7 @@ function parseNum(s) {
     .replace(",", ".")
     .replace(/^10\^\(?(-?\d+)\)?$/, "1e$1")
     .replace(/[*·×xх]10\^?\(?(-?\d+)\)?$/i, "e$1");
-  if (/^-?\d+(\.\d+)?e-?\d+$/i.test(x)) return +x;
+  if (/^-?\d+(\.\d+)?e[-+]?\d+$/i.test(x)) return +x;
   const f = /^(-?\d+(?:\.\d+)?)\/(\d+(?:\.\d+)?)$/.exec(x);
   if (f) return +f[2] ? +f[1] / +f[2] : NaN;
   return /^-?(\d+\.?\d*|\.\d+)$/.test(x) ? +x : NaN;
@@ -1872,10 +1872,10 @@ function parseNum(s) {
 const parseSet = (s) => [...new Set(String(s).match(/\d/g) || [])].map(Number).sort((a, b) => a - b);
 const ansFilled = (f, s) => (f.set ? parseSet(s).length > 0 : !Number.isNaN(parseNum(s)));
 const ansOk = (f, s) =>
-  f.set ? parseSet(s).join() === [...f.set].sort((a, b) => a - b).join() : Math.abs(parseNum(s) - f.v) <= (f.tol || 0) + 1e-9 * Math.max(1, Math.abs(f.v));
+  f.set ? parseSet(s).join() === [...f.set].sort((a, b) => a - b).join() : Math.abs(parseNum(s) - f.v) <= (f.tol || 0) + 1e-9 * (Math.abs(f.v) || 1);
 
 // juda kichik yoki juda katta son — standart ko'rinishda kiritish mumkin (telefonda to'liq klaviatura ochiladi)
-const ansSci = (f) => !f.set && f.v !== 0 && Math.abs(f.v) < 1e-3;
+const ansSci = (f) => !f.set && f.v !== 0 && (Math.abs(f.v) < 1e-3 || Math.abs(f.v) >= 1e7);
 // minus, kasr («1/240») yoki 10 ning darajasi kerak bo'lishi mumkin — telefonda raqamli klaviaturada bu belgilar yo'q
 const ansText = (p) => p.ans.some((f) => !f.set && (f.v < 0 || (f.v !== 0 && Math.abs(f.v) < 0.05) || Math.abs(f.v) >= 1e7));
 const ansHtml = (p, a) => `<div class="ansbox" data-ans="${a}">
