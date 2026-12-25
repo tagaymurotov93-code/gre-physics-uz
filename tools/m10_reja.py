@@ -20,8 +20,8 @@ REPO = os.path.join(BASE, "gre-physics-uz")
 DESC = {
     "6": ("O'lchash va kuzatish, molekulalar va diffuziya, massa va zichlik, harakat, kuch, bosim, oddiy mexanizmlar, issiqlik, elektr, yorug'lik va tovush hodisalari — boshlang'ich kurs; har bir masalada javobni kiritib tekshirish mumkin.",
           "Измерения и наблюдения, молекулы и диффузия, масса и плотность, движение, сила, давление, простые механизмы, тепловые, электрические, световые и звуковые явления — начальный курс; в каждой задаче можно ввести и проверить ответ."),
-    "7": ("Fizik kattaliklar va o'lchash, harakat va tezlik, massa va zichlik, kuch, bosim va Arximed kuchi, ish, energiya va quvvat, issiqlik hodisalari, elektr zaryad va tok, yorug'lik.",
-          "Физические величины и измерения, движение и скорость, масса и плотность, сила, давление и сила Архимеда, работа, энергия и мощность, тепловые явления, электрический заряд и ток, свет."),
+    "7": ("Fizik kattaliklar va o'lchash, harakat va tezlik, massa va zichlik, kuch, bosim va Arximed kuchi, ish, energiya va quvvat, issiqlik hodisalari, elektr zaryad va tok, yorug'lik; har bir masalada javobni kiritib tekshirish mumkin.",
+          "Физические величины и измерения, движение и скорость, масса и плотность, сила, давление и сила Архимеда, работа, энергия и мощность, тепловые явления, электрический заряд и ток, свет; в каждой задаче можно ввести и проверить ответ."),
     "8": ("Elektr zaryad va maydon, Kulon qonuni, o'zgarmas tok va Om qonuni, iste'molchilarni ulash, kondensatorlar, tok ishi va quvvati, turli muhitlarda tok, magnit maydon, elektromagnitlar va dvigatel.",
           "Электрический заряд и поле, закон Кулона, постоянный ток и закон Ома, соединение потребителей, конденсаторы, работа и мощность тока, ток в различных средах, магнитное поле, электромагниты и двигатель."),
     "9": ("Molekulyar-kinetik nazariya, ideal gaz va izojarayonlar, termodinamika qonunlari va issiqlik dvigatellari, suyuqlik va qattiq jismlar, agregat holatlar, geometrik optika va optik asboblar.",
