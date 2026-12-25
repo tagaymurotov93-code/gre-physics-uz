@@ -1,9 +1,9 @@
-/* AVTOMATIK YIG'ILGAN FAYL — bu yerda tahrirlamang. Manba: src/js/sinov/ · yig'ish: miniapp/yig.bat · nazorat: 6405df50ffb8 */
+/* AVTOMATIK YIG'ILGAN FAYL — bu yerda tahrirlamang. Manba: src/js/sinov/ · yig'ish: miniapp/yig.bat · nazorat: b1b429705aa7 */
 /* Sinov testlari — «Maktab fizikasi — o'zbek tilida» moduli (M9): har 5 darsdan keyin bitta, faqat o'zbekcha.
  * Sahifa: GRE.addView("sinov") — state.sid = "S01" … "S10"  (?sinov=S01, startapp=sinov__S01)
  * Ma'lumot: sinov/<ID>/test.json, sinov/<ID>/figures/*.png (manba: 01u-sinov-testlar/, yig'uvchi: build.py)
  * Holat (localStorage): gre:sinov:<ID> = {t0, a, f, i, fin, tf, timeUp}; gre:sinov:<ID>:hist = [urinishlar]
- * Sinf nazorat testlari (M10): sid = "K6-N1" … "K6-N7" — har bobdan keyin bitta, uz/ru, taxminiy baho va «nega to'g'ri» izohi bilan
+ * Sinf nazorat testlari (M10): sid = "K6-N1" … "K7-N7" — har bobdan keyin bitta, uz/ru, taxminiy baho va «nega to'g'ri» izohi bilan
  *   (manba: 01k-sinflar-boyicha/_nazorat/; ro'yxat: tools/m10_reja.py NAZORAT)
  * Ko'rinish sinflari testlar.css dagi pt-* bilan umumiy.
  */
@@ -44,7 +44,7 @@ const date = (d) => {
 const pct = (x) => (x[1] ? Math.round((100 * x[0]) / x[1]) : 0);
 
 /* ===== src/js/sinov/20-matnlar.js ===== */
-/* Test sahifalari matnlari (uz / ru). M9 sinov testlari — faqat uz; 6-sinf nazorat testlari (K6-N1…) — ikkala til. */
+/* Test sahifalari matnlari (uz / ru). M9 sinov testlari — faqat uz; sinf nazorat testlari (K6-N1…, K7-N1…) — ikkala til. */
 
 const TX = {
   uz: {
@@ -65,6 +65,8 @@ const TX = {
     ],
     grades: "Taxminiy baho: 86% va undan yuqori — «5», 71–85% — «4», 55–70% — «3».",
     start: "▶ Testni boshlash",
+    terms: (n) => `📖 Mavzu lug'ati — ${n} ta atama`,
+    termsP: "Testdan oldin takrorlab oling. Test davomida lug'at yopiq bo'ladi.",
     tries: "Oldingi urinishlar",
     th: ["Sana", "Natija", "Foiz", "Vaqt"],
     m: "daq.",
@@ -136,6 +138,8 @@ const TX = {
     ],
     grades: "Примерная оценка: 86% и выше — «5», 71–85% — «4», 55–70% — «3».",
     start: "▶ Начать тест",
+    terms: (n) => `📖 Словарь темы — терминов: ${n}`,
+    termsP: "Повторите перед тестом. Во время теста словарь закрыт.",
     tries: "Прошлые попытки",
     th: ["Дата", "Результат", "Процент", "Время"],
     m: "мин",
@@ -225,6 +229,15 @@ async function view() {
   const fig = (q) =>
     q.figure ? `<img class="fig" src="sinov/${id}/${q.figure}?v=${G.RVER}" alt="${q.id} ${W.fig}">` : "";
 
+  // takrorlash lug'ati (T.terms — sinf nazorat testlarida): boshlash va natija sahifalarida
+  const o2 = lng() === "ru" ? "uz" : "ru";
+  const termsHtml = () =>
+    T.terms
+      ? `<details class="card sn-terms"><summary>${W.terms(T.terms.length)}</summary><p class="muted">${W.termsP}</p><dl>${T.terms
+          .map((g) => `<dt>${esc(X(g))} <small>${esc(g[o2])}</small></dt><dd>${R(g.def)}${g.formula ? `<div class="sn-tf">${R(`$${g.formula}$`)}</div>` : ""}</dd>`)
+          .join("")}</dl></details>`
+      : "";
+
   // ---- boshlash
   const startHtml = () => {
     const hist = G.store.get(hkey(id), []);
@@ -235,6 +248,7 @@ async function view() {
         <ul class="pt-ul">${W.rules.map((y) => `<li>${y}</li>`).join("")}${K ? `<li>${W.grades}</li>` : ""}</ul>
         ${T.note ? `<p class="muted">${R(T.note)}</p>` : ""}
         <button class="btn wide pt-big" id="snStart">${W.start}</button></section>
+        ${termsHtml()}
         ${
           hist.length
             ? `<section class="card"><h3 style="margin-top:0">${W.tries}</h3><table class="pt-hist"><tr>${W.th.map((y) => `<th>${y}</th>`).join("")}</tr>${hist
@@ -334,6 +348,7 @@ async function view() {
             <div class="pt-track"><i class="${pct(per[l]) >= 60 ? "g" : "o"}" style="width:${pct(per[l])}%"></i></div></div></button>`,
             )
             .join("")}</section>
+        ${termsHtml()}
         <section class="card"><button class="btn ghost wide" id="snAgain">${W.again}</button>
           <button class="btn ghost wide" id="snMod" style="margin-top:8px">${W.list}</button></section>`;
   };

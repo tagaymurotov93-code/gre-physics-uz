@@ -26,6 +26,15 @@ async function view() {
   const fig = (q) =>
     q.figure ? `<img class="fig" src="sinov/${id}/${q.figure}?v=${G.RVER}" alt="${q.id} ${W.fig}">` : "";
 
+  // takrorlash lug'ati (T.terms — sinf nazorat testlarida): boshlash va natija sahifalarida
+  const o2 = lng() === "ru" ? "uz" : "ru";
+  const termsHtml = () =>
+    T.terms
+      ? `<details class="card sn-terms"><summary>${W.terms(T.terms.length)}</summary><p class="muted">${W.termsP}</p><dl>${T.terms
+          .map((g) => `<dt>${esc(X(g))} <small>${esc(g[o2])}</small></dt><dd>${R(g.def)}${g.formula ? `<div class="sn-tf">${R(`$${g.formula}$`)}</div>` : ""}</dd>`)
+          .join("")}</dl></details>`
+      : "";
+
   // ---- boshlash
   const startHtml = () => {
     const hist = G.store.get(hkey(id), []);
@@ -36,6 +45,7 @@ async function view() {
         <ul class="pt-ul">${W.rules.map((y) => `<li>${y}</li>`).join("")}${K ? `<li>${W.grades}</li>` : ""}</ul>
         ${T.note ? `<p class="muted">${R(T.note)}</p>` : ""}
         <button class="btn wide pt-big" id="snStart">${W.start}</button></section>
+        ${termsHtml()}
         ${
           hist.length
             ? `<section class="card"><h3 style="margin-top:0">${W.tries}</h3><table class="pt-hist"><tr>${W.th.map((y) => `<th>${y}</th>`).join("")}</tr>${hist
@@ -135,6 +145,7 @@ async function view() {
             <div class="pt-track"><i class="${pct(per[l]) >= 60 ? "g" : "o"}" style="width:${pct(per[l])}%"></i></div></div></button>`,
             )
             .join("")}</section>
+        ${termsHtml()}
         <section class="card"><button class="btn ghost wide" id="snAgain">${W.again}</button>
           <button class="btn ghost wide" id="snMod" style="margin-top:8px">${W.list}</button></section>`;
   };

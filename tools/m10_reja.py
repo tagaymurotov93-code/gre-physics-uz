@@ -34,7 +34,8 @@ DESC = {
 PARTS = {"": ("Fizika", "Физика"), "A": ("Astronomiya", "Астрономия")}  # 11-sinf ichidagi bo'limlar
 
 # Bob nazorat testlari: bobning oxirgi darsidan keyin turadi; nomi, savol va vaqti sinov/<ID>/test.json dan olinadi
-NAZORAT = {"K6-L03": "K6-N1", "K6-L11": "K6-N2", "K6-L13": "K6-N3", "K6-L15": "K6-N4", "K6-L17": "K6-N5", "K6-L20": "K6-N6", "K6-L22": "K6-N7"}
+NAZORAT = {"K6-L03": "K6-N1", "K6-L11": "K6-N2", "K6-L13": "K6-N3", "K6-L15": "K6-N4", "K6-L17": "K6-N5", "K6-L20": "K6-N6", "K6-L22": "K6-N7",
+           "K7-L02": "K7-N1", "K7-L05": "K7-N2", "K7-L09": "K7-N3", "K7-L11": "K7-N4", "K7-L13": "K7-N5", "K7-L17": "K7-N6", "K7-L19": "K7-N7"}
 
 
 def nazorat(lid):

@@ -1,4 +1,4 @@
-/* Test sahifalari matnlari (uz / ru). M9 sinov testlari — faqat uz; 6-sinf nazorat testlari (K6-N1…) — ikkala til. */
+/* Test sahifalari matnlari (uz / ru). M9 sinov testlari — faqat uz; sinf nazorat testlari (K6-N1…, K7-N1…) — ikkala til. */
 
 const TX = {
   uz: {
@@ -19,6 +19,8 @@ const TX = {
     ],
     grades: "Taxminiy baho: 86% va undan yuqori — «5», 71–85% — «4», 55–70% — «3».",
     start: "▶ Testni boshlash",
+    terms: (n) => `📖 Mavzu lug'ati — ${n} ta atama`,
+    termsP: "Testdan oldin takrorlab oling. Test davomida lug'at yopiq bo'ladi.",
     tries: "Oldingi urinishlar",
     th: ["Sana", "Natija", "Foiz", "Vaqt"],
     m: "daq.",
@@ -90,6 +92,8 @@ const TX = {
     ],
     grades: "Примерная оценка: 86% и выше — «5», 71–85% — «4», 55–70% — «3».",
     start: "▶ Начать тест",
+    terms: (n) => `📖 Словарь темы — терминов: ${n}`,
+    termsP: "Повторите перед тестом. Во время теста словарь закрыт.",
     tries: "Прошлые попытки",
     th: ["Дата", "Результат", "Процент", "Время"],
     m: "мин",
