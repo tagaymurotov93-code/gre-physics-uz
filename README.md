@@ -5,8 +5,9 @@ yechilgan masalalar ("Yechimni ko'rsatish"), darhol tekshiriladigan GRE uslubida
 Tillar: o'zbek / rus / ingliz. Server kerak emas — GitHub Pages'da bepul ishlaydi.
 
 > ⚠️ Bu papka **ochiq (public)** GitHub repozitoriysi bo'ladi. Bu yerga faqat dars materiallari tushadi:
-> shaxsiy hujjatlar, token, `manbalar/` dagi kitoblar va mustaqil ish javoblari hech qachon qo'yilmaydi
-> (`eksport.py` javoblarni avtomatik olib tashlaydi).
+> shaxsiy hujjatlar, token va `manbalar/` dagi kitoblar hech qachon qo'yilmaydi.
+> Mustaqil ish yechimi o'quvchi javob kiritgandan keyin ochiladi (2026-12-25 qarori; sinf darslarida ishlaydi, B modullariga
+> bosqichma-bosqich qo'shiladi). Yechimi hali yozilmagan darslarda `eksport.py` yashirin javobni (`answer_hidden`) olib tashlaydi.
 
 ## Tuzilma
 ```
