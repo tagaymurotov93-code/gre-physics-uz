@@ -39,8 +39,8 @@ function bi(obj, tag = "div", cls = "") {
   if (!obj) return "";
   const main = obj[lang] ?? obj.uz ?? "";
   let html = `<${tag} class="${cls}">${rich(main, obj[lang] != null ? lang : "uz")}</${tag}>`;
-  // «Sinflar bo'yicha» (M10) sahifalarida inglizcha tarjima ko'rsatilmaydi (modul faqat uz/ru)
-  if (lang !== "en" && obj.en && obj.en.trim() !== String(main).trim() && !isSinf(state)) {
+  // sinf darslarida tarjima faqat inglizchasi tayyor bo'lsa ko'rsatiladi (noTr, 20-holat.js)
+  if (lang !== "en" && obj.en && obj.en.trim() !== String(main).trim() && !noTr) {
     html += `<${tag} class="${cls} tr" lang="en">${rich(obj.en, "en")}</${tag}>`;
   }
   return `<div class="bi">${html}</div>`;

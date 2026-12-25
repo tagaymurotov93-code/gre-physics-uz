@@ -1,4 +1,4 @@
-/* AVTOMATIK YIG'ILGAN FAYL — bu yerda tahrirlamang. Manba: src/js/app/ · yig'ish: miniapp/yig.bat · nazorat: 6510431d8689 */
+/* AVTOMATIK YIG'ILGAN FAYL — bu yerda tahrirlamang. Manba: src/js/app/ · yig'ish: miniapp/yig.bat · nazorat: fc349ffce070 */
 /* GRE Physics Uz — Telegram Mini App.
  * Ma'lumotlar: moduller.json (modullar, "GRE haqida"), darslar/index.json,
  *              darslar/<ID>/{theory, solved, quiz, homework, glossary}.json
@@ -177,6 +177,8 @@ const isSinf = (s) =>
   (s.view === "module" && s.mod === "M10") ||
   (s.view === "lesson" && /^K\d/.test(s.id || "")) ||
   (s.view === "sinov" && /^K\d/i.test(s.sid || "")); // sinf nazorat testlari (K6-N1…)
+// joriy sahifada inglizcha tarjima yo'q: faqat o'zbekcha modul yoki inglizchasi tayyor bo'lmagan sinf sahifasi (render, 50-marshrut.js belgilaydi)
+let noTr = false;
 // K… dars kodidan qism modul (sinf): "K11A-L03" -> "11"; boshqa darslar -> null
 const sinfOf = (id) => (/^K(\d+)/.exec(id || "") || [])[1] || null;
 const cache = {};
@@ -446,11 +448,11 @@ function aaButtons() {
   if (!ls) aaOpen(false);
 }
 // sarlavhadagi tugma yozuvi: «EN-UZ A+» (RU rejimida «EN-RU A+») — tarjima va matn o'lchami bitta joyda.
-// Tarjima yoqilgan bo'lsa «EN-UZ» qismi to'ldirilgan. Tarjima yo'q joyda (EN rejimi, faqat o'zbekcha modullar) — «A+».
+// Tarjima yoqilgan bo'lsa «EN-UZ» qismi to'ldirilgan. Tarjima yo'q joyda (EN rejimi, faqat o'zbekcha modullar, inglizchasi tayyor bo'lmagan sinf darslari) — «A+».
 function hdPaint() {
   const h = $("#hdAa");
   if (!h) return;
-  const pair = lang !== "en" && !isMono(state) && !isSinf(state);
+  const pair = lang !== "en" && !noTr;
   const on = !!store.get("tr", false);
   const k = `${pair ? lang : ""}|${on}`;
   if (h.dataset.k === k) return;
@@ -466,7 +468,7 @@ function aaPaint() {
   const k = store.get("fs", 1);
   p.querySelectorAll("button[data-fs]").forEach((x) => x.classList.toggle("on", +x.dataset.fs === k));
   const tr = $("#fsTr");
-  tr.hidden = lang === "en" || isMono(state) || isSinf(state); // tarjima faqat uz/ru rejimida bor
+  tr.hidden = lang === "en" || noTr; // tarjima faqat uz/ru rejimida bor
   tr.setAttribute("aria-pressed", String(!!store.get("tr", false)));
   $("span", tr).textContent = t(FS_T.tr);
   const go = $("#fsGo");
@@ -782,8 +784,8 @@ function bi(obj, tag = "div", cls = "") {
   if (!obj) return "";
   const main = obj[lang] ?? obj.uz ?? "";
   let html = `<${tag} class="${cls}">${rich(main, obj[lang] != null ? lang : "uz")}</${tag}>`;
-  // «Sinflar bo'yicha» (M10) sahifalarida inglizcha tarjima ko'rsatilmaydi (modul faqat uz/ru)
-  if (lang !== "en" && obj.en && obj.en.trim() !== String(main).trim() && !isSinf(state)) {
+  // sinf darslarida tarjima faqat inglizchasi tayyor bo'lsa ko'rsatiladi (noTr, 20-holat.js)
+  if (lang !== "en" && obj.en && obj.en.trim() !== String(main).trim() && !noTr) {
     html += `<${tag} class="${cls} tr" lang="en">${rich(obj.en, "en")}</${tag}>`;
   }
   return `<div class="bi">${html}</div>`;
@@ -1272,6 +1274,8 @@ async function render() {
   const sinf = !mono && isSinf(state) && !(await sinfEn());
   if (!live()) return;
   lang = mono ? "uz" : sinf && userLang === "en" ? "uz" : userLang;
+  noTr = mono || sinf;
+  hdPaint();
   document.documentElement.lang = lang;
   $(".langs").style.visibility = mono ? "hidden" : "";
   const enB = $('.langs button[data-lang="en"]');

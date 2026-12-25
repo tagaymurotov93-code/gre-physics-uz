@@ -121,6 +121,8 @@ async function render() {
   const sinf = !mono && isSinf(state) && !(await sinfEn());
   if (!live()) return;
   lang = mono ? "uz" : sinf && userLang === "en" ? "uz" : userLang;
+  noTr = mono || sinf;
+  hdPaint();
   document.documentElement.lang = lang;
   $(".langs").style.visibility = mono ? "hidden" : "";
   const enB = $('.langs button[data-lang="en"]');

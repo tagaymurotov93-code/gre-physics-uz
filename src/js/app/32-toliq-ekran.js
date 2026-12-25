@@ -110,11 +110,11 @@ function aaButtons() {
   if (!ls) aaOpen(false);
 }
 // sarlavhadagi tugma yozuvi: «EN-UZ A+» (RU rejimida «EN-RU A+») — tarjima va matn o'lchami bitta joyda.
-// Tarjima yoqilgan bo'lsa «EN-UZ» qismi to'ldirilgan. Tarjima yo'q joyda (EN rejimi, faqat o'zbekcha modullar) — «A+».
+// Tarjima yoqilgan bo'lsa «EN-UZ» qismi to'ldirilgan. Tarjima yo'q joyda (EN rejimi, faqat o'zbekcha modullar, inglizchasi tayyor bo'lmagan sinf darslari) — «A+».
 function hdPaint() {
   const h = $("#hdAa");
   if (!h) return;
-  const pair = lang !== "en" && !isMono(state) && !isSinf(state);
+  const pair = lang !== "en" && !noTr;
   const on = !!store.get("tr", false);
   const k = `${pair ? lang : ""}|${on}`;
   if (h.dataset.k === k) return;
@@ -130,7 +130,7 @@ function aaPaint() {
   const k = store.get("fs", 1);
   p.querySelectorAll("button[data-fs]").forEach((x) => x.classList.toggle("on", +x.dataset.fs === k));
   const tr = $("#fsTr");
-  tr.hidden = lang === "en" || isMono(state) || isSinf(state); // tarjima faqat uz/ru rejimida bor
+  tr.hidden = lang === "en" || noTr; // tarjima faqat uz/ru rejimida bor
   tr.setAttribute("aria-pressed", String(!!store.get("tr", false)));
   $("span", tr).textContent = t(FS_T.tr);
   const go = $("#fsGo");

@@ -38,6 +38,8 @@ const isSinf = (s) =>
   (s.view === "module" && s.mod === "M10") ||
   (s.view === "lesson" && /^K\d/.test(s.id || "")) ||
   (s.view === "sinov" && /^K\d/i.test(s.sid || "")); // sinf nazorat testlari (K6-N1…)
+// joriy sahifada inglizcha tarjima yo'q: faqat o'zbekcha modul yoki inglizchasi tayyor bo'lmagan sinf sahifasi (render, 50-marshrut.js belgilaydi)
+let noTr = false;
 // K… dars kodidan qism modul (sinf): "K11A-L03" -> "11"; boshqa darslar -> null
 const sinfOf = (id) => (/^K(\d+)/.exec(id || "") || [])[1] || null;
 const cache = {};
