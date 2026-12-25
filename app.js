@@ -1,4 +1,4 @@
-/* AVTOMATIK YIG'ILGAN FAYL — bu yerda tahrirlamang. Manba: src/js/app/ · yig'ish: miniapp/yig.bat · nazorat: 9450048b2014 */
+/* AVTOMATIK YIG'ILGAN FAYL — bu yerda tahrirlamang. Manba: src/js/app/ · yig'ish: miniapp/yig.bat · nazorat: ca13b2e356b3 */
 /* GRE Physics Uz — Telegram Mini App.
  * Ma'lumotlar: moduller.json (modullar, "GRE haqida"), darslar/index.json,
  *              darslar/<ID>/{theory, solved, quiz, homework, glossary}.json
@@ -1876,11 +1876,13 @@ const ansOk = (f, s) =>
 
 // juda kichik yoki juda katta son — standart ko'rinishda kiritish mumkin (telefonda to'liq klaviatura ochiladi)
 const ansSci = (f) => !f.set && f.v !== 0 && Math.abs(f.v) < 1e-3;
+// minus, kasr («1/240») yoki 10 ning darajasi kerak bo'lishi mumkin — telefonda raqamli klaviaturada bu belgilar yo'q
+const ansText = (p) => p.ans.some((f) => !f.set && (f.v < 0 || (f.v !== 0 && Math.abs(f.v) < 0.05) || Math.abs(f.v) >= 1e7));
 const ansHtml = (p, a) => `<div class="ansbox" data-ans="${a}">
   <div class="ansf">${p.ans
     .map(
       (f, i) =>
-        `<label class="ansr">${f.l ? `<span>${tex(f.l + "=", false)}</span>` : ""}<input type="text" inputmode="${ansSci(f) ? "text" : f.set ? "numeric" : "decimal"}" autocomplete="off" maxlength="16" data-f="${i}" aria-label="${esc(t(AT.your))}" placeholder="${esc(f.set ? t(AT.num) : t(AT.your))}">${f.u ? `<span>${tex(locIn(f.u, lang), false)}</span>` : ""}</label>`,
+        `<label class="ansr">${f.l ? `<span>${tex(f.l + "=", false)}</span>` : ""}<input type="text" inputmode="${ansText(p) ? "text" : f.set ? "numeric" : "decimal"}" autocomplete="off" maxlength="16" data-f="${i}" aria-label="${esc(t(AT.your))}" placeholder="${esc(f.set ? t(AT.num) : t(AT.your))}">${f.u ? `<span>${tex(locIn(f.u, lang), false)}</span>` : ""}</label>`,
     )
     .join("")}</div>${p.ans.some(ansSci) ? `<div class="muted anssci">${esc(t(AT.sci))}</div>` : ""}
   <div class="ansmsg" role="status" hidden></div>
