@@ -3,8 +3,9 @@
   "id": "K11A-L10-S01",
   "difficulty": "easy",
   "statement": {
-   "uz": "Mars massasi $6.42\\cdot10^{23}\\ \\mathrm{kg}$, radiusi $3390\\ \\mathrm{km}$. Uning o'rtacha zichligini toping va Yernikiga ($5.51\\ \\mathrm{g/cm^3}$) solishtiring. Bu Mars tarkibi haqida nima deydi?",
-   "ru": "Масса Марса $6.42\\cdot10^{23}\\ \\mathrm{kg}$, радиус $3390\\ \\mathrm{km}$. Найдите его среднюю плотность и сравните с земной ($5.51\\ \\mathrm{g/cm^3}$). Что это говорит о составе Марса?"
+   "uz": "Mars massasi $6.42\\cdot10^{23}\\ \\mathrm{kg}$, radiusi $3390\\ \\mathrm{km}$. Uning o'rtacha zichligini toping va Yernikiga ($5.51\\ \\mathrm{g/cm^3}$) solishtiring. Bu Mars tarkibi haqida nima deydi? $k$ — zichliklar nisbati (Mars : Yer).",
+   "ru": "Масса Марса $6.42\\cdot10^{23}\\ \\mathrm{kg}$, радиус $3390\\ \\mathrm{km}$. Найдите его среднюю плотность и сравните с земной ($5.51\\ \\mathrm{g/cm^3}$). Что это говорит о составе Марса? $k$ — отношение плотностей (Марс : Земля).",
+   "en": "The mass of Mars is $6.42\\cdot10^{23}\\ \\mathrm{kg}$ and its radius is $3390\\ \\mathrm{km}$. Find its mean density and compare it with that of the Earth ($5.51\\ \\mathrm{g/cm^3}$). What does this say about the composition of Mars? $k$ is the ratio of the densities (Mars : Earth)."
   },
   "figure": "figures/K11A-L10-S01.png",
   "solution": {
@@ -17,68 +18,112 @@
     "Средняя плотность по объёму: $$\\bar\\rho=\\frac{3\\cdot6.42\\cdot10^{23}}{4\\pi\\cdot(3.39\\cdot10^6)^3}$$",
     "Результат: $$\\bar\\rho\\approx3.93\\cdot10^3\\ \\mathrm{kg/m^3}=3.93\\ \\mathrm{g/cm^3}$$",
     "Сравнение с Землёй: $$\\frac{3.93}{5.51}\\approx0.71$$"
+   ],
+   "en": [
+    "Mean density from the volume: $$\\bar\\rho=\\frac{3\\cdot6.42\\cdot10^{23}}{4\\pi\\cdot(3.39\\cdot10^6)^3}$$",
+    "Result: $$\\bar\\rho\\approx3.93\\cdot10^3\\ \\mathrm{kg/m^3}=3.93\\ \\mathrm{g/cm^3}$$",
+    "Compared with the Earth: $$\\frac{3.93}{5.51}\\approx0.71$$"
    ]
   },
   "rules": [
    {
     "uz": "ρ = 3M/(4πR³)",
-    "ru": "ρ = 3M/(4πR³)"
+    "ru": "ρ = 3M/(4πR³)",
+    "en": "ρ = 3M/(4πR³)"
    },
    null,
    null
   ],
   "basis": {
    "uz": "Zichlik toshli jismlarga xos, lekin Yernikidan kam — Mars temir yadrosi nisbatan kichik.",
-   "ru": "Плотность типична для каменных тел, но меньше земной — железное ядро Марса относительно мало."
+   "ru": "Плотность типична для каменных тел, но меньше земной — железное ядро Марса относительно мало.",
+   "en": "The density is typical of rocky bodies but less than that of the Earth: the iron core of Mars is relatively small."
   },
   "answer": "\\bar\\rho\\approx3.9\\ \\mathrm{g/cm^3}\\approx0.71\\bar\\rho_\\oplus",
   "verified_by_code": true,
   "check": "_build/content.py::S01",
-  "source": "Astronomiya 11-sinf darsligi (15–19-mavzu, §39–45) mavzusi va savollari asosida; sharti va sonlari o'zgartirilgan"
+  "source": "Astronomiya 11-sinf darsligi (15–19-mavzu, §39–45) mavzusi va savollari asosida; sharti va sonlari o'zgartirilgan",
+  "ans": [
+   {
+    "l": "\\bar\\rho",
+    "v": 3.9,
+    "u": "\\mathrm{g/cm^3}",
+    "tol": 0.039
+   },
+   {
+    "l": "k",
+    "v": 0.71,
+    "u": "",
+    "tol": 0.0070999999999999995
+   }
+  ]
  },
  {
   "id": "K11A-L10-S02",
   "difficulty": "easy",
   "statement": {
    "uz": "Titsius–Bode qoidasi bo'yicha $n=6$ va $n=7$ uchun masofalarni hisoblang va ularni Uran ($19.2$ a.b.) va Neptun ($30.1$ a.b.) haqiqiy masofalari bilan solishtiring (nisbiy xato).",
-   "ru": "По правилу Тициуса–Боде вычислите расстояния для $n=6$ и $n=7$ и сравните их с реальными расстояниями Урана ($19.2$ а. е.) и Нептуна ($30.1$ а. е.) (относительная ошибка)."
+   "ru": "По правилу Тициуса–Боде вычислите расстояния для $n=6$ и $n=7$ и сравните их с реальными расстояниями Урана ($19.2$ а. е.) и Нептуна ($30.1$ а. е.) (относительная ошибка).",
+   "en": "Calculate the distances for $n=6$ and $n=7$ by the Titius–Bode rule and compare them with the real distances of Uranus ($19.2$ au) and Neptune ($30.1$ au) (the relative error)."
   },
   "figure": null,
   "solution": {
    "uz": [
-    "$n=6$: $$a_6=0.4+0.3\\cdot64=19.6\\ \\mathrm{au};\\quad\\frac{19.6-19.2}{19.2}\\approx2\\%$$",
+    "$n=6$: $$\\begin{gathered}a_6=0.4+0.3\\cdot64=19.6\\ \\mathrm{au};\\\\[4pt] \\frac{19.6-19.2}{19.2}\\approx2\\%\\end{gathered}$$",
     "$n=7$: $$a_7=0.4+0.3\\cdot128=38.8\\ \\mathrm{au}$$",
     "Natija: $$\\frac{38.8-30.1}{30.1}\\approx29\\%$$"
    ],
    "ru": [
-    "$n=6$: $$a_6=0.4+0.3\\cdot64=19.6\\ \\mathrm{au};\\quad\\frac{19.6-19.2}{19.2}\\approx2\\%$$",
+    "$n=6$: $$\\begin{gathered}a_6=0.4+0.3\\cdot64=19.6\\ \\mathrm{au};\\\\[4pt] \\frac{19.6-19.2}{19.2}\\approx2\\%\\end{gathered}$$",
     "$n=7$: $$a_7=0.4+0.3\\cdot128=38.8\\ \\mathrm{au}$$",
     "Результат: $$\\frac{38.8-30.1}{30.1}\\approx29\\%$$"
+   ],
+   "en": [
+    "$n=6$: $$\\begin{gathered}a_6=0.4+0.3\\cdot64=19.6\\ \\mathrm{au};\\\\[4pt] \\frac{19.6-19.2}{19.2}\\approx2\\%\\end{gathered}$$",
+    "$n=7$: $$a_7=0.4+0.3\\cdot128=38.8\\ \\mathrm{au}$$",
+    "Result: $$\\frac{38.8-30.1}{30.1}\\approx29\\%$$"
    ]
   },
   "rules": [
    {
     "uz": "a = 0.4 + 0.3·2ⁿ",
-    "ru": "a = 0.4 + 0.3·2ⁿ"
+    "ru": "a = 0.4 + 0.3·2ⁿ",
+    "en": "a = 0.4 + 0.3·2ⁿ"
    },
    null,
    null
   ],
   "basis": {
    "uz": "Qoida Urangacha yaxshi ishlaydi, Neptunda keskin buziladi — u fizik qonun emas, empirik o'xshashlik.",
-   "ru": "Правило хорошо работает до Урана и резко нарушается для Нептуна — это не физический закон, а эмпирическое совпадение."
+   "ru": "Правило хорошо работает до Урана и резко нарушается для Нептуна — это не физический закон, а эмпирическое совпадение.",
+   "en": "The rule works well up to Uranus and fails badly for Neptune: it is not a law of physics but an empirical coincidence."
   },
   "answer": "19.6\\ \\mathrm{au}\\ (2\\%);\\ 38.8\\ \\mathrm{au}\\ (29\\%)",
   "verified_by_code": true,
   "check": "_build/content.py::S02",
-  "source": "Astronomiya 11-sinf darsligi (15–19-mavzu, §39–45) mavzusi va savollari asosida; sharti va sonlari o'zgartirilgan"
+  "source": "Astronomiya 11-sinf darsligi (15–19-mavzu, §39–45) mavzusi va savollari asosida; sharti va sonlari o'zgartirilgan",
+  "ans": [
+   {
+    "l": "a_6",
+    "v": 19.6,
+    "u": "\\mathrm{au}",
+    "tol": 0.098
+   },
+   {
+    "l": "a_7",
+    "v": 38.8,
+    "u": "\\mathrm{au}",
+    "tol": 0.19399999999999998
+   }
+  ]
  },
  {
   "id": "K11A-L10-S03",
   "difficulty": "easy",
   "statement": {
    "uz": "Saturn massasi $5.68\\cdot10^{26}\\ \\mathrm{kg}$, o'rtacha radiusi $5.82\\cdot10^7\\ \\mathrm{m}$. Uning o'rtacha zichligini toping. Suvga «botadimi»?",
-   "ru": "Масса Сатурна $5.68\\cdot10^{26}\\ \\mathrm{kg}$, средний радиус $5.82\\cdot10^7\\ \\mathrm{m}$. Найдите его среднюю плотность. «Утонул» бы он в воде?"
+   "ru": "Масса Сатурна $5.68\\cdot10^{26}\\ \\mathrm{kg}$, средний радиус $5.82\\cdot10^7\\ \\mathrm{m}$. Найдите его среднюю плотность. «Утонул» бы он в воде?",
+   "en": "The mass of Saturn is $5.68\\cdot10^{26}\\ \\mathrm{kg}$ and its mean radius is $5.82\\cdot10^7\\ \\mathrm{m}$. Find its mean density. Would it “sink” in water?"
   },
   "figure": "figures/K11A-L10-S03.png",
   "solution": {
@@ -91,31 +136,47 @@
     "Плотность: $$\\bar\\rho=\\frac{3\\cdot5.68\\cdot10^{26}}{4\\pi\\cdot(5.82\\cdot10^7)^3}$$",
     "Результат: $$\\bar\\rho\\approx688\\ \\mathrm{kg/m^3}$$",
     "Сравниваем с водой: $$688<1000\\ \\mathrm{kg/m^3}$$"
+   ],
+   "en": [
+    "Density: $$\\bar\\rho=\\frac{3\\cdot5.68\\cdot10^{26}}{4\\pi\\cdot(5.82\\cdot10^7)^3}$$",
+    "Result: $$\\bar\\rho\\approx688\\ \\mathrm{kg/m^3}$$",
+    "We compare it with water: $$688<1000\\ \\mathrm{kg/m^3}$$"
    ]
   },
   "rules": [
    {
     "uz": "ρ = 3M/(4πR³)",
-    "ru": "ρ = 3M/(4πR³)"
+    "ru": "ρ = 3M/(4πR³)",
+    "en": "ρ = 3M/(4πR³)"
    },
    null,
    null
   ],
   "basis": {
    "uz": "Saturn asosan vodorod va geliydan iborat, shuning uchun o'rtacha zichligi suvnikidan kam.",
-   "ru": "Сатурн состоит в основном из водорода и гелия, поэтому его средняя плотность меньше плотности воды."
+   "ru": "Сатурн состоит в основном из водорода и гелия, поэтому его средняя плотность меньше плотности воды.",
+   "en": "Saturn is mainly hydrogen and helium, so its mean density is less than that of water."
   },
   "answer": "\\bar\\rho\\approx0.69\\ \\mathrm{g/cm^3}<\\rho_{\\mathrm{H_2O}}",
   "verified_by_code": true,
   "check": "_build/content.py::S03",
-  "source": "Astronomiya 11-sinf darsligi (15–19-mavzu, §39–45) mavzusi va savollari asosida; sharti va sonlari o'zgartirilgan"
+  "source": "Astronomiya 11-sinf darsligi (15–19-mavzu, §39–45) mavzusi va savollari asosida; sharti va sonlari o'zgartirilgan",
+  "ans": [
+   {
+    "l": "\\bar\\rho",
+    "v": 0.69,
+    "u": "\\mathrm{g/cm^3}",
+    "tol": 0.0069
+   }
+  ]
  },
  {
   "id": "K11A-L10-S04",
   "difficulty": "easy",
   "statement": {
-   "uz": "Yulduz radiusi $7.0\\cdot10^5\\ \\mathrm{km}$, uning oldidan radiusi $7.0\\cdot10^4\\ \\mathrm{km}$ bo'lgan planeta o'tmoqda. Tranzit paytida yulduz yorug'ligi necha foizga kamayadi?",
-   "ru": "Радиус звезды $7.0\\cdot10^5\\ \\mathrm{km}$, перед ней проходит планета радиусом $7.0\\cdot10^4\\ \\mathrm{km}$. На сколько процентов падает блеск звезды во время транзита?"
+   "uz": "Yulduz radiusi $7.0\\cdot10^5\\ \\mathrm{km}$, uning oldidan radiusi $7.0\\cdot10^4\\ \\mathrm{km}$ bo'lgan planeta o'tmoqda. Tranzit paytida yulduz yorug'ligi necha foizga kamayadi? $k$ — shu kamayish.",
+   "ru": "Радиус звезды $7.0\\cdot10^5\\ \\mathrm{km}$, перед ней проходит планета радиусом $7.0\\cdot10^4\\ \\mathrm{km}$. На сколько процентов падает блеск звезды во время транзита? $k$ — это падение блеска.",
+   "en": "The radius of a star is $7.0\\cdot10^5\\ \\mathrm{km}$, and a planet with a radius of $7.0\\cdot10^4\\ \\mathrm{km}$ is passing in front of it. By how many per cent does the brightness of the star fall during the transit? $k$ is this fall."
   },
   "figure": "figures/K11A-L10-S04.png",
   "solution": {
@@ -126,30 +187,45 @@
    "ru": [
     "Отношение площадей: $$\\frac{\\Delta F}{F}=\\left(\\frac{7.0\\cdot10^4}{7.0\\cdot10^5}\\right)^2=0.01$$",
     "В процентах: $$0.01=1\\%$$"
+   ],
+   "en": [
+    "Ratio of the areas: $$\\frac{\\Delta F}{F}=\\left(\\frac{7.0\\cdot10^4}{7.0\\cdot10^5}\\right)^2=0.01$$",
+    "In per cent: $$0.01=1\\%$$"
    ]
   },
   "rules": [
    {
     "uz": "ΔF/F = (Rp/R*)²",
-    "ru": "ΔF/F = (Rp/R*)²"
+    "ru": "ΔF/F = (Rp/R*)²",
+    "en": "ΔF/F = (Rp/R*)²"
    },
    null
   ],
   "basis": {
    "uz": "Planeta yulduz gardishining o'z yuzasiga teng qismini to'sadi; Yupiter kattaligidagi planeta Quyoshsimon yulduzni taxminan 1 foizga xiralashtiradi.",
-   "ru": "Планета закрывает часть диска звезды, равную своей площади; планета размером с Юпитер ослабляет солнцеподобную звезду примерно на 1 процент."
+   "ru": "Планета закрывает часть диска звезды, равную своей площади; планета размером с Юпитер ослабляет солнцеподобную звезду примерно на 1 процент.",
+   "en": "The planet covers a part of the disc of the star equal to its own area; a planet the size of Jupiter dims a star like the Sun by about 1 per cent."
   },
   "answer": "\\frac{\\Delta F}{F}=1\\%",
   "verified_by_code": true,
   "check": "_build/content.py::S04",
-  "source": "original"
+  "source": "original",
+  "ans": [
+   {
+    "l": "k",
+    "v": 1,
+    "u": "\\mathrm{\\%}",
+    "tol": 0.02
+   }
+  ]
  },
  {
   "id": "K11A-L10-S05",
   "difficulty": "medium",
   "statement": {
    "uz": "Kometa uchun katta yarim o'q $17.8$ a.b., ekssentrisitet $0.967$. Perigeliy va afeliy masofalarini hamda aylanish davrini toping. Afeliyda u qaysi planeta orbitasidan narida?",
-   "ru": "Большая полуось орбиты кометы $17.8$ а. е., эксцентриситет $0.967$. Найдите расстояния перигелия и афелия и период обращения. За орбитой какой планеты она находится в афелии?"
+   "ru": "Большая полуось орбиты кометы $17.8$ а. е., эксцентриситет $0.967$. Найдите расстояния перигелия и афелия и период обращения. За орбитой какой планеты она находится в афелии?",
+   "en": "A comet has a semi-major axis of $17.8$ au and an eccentricity of $0.967$. Find its perihelion and aphelion distances and its period. Beyond the orbit of which planet is it at aphelion?"
   },
   "figure": "figures/K11A-L10-S05.png",
   "solution": {
@@ -162,42 +238,72 @@
     "Перигелий: $$r_{\\min}=a(1-e)=17.8\\cdot0.033\\approx0.59\\ \\mathrm{au}$$",
     "Афелий: $$r_{\\max}=a(1+e)=17.8\\cdot1.967\\approx35.0\\ \\mathrm{au}$$",
     "Период (III закон Кеплера): $$T=a^{3/2}=17.8^{1.5}\\approx75\\ \\mathrm{yr}$$"
+   ],
+   "en": [
+    "Perihelion: $$r_{\\min}=a(1-e)=17.8\\cdot0.033\\approx0.59\\ \\mathrm{au}$$",
+    "Aphelion: $$r_{\\max}=a(1+e)=17.8\\cdot1.967\\approx35.0\\ \\mathrm{au}$$",
+    "Period (Kepler's third law): $$T=a^{3/2}=17.8^{1.5}\\approx75\\ \\mathrm{yr}$$"
    ]
   },
   "rules": [
    {
     "uz": "rmin = a(1 − e)",
-    "ru": "rmin = a(1 − e)"
+    "ru": "rmin = a(1 − e)",
+    "en": "rmin = a(1 − e)"
    },
    {
     "uz": "rmax = a(1 + e)",
-    "ru": "rmax = a(1 + e)"
+    "ru": "rmax = a(1 + e)",
+    "en": "rmax = a(1 + e)"
    },
    {
     "uz": "T² = a³",
-    "ru": "T² = a³"
+    "ru": "T² = a³",
+    "en": "T² = a³"
    }
   ],
   "basis": {
    "uz": "Kometa perigeliyda Venera orbitasidan ichkarida, afeliyda Neptun orbitasidan (30.1 a.b.) tashqarida bo'ladi.",
-   "ru": "В перигелии комета внутри орбиты Венеры, в афелии — за орбитой Нептуна (30.1 а. е.)."
+   "ru": "В перигелии комета внутри орбиты Венеры, в афелии — за орбитой Нептуна (30.1 а. е.).",
+   "en": "At perihelion the comet is inside the orbit of Venus, and at aphelion it is beyond the orbit of Neptune (30.1 au)."
   },
   "answer": "r_{\\min}\\approx0.59\\ \\mathrm{au};\\ r_{\\max}\\approx35\\ \\mathrm{au};\\ T\\approx75\\ \\mathrm{yr}",
   "verified_by_code": true,
   "check": "_build/content.py::S05",
-  "source": "Astronomiya 11-sinf darsligi (15–19-mavzu, §39–45) mavzusi va savollari asosida; sharti va sonlari o'zgartirilgan"
+  "source": "Astronomiya 11-sinf darsligi (15–19-mavzu, §39–45) mavzusi va savollari asosida; sharti va sonlari o'zgartirilgan",
+  "ans": [
+   {
+    "l": "r_{\\min}",
+    "v": 0.59,
+    "u": "\\mathrm{au}",
+    "tol": 0.0059
+   },
+   {
+    "l": "r_{\\max}",
+    "v": 35,
+    "u": "\\mathrm{au}",
+    "tol": 0.35000000000000003
+   },
+   {
+    "l": "T",
+    "v": 75,
+    "u": "\\mathrm{yr}",
+    "tol": 0.75
+   }
+  ]
  },
  {
   "id": "K11A-L10-S06",
   "difficulty": "medium",
   "statement": {
-   "uz": "Oy massasi $7.35\\cdot10^{22}\\ \\mathrm{kg}$, radiusi $1737\\ \\mathrm{km}$. Undan qochish (ikkinchi kosmik) tezligini toping. Kunduzgi $390\\ \\mathrm{K}$ da kislorod molekulasining o'rtacha kvadratik tezligi qancha? Agar gaz tezligi qochish tezligining $\\frac{1}{6}$ qismidan katta bo'lsa, u milliardlab yilda uchib ketadi. Oy kislorod atmosferasini saqlay oladimi?",
-   "ru": "Масса Луны $7.35\\cdot10^{22}\\ \\mathrm{kg}$, радиус $1737\\ \\mathrm{km}$. Найдите скорость убегания (вторую космическую). Какова среднеквадратичная скорость молекулы кислорода при дневных $390\\ \\mathrm{K}$? Если скорость газа больше $\\frac{1}{6}$ скорости убегания, он улетучивается за миллиарды лет. Может ли Луна удержать кислородную атмосферу?"
+   "uz": "Oy massasi $7.35\\cdot10^{22}\\ \\mathrm{kg}$, radiusi $1737\\ \\mathrm{km}$. Undan qochish (ikkinchi kosmik) tezligini toping. Kunduzgi $390\\ \\mathrm{K}$ da kislorod molekulasining o'rtacha kvadratik tezligi qancha? Agar gaz tezligi qochish tezligining $\\frac{1}{6}$ qismidan katta bo'lsa, u milliardlab yilda uchib ketadi. Oy kislorod atmosferasini saqlay oladimi? $v_2$ — qochish tezligi, $v$ — molekulaning tezligi.",
+   "ru": "Масса Луны $7.35\\cdot10^{22}\\ \\mathrm{kg}$, радиус $1737\\ \\mathrm{km}$. Найдите скорость убегания (вторую космическую). Какова среднеквадратичная скорость молекулы кислорода при дневных $390\\ \\mathrm{K}$? Если скорость газа больше $\\frac{1}{6}$ скорости убегания, он улетучивается за миллиарды лет. Может ли Луна удержать кислородную атмосферу? $v_2$ — скорость убегания, $v$ — скорость молекулы.",
+   "en": "The mass of the Moon is $7.35\\cdot10^{22}\\ \\mathrm{kg}$ and its radius is $1737\\ \\mathrm{km}$. Find the escape velocity from it. What is the root-mean-square speed of an oxygen molecule at the daytime temperature of $390\\ \\mathrm{K}$? If the speed of a gas is more than $\\frac{1}{6}$ of the escape velocity, it flies away in billions of years. Can the Moon keep an oxygen atmosphere? $v_2$ is the escape velocity and $v$ is the speed of a molecule."
   },
   "figure": "figures/K11A-L10-S06.png",
   "solution": {
    "uz": [
-    "Gravitatsion parametr ($\\mathrm{m^3/s^2}$): $$GM=6.67\\cdot10^{-11}\\cdot7.35\\cdot10^{22}\\approx4.90\\cdot10^{12}$$",
+    "Gravitatsion parametr ($\\mathrm{m^3/s^2}$): $$\\begin{gathered}GM=6.67\\cdot10^{-11}\\cdot7.35\\cdot10^{22}\\\\[4pt] \\approx4.90\\cdot10^{12}\\end{gathered}$$",
     "Qochish tezligi: $$v_2=\\sqrt{\\frac{2\\cdot4.90\\cdot10^{12}}{1.737\\cdot10^6}}$$",
     "Natija: $$v_2\\approx2.38\\ \\mathrm{km/s}$$",
     "$\\mathrm{O_2}$ molekulasi ($m=32\\cdot1.66\\cdot10^{-27}\\ \\mathrm{kg}$): $$v=\\sqrt{\\frac{3\\cdot1.38\\cdot10^{-23}\\cdot390}{5.31\\cdot10^{-26}}}$$",
@@ -205,43 +311,69 @@
     "Mezon bilan solishtiramiz: $$\\frac{v_2}{6}\\approx0.40\\ \\mathrm{km/s}<0.55\\ \\mathrm{km/s}$$"
    ],
    "ru": [
-    "Гравитационный параметр ($\\mathrm{m^3/s^2}$): $$GM=6.67\\cdot10^{-11}\\cdot7.35\\cdot10^{22}\\approx4.90\\cdot10^{12}$$",
+    "Гравитационный параметр ($\\mathrm{m^3/s^2}$): $$\\begin{gathered}GM=6.67\\cdot10^{-11}\\cdot7.35\\cdot10^{22}\\\\[4pt] \\approx4.90\\cdot10^{12}\\end{gathered}$$",
     "Скорость убегания: $$v_2=\\sqrt{\\frac{2\\cdot4.90\\cdot10^{12}}{1.737\\cdot10^6}}$$",
     "Результат: $$v_2\\approx2.38\\ \\mathrm{km/s}$$",
     "Молекула $\\mathrm{O_2}$ ($m=32\\cdot1.66\\cdot10^{-27}\\ \\mathrm{kg}$): $$v=\\sqrt{\\frac{3\\cdot1.38\\cdot10^{-23}\\cdot390}{5.31\\cdot10^{-26}}}$$",
     "Результат: $$v\\approx0.55\\ \\mathrm{km/s}$$",
     "Сравниваем с критерием: $$\\frac{v_2}{6}\\approx0.40\\ \\mathrm{km/s}<0.55\\ \\mathrm{km/s}$$"
+   ],
+   "en": [
+    "Gravitational parameter ($\\mathrm{m^3/s^2}$): $$\\begin{gathered}GM=6.67\\cdot10^{-11}\\cdot7.35\\cdot10^{22}\\\\[4pt] \\approx4.90\\cdot10^{12}\\end{gathered}$$",
+    "Escape velocity: $$v_2=\\sqrt{\\frac{2\\cdot4.90\\cdot10^{12}}{1.737\\cdot10^6}}$$",
+    "Result: $$v_2\\approx2.38\\ \\mathrm{km/s}$$",
+    "A molecule of $\\mathrm{O_2}$ ($m=32\\cdot1.66\\cdot10^{-27}\\ \\mathrm{kg}$): $$v=\\sqrt{\\frac{3\\cdot1.38\\cdot10^{-23}\\cdot390}{5.31\\cdot10^{-26}}}$$",
+    "Result: $$v\\approx0.55\\ \\mathrm{km/s}$$",
+    "We compare with the condition: $$\\frac{v_2}{6}\\approx0.40\\ \\mathrm{km/s}<0.55\\ \\mathrm{km/s}$$"
    ]
   },
   "rules": [
    null,
    {
     "uz": "v2 = √(2GM/R)",
-    "ru": "v2 = √(2GM/R)"
+    "ru": "v2 = √(2GM/R)",
+    "en": "v2 = √(2GM/R)"
    },
    null,
    {
     "uz": "v = √(3kT/m)",
-    "ru": "v = √(3kT/m)"
+    "ru": "v = √(3kT/m)",
+    "en": "v = √(3kT/m)"
    },
    null,
    null
   ],
   "basis": {
    "uz": "Kichik massa va kunduzgi issiqlik tufayli molekulalar Oy tortishishini yengib, fazoga sochilib ketadi — Oyda atmosfera yo'q.",
-   "ru": "Из-за малой массы и дневного нагрева молекулы преодолевают притяжение Луны и рассеиваются в космос — атмосферы на Луне нет."
+   "ru": "Из-за малой массы и дневного нагрева молекулы преодолевают притяжение Луны и рассеиваются в космос — атмосферы на Луне нет.",
+   "en": "Because of the small mass and the daytime heat the molecules overcome the gravity of the Moon and escape into space: the Moon has no atmosphere."
   },
   "answer": "v_2\\approx2.4\\ \\mathrm{km/s};\\ v\\approx0.55\\ \\mathrm{km/s}>\\frac{v_2}{6}",
   "verified_by_code": true,
   "check": "_build/content.py::S06",
-  "source": "Astronomiya 11-sinf darsligi (15–19-mavzu, §39–45) mavzusi va savollari asosida; sharti va sonlari o'zgartirilgan"
+  "source": "Astronomiya 11-sinf darsligi (15–19-mavzu, §39–45) mavzusi va savollari asosida; sharti va sonlari o'zgartirilgan",
+  "ans": [
+   {
+    "l": "v_2",
+    "v": 2.4,
+    "u": "\\mathrm{km/s}",
+    "tol": 0.048
+   },
+   {
+    "l": "v",
+    "v": 0.55,
+    "u": "\\mathrm{km/s}",
+    "tol": 0.011000000000000001
+   }
+  ]
  },
  {
   "id": "K11A-L10-S07",
   "difficulty": "medium",
   "statement": {
-   "uz": "Yer orbitasida Quyosh doimiysi $1.36\\ \\mathrm{kW/m^2}$. Mars $1.524$ a.b. masofada, albedosi $0.25$. Marsga tushadigan oqimni va uning muvozanat temperaturasini toping.",
-   "ru": "Солнечная постоянная на орбите Земли $1.36\\ \\mathrm{kW/m^2}$. Марс находится на расстоянии $1.524$ а. е., его альбедо $0.25$. Найдите поток, падающий на Марс, и его равновесную температуру."
+   "uz": "Yer orbitasida Quyosh doimiysi $1.36\\ \\mathrm{kW/m^2}$. Mars $1.524$ a.b. masofada, albedosi $0.25$. Marsga tushadigan oqimni va uning muvozanat temperaturasini toping. $S$ — oqim.",
+   "ru": "Солнечная постоянная на орбите Земли $1.36\\ \\mathrm{kW/m^2}$. Марс находится на расстоянии $1.524$ а. е., его альбедо $0.25$. Найдите поток, падающий на Марс, и его равновесную температуру. $S$ — поток.",
+   "en": "The solar constant at the orbit of the Earth is $1.36\\ \\mathrm{kW/m^2}$. Mars is at a distance of $1.524$ au, and its albedo is $0.25$. Find the flux that falls on Mars and its equilibrium temperature. $S$ is the flux."
   },
   "figure": "figures/K11A-L10-S07.png",
   "solution": {
@@ -256,35 +388,59 @@
     "Равновесная температура: $$T=\\left(\\frac{586\\cdot0.75}{4\\cdot5.67\\cdot10^{-8}}\\right)^{1/4}$$",
     "Результат: $$T\\approx210\\ \\mathrm{K}$$",
     "По Цельсию: $$t\\approx210-273=-63\\ ^\\circ\\mathrm{C}$$"
+   ],
+   "en": [
+    "Flux: $$S=\\frac{1360}{1.524^2}\\approx586\\ \\mathrm{W/m^2}$$",
+    "Equilibrium temperature: $$T=\\left(\\frac{586\\cdot0.75}{4\\cdot5.67\\cdot10^{-8}}\\right)^{1/4}$$",
+    "Result: $$T\\approx210\\ \\mathrm{K}$$",
+    "In degrees Celsius: $$t\\approx210-273=-63\\ ^\\circ\\mathrm{C}$$"
    ]
   },
   "rules": [
    {
     "uz": "S = S⊕/r²",
-    "ru": "S = S⊕/r²"
+    "ru": "S = S⊕/r²",
+    "en": "S = S⊕/r²"
    },
    {
     "uz": "T = (S(1 − A)/(4σ))^(1/4)",
-    "ru": "T = (S(1 − A)/(4σ))^(1/4)"
+    "ru": "T = (S(1 − A)/(4σ))^(1/4)",
+    "en": "T = (S(1 − A)/(4σ))^(1/4)"
    },
    null,
    null
   ],
   "basis": {
    "uz": "Siyrak atmosfera parnik effektini deyarli bermaydi, shuning uchun Marsning o'rtacha temperaturasi muvozanat qiymatiga yaqin.",
-   "ru": "Разреженная атмосфера почти не даёт парникового эффекта, поэтому средняя температура Марса близка к равновесной."
+   "ru": "Разреженная атмосфера почти не даёт парникового эффекта, поэтому средняя температура Марса близка к равновесной.",
+   "en": "The thin atmosphere gives almost no greenhouse effect, so the mean temperature of Mars is close to the equilibrium value."
   },
   "answer": "S\\approx586\\ \\mathrm{W/m^2};\\ T\\approx210\\ \\mathrm{K}",
   "verified_by_code": true,
   "check": "_build/content.py::S07",
-  "source": "Astronomiya 11-sinf darsligi (15–19-mavzu, §39–45) mavzusi va savollari asosida; sharti va sonlari o'zgartirilgan"
+  "source": "Astronomiya 11-sinf darsligi (15–19-mavzu, §39–45) mavzusi va savollari asosida; sharti va sonlari o'zgartirilgan",
+  "ans": [
+   {
+    "l": "S",
+    "v": 586,
+    "u": "\\mathrm{W/m^2}",
+    "tol": 5.86
+   },
+   {
+    "l": "T",
+    "v": 210,
+    "u": "\\mathrm{K}",
+    "tol": 2.1
+   }
+  ]
  },
  {
   "id": "K11A-L10-S08",
   "difficulty": "medium",
   "statement": {
    "uz": "Chelyabinsk ustida portlagan asteroid massasi $\\approx1.2\\cdot10^7\\ \\mathrm{kg}$, atmosferaga kirish tezligi $19\\ \\mathrm{km/s}$ bo'lgan. Uning kinetik energiyasini joul va megatonnalarda ($1\\ \\mathrm{Mt}\\approx4.2\\cdot10^{15}\\ \\mathrm{J}$) toping.",
-   "ru": "Астероид, взорвавшийся над Челябинском, имел массу $\\approx1.2\\cdot10^7\\ \\mathrm{kg}$ и скорость входа в атмосферу $19\\ \\mathrm{km/s}$. Найдите его кинетическую энергию в джоулях и мегатоннах ($1\\ \\mathrm{Mt}\\approx4.2\\cdot10^{15}\\ \\mathrm{J}$)."
+   "ru": "Астероид, взорвавшийся над Челябинском, имел массу $\\approx1.2\\cdot10^7\\ \\mathrm{kg}$ и скорость входа в атмосферу $19\\ \\mathrm{km/s}$. Найдите его кинетическую энергию в джоулях и мегатоннах ($1\\ \\mathrm{Mt}\\approx4.2\\cdot10^{15}\\ \\mathrm{J}$).",
+   "en": "The asteroid that exploded over Chelyabinsk had a mass of $\\approx1.2\\cdot10^7\\ \\mathrm{kg}$ and entered the atmosphere at $19\\ \\mathrm{km/s}$. Find its kinetic energy in joules and in megatonnes ($1\\ \\mathrm{Mt}\\approx4.2\\cdot10^{15}\\ \\mathrm{J}$)."
   },
   "figure": null,
   "solution": {
@@ -297,31 +453,53 @@
     "Кинетическая энергия: $$E=\\frac{1.2\\cdot10^7\\cdot(1.9\\cdot10^4)^2}{2}$$",
     "Результат: $$E\\approx2.2\\cdot10^{15}\\ \\mathrm{J}$$",
     "В мегатоннах: $$\\frac{2.2\\cdot10^{15}}{4.2\\cdot10^{15}}\\approx0.5\\ \\mathrm{Mt}$$"
+   ],
+   "en": [
+    "Kinetic energy: $$E=\\frac{1.2\\cdot10^7\\cdot(1.9\\cdot10^4)^2}{2}$$",
+    "Result: $$E\\approx2.2\\cdot10^{15}\\ \\mathrm{J}$$",
+    "In megatonnes: $$\\frac{2.2\\cdot10^{15}}{4.2\\cdot10^{15}}\\approx0.5\\ \\mathrm{Mt}$$"
    ]
   },
   "rules": [
    {
     "uz": "E = mv²/2",
-    "ru": "E = mv²/2"
+    "ru": "E = mv²/2",
+    "en": "E = mv²/2"
    },
    null,
    null
   ],
   "basis": {
    "uz": "Kosmik tezlikda harakatlanuvchi kichik jism ham yadroviy bomba darajasidagi energiyaga ega; u asosan havoda ajralib, zarba to'lqinini hosil qilgan.",
-   "ru": "Даже небольшое тело на космической скорости обладает энергией уровня ядерной бомбы; она выделилась в основном в воздухе, создав ударную волну."
+   "ru": "Даже небольшое тело на космической скорости обладает энергией уровня ядерной бомбы; она выделилась в основном в воздухе, создав ударную волну.",
+   "en": "Even a small body moving at a cosmic speed has the energy of a nuclear bomb; most of it was released in the air and made a shock wave."
   },
   "answer": "E\\approx2.2\\cdot10^{15}\\ \\mathrm{J}\\approx0.5\\ \\mathrm{Mt}",
   "verified_by_code": true,
   "check": "_build/content.py::S08",
-  "source": "Astronomiya 11-sinf darsligi (15–19-mavzu, §39–45) mavzusi va savollari asosida; sharti va sonlari o'zgartirilgan"
+  "source": "Astronomiya 11-sinf darsligi (15–19-mavzu, §39–45) mavzusi va savollari asosida; sharti va sonlari o'zgartirilgan",
+  "ans": [
+   {
+    "l": "E",
+    "v": 2200000000000000,
+    "u": "\\mathrm{J}",
+    "tol": 44000000000000.0
+   },
+   {
+    "l": "E",
+    "v": 0.5,
+    "u": "\\mathrm{Mt}",
+    "tol": 0.025
+   }
+  ]
  },
  {
   "id": "K11A-L10-S09",
   "difficulty": "medium",
   "statement": {
-   "uz": "Io Yupiter atrofida $a=4.22\\cdot10^5\\ \\mathrm{km}$ radiusli orbita bo'ylab $1.769$ sutkada aylanadi. Yupiter massasini toping va uni Yer massasi ($5.97\\cdot10^{24}\\ \\mathrm{kg}$) bilan solishtiring.",
-   "ru": "Ио обращается вокруг Юпитера по орбите радиусом $a=4.22\\cdot10^5\\ \\mathrm{km}$ за $1.769$ суток. Найдите массу Юпитера и сравните её с массой Земли ($5.97\\cdot10^{24}\\ \\mathrm{kg}$)."
+   "uz": "Io Yupiter atrofida $a=4.22\\cdot10^5\\ \\mathrm{km}$ radiusli orbita bo'ylab $1.769$ sutkada aylanadi. Yupiter massasini toping va uni Yer massasi ($5.97\\cdot10^{24}\\ \\mathrm{kg}$) bilan solishtiring. $k$ — massalar nisbati (Yupiter : Yer).",
+   "ru": "Ио обращается вокруг Юпитера по орбите радиусом $a=4.22\\cdot10^5\\ \\mathrm{km}$ за $1.769$ суток. Найдите массу Юпитера и сравните её с массой Земли ($5.97\\cdot10^{24}\\ \\mathrm{kg}$). $k$ — отношение масс (Юпитер : Земля).",
+   "en": "Io moves around Jupiter in an orbit with a radius of $a=4.22\\cdot10^5\\ \\mathrm{km}$ and a period of $1.769$ days. Find the mass of Jupiter and compare it with the mass of the Earth ($5.97\\cdot10^{24}\\ \\mathrm{kg}$). $k$ is the ratio of the masses (Jupiter : Earth)."
   },
   "figure": "figures/K11A-L10-S09.png",
   "solution": {
@@ -336,6 +514,12 @@
     "Куб и квадрат (СИ): $$a^3\\approx7.52\\cdot10^{25};\\quad T^2\\approx2.335\\cdot10^{10}$$",
     "III закон Кеплера (форма Ньютона): $$M=\\frac{39.5\\cdot7.52\\cdot10^{25}}{6.67\\cdot10^{-11}\\cdot2.335\\cdot10^{10}}$$",
     "Результат: $$M\\approx1.90\\cdot10^{27}\\ \\mathrm{kg}\\approx318M_\\oplus$$"
+   ],
+   "en": [
+    "Period in seconds: $$T=1.769\\cdot86\\,400\\approx1.528\\cdot10^5\\ \\mathrm{s}$$",
+    "The cube and the square (SI): $$a^3\\approx7.52\\cdot10^{25};\\quad T^2\\approx2.335\\cdot10^{10}$$",
+    "Kepler's third law (Newton's form): $$M=\\frac{39.5\\cdot7.52\\cdot10^{25}}{6.67\\cdot10^{-11}\\cdot2.335\\cdot10^{10}}$$",
+    "Result: $$M\\approx1.90\\cdot10^{27}\\ \\mathrm{kg}\\approx318M_\\oplus$$"
    ]
   },
   "rules": [
@@ -343,25 +527,42 @@
    null,
    {
     "uz": "M = 4π²a³/(GT²)",
-    "ru": "M = 4π²a³/(GT²)"
+    "ru": "M = 4π²a³/(GT²)",
+    "en": "M = 4π²a³/(GT²)"
    },
    null
   ],
   "basis": {
    "uz": "Planeta massasi uning yo'ldoshi orbitasining radiusi va davridan topiladi; yo'ldosh massasi hisobga olinmaydi.",
-   "ru": "Массу планеты находят по радиусу и периоду орбиты её спутника; массой спутника пренебрегают."
+   "ru": "Массу планеты находят по радиусу и периоду орбиты её спутника; массой спутника пренебрегают.",
+   "en": "The mass of a planet is found from the radius and period of the orbit of its moon; the mass of the moon is neglected."
   },
   "answer": "M\\approx1.9\\cdot10^{27}\\ \\mathrm{kg}\\approx318M_\\oplus",
   "verified_by_code": true,
   "check": "_build/content.py::S09",
-  "source": "Astronomiya 11-sinf darsligi (15–19-mavzu, §39–45) mavzusi va savollari asosida; sharti va sonlari o'zgartirilgan"
+  "source": "Astronomiya 11-sinf darsligi (15–19-mavzu, §39–45) mavzusi va savollari asosida; sharti va sonlari o'zgartirilgan",
+  "ans": [
+   {
+    "l": "M",
+    "v": 1900000000000000107709726720,
+    "u": "\\mathrm{kg}",
+    "tol": 1.9000000000000002e+25
+   },
+   {
+    "l": "k",
+    "v": 318,
+    "u": "",
+    "tol": 3.18
+   }
+  ]
  },
  {
   "id": "K11A-L10-S10",
   "difficulty": "hard",
   "statement": {
-   "uz": "Yupiter Quyosh atrofida $13.1\\ \\mathrm{km/s}$ tezlikda harakatlanadi, uning massasi Quyoshnikidan $1047$ marta kichik. Massa markazi atrofida Quyosh qanday tezlikda «chayqaladi»? Uzoq kuzatuvchi uchun $500\\ \\mathrm{nm}$ chiziqning Doppler siljishi qancha?",
-   "ru": "Юпитер движется вокруг Солнца со скоростью $13.1\\ \\mathrm{km/s}$, его масса в $1047$ раз меньше солнечной. С какой скоростью Солнце «покачивается» вокруг центра масс? Каково доплеровское смещение линии $500\\ \\mathrm{nm}$ для далёкого наблюдателя?"
+   "uz": "Yupiter Quyosh atrofida $13.1\\ \\mathrm{km/s}$ tezlikda harakatlanadi, uning massasi Quyoshnikidan $1047$ marta kichik. Massa markazi atrofida Quyosh qanday tezlikda «chayqaladi»? Uzoq kuzatuvchi uchun $500\\ \\mathrm{nm}$ chiziqning Doppler siljishi qancha? $v_\\odot$ — Quyosh tezligi, $\\Delta\\lambda$ — siljish.",
+   "ru": "Юпитер движется вокруг Солнца со скоростью $13.1\\ \\mathrm{km/s}$, его масса в $1047$ раз меньше солнечной. С какой скоростью Солнце «покачивается» вокруг центра масс? Каково доплеровское смещение линии $500\\ \\mathrm{nm}$ для далёкого наблюдателя? $v_\\odot$ — скорость Солнца, $\\Delta\\lambda$ — смещение.",
+   "en": "Jupiter moves around the Sun at $13.1\\ \\mathrm{km/s}$, and its mass is $1047$ times smaller than that of the Sun. At what speed does the Sun “wobble” around the centre of mass? What is the Doppler shift of a $500\\ \\mathrm{nm}$ line for a distant observer? $v_\\odot$ is the speed of the Sun and $\\Delta\\lambda$ is the shift."
   },
   "figure": "figures/K11A-L10-S10.png",
   "solution": {
@@ -376,35 +577,59 @@
     "Результат: $$v_\\odot\\approx12.5\\ \\mathrm{m/s}$$",
     "Доплеровское смещение: $$\\Delta\\lambda=\\lambda\\frac{v}{c}=500\\cdot\\frac{12.5}{3\\cdot10^8}$$",
     "Результат: $$\\Delta\\lambda\\approx2.1\\cdot10^{-5}\\ \\mathrm{nm}$$"
+   ],
+   "en": [
+    "Conservation of momentum (the centre of mass is at rest): $$v_\\odot=v_J\\frac{m_J}{M_\\odot}=\\frac{13.1\\cdot10^3}{1047}$$",
+    "Result: $$v_\\odot\\approx12.5\\ \\mathrm{m/s}$$",
+    "Doppler shift: $$\\Delta\\lambda=\\lambda\\frac{v}{c}=500\\cdot\\frac{12.5}{3\\cdot10^8}$$",
+    "Result: $$\\Delta\\lambda\\approx2.1\\cdot10^{-5}\\ \\mathrm{nm}$$"
    ]
   },
   "rules": [
    {
     "uz": "M·v* = m·vp",
-    "ru": "M·v* = m·vp"
+    "ru": "M·v* = m·vp",
+    "en": "M·v* = m·vp"
    },
    null,
    {
     "uz": "Δλ = λ·v/c",
-    "ru": "Δλ = λ·v/c"
+    "ru": "Δλ = λ·v/c",
+    "en": "Δλ = λ·v/c"
    },
    null
   ],
   "basis": {
    "uz": "Yulduz va planeta umumiy massa markazi atrofida aylanadi; yulduz tezligining juda kichik davriy o'zgarishi spektrda o'lchanadi.",
-   "ru": "Звезда и планета обращаются вокруг общего центра масс; очень малое периодическое изменение скорости звезды измеряют по спектру."
+   "ru": "Звезда и планета обращаются вокруг общего центра масс; очень малое периодическое изменение скорости звезды измеряют по спектру.",
+   "en": "The star and the planet move around a common centre of mass; the very small periodic change in the speed of the star is measured in its spectrum."
   },
   "answer": "v_\\odot\\approx12.5\\ \\mathrm{m/s};\\ \\Delta\\lambda\\approx2\\cdot10^{-5}\\ \\mathrm{nm}",
   "verified_by_code": true,
   "check": "_build/content.py::S10",
-  "source": "original"
+  "source": "original",
+  "ans": [
+   {
+    "l": "v_\\odot",
+    "v": 12.5,
+    "u": "\\mathrm{m/s}",
+    "tol": 0.125
+   },
+   {
+    "l": "\\Delta\\lambda",
+    "v": 2e-05,
+    "u": "\\mathrm{nm}",
+    "tol": 1.2000000000000002e-06
+   }
+  ]
  },
  {
   "id": "K11A-L10-S11",
   "difficulty": "hard",
   "statement": {
-   "uz": "Albedosi nolga teng tez aylanuvchi jism uchun muvozanat temperaturasi $1$ a.b. da qancha ($S_\\oplus=1.36\\ \\mathrm{kW/m^2}$)? Uning masofaga bog'liqligi $T\\propto\\frac{1}{\\sqrt r}$. Protoplanetar diskda suv muzi $\\approx150\\ \\mathrm{K}$ dan past temperaturada saqlanadi deb, qor chizig'i masofasini baholang.",
-   "ru": "Какова равновесная температура быстро вращающегося тела с нулевым альбедо на расстоянии $1$ а. е. ($S_\\oplus=1.36\\ \\mathrm{kW/m^2}$)? Её зависимость от расстояния $T\\propto\\frac{1}{\\sqrt r}$. Считая, что водяной лёд в протопланетном диске сохраняется ниже $\\approx150\\ \\mathrm{K}$, оцените расстояние снеговой линии."
+   "uz": "Albedosi nolga teng tez aylanuvchi jism uchun muvozanat temperaturasi $1$ a.b. da qancha ($S_\\oplus=1.36\\ \\mathrm{kW/m^2}$)? Uning masofaga bog'liqligi $T\\propto\\frac{1}{\\sqrt r}$. Protoplanetar diskda suv muzi $\\approx150\\ \\mathrm{K}$ dan past temperaturada saqlanadi deb, qor chizig'i masofasini baholang. $T_1$ — birinchi savol javobi, $r$ — qor chizig'i masofasi.",
+   "ru": "Какова равновесная температура быстро вращающегося тела с нулевым альбедо на расстоянии $1$ а. е. ($S_\\oplus=1.36\\ \\mathrm{kW/m^2}$)? Её зависимость от расстояния $T\\propto\\frac{1}{\\sqrt r}$. Считая, что водяной лёд в протопланетном диске сохраняется ниже $\\approx150\\ \\mathrm{K}$, оцените расстояние снеговой линии. $T_1$ — ответ на первый вопрос, $r$ — расстояние снеговой линии.",
+   "en": "What is the equilibrium temperature of a fast-rotating body with zero albedo at $1$ au ($S_\\oplus=1.36\\ \\mathrm{kW/m^2}$)? It depends on the distance as $T\\propto\\frac{1}{\\sqrt r}$. Water ice survives in a protoplanetary disk below $\\approx150\\ \\mathrm{K}$. Estimate the distance of the snow line. $T_1$ is the answer to the first question and $r$ is the distance of the snow line."
   },
   "figure": "figures/K11A-L10-S11.png",
   "solution": {
@@ -419,35 +644,59 @@
     "Результат: $$T_1\\approx278\\ \\mathrm{K}$$",
     "Из $T=\\frac{T_1}{\\sqrt r}$: $$r=\\left(\\frac{278}{150}\\right)^2$$",
     "Результат: $$r\\approx3.4\\ \\mathrm{au}$$"
+   ],
+   "en": [
+    "At $1$ au: $$T_1=\\left(\\frac{1360}{4\\cdot5.67\\cdot10^{-8}}\\right)^{1/4}$$",
+    "Result: $$T_1\\approx278\\ \\mathrm{K}$$",
+    "From $T=\\frac{T_1}{\\sqrt r}$: $$r=\\left(\\frac{278}{150}\\right)^2$$",
+    "Result: $$r\\approx3.4\\ \\mathrm{au}$$"
    ]
   },
   "rules": [
    {
     "uz": "T = (S(1 − A)/(4σ))^(1/4)",
-    "ru": "T = (S(1 − A)/(4σ))^(1/4)"
+    "ru": "T = (S(1 − A)/(4σ))^(1/4)",
+    "en": "T = (S(1 − A)/(4σ))^(1/4)"
    },
    null,
    {
     "uz": "T ∝ 1/√r",
-    "ru": "T ∝ 1/√r"
+    "ru": "T ∝ 1/√r",
+    "en": "T ∝ 1/√r"
    },
    null
   ],
   "basis": {
    "uz": "Qor chizig'i asteroidlar belbog'ining tashqi chetiga to'g'ri keladi — undan narida muzli embrionlar tez o'sib, gigant planetalarga aylangan.",
-   "ru": "Снеговая линия приходится на внешний край пояса астероидов — за ней ледяные зародыши быстро росли и стали планетами-гигантами."
+   "ru": "Снеговая линия приходится на внешний край пояса астероидов — за ней ледяные зародыши быстро росли и стали планетами-гигантами.",
+   "en": "The snow line is near the outer edge of the asteroid belt: beyond it icy embryos grew fast and became giant planets."
   },
   "answer": "T_1\\approx278\\ \\mathrm{K};\\ r\\approx3.4\\ \\mathrm{au}",
   "verified_by_code": true,
   "check": "_build/content.py::S11",
-  "source": "original"
+  "source": "original",
+  "ans": [
+   {
+    "l": "T_1",
+    "v": 278,
+    "u": "\\mathrm{K}",
+    "tol": 2.7800000000000002
+   },
+   {
+    "l": "r",
+    "v": 3.4,
+    "u": "\\mathrm{au}",
+    "tol": 0.068
+   }
+  ]
  },
  {
   "id": "K11A-L10-S12",
   "difficulty": "hard",
   "statement": {
-   "uz": "DART zarbasidan oldin Dimorf Didim atrofida $11$ soat $55$ minutda aylanardi, zarbadan keyin davr $33$ minutga qisqardi. Orbita radiusi $\\approx1.19\\ \\mathrm{km}$ bo'lsa, u necha metrga kichraygan? Keplerning III qonunidan foydalaning ($\\frac{\\Delta a}{a}\\approx\\frac{2}{3}\\frac{\\Delta T}{T}$).",
-   "ru": "До удара DART Диморф обращался вокруг Дидима за $11$ ч $55$ мин, после удара период сократился на $33$ минуты. На сколько метров уменьшился радиус орбиты, если он $\\approx1.19\\ \\mathrm{km}$? Используйте III закон Кеплера ($\\frac{\\Delta a}{a}\\approx\\frac{2}{3}\\frac{\\Delta T}{T}$)."
+   "uz": "DART zarbasidan oldin Dimorf Didim atrofida $11$ soat $55$ minutda aylanardi, zarbadan keyin davr $33$ minutga qisqardi. Orbita radiusi $\\approx1.19\\ \\mathrm{km}$ bo'lsa, u necha metrga kichraygan? Keplerning III qonunidan foydalaning ($\\frac{\\Delta a}{a}\\approx\\frac{2}{3}\\frac{\\Delta T}{T}$). $\\Delta a$ — radius kamayishi.",
+   "ru": "До удара DART Диморф обращался вокруг Дидима за $11$ ч $55$ мин, после удара период сократился на $33$ минуты. На сколько метров уменьшился радиус орбиты, если он $\\approx1.19\\ \\mathrm{km}$? Используйте III закон Кеплера ($\\frac{\\Delta a}{a}\\approx\\frac{2}{3}\\frac{\\Delta T}{T}$). $\\Delta a$ — уменьшение радиуса.",
+   "en": "Before the DART impact Dimorphos went around Didymos in $11$ hours $55$ minutes, and after the impact the period became $33$ minutes shorter. If the radius of the orbit is $\\approx1.19\\ \\mathrm{km}$, by how many metres did it become smaller? Use Kepler's third law ($\\frac{\\Delta a}{a}\\approx\\frac{2}{3}\\frac{\\Delta T}{T}$). $\\Delta a$ is the decrease of the radius."
   },
   "figure": null,
   "solution": {
@@ -460,23 +709,38 @@
     "Период в минутах: $$T=11\\cdot60+55=715\\ \\mathrm{min}$$",
     "Относительное изменение: $$\\frac{\\Delta a}{a}=\\frac{2}{3}\\cdot\\frac{33}{715}\\approx0.031$$",
     "Уменьшение радиуса: $$\\Delta a\\approx0.031\\cdot1190\\approx37\\ \\mathrm{m}$$"
+   ],
+   "en": [
+    "Period in minutes: $$T=11\\cdot60+55=715\\ \\mathrm{min}$$",
+    "Relative change: $$\\frac{\\Delta a}{a}=\\frac{2}{3}\\cdot\\frac{33}{715}\\approx0.031$$",
+    "Decrease of the radius: $$\\Delta a\\approx0.031\\cdot1190\\approx37\\ \\mathrm{m}$$"
    ]
   },
   "rules": [
    null,
    {
     "uz": "T² ∝ a³",
-    "ru": "T² ∝ a³"
+    "ru": "T² ∝ a³",
+    "en": "T² ∝ a³"
    },
    null
   ],
   "basis": {
    "uz": "Zarba yo'ldoshni sekinlashtirib, uni Didimga yaqinroq orbitaga o'tkazdi; Kepler qonuni bo'yicha qisqa orbitada davr ham qisqa.",
-   "ru": "Удар замедлил спутник и перевёл его на орбиту ближе к Дидиму; по закону Кеплера на меньшей орбите и период меньше."
+   "ru": "Удар замедлил спутник и перевёл его на орбиту ближе к Дидиму; по закону Кеплера на меньшей орбите и период меньше.",
+   "en": "The impact slowed the small moon down and moved it into an orbit nearer to Didymos; by Kepler's law a smaller orbit has a shorter period."
   },
   "answer": "\\Delta a\\approx37\\ \\mathrm{m}",
   "verified_by_code": true,
   "check": "_build/content.py::S12",
-  "source": "original"
+  "source": "original",
+  "ans": [
+   {
+    "l": "\\Delta a",
+    "v": 37,
+    "u": "\\mathrm{m}",
+    "tol": 0.74
+   }
+  ]
  }
 ]
