@@ -26,8 +26,8 @@ DESC = {
           "Электрический заряд и поле, закон Кулона, постоянный ток и закон Ома, соединение потребителей, конденсаторы, работа и мощность тока, ток в различных средах, магнитное поле, электромагниты и двигатель; в каждой задаче можно ввести и проверить ответ."),
     "9": ("Molekulyar-kinetik nazariya, ideal gaz va izojarayonlar, termodinamika qonunlari va issiqlik dvigatellari, suyuqlik va qattiq jismlar, agregat holatlar, geometrik optika va optik asboblar; har bir masalada javobni kiritib tekshirish mumkin.",
           "Молекулярно-кинетическая теория, идеальный газ и изопроцессы, законы термодинамики и тепловые двигатели, жидкости и твёрдые тела, агрегатные состояния, геометрическая оптика и оптические приборы; в каждой задаче можно ввести и проверить ответ."),
-    "10": ("Dinamika: kuchlar, tortishish, vazn, qiya tekislik, muvozanat; tebranish va to'lqinlar, tovush, Bernulli qonuni; elektrostatika, to'liq zanjir uchun Om qonuni, turli muhitlarda tok, magnit maydon va elektromagnit induksiya.",
-           "Динамика: силы, тяготение, вес, наклонная плоскость, равновесие; колебания и волны, звук, закон Бернулли; электростатика, закон Ома для полной цепи, ток в различных средах, магнитное поле и электромагнитная индукция."),
+    "10": ("Dinamika: kuchlar, tortishish, vazn, qiya tekislik, muvozanat; tebranish va to'lqinlar, tovush, Bernulli qonuni; elektrostatika, to'liq zanjir uchun Om qonuni, turli muhitlarda tok, magnit maydon va elektromagnit induksiya; har bir masalada javobni kiritib tekshirish mumkin.",
+           "Динамика: силы, тяготение, вес, наклонная плоскость, равновесие; колебания и волны, звук, закон Бернулли; электростатика, закон Ома для полной цепи, ток в различных средах, магнитное поле и электромагнитная индукция; в каждой задаче можно ввести и проверить ответ."),
     "11": ("Magnit maydon va elektromagnit induksiya, tebranish konturi va o'zgaruvchan tok, elektromagnit to'lqinlar, to'lqin optikasi, nisbiylik nazariyasi, kvant fizikasi, atom va yadro fizikasi; astronomiya.",
            "Магнитное поле и электромагнитная индукция, колебательный контур и переменный ток, электромагнитные волны, волновая оптика, теория относительности, квантовая физика, атомная и ядерная физика; астрономия."),
 }
@@ -37,7 +37,8 @@ PARTS = {"": ("Fizika", "Физика"), "A": ("Astronomiya", "Астроном�
 NAZORAT = {"K6-L03": "K6-N1", "K6-L11": "K6-N2", "K6-L13": "K6-N3", "K6-L15": "K6-N4", "K6-L17": "K6-N5", "K6-L20": "K6-N6", "K6-L22": "K6-N7",
            "K7-L02": "K7-N1", "K7-L05": "K7-N2", "K7-L09": "K7-N3", "K7-L11": "K7-N4", "K7-L13": "K7-N5", "K7-L17": "K7-N6", "K7-L19": "K7-N7",
            "K8-L03": "K8-N1", "K8-L10": "K8-N2", "K8-L12": "K8-N3", "K8-L14": "K8-N4", "K8-L18": "K8-N5",
-           "K9-L06": "K9-N1", "K9-L10": "K9-N2", "K9-L12": "K9-N3", "K9-L14": "K9-N4", "K9-L18": "K9-N5"}
+           "K9-L06": "K9-N1", "K9-L10": "K9-N2", "K9-L12": "K9-N3", "K9-L14": "K9-N4", "K9-L18": "K9-N5",
+           "K10-L04": "K10-N1", "K10-L07": "K10-N2", "K10-L10": "K10-N3", "K10-L12": "K10-N4", "K10-L16": "K10-N5", "K10-L19": "K10-N6"}
 
 
 def nazorat(lid):
