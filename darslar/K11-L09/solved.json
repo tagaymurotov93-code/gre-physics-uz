@@ -4,53 +4,85 @@
   "difficulty": "easy",
   "statement": {
    "uz": "Ketma-ket zanjirda $R=40\\ \\Omega$, $X_L=50\\ \\Omega$, $X_C=20\\ \\Omega$; effektiv kuchlanish $100\\ \\mathrm{V}$. To'la qarshilikni, tokni va faza siljishini toping. Zanjir xarakteri qanday?",
-   "ru": "В последовательной цепи $R=40\\ \\Omega$, $X_L=50\\ \\Omega$, $X_C=20\\ \\Omega$; действующее напряжение $100\\ \\mathrm{V}$. Найдите полное сопротивление, ток и сдвиг фаз. Каков характер цепи?"
+   "ru": "В последовательной цепи $R=40\\ \\Omega$, $X_L=50\\ \\Omega$, $X_C=20\\ \\Omega$; действующее напряжение $100\\ \\mathrm{V}$. Найдите полное сопротивление, ток и сдвиг фаз. Каков характер цепи?",
+   "en": "In a series circuit $R=40\\ \\Omega$, $X_L=50\\ \\Omega$, $X_C=20\\ \\Omega$; the effective voltage is $100\\ \\mathrm{V}$. Find the impedance, the current and the phase shift. What is the character of the circuit?"
   },
   "figure": "figures/K11-L09-S01.png",
   "solution": {
    "uz": [
     "To'la qarshilik (Ω): $$Z=\\sqrt{40^2+(50-20)^2}=50$$",
     "Tok (A): $$I=\\frac{U}{Z}=\\frac{100}{50}=2$$",
-    "Faza siljishi: $$\\mathrm{tg}\\,\\varphi=\\frac{30}{40}=0.75,\\ \\ \\varphi\\approx37^\\circ$$",
+    "Faza siljishi: $$\\tan\\varphi=\\frac{30}{40}=0.75,\\ \\ \\varphi\\approx37^\\circ$$",
     "XL > XC — induktiv xarakter: $$\\varphi>0$$"
    ],
    "ru": [
     "Полное сопротивление (Ω): $$Z=\\sqrt{40^2+(50-20)^2}=50$$",
     "Ток (A): $$I=\\frac{U}{Z}=\\frac{100}{50}=2$$",
-    "Сдвиг фаз: $$\\mathrm{tg}\\,\\varphi=\\frac{30}{40}=0.75,\\ \\ \\varphi\\approx37^\\circ$$",
+    "Сдвиг фаз: $$\\tan\\varphi=\\frac{30}{40}=0.75,\\ \\ \\varphi\\approx37^\\circ$$",
     "XL > XC — индуктивный характер: $$\\varphi>0$$"
+   ],
+   "en": [
+    "Impedance (Ω): $$Z=\\sqrt{40^2+(50-20)^2}=50$$",
+    "Current (A): $$I=\\frac{U}{Z}=\\frac{100}{50}=2$$",
+    "Phase shift: $$\\tan\\varphi=\\frac{30}{40}=0.75,\\ \\ \\varphi\\approx37^\\circ$$",
+    "XL > XC — an inductive character: $$\\varphi>0$$"
    ]
   },
   "rules": [
    {
     "uz": "Z = √(R² + (XL − XC)²)",
-    "ru": "Z = √(R² + (XL − XC)²)"
+    "ru": "Z = √(R² + (XL − XC)²)",
+    "en": "Z = √(R² + (XL − XC)²)"
    },
    {
     "uz": "I = U/Z",
-    "ru": "I = U/Z"
+    "ru": "I = U/Z",
+    "en": "I = U/Z"
    },
    {
-    "uz": "tg φ = (XL − XC)/R",
-    "ru": "tg φ = (XL − XC)/R"
+    "uz": "tan φ = (XL − XC)/R",
+    "ru": "tan φ = (XL − XC)/R",
+    "en": "tan φ = (XL − XC)/R"
    },
    null
   ],
   "basis": {
    "uz": "Ketma-ket zanjirda qarshiliklar vektor qo'shiladi: aktiv va reaktiv qarshiliklar qarshiliklar uchburchagining katetlari.",
-   "ru": "В последовательной цепи сопротивления складываются векторно: активное и реактивное — катеты треугольника сопротивлений."
+   "ru": "В последовательной цепи сопротивления складываются векторно: активное и реактивное — катеты треугольника сопротивлений.",
+   "en": "In a series circuit the resistances are added as vectors: R and X are the legs of the impedance triangle."
   },
   "answer": "50\\ \\Omega;\\ 2\\ \\mathrm{A};\\ \\approx37^\\circ\\ (\\varphi>0)",
   "verified_by_code": true,
   "check": "_build/content.py::S01",
-  "source": "11-sinf darsligi (III bob, 17–20-mavzu) mavzusi va masala turlari asosida; sharti va sonlari o'zgartirilgan"
+  "source": "11-sinf darsligi (III bob, 17–20-mavzu) mavzusi va masala turlari asosida; sharti va sonlari o'zgartirilgan",
+  "ans": [
+   {
+    "l": "Z",
+    "v": 50,
+    "u": "\\Omega",
+    "tol": 4.9999999999999996e-05
+   },
+   {
+    "l": "I",
+    "v": 2,
+    "u": "\\mathrm{A}",
+    "tol": 2e-06
+   },
+   {
+    "l": "\\varphi",
+    "v": 37,
+    "u": "{}^\\circ",
+    "tol": 0.37
+   }
+  ]
  },
  {
   "id": "K11-L09-S02",
   "difficulty": "easy",
   "statement": {
    "uz": "Zanjirda $0.16\\ \\mathrm{H}$ li g'altak bilan $1\\ \\mu\\mathrm{F}$ li kondensator ketma-ket turibdi. Rezonans siklik chastotasi va chastotasini toping.",
-   "ru": "Катушка индуктивностью $0.16\\ \\mathrm{H}$ и конденсатор ёмкостью $1\\ \\mu\\mathrm{F}$ соединены последовательно. Найдите циклическую частоту и частоту резонанса."
+   "ru": "Катушка индуктивностью $0.16\\ \\mathrm{H}$ и конденсатор ёмкостью $1\\ \\mu\\mathrm{F}$ соединены последовательно. Найдите циклическую частоту и частоту резонанса.",
+   "en": "A coil of $0.16\\ \\mathrm{H}$ and a capacitor of $1\\ \\mu\\mathrm{F}$ are in series in a circuit. Find the cyclic resonant frequency and the resonant frequency."
   },
   "figure": null,
   "solution": {
@@ -61,30 +93,51 @@
    "ru": [
     "Циклическая частота (1/s): $$\\omega_0=\\frac{1}{\\sqrt{0.16\\cdot10^{-6}}}=\\frac{1}{4\\cdot10^{-4}}=2500$$",
     "Частота (Hz): $$\\nu_0=\\frac{\\omega_0}{2\\pi}\\approx398$$"
+   ],
+   "en": [
+    "Cyclic frequency (1/s): $$\\omega_0=\\frac{1}{\\sqrt{0.16\\cdot10^{-6}}}=\\frac{1}{4\\cdot10^{-4}}=2500$$",
+    "Frequency (Hz): $$\\nu_0=\\frac{\\omega_0}{2\\pi}\\approx398$$"
    ]
   },
   "rules": [
    {
     "uz": "ω₀ = 1/√(LC)",
-    "ru": "ω₀ = 1/√(LC)"
+    "ru": "ω₀ = 1/√(LC)",
+    "en": "ω₀ = 1/√(LC)"
    },
    null
   ],
   "basis": {
    "uz": "Rezonans XL = XC bo'lganda, ya'ni tashqi chastota konturning xususiy chastotasiga teng bo'lganda yuz beradi.",
-   "ru": "Резонанс наступает при XL = XC, т. е. когда внешняя частота равна собственной частоте контура."
+   "ru": "Резонанс наступает при XL = XC, т. е. когда внешняя частота равна собственной частоте контура.",
+   "en": "Resonance takes place when XL = XC, that is, when the external frequency is equal to the natural frequency of the circuit."
   },
   "answer": "2500\\ \\mathrm{s^{-1}};\\ \\approx398\\ \\mathrm{Hz}",
   "verified_by_code": true,
   "check": "_build/content.py::S02",
-  "source": "11-sinf darsligi (III bob, 17–20-mavzu) mavzusi va masala turlari asosida; sharti va sonlari o'zgartirilgan"
+  "source": "11-sinf darsligi (III bob, 17–20-mavzu) mavzusi va masala turlari asosida; sharti va sonlari o'zgartirilgan",
+  "ans": [
+   {
+    "l": "\\omega_0",
+    "v": 2500,
+    "u": "\\mathrm{s^{-1}}",
+    "tol": 0.0025
+   },
+   {
+    "l": "\\nu_0",
+    "v": 398,
+    "u": "\\mathrm{Hz}",
+    "tol": 3.98
+   }
+  ]
  },
  {
   "id": "K11-L09-S03",
   "difficulty": "easy",
   "statement": {
    "uz": "G'altak $12\\ \\mathrm{V}$ o'zgarmas kuchlanishga ulanganda $2\\ \\mathrm{A}$, $12\\ \\mathrm{V}$ effektiv, $50\\ \\mathrm{Hz}$ o'zgaruvchan kuchlanishga ulanganda $1.2\\ \\mathrm{A}$ tok o'tdi. G'altakning aktiv qarshiligini va induktivligini toping.",
-   "ru": "При подключении катушки к постоянному напряжению $12\\ \\mathrm{V}$ ток $2\\ \\mathrm{A}$, к переменному с действующим значением $12\\ \\mathrm{V}$ и частотой $50\\ \\mathrm{Hz}$ — $1.2\\ \\mathrm{A}$. Найдите активное сопротивление и индуктивность катушки."
+   "ru": "При подключении катушки к постоянному напряжению $12\\ \\mathrm{V}$ ток $2\\ \\mathrm{A}$, к переменному с действующим значением $12\\ \\mathrm{V}$ и частотой $50\\ \\mathrm{Hz}$ — $1.2\\ \\mathrm{A}$. Найдите активное сопротивление и индуктивность катушки.",
+   "en": "When a coil was connected to a constant voltage of $12\\ \\mathrm{V}$, the current was $2\\ \\mathrm{A}$; when it was connected to an alternating voltage with an effective value of $12\\ \\mathrm{V}$ and a frequency of $50\\ \\mathrm{Hz}$, the current was $1.2\\ \\mathrm{A}$. Find the active resistance and the inductance of the coil."
   },
   "figure": "figures/K11-L09-S03.png",
   "solution": {
@@ -99,35 +152,59 @@
     "При переменном токе Z (Ω): $$Z=\\frac{12}{1.2}=10$$",
     "Индуктивное сопротивление (Ω): $$X_L=\\sqrt{Z^2-R^2}=\\sqrt{100-36}=8$$",
     "Индуктивность (H): $$L=\\frac{X_L}{2\\pi\\nu}=\\frac{8}{314}\\approx0.025$$"
+   ],
+   "en": [
+    "For a direct current only R (Ω): $$R=\\frac{12}{2}=6$$",
+    "For an alternating current Z (Ω): $$Z=\\frac{12}{1.2}=10$$",
+    "Inductive reactance (Ω): $$X_L=\\sqrt{Z^2-R^2}=\\sqrt{100-36}=8$$",
+    "Inductance (H): $$L=\\frac{X_L}{2\\pi\\nu}=\\frac{8}{314}\\approx0.025$$"
    ]
   },
   "rules": [
    {
     "uz": "I = U/R",
-    "ru": "I = U/R"
+    "ru": "I = U/R",
+    "en": "I = U/R"
    },
    null,
    {
     "uz": "Z = √(R² + XL²)",
-    "ru": "Z = √(R² + XL²)"
+    "ru": "Z = √(R² + XL²)",
+    "en": "Z = √(R² + XL²)"
    },
    null
   ],
   "basis": {
    "uz": "Real g'altak — rezistor va ideal g'altakning ketma-ket ulanishi; o'zgarmas tokda induktiv qarshilik yo'q.",
-   "ru": "Реальная катушка — последовательное соединение резистора и идеальной катушки; при постоянном токе индуктивного сопротивления нет."
+   "ru": "Реальная катушка — последовательное соединение резистора и идеальной катушки; при постоянном токе индуктивного сопротивления нет.",
+   "en": "A real coil is a resistor and an ideal coil in series; for a direct current there is no inductive reactance."
   },
   "answer": "6\\ \\Omega;\\ \\approx25\\ \\mathrm{mH}",
   "verified_by_code": true,
   "check": "_build/content.py::S03",
-  "source": "11-sinf darsligi (III bob, 17–20-mavzu) mavzusi va masala turlari asosida; sharti va sonlari o'zgartirilgan"
+  "source": "11-sinf darsligi (III bob, 17–20-mavzu) mavzusi va masala turlari asosida; sharti va sonlari o'zgartirilgan",
+  "ans": [
+   {
+    "l": "R",
+    "v": 6,
+    "u": "\\Omega",
+    "tol": 6e-06
+   },
+   {
+    "l": "L",
+    "v": 25,
+    "u": "\\mathrm{mH}",
+    "tol": 0.625
+   }
+  ]
  },
  {
   "id": "K11-L09-S04",
   "difficulty": "easy",
   "statement": {
    "uz": "Zanjirning aktiv qarshiligi $60\\ \\Omega$, to'la qarshiligi $100\\ \\Omega$, effektiv kuchlanishi $200\\ \\mathrm{V}$. Quvvat koeffitsiyentini, tokni va o'rtacha quvvatni toping.",
-   "ru": "Активное сопротивление цепи $60\\ \\Omega$, полное $100\\ \\Omega$, действующее напряжение $200\\ \\mathrm{V}$. Найдите коэффициент мощности, ток и среднюю мощность."
+   "ru": "Активное сопротивление цепи $60\\ \\Omega$, полное $100\\ \\Omega$, действующее напряжение $200\\ \\mathrm{V}$. Найдите коэффициент мощности, ток и среднюю мощность.",
+   "en": "The active resistance of a circuit is $60\\ \\Omega$, its impedance is $100\\ \\Omega$ and the effective voltage is $200\\ \\mathrm{V}$. Find the power factor, the current and the average power."
   },
   "figure": null,
   "solution": {
@@ -140,34 +217,63 @@
     "Коэффициент мощности: $$\\cos\\varphi=\\frac RZ=0.6$$",
     "Ток (A): $$I=\\frac{200}{100}=2$$",
     "Мощность (W) и проверка: $$P=UI\\cos\\varphi=240=I^2R$$"
+   ],
+   "en": [
+    "Power factor: $$\\cos\\varphi=\\frac RZ=0.6$$",
+    "Current (A): $$I=\\frac{200}{100}=2$$",
+    "Power (W) and a check: $$P=UI\\cos\\varphi=240=I^2R$$"
    ]
   },
   "rules": [
    {
     "uz": "cos φ = R/Z",
-    "ru": "cos φ = R/Z"
+    "ru": "cos φ = R/Z",
+    "en": "cos φ = R/Z"
    },
    null,
    {
     "uz": "P = UI cos φ = I²R",
-    "ru": "P = UI cos φ = I²R"
+    "ru": "P = UI cos φ = I²R",
+    "en": "P = UI cos φ = I²R"
    }
   ],
   "basis": {
    "uz": "O'rtacha quvvat faqat aktiv qarshilikda ajraladi; uni kuchlanish, tok va quvvat koeffitsiyenti orqali ham hisoblash mumkin.",
-   "ru": "Средняя мощность выделяется только в активном сопротивлении; её можно найти и через напряжение, ток и коэффициент мощности."
+   "ru": "Средняя мощность выделяется только в активном сопротивлении; её можно найти и через напряжение, ток и коэффициент мощности.",
+   "en": "Average power is released only in the active resistance; it can also be calculated from the voltage, the current and the power factor."
   },
   "answer": "0.6;\\ 2\\ \\mathrm{A};\\ 240\\ \\mathrm{W}",
   "verified_by_code": true,
   "check": "_build/content.py::S04",
-  "source": "11-sinf darsligi (III bob, 17–20-mavzu) mavzusi va masala turlari asosida; sharti va sonlari o'zgartirilgan"
+  "source": "11-sinf darsligi (III bob, 17–20-mavzu) mavzusi va masala turlari asosida; sharti va sonlari o'zgartirilgan",
+  "ans": [
+   {
+    "l": "\\cos\\varphi",
+    "v": 0.6,
+    "u": "",
+    "tol": 6e-07
+   },
+   {
+    "l": "I",
+    "v": 2,
+    "u": "\\mathrm{A}",
+    "tol": 2e-06
+   },
+   {
+    "l": "P",
+    "v": 240,
+    "u": "\\mathrm{W}",
+    "tol": 0.00023999999999999998
+   }
+  ]
  },
  {
   "id": "K11-L09-S05",
   "difficulty": "medium",
   "statement": {
    "uz": "Ketma-ket RLC zanjirda voltmetrlar $U_R=30\\ \\mathrm{V}$, $U_L=90\\ \\mathrm{V}$, $U_C=50\\ \\mathrm{V}$ ni ko'rsatmoqda. Manba kuchlanishini va quvvat koeffitsiyentini toping. Nima uchun $U_L$ manba kuchlanishidan katta?",
-   "ru": "В последовательной RLC-цепи вольтметры показывают $U_R=30\\ \\mathrm{V}$, $U_L=90\\ \\mathrm{V}$, $U_C=50\\ \\mathrm{V}$. Найдите напряжение источника и коэффициент мощности. Почему $U_L$ больше напряжения источника?"
+   "ru": "В последовательной RLC-цепи вольтметры показывают $U_R=30\\ \\mathrm{V}$, $U_L=90\\ \\mathrm{V}$, $U_C=50\\ \\mathrm{V}$. Найдите напряжение источника и коэффициент мощности. Почему $U_L$ больше напряжения источника?",
+   "en": "In a series RLC circuit the voltmeters show $U_R=30\\ \\mathrm{V}$, $U_L=90\\ \\mathrm{V}$, $U_C=50\\ \\mathrm{V}$. Find the voltage of the source and the power factor. Why is $U_L$ greater than the voltage of the source?"
   },
   "figure": "figures/K11-L09-S05.png",
   "solution": {
@@ -180,31 +286,53 @@
     "Векторная сумма (V): $$U=\\sqrt{30^2+(90-50)^2}=50$$",
     "Коэффициент мощности: $$\\cos\\varphi=\\frac{U_R}{U}=\\frac{30}{50}=0.6$$",
     "UL и UC в противофазе, частично гасят друг друга: $$U_L-U_C=40<U_L$$"
+   ],
+   "en": [
+    "Vector sum (V): $$U=\\sqrt{30^2+(90-50)^2}=50$$",
+    "Power factor: $$\\cos\\varphi=\\frac{U_R}{U}=\\frac{30}{50}=0.6$$",
+    "UL and UC are in antiphase and partly cancel: $$U_L-U_C=40<U_L$$"
    ]
   },
   "rules": [
    {
     "uz": "U = √(UR² + (UL − UC)²)",
-    "ru": "U = √(UR² + (UL − UC)²)"
+    "ru": "U = √(UR² + (UL − UC)²)",
+    "en": "U = √(UR² + (UL − UC)²)"
    },
    null,
    null
   ],
   "basis": {
    "uz": "Kuchlanishlar fazalari har xil, shuning uchun voltmetrlar ko'rsatishlari vektor qo'shiladi.",
-   "ru": "Фазы напряжений различны, поэтому показания вольтметров складываются векторно."
+   "ru": "Фазы напряжений различны, поэтому показания вольтметров складываются векторно.",
+   "en": "The phases of the voltages are different, so the readings of the voltmeters are added as vectors."
   },
   "answer": "50\\ \\mathrm{V};\\ 0.6",
   "verified_by_code": true,
   "check": "_build/content.py::S05",
-  "source": "11-sinf darsligi (III bob, 17–20-mavzu) mavzusi va masala turlari asosida; sharti va sonlari o'zgartirilgan"
+  "source": "11-sinf darsligi (III bob, 17–20-mavzu) mavzusi va masala turlari asosida; sharti va sonlari o'zgartirilgan",
+  "ans": [
+   {
+    "l": "U",
+    "v": 50,
+    "u": "\\mathrm{V}",
+    "tol": 4.9999999999999996e-05
+   },
+   {
+    "l": "\\cos\\varphi",
+    "v": 0.6,
+    "u": "",
+    "tol": 6e-07
+   }
+  ]
  },
  {
   "id": "K11-L09-S06",
   "difficulty": "medium",
   "statement": {
    "uz": "Induktivligi $0.3\\ \\mathrm{H}$ g'altak, $15\\ \\Omega$ rezistor va o'zgaruvchan kondensator $120\\ \\mathrm{V}$, $60\\ \\mathrm{Hz}$ manbaga ketma-ket ulangan. Rezonans uchun sig'im qanday bo'lishi kerak? Rezonansda tokni va g'altakdagi kuchlanishni toping.",
-   "ru": "Катушка индуктивностью $0.3\\ \\mathrm{H}$, резистор $15\\ \\Omega$ и переменный конденсатор последовательно подключены к источнику $120\\ \\mathrm{V}$, $60\\ \\mathrm{Hz}$. Какой должна быть ёмкость для резонанса? Найдите ток и напряжение на катушке при резонансе."
+   "ru": "Катушка индуктивностью $0.3\\ \\mathrm{H}$, резистор $15\\ \\Omega$ и переменный конденсатор последовательно подключены к источнику $120\\ \\mathrm{V}$, $60\\ \\mathrm{Hz}$. Какой должна быть ёмкость для резонанса? Найдите ток и напряжение на катушке при резонансе.",
+   "en": "A coil with an inductance of $0.3\\ \\mathrm{H}$, a $15\\ \\Omega$ resistor and a variable capacitor are connected in series to a $120\\ \\mathrm{V}$, $60\\ \\mathrm{Hz}$ source. What must the capacitance be for resonance? Find the current and the voltage across the coil at resonance."
   },
   "figure": "figures/K11-L09-S06.png",
   "solution": {
@@ -217,34 +345,63 @@
     "Условие резонанса (F): $$C=\\frac{1}{4\\pi^2\\cdot3600\\cdot0.3}\\approx2.35\\cdot10^{-5}$$",
     "При резонансе Z = R (A): $$I=\\frac{120}{15}=8$$",
     "Напряжение на катушке (V): $$U_L=IX_L=8\\cdot2\\pi\\cdot60\\cdot0.3\\approx905$$"
+   ],
+   "en": [
+    "Condition of resonance (F): $$C=\\frac{1}{4\\pi^2\\cdot3600\\cdot0.3}\\approx2.35\\cdot10^{-5}$$",
+    "At resonance Z = R (A): $$I=\\frac{120}{15}=8$$",
+    "Voltage across the coil (V): $$U_L=IX_L=8\\cdot2\\pi\\cdot60\\cdot0.3\\approx905$$"
    ]
   },
   "rules": [
    {
     "uz": "ωL = 1/(ωC)",
-    "ru": "ωL = 1/(ωC)"
+    "ru": "ωL = 1/(ωC)",
+    "en": "ωL = 1/(ωC)"
    },
    {
     "uz": "Imax = U/R",
-    "ru": "Imax = U/R"
+    "ru": "Imax = U/R",
+    "en": "Imax = U/R"
    },
    null
   ],
   "basis": {
    "uz": "Rezonansda reaktiv qarshiliklar bir-birini yo'qotadi, tok faqat R bilan cheklanadi; UL va UC manba kuchlanishidan ko'p marta katta bo'lishi mumkin.",
-   "ru": "При резонансе реактивные сопротивления компенсируются, ток ограничен только R; UL и UC могут во много раз превышать напряжение источника."
+   "ru": "При резонансе реактивные сопротивления компенсируются, ток ограничен только R; UL и UC могут во много раз превышать напряжение источника.",
+   "en": "At resonance the reactances cancel each other and only R limits the current; UL and UC can be many times greater than the voltage of the source."
   },
   "answer": "\\approx23.5\\ \\mu\\mathrm{F};\\ 8\\ \\mathrm{A};\\ \\approx905\\ \\mathrm{V}",
   "verified_by_code": true,
   "check": "_build/content.py::S06",
-  "source": "11-sinf darsligi (III bob, 17–20-mavzu) mavzusi va masala turlari asosida; sharti va sonlari o'zgartirilgan"
+  "source": "11-sinf darsligi (III bob, 17–20-mavzu) mavzusi va masala turlari asosida; sharti va sonlari o'zgartirilgan",
+  "ans": [
+   {
+    "l": "C",
+    "v": 23.5,
+    "u": "\\mathrm{\\mu F}",
+    "tol": 0.23500000000000001
+   },
+   {
+    "l": "I",
+    "v": 8,
+    "u": "\\mathrm{A}",
+    "tol": 8e-06
+   },
+   {
+    "l": "U_L",
+    "v": 905,
+    "u": "\\mathrm{V}",
+    "tol": 9.05
+   }
+  ]
  },
  {
   "id": "K11-L09-S07",
   "difficulty": "medium",
   "statement": {
    "uz": "Ketma-ket RLC zanjirning rezonans egri chizig'i berilgan: cho'qqi $500\\ \\mathrm{Hz}$ da, eng katta effektiv tok $0.4\\ \\mathrm{A}$, manba kuchlanishi $20\\ \\mathrm{V}$ (o'zgarmas). G'altak induktivligi $0.1\\ \\mathrm{H}$. Aktiv qarshilikni va sig'imni toping.",
-   "ru": "Дана резонансная кривая последовательной RLC-цепи: пик при $500\\ \\mathrm{Hz}$, наибольший действующий ток $0.4\\ \\mathrm{A}$, напряжение источника $20\\ \\mathrm{V}$ (неизменно). Индуктивность катушки $0.1\\ \\mathrm{H}$. Найдите активное сопротивление и ёмкость."
+   "ru": "Дана резонансная кривая последовательной RLC-цепи: пик при $500\\ \\mathrm{Hz}$, наибольший действующий ток $0.4\\ \\mathrm{A}$, напряжение источника $20\\ \\mathrm{V}$ (неизменно). Индуктивность катушки $0.1\\ \\mathrm{H}$. Найдите активное сопротивление и ёмкость.",
+   "en": "The resonance curve of a series RLC circuit is given: the peak is at $500\\ \\mathrm{Hz}$, the greatest effective current is $0.4\\ \\mathrm{A}$, and the voltage of the source is $20\\ \\mathrm{V}$ (constant in value). The inductance of the coil is $0.1\\ \\mathrm{H}$. Find the active resistance and the capacitance."
   },
   "figure": "figures/K11-L09-S07.png",
   "solution": {
@@ -255,33 +412,55 @@
    "ru": [
     "На пике Z = R (Ω): $$R=\\frac{U}{I_{max}}=\\frac{20}{0.4}=50$$",
     "Ёмкость (F): $$C=\\frac{1}{4\\pi^2\\cdot500^2\\cdot0.1}\\approx1.01\\cdot10^{-6}$$"
+   ],
+   "en": [
+    "At the peak Z = R (Ω): $$R=\\frac{U}{I_{max}}=\\frac{20}{0.4}=50$$",
+    "Capacitance (F): $$C=\\frac{1}{4\\pi^2\\cdot500^2\\cdot0.1}\\approx1.01\\cdot10^{-6}$$"
    ]
   },
   "rules": [
    {
     "uz": "Imax = U/R",
-    "ru": "Imax = U/R"
+    "ru": "Imax = U/R",
+    "en": "Imax = U/R"
    },
    {
     "uz": "ω₀ = 1/√(LC)",
-    "ru": "ω₀ = 1/√(LC)"
+    "ru": "ω₀ = 1/√(LC)",
+    "en": "ω₀ = 1/√(LC)"
    }
   ],
   "basis": {
    "uz": "Rezonans egri chizig'ining cho'qqisi rezonans chastotasida; u yerda to'la qarshilik aktiv qarshilikka teng.",
-   "ru": "Пик резонансной кривой — на резонансной частоте; там полное сопротивление равно активному."
+   "ru": "Пик резонансной кривой — на резонансной частоте; там полное сопротивление равно активному.",
+   "en": "The peak of a resonance curve is at the resonant frequency; there the impedance is equal to the active resistance."
   },
   "answer": "50\\ \\Omega;\\ \\approx1.0\\ \\mu\\mathrm{F}",
   "verified_by_code": true,
   "check": "_build/content.py::S07",
-  "source": "original"
+  "source": "original",
+  "ans": [
+   {
+    "l": "R",
+    "v": 50,
+    "u": "\\Omega",
+    "tol": 4.9999999999999996e-05
+   },
+   {
+    "l": "C",
+    "v": 1,
+    "u": "\\mathrm{\\mu F}",
+    "tol": 0.02
+   }
+  ]
  },
  {
   "id": "K11-L09-S08",
   "difficulty": "medium",
   "statement": {
    "uz": "Grafikda iste'molchidagi kuchlanish va tok berilgan: tok kuchlanishdan $\\frac T6$ orqada, $U_{ef}=220\\ \\mathrm{V}$, $I_{ef}=5\\ \\mathrm{A}$. Faza siljishini, quvvat koeffitsiyentini, o'rtacha quvvatni hamda aktiv va to'la qarshilikni toping.",
-   "ru": "На графике даны напряжение и ток потребителя: ток отстаёт от напряжения на $\\frac T6$, $U_{ef}=220\\ \\mathrm{V}$, $I_{ef}=5\\ \\mathrm{A}$. Найдите сдвиг фаз, коэффициент мощности, среднюю мощность, а также активное и полное сопротивления."
+   "ru": "На графике даны напряжение и ток потребителя: ток отстаёт от напряжения на $\\frac T6$, $U_{ef}=220\\ \\mathrm{V}$, $I_{ef}=5\\ \\mathrm{A}$. Найдите сдвиг фаз, коэффициент мощности, среднюю мощность, а также активное и полное сопротивления.",
+   "en": "The graph shows the voltage and the current of a load: the current is $\\frac T6$ behind the voltage, $U_{ef}=220\\ \\mathrm{V}$, $I_{ef}=5\\ \\mathrm{A}$. Find the phase shift, the power factor, the average power, the active resistance and the impedance."
   },
   "figure": "figures/K11-L09-S08.png",
   "solution": {
@@ -294,34 +473,75 @@
     "Время T/6 — 360°/6: $$\\varphi=60^\\circ,\\ \\ \\cos\\varphi=0.5$$",
     "Мощность (W): $$P=UI\\cos\\varphi=220\\cdot5\\cdot0.5=550$$",
     "Сопротивления (Ω): $$Z=\\frac{220}{5}=44,\\ \\ R=\\frac{P}{I^2}=22$$"
+   ],
+   "en": [
+    "A time of T/6 is 360°/6: $$\\varphi=60^\\circ,\\ \\ \\cos\\varphi=0.5$$",
+    "Power (W): $$P=UI\\cos\\varphi=220\\cdot5\\cdot0.5=550$$",
+    "Resistances (Ω): $$Z=\\frac{220}{5}=44,\\ \\ R=\\frac{P}{I^2}=22$$"
    ]
   },
   "rules": [
    null,
    {
     "uz": "P = UI cos φ",
-    "ru": "P = UI cos φ"
+    "ru": "P = UI cos φ",
+    "en": "P = UI cos φ"
    },
    {
     "uz": "P = I²R",
-    "ru": "P = I²R"
+    "ru": "P = I²R",
+    "en": "P = I²R"
    }
   ],
   "basis": {
    "uz": "Vaqt bo'yicha siljish faza siljishiga Δt/T · 360° qoidasi bilan aylantiriladi; quvvat faqat aktiv qarshilikda ajraladi.",
-   "ru": "Сдвиг по времени переводится в сдвиг фаз по правилу Δt/T · 360°; мощность выделяется только в активном сопротивлении."
+   "ru": "Сдвиг по времени переводится в сдвиг фаз по правилу Δt/T · 360°; мощность выделяется только в активном сопротивлении.",
+   "en": "A shift in time is turned into a phase shift by the rule Δt/T · 360°; power is released only in the active resistance."
   },
   "answer": "60^\\circ;\\ 0.5;\\ 550\\ \\mathrm{W};\\ 22\\ \\Omega;\\ 44\\ \\Omega",
   "verified_by_code": true,
   "check": "_build/content.py::S08",
-  "source": "original"
+  "source": "original",
+  "ans": [
+   {
+    "l": "\\varphi",
+    "v": 60,
+    "u": "{}^\\circ",
+    "tol": 5.9999999999999995e-05
+   },
+   {
+    "l": "\\cos\\varphi",
+    "v": 0.5,
+    "u": "",
+    "tol": 5e-07
+   },
+   {
+    "l": "P",
+    "v": 550,
+    "u": "\\mathrm{W}",
+    "tol": 0.0005499999999999999
+   },
+   {
+    "l": "R",
+    "v": 22,
+    "u": "\\Omega",
+    "tol": 2.2e-05
+   },
+   {
+    "l": "Z",
+    "v": 44,
+    "u": "\\Omega",
+    "tol": 4.4e-05
+   }
+  ]
  },
  {
   "id": "K11-L09-S09",
   "difficulty": "medium",
   "statement": {
-   "uz": "Induktivligi $20\\ \\mathrm{mH}$ ideal g'altak va kondensator $50\\ \\mathrm{V}$ effektiv kuchlanishli manbaga parallel ulangan. Toklar rezonansi $200\\ \\mathrm{Hz}$ da bo'lishi uchun sig'im qanday bo'lishi kerak? Tarmoqlardagi toklarni va manba tokini toping.",
-   "ru": "Идеальная катушка индуктивностью $20\\ \\mathrm{mH}$ и конденсатор подключены параллельно к источнику с действующим напряжением $50\\ \\mathrm{V}$. Какой должна быть ёмкость, чтобы резонанс токов был на $200\\ \\mathrm{Hz}$? Найдите токи в ветвях и ток источника."
+   "uz": "Induktivligi $20\\ \\mathrm{mH}$ ideal g'altak va kondensator $50\\ \\mathrm{V}$ effektiv kuchlanishli manbaga parallel ulangan. Toklar rezonansi $200\\ \\mathrm{Hz}$ da bo'lishi uchun sig'im qanday bo'lishi kerak? Tarmoqlardagi toklarni va manba tokini toping. $I_L$, $I_C$ — tarmoqlar toki, $I$ — manba toki.",
+   "ru": "Идеальная катушка индуктивностью $20\\ \\mathrm{mH}$ и конденсатор подключены параллельно к источнику с действующим напряжением $50\\ \\mathrm{V}$. Какой должна быть ёмкость, чтобы резонанс токов был на $200\\ \\mathrm{Hz}$? Найдите токи в ветвях и ток источника. $I_L$, $I_C$ — токи ветвей, $I$ — ток источника.",
+   "en": "An ideal coil with an inductance of $20\\ \\mathrm{mH}$ and a capacitor are connected in parallel to a source with an effective voltage of $50\\ \\mathrm{V}$. What must the capacitance be for current resonance at $200\\ \\mathrm{Hz}$? Find the currents in the branches and the current of the source. $I_L$, $I_C$ are the currents of the branches and $I$ is the current of the source."
   },
   "figure": "figures/K11-L09-S09.png",
   "solution": {
@@ -334,34 +554,69 @@
     "Ёмкость (F): $$C=\\frac{1}{4\\pi^2\\cdot200^2\\cdot0.02}\\approx3.17\\cdot10^{-5}$$",
     "Токи ветвей (A): $$I_L=I_C=\\frac{U}{X_L}=\\frac{50}{25.1}\\approx2.0$$",
     "Токи в противофазе: $$I=|I_C-I_L|=0$$"
+   ],
+   "en": [
+    "Capacitance (F): $$C=\\frac{1}{4\\pi^2\\cdot200^2\\cdot0.02}\\approx3.17\\cdot10^{-5}$$",
+    "Currents of the branches (A): $$I_L=I_C=\\frac{U}{X_L}=\\frac{50}{25.1}\\approx2.0$$",
+    "The currents are in antiphase: $$I=|I_C-I_L|=0$$"
    ]
   },
   "rules": [
    {
     "uz": "XL = XC",
-    "ru": "XL = XC"
+    "ru": "XL = XC",
+    "en": "XL = XC"
    },
    null,
    {
     "uz": "IL ↑↓ IC",
-    "ru": "IL ↑↓ IC"
+    "ru": "IL ↑↓ IC",
+    "en": "IL ↑↓ IC"
    }
   ],
   "basis": {
    "uz": "Parallel tarmoqlarda kuchlanish bir xil, g'altak va kondensator toklari qarama-qarshi fazada; rezonansda ular teng.",
-   "ru": "В параллельных ветвях напряжение одинаково, токи катушки и конденсатора в противофазе; при резонансе они равны."
+   "ru": "В параллельных ветвях напряжение одинаково, токи катушки и конденсатора в противофазе; при резонансе они равны.",
+   "en": "In parallel branches the voltage is the same, and the currents of a coil and a capacitor are in antiphase; at resonance they are equal."
   },
   "answer": "\\approx31.7\\ \\mu\\mathrm{F};\\ \\approx2\\ \\mathrm{A};\\ 0",
   "verified_by_code": true,
   "check": "_build/content.py::S09",
-  "source": "original"
+  "source": "original",
+  "ans": [
+   {
+    "l": "C",
+    "v": 31.7,
+    "u": "\\mathrm{\\mu F}",
+    "tol": 0.317
+   },
+   {
+    "l": "I_L",
+    "v": 2,
+    "u": "\\mathrm{A}",
+    "tol": 0.02
+   },
+   {
+    "l": "I_C",
+    "v": 2,
+    "u": "\\mathrm{A}",
+    "tol": 0.02
+   },
+   {
+    "l": "I",
+    "v": 0,
+    "u": "\\mathrm{A}",
+    "tol": 0.0
+   }
+  ]
  },
  {
   "id": "K11-L09-S10",
   "difficulty": "hard",
   "statement": {
-   "uz": "Dvigatel $220\\ \\mathrm{V}$, $50\\ \\mathrm{Hz}$ tarmoqdan $\\cos\\varphi=0.8$ da $2.2\\ \\mathrm{kW}$ quvvat oladi. Dvigatel tokini toping. Unga qanday sig'imli kondensator parallel ulansa, liniya toki eng kichik bo'ladi? Shunda liniyadagi issiqlik yo'qotishi necha marta kamayadi?",
-   "ru": "Двигатель потребляет из сети $220\\ \\mathrm{V}$, $50\\ \\mathrm{Hz}$ мощность $2.2\\ \\mathrm{kW}$ при $\\cos\\varphi=0.8$. Найдите ток двигателя. Какой ёмкости конденсатор нужно подключить параллельно, чтобы ток линии был наименьшим? Во сколько раз при этом уменьшатся тепловые потери в линии?"
+   "uz": "Dvigatel $220\\ \\mathrm{V}$, $50\\ \\mathrm{Hz}$ tarmoqdan $\\cos\\varphi=0.8$ da $2.2\\ \\mathrm{kW}$ quvvat oladi. Dvigatel tokini toping. Unga qanday sig'imli kondensator parallel ulansa, liniya toki eng kichik bo'ladi? Shunda liniyadagi issiqlik yo'qotishi necha marta kamayadi? $\\frac{Q_1}{Q_2}$ — kompensatsiyadan oldingi va keyingi issiqliklar nisbati.",
+   "ru": "Двигатель потребляет из сети $220\\ \\mathrm{V}$, $50\\ \\mathrm{Hz}$ при $\\cos\\varphi=0.8$ мощность $2.2\\ \\mathrm{kW}$. Найдите ток двигателя. Какой ёмкости конденсатор нужно подключить параллельно, чтобы ток линии был наименьшим? Во сколько раз при этом уменьшатся тепловые потери в линии? $\\frac{Q_1}{Q_2}$ — отношение тепла до и после компенсации.",
+   "en": "A motor takes a power of $2.2\\ \\mathrm{kW}$ from the $220\\ \\mathrm{V}$, $50\\ \\mathrm{Hz}$ mains at $\\cos\\varphi=0.8$. Find the current of the motor. What capacitor must be connected in parallel with it to make the current of the line smallest? How many times will the heat losses in the line decrease? $\\frac{Q_1}{Q_2}$ is the ratio of the heats before and after the compensation."
   },
   "figure": "figures/K11-L09-S10.png",
   "solution": {
@@ -376,38 +631,69 @@
     "Активная и реактивная составляющие (A): $$I_a=12.5\\cdot0.8=10,\\ \\ I_r=12.5\\cdot0.6=7.5$$",
     "Полная компенсация (F): $$C=\\frac{I_r}{\\omega U}=\\frac{7.5}{314\\cdot220}\\approx1.09\\cdot10^{-4}$$",
     "Ток линии 10 A, отношение потерь: $$\\frac{Q_1}{Q_2}=\\left(\\frac{12.5}{10}\\right)^2\\approx1.56$$"
+   ],
+   "en": [
+    "Current of the motor (A): $$I=\\frac{P}{U\\cos\\varphi}=\\frac{2200}{220\\cdot0.8}=12.5$$",
+    "Active and reactive components (A): $$I_a=12.5\\cdot0.8=10,\\ \\ I_r=12.5\\cdot0.6=7.5$$",
+    "Full compensation (F): $$C=\\frac{I_r}{\\omega U}=\\frac{7.5}{314\\cdot220}\\approx1.09\\cdot10^{-4}$$",
+    "The line current is 10 A, ratio of the losses: $$\\frac{Q_1}{Q_2}=\\left(\\frac{12.5}{10}\\right)^2\\approx1.56$$"
    ]
   },
   "rules": [
    {
     "uz": "P = UI cos φ",
-    "ru": "P = UI cos φ"
+    "ru": "P = UI cos φ",
+    "en": "P = UI cos φ"
    },
    null,
    {
     "uz": "ωCU = I sin φ",
-    "ru": "ωCU = I sin φ"
+    "ru": "ωCU = I sin φ",
+    "en": "ωCU = I sin φ"
    },
    {
     "uz": "Q = I²rt",
-    "ru": "Q = I²rt"
+    "ru": "Q = I²rt",
+    "en": "Q = I²rt"
    }
   ],
   "basis": {
    "uz": "Kondensator toki reaktiv tok bilan qarama-qarshi fazada; to'liq kompensatsiyada liniyadan faqat aktiv tok o'tadi.",
-   "ru": "Ток конденсатора в противофазе с реактивным током; при полной компенсации по линии идёт только активный ток."
+   "ru": "Ток конденсатора в противофазе с реактивным током; при полной компенсации по линии идёт только активный ток.",
+   "en": "The current of the capacitor is in antiphase with the reactive current; with full compensation only the active current flows along the line."
   },
   "answer": "12.5\\ \\mathrm{A};\\ \\approx109\\ \\mu\\mathrm{F};\\ \\approx1.56",
   "verified_by_code": true,
   "check": "_build/content.py::S10",
-  "source": "original"
+  "source": "original",
+  "ans": [
+   {
+    "l": "I",
+    "v": 12.5,
+    "u": "\\mathrm{A}",
+    "tol": 1.2499999999999999e-05
+   },
+   {
+    "l": "C",
+    "v": 109,
+    "u": "\\mathrm{\\mu F}",
+    "tol": 1.09
+   },
+   {
+    "l": "\\frac{Q_1}{Q_2}",
+    "v": 1.56,
+    "u": "",
+    "tol": 0.015600000000000001
+   }
+  ]
  },
  {
   "id": "K11-L09-S11",
   "difficulty": "hard",
   "statement": {
-   "uz": "Kontur $0.45\\ \\mathrm{H}$ g'altak, $1.8\\ \\mu\\mathrm{F}$ kondensator va $25\\ \\Omega$ rezistordan iborat va $6\\ \\mathrm{V}$ effektiv kuchlanishli generatorga ulangan. Rezonans chastotasini, aslligini, rezonansdagi tokni va kondensator kuchlanishini toping. Bir davrda energiyaning qancha qismi issiqlikka aylanadi?",
-   "ru": "Контур из катушки $0.45\\ \\mathrm{H}$, конденсатора $1.8\\ \\mu\\mathrm{F}$ и резистора $25\\ \\Omega$ подключён к генератору с действующим напряжением $6\\ \\mathrm{V}$. Найдите резонансную частоту, добротность, ток и напряжение на конденсаторе при резонансе. Какая доля энергии переходит в тепло за период?"
+   "uz": "Kontur $0.45\\ \\mathrm{H}$ g'altak, $1.8\\ \\mu\\mathrm{F}$ kondensator va $25\\ \\Omega$ rezistordan iborat va $6\\ \\mathrm{V}$ effektiv kuchlanishli generatorga ulangan. Rezonans chastotasini, aslligini, rezonansdagi tokni va kondensator kuchlanishini toping. Bir davrda energiyaning qancha qismi issiqlikka aylanadi? $Q$ — asllik, $\\frac{\\Delta W}{W}$ — shu ulush.",
+   "ru": "Контур из катушки $0.45\\ \\mathrm{H}$, конденсатора $1.8\\ \\mu\\mathrm{F}$ и резистора $25\\ \\Omega$ подключён к генератору с действующим напряжением $6\\ \\mathrm{V}$. Найдите резонансную частоту, добротность, ток и напряжение на конденсаторе при резонансе. Какая доля энергии переходит в тепло за период? $Q$ — добротность, $\\frac{\\Delta W}{W}$ — эта доля.",
+   "en": "A circuit consists of a $0.45\\ \\mathrm{H}$ coil, a $1.8\\ \\mu\\mathrm{F}$ capacitor and a $25\\ \\Omega$ resistor and is connected to a generator with an effective voltage of $6\\ \\mathrm{V}$. Find the resonant frequency, the quality factor, the current at resonance and the voltage across the capacitor. What part of the energy turns into heat in one period? $Q$ is the quality factor and $\\frac{\\Delta W}{W}$ is this part."
   },
   "figure": "figures/K11-L09-S11.png",
   "solution": {
@@ -422,38 +708,81 @@
     "Характеристическое сопротивление (Ω) и добротность: $$\\rho=\\sqrt{\\frac{0.45}{1.8\\cdot10^{-6}}}=500,\\ \\ Q=\\frac{500}{25}=20$$",
     "Ток (A) и напряжение на конденсаторе (V): $$I=\\frac{6}{25}=0.24,\\ \\ U_C=QU=120$$",
     "Доля за период: $$\\frac{\\Delta W}{W}=\\frac{2\\pi}{Q}\\approx0.31$$"
+   ],
+   "en": [
+    "Resonant frequency, √(LC) = √(8.1·10⁻⁷) = 9·10⁻⁴ s (Hz): $$\\nu_0=\\frac{1}{2\\pi\\cdot9\\cdot10^{-4}}\\approx177$$",
+    "Characteristic resistance (Ω) and the quality factor: $$\\rho=\\sqrt{\\frac{0.45}{1.8\\cdot10^{-6}}}=500,\\ \\ Q=\\frac{500}{25}=20$$",
+    "Current (A) and the voltage across the capacitor (V): $$I=\\frac{6}{25}=0.24,\\ \\ U_C=QU=120$$",
+    "Part in one period: $$\\frac{\\Delta W}{W}=\\frac{2\\pi}{Q}\\approx0.31$$"
    ]
   },
   "rules": [
    {
     "uz": "ω₀ = 1/√(LC)",
-    "ru": "ω₀ = 1/√(LC)"
+    "ru": "ω₀ = 1/√(LC)",
+    "en": "ω₀ = 1/√(LC)"
    },
    {
     "uz": "Q = ρ/R",
-    "ru": "Q = ρ/R"
+    "ru": "Q = ρ/R",
+    "en": "Q = ρ/R"
    },
    null,
    {
     "uz": "ΔW/W = RT/L",
-    "ru": "ΔW/W = RT/L"
+    "ru": "ΔW/W = RT/L",
+    "en": "ΔW/W = RT/L"
    }
   ],
   "basis": {
    "uz": "Rezonansda kondensator va g'altak kuchlanishi manba kuchlanishidan Q marta katta; asllik so'nish bilan bog'liq.",
-   "ru": "При резонансе напряжение на конденсаторе и катушке в Q раз больше напряжения источника; добротность связана с затуханием."
+   "ru": "При резонансе напряжение на конденсаторе и катушке в Q раз больше напряжения источника; добротность связана с затуханием.",
+   "en": "At resonance the voltages across the capacitor and the coil are Q times greater than that of the source; the quality factor is linked with the damping."
   },
   "answer": "\\approx177\\ \\mathrm{Hz};\\ 20;\\ 0.24\\ \\mathrm{A};\\ 120\\ \\mathrm{V};\\ \\approx31\\ \\%",
   "verified_by_code": true,
   "check": "_build/content.py::S11",
-  "source": "original"
+  "source": "original",
+  "ans": [
+   {
+    "l": "\\nu_0",
+    "v": 177,
+    "u": "\\mathrm{Hz}",
+    "tol": 1.77
+   },
+   {
+    "l": "Q",
+    "v": 20,
+    "u": "",
+    "tol": 1.9999999999999998e-05
+   },
+   {
+    "l": "I",
+    "v": 0.24,
+    "u": "\\mathrm{A}",
+    "tol": 2.4e-07
+   },
+   {
+    "l": "U_C",
+    "v": 120,
+    "u": "\\mathrm{V}",
+    "tol": 0.00011999999999999999
+   },
+   {
+    "l": "\\frac{\\Delta W}{W}",
+    "v": 31,
+    "u": "\\%",
+    "tol": 0.62
+   }
+  ]
  },
  {
   "id": "K11-L09-S12",
   "difficulty": "hard",
   "statement": {
    "uz": "Ketma-ket RLC zanjirda ($L=0.5\\ \\mathrm{H}$) effektiv kuchlanish o'zgarmagan holda tok $100\\ \\mathrm{Hz}$ da ham, $400\\ \\mathrm{Hz}$ da ham bir xil. Rezonans chastotasini va sig'imni toping. Bu chastotalarda tok rezonansdagidan ikki marta kichik bo'lsa, aktiv qarshilik qancha?",
-   "ru": "В последовательной RLC-цепи ($L=0.5\\ \\mathrm{H}$) при неизменном действующем напряжении ток одинаков и при $100\\ \\mathrm{Hz}$, и при $400\\ \\mathrm{Hz}$. Найдите резонансную частоту и ёмкость. Каково активное сопротивление, если на этих частотах ток вдвое меньше резонансного?"
+   "ru": "В последовательной RLC-цепи ($L=0.5\\ \\mathrm{H}$) при неизменном действующем напряжении ток одинаков и при $100\\ \\mathrm{Hz}$, и при $400\\ \\mathrm{Hz}$. Найдите резонансную частоту и ёмкость. Каково активное сопротивление, если на этих частотах ток вдвое меньше резонансного?",
+   "en": "In a series RLC circuit ($L=0.5\\ \\mathrm{H}$) with a constant effective voltage the current is the same at $100\\ \\mathrm{Hz}$ and at $400\\ \\mathrm{Hz}$. Find the resonant frequency and the capacitance. If the current at these frequencies is half of the current at resonance, what is the active resistance?"
   },
   "figure": null,
   "solution": {
@@ -461,34 +790,63 @@
     "Bir xil |XL − XC| — ishoralari teskari: $$\\omega_1L-\\frac{1}{\\omega_1C}=-\\left(\\omega_2L-\\frac{1}{\\omega_2C}\\right)$$",
     "Bundan (Hz): $$\\omega_1\\omega_2=\\omega_0^2\\ \\Rightarrow\\ \\nu_0=\\sqrt{100\\cdot400}=200$$",
     "Sig'im (F): $$C=\\frac{1}{\\omega_0^2L}=\\frac{1}{(400\\pi)^2\\cdot0.5}\\approx1.27\\cdot10^{-6}$$",
-    "Tok 2 marta kichik — Z = 2R (Ω): $$|X|=\\sqrt3R,\\ \\ |X|=|314-1257|\\approx942\\ \\Rightarrow\\ R\\approx544$$"
+    "Tok 2 marta kichik — Z = 2R (Ω): $$\\begin{gathered}|X|=\\sqrt3R,\\ \\ |X|=|314-1257|\\\\[4pt] \\approx942\\ \\Rightarrow\\ R\\approx544\\end{gathered}$$"
    ],
    "ru": [
     "Одинаковые |XL − XC| — противоположные знаки: $$\\omega_1L-\\frac{1}{\\omega_1C}=-\\left(\\omega_2L-\\frac{1}{\\omega_2C}\\right)$$",
     "Отсюда (Hz): $$\\omega_1\\omega_2=\\omega_0^2\\ \\Rightarrow\\ \\nu_0=\\sqrt{100\\cdot400}=200$$",
     "Ёмкость (F): $$C=\\frac{1}{\\omega_0^2L}=\\frac{1}{(400\\pi)^2\\cdot0.5}\\approx1.27\\cdot10^{-6}$$",
-    "Ток вдвое меньше — Z = 2R (Ω): $$|X|=\\sqrt3R,\\ \\ |X|=|314-1257|\\approx942\\ \\Rightarrow\\ R\\approx544$$"
+    "Ток вдвое меньше — Z = 2R (Ω): $$\\begin{gathered}|X|=\\sqrt3R,\\ \\ |X|=|314-1257|\\\\[4pt] \\approx942\\ \\Rightarrow\\ R\\approx544\\end{gathered}$$"
+   ],
+   "en": [
+    "The same |XL − XC| with opposite signs: $$\\omega_1L-\\frac{1}{\\omega_1C}=-\\left(\\omega_2L-\\frac{1}{\\omega_2C}\\right)$$",
+    "From this (Hz): $$\\omega_1\\omega_2=\\omega_0^2\\ \\Rightarrow\\ \\nu_0=\\sqrt{100\\cdot400}=200$$",
+    "Capacitance (F): $$C=\\frac{1}{\\omega_0^2L}=\\frac{1}{(400\\pi)^2\\cdot0.5}\\approx1.27\\cdot10^{-6}$$",
+    "The current is halved — Z = 2R (Ω): $$\\begin{gathered}|X|=\\sqrt3R,\\ \\ |X|=|314-1257|\\\\[4pt] \\approx942\\ \\Rightarrow\\ R\\approx544\\end{gathered}$$"
    ]
   },
   "rules": [
    null,
    {
     "uz": "ω₀ = 1/√(LC)",
-    "ru": "ω₀ = 1/√(LC)"
+    "ru": "ω₀ = 1/√(LC)",
+    "en": "ω₀ = 1/√(LC)"
    },
    null,
    {
     "uz": "Z = √(R² + X²)",
-    "ru": "Z = √(R² + X²)"
+    "ru": "Z = √(R² + X²)",
+    "en": "Z = √(R² + X²)"
    }
   ],
   "basis": {
    "uz": "Rezonans chastotasi bir xil tokli ikki chastotaning o'rta geometrigi; tok yarmiga tushganda reaktiv qarshilik √3 R.",
-   "ru": "Резонансная частота — среднее геометрическое двух частот с одинаковым током; при уменьшении тока вдвое реактивное сопротивление равно √3 R."
+   "ru": "Резонансная частота — среднее геометрическое двух частот с одинаковым током; при уменьшении тока вдвое реактивное сопротивление равно √3 R.",
+   "en": "The resonant frequency is the geometric mean of two frequencies with the same current; when the current falls to a half, the reactance is √3 R."
   },
   "answer": "200\\ \\mathrm{Hz};\\ \\approx1.27\\ \\mu\\mathrm{F};\\ \\approx544\\ \\Omega",
   "verified_by_code": true,
   "check": "_build/content.py::S12",
-  "source": "original"
+  "source": "original",
+  "ans": [
+   {
+    "l": "\\nu_0",
+    "v": 200,
+    "u": "\\mathrm{Hz}",
+    "tol": 0.00019999999999999998
+   },
+   {
+    "l": "C",
+    "v": 1.27,
+    "u": "\\mathrm{\\mu F}",
+    "tol": 0.012700000000000001
+   },
+   {
+    "l": "R",
+    "v": 544,
+    "u": "\\Omega",
+    "tol": 5.44
+   }
+  ]
  }
 ]
