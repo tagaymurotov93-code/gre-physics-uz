@@ -1,4 +1,4 @@
-/* AVTOMATIK YIG'ILGAN FAYL — bu yerda tahrirlamang. Manba: src/js/app/ · yig'ish: miniapp/yig.bat · nazorat: fc349ffce070 */
+/* AVTOMATIK YIG'ILGAN FAYL — bu yerda tahrirlamang. Manba: src/js/app/ · yig'ish: miniapp/yig.bat · nazorat: 4354df9f711e */
 /* GRE Physics Uz — Telegram Mini App.
  * Ma'lumotlar: moduller.json (modullar, "GRE haqida"), darslar/index.json,
  *              darslar/<ID>/{theory, solved, quiz, homework, glossary}.json
@@ -1259,6 +1259,11 @@ function loadAdmin() {
 const extViews = {};
 // sinf darsining inglizchasi tayyormi: eksport.py index.json ga title.en ni faqat tarjima qilingan darsga yozadi
 async function sinfEn() {
+  // sinf nazorat testi: inglizchasi bor bo'lsa, test.json da title.en bo'ladi (_nazorat/build.py)
+  if (state.view === "sinov") {
+    const T = await getJSON(`sinov/${(state.sid || "").toUpperCase()}/test.json`).catch(() => null);
+    return !!(T && T.title && T.title.en);
+  }
   if (state.view !== "lesson") return false;
   const idx = await getJSON("darslar/index.json").catch(() => []);
   return idx.some((x) => x.id === state.id && x.title && x.title.en);
@@ -1274,7 +1279,7 @@ async function render() {
   const sinf = !mono && isSinf(state) && !(await sinfEn());
   if (!live()) return;
   lang = mono ? "uz" : sinf && userLang === "en" ? "uz" : userLang;
-  noTr = mono || sinf;
+  noTr = mono || sinf || state.view === "sinov"; // testda ostma-ust tarjima yo'q, til tugmasi bilan almashtiriladi
   hdPaint();
   document.documentElement.lang = lang;
   $(".langs").style.visibility = mono ? "hidden" : "";

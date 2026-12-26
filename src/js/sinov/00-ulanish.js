@@ -5,10 +5,10 @@ if (!G) return;
 const $ = (s, r = document) => r.querySelector(s);
 const esc = G.esc,
   LET = "ABCD";
-// K6-N1… — sinf nazorat testi (uz/ru), S01… — M9 sinov testi (faqat uz)
+// K6-N1… — sinf nazorat testi (uz/ru, inglizchasi tayyor bo'lsa — en ham; G.lang() ni 50-marshrut.js sinfEn() belgilaydi), S01… — M9 sinov testi (faqat uz)
 const isK = (id) => /^K\d/.test(id);
-const lng = () => (G.lang() === "ru" ? "ru" : "uz");
-const X = (o) => (o && typeof o === "object" ? (o[lng()] ?? o.uz) : o); // satr yoki {uz, ru}
+const lng = () => (["ru", "en"].includes(G.lang()) ? G.lang() : "uz");
+const X = (o) => (o && typeof o === "object" ? (o[lng()] ?? o.uz) : o); // satr yoki {uz, ru[, en]}
 const R = (s) => G.rich(X(s), lng());
 let run = null; // joriy test (G.timedTest, app.js)
 const stop = () => {

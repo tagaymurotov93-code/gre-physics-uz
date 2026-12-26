@@ -9,7 +9,10 @@ async function view() {
     W = TX[lng()],
     sinf = (/^K(\d+)/.exec(id) || [])[1],
     no = parseInt(id.split(/[SN]/).pop(), 10) || "";
-  if (K) G.header(X({ uz: `${sinf}-SINF · NAZORAT TESTI`, ru: `${sinf} КЛАСС · КОНТРОЛЬНЫЙ ТЕСТ` }), X({ uz: `${no}-nazorat testi`, ru: `Контрольный тест ${no}` }));
+  if (K) G.header(
+      X({ uz: `${sinf}-SINF · NAZORAT TESTI`, ru: `${sinf} КЛАСС · КОНТРОЛЬНЫЙ ТЕСТ`, en: `GRADE ${sinf} · CHAPTER TEST` }),
+      X({ uz: `${no}-nazorat testi`, ru: `Тест ${no}`, en: `Chapter test ${no}` }),
+    );
   else G.header("MAKTAB FIZIKASI · SINOV", `${no}-sinov testi`);
   const home = K ? { view: "module", mod: "M10", sub: sinf } : { view: "module", mod: "M9" };
   let T, idx;
@@ -27,7 +30,7 @@ async function view() {
     q.figure ? `<img class="fig" src="sinov/${id}/${q.figure}?v=${G.RVER}" alt="${q.id} ${W.fig}">` : "";
 
   // takrorlash lug'ati (T.terms — sinf nazorat testlarida): boshlash va natija sahifalarida
-  const o2 = lng() === "ru" ? "uz" : "ru";
+  const o2 = lng() === "uz" ? "ru" : "uz"; // ikkinchi til: uz ostida ru, ru va en ostida uz
   const termsHtml = () =>
     T.terms
       ? `<details class="card sn-terms"><summary>${W.terms(T.terms.length)}</summary><p class="muted">${W.termsP}</p><dl>${T.terms

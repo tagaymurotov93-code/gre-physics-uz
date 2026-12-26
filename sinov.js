@@ -1,4 +1,4 @@
-/* AVTOMATIK YIG'ILGAN FAYL — bu yerda tahrirlamang. Manba: src/js/sinov/ · yig'ish: miniapp/yig.bat · nazorat: b1b429705aa7 */
+/* AVTOMATIK YIG'ILGAN FAYL — bu yerda tahrirlamang. Manba: src/js/sinov/ · yig'ish: miniapp/yig.bat · nazorat: d861156ad8fc */
 /* Sinov testlari — «Maktab fizikasi — o'zbek tilida» moduli (M9): har 5 darsdan keyin bitta, faqat o'zbekcha.
  * Sahifa: GRE.addView("sinov") — state.sid = "S01" … "S10"  (?sinov=S01, startapp=sinov__S01)
  * Ma'lumot: sinov/<ID>/test.json, sinov/<ID>/figures/*.png (manba: 01u-sinov-testlar/, yig'uvchi: build.py)
@@ -18,10 +18,10 @@ if (!G) return;
 const $ = (s, r = document) => r.querySelector(s);
 const esc = G.esc,
   LET = "ABCD";
-// K6-N1… — sinf nazorat testi (uz/ru), S01… — M9 sinov testi (faqat uz)
+// K6-N1… — sinf nazorat testi (uz/ru, inglizchasi tayyor bo'lsa — en ham; G.lang() ni 50-marshrut.js sinfEn() belgilaydi), S01… — M9 sinov testi (faqat uz)
 const isK = (id) => /^K\d/.test(id);
-const lng = () => (G.lang() === "ru" ? "ru" : "uz");
-const X = (o) => (o && typeof o === "object" ? (o[lng()] ?? o.uz) : o); // satr yoki {uz, ru}
+const lng = () => (["ru", "en"].includes(G.lang()) ? G.lang() : "uz");
+const X = (o) => (o && typeof o === "object" ? (o[lng()] ?? o.uz) : o); // satr yoki {uz, ru[, en]}
 const R = (s) => G.rich(X(s), lng());
 let run = null; // joriy test (G.timedTest, app.js)
 const stop = () => {
@@ -44,7 +44,7 @@ const date = (d) => {
 const pct = (x) => (x[1] ? Math.round((100 * x[0]) / x[1]) : 0);
 
 /* ===== src/js/sinov/20-matnlar.js ===== */
-/* Test sahifalari matnlari (uz / ru). M9 sinov testlari — faqat uz; sinf nazorat testlari (K6-N1…, K7-N1…) — ikkala til. */
+/* Test sahifalari matnlari (uz / ru / en). M9 sinov testlari — faqat uz; sinf nazorat testlari (K6-N1…) — uz, ru va en. */
 
 const TX = {
   uz: {
@@ -193,6 +193,79 @@ const TX = {
     calc: "Вычисление",
     distr: "Разбор неверных вариантов",
   },
+  en: {
+    LEVEL: { easy: "easy", medium: "medium", hard: "hard" },
+    err: "The test could not be loaded. Check your internet connection and open it again.",
+    fig: "figure",
+    q: "questions",
+    min: "minutes",
+    opts: "options",
+    mix: (a, b, lv) => `The test has <b>${a}</b> theory questions and <b>${b}</b> problems (${lv}). Lessons:`,
+    lv3: "easy, medium and hard",
+    lv2: "medium and hard",
+    rules: [
+      "You can move freely between questions, change an answer and mark a question with 🚩.",
+      "Once started, the time does not stop; when it runs out, the test ends by itself.",
+      "No points are taken away for a wrong answer — do not leave questions blank.",
+      "The result and full solutions open after the test is finished.",
+    ],
+    grades: "Approximate grade: 86% and above — “5”, 71–85% — “4”, 55–70% — “3”.",
+    start: "▶ Start the test",
+    terms: (n) => `📖 Topic glossary — ${n} terms`,
+    termsP: "Revise them before the test. The glossary is closed during the test.",
+    tries: "Previous attempts",
+    th: ["Date", "Result", "Per cent", "Time"],
+    m: "min",
+    ans: "answered",
+    fin: "Finish",
+    nth: (k, n) => `Question <b>${k}</b> / ${n}`,
+    nthL: (k) => `Question <b>${k}</b>`,
+    flagged: "🚩 Marked",
+    prev: "‹ Back",
+    next: "Next ›",
+    last: "Finish ›",
+    consts: "📋 Constants",
+    leg: ["Answered", "Not answered", "Marked"],
+    askH: "Finish the test?",
+    askP: (n, a, b) => `You have answered <b>${a}</b> of ${n} questions.${b ? ` Not answered: <b>${b}</b>.` : ""}`,
+    askT: (x) => `Time left: ${x}. After finishing you cannot change your answers.`,
+    back: ["Go to an unanswered question", "Return to the test"],
+    timeUp: "⏱ Time is up — the test was finished automatically.",
+    res: "Your result",
+    three: ["correct", "wrong", "not answered"],
+    okAns: "Correct answers",
+    grade: "Approximate grade",
+    kinds: (a, b) => `📘 Theory: <b>${a}</b> · 🧩 Problems: <b>${b}</b>`,
+    verdict: [
+      "Excellent result! You can go on to the next lessons.",
+      "Good result. Look through the solutions of the questions you got wrong.",
+      "Not bad, but revise the topics with low results below.",
+      "Read the topics again and take the test once more.",
+    ],
+    yours: "Your answers",
+    yoursP: "Tap a question to open the correct answer and the full solution.",
+    leg2: ["Correct", "Wrong", "Not answered"],
+    sol: "📖 View the solutions",
+    wrong: (n) => `Only wrong and unanswered (${n})`,
+    byT: "By topic",
+    byP: "Tap a topic to open the lesson.",
+    again: "↺ Take the test again",
+    list: "‹ List of lessons",
+    againH: "Take the test again?",
+    againP: "Your current answers will be deleted, but the result stays in the list of attempts.",
+    cancel: "Cancel",
+    againB: "Take again",
+    vNil: (l) => `Not answered · correct answer: ${l}`,
+    vOk: "✓ Correct",
+    vBad: (a, b) => `✗ Your answer: ${a} · correct answer: ${b}`,
+    toRes: "‹ Results",
+    resB: "Results ›",
+    theory: "theory",
+    why: "Why is this answer correct?",
+    steps: "Solution",
+    calc: "Calculation",
+    distr: "Analysis of the wrong options",
+  },
 };
 
 /* ===== src/js/sinov/30-oyna.js ===== */
@@ -212,7 +285,10 @@ async function view() {
     W = TX[lng()],
     sinf = (/^K(\d+)/.exec(id) || [])[1],
     no = parseInt(id.split(/[SN]/).pop(), 10) || "";
-  if (K) G.header(X({ uz: `${sinf}-SINF · NAZORAT TESTI`, ru: `${sinf} КЛАСС · КОНТРОЛЬНЫЙ ТЕСТ` }), X({ uz: `${no}-nazorat testi`, ru: `Контрольный тест ${no}` }));
+  if (K) G.header(
+      X({ uz: `${sinf}-SINF · NAZORAT TESTI`, ru: `${sinf} КЛАСС · КОНТРОЛЬНЫЙ ТЕСТ`, en: `GRADE ${sinf} · CHAPTER TEST` }),
+      X({ uz: `${no}-nazorat testi`, ru: `Тест ${no}`, en: `Chapter test ${no}` }),
+    );
   else G.header("MAKTAB FIZIKASI · SINOV", `${no}-sinov testi`);
   const home = K ? { view: "module", mod: "M10", sub: sinf } : { view: "module", mod: "M9" };
   let T, idx;
@@ -230,7 +306,7 @@ async function view() {
     q.figure ? `<img class="fig" src="sinov/${id}/${q.figure}?v=${G.RVER}" alt="${q.id} ${W.fig}">` : "";
 
   // takrorlash lug'ati (T.terms — sinf nazorat testlarida): boshlash va natija sahifalarida
-  const o2 = lng() === "ru" ? "uz" : "ru";
+  const o2 = lng() === "uz" ? "ru" : "uz"; // ikkinchi til: uz ostida ru, ru va en ostida uz
   const termsHtml = () =>
     T.terms
       ? `<details class="card sn-terms"><summary>${W.terms(T.terms.length)}</summary><p class="muted">${W.termsP}</p><dl>${T.terms
